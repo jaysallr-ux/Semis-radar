@@ -1,16 +1,16 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-11-28T21:10:35+09:00",
+  "generated_at": "2026-11-29T10:10:34+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-11-28T10:10:33+09:00",
+    "last_discovery_at": "2026-11-28T21:10:35+09:00",
     "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0
     }
   },
@@ -47,7 +47,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-07T23:00:10+09:00",
+      "oldest_rss": "2026-10-09T00:09:08+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -148,7 +148,7 @@
       "list_source": "data_api",
       "oldest_rss": "2026-02-15T03:29:09+09:00",
       "gap_possible": false,
-      "matched": 1
+      "matched": 0
     },
     {
       "label": "tastylive",
@@ -157,7 +157,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-23T04:00:10+09:00",
+      "oldest_rss": "2026-11-24T02:01:26+09:00",
       "gap_possible": false,
       "matched": 7
     },
@@ -201,7 +201,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-26T17:53:54+09:00",
+      "oldest_rss": "2026-11-26T23:07:14+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -212,7 +212,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-26T20:45:16+09:00",
+      "oldest_rss": "2026-11-27T04:42:58+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -223,7 +223,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-26T04:47:21+09:00",
+      "oldest_rss": "2026-11-26T12:00:14+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -234,14 +234,14 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-24T03:30:23+09:00",
+      "oldest_rss": "2026-11-24T07:00:31+09:00",
       "gap_possible": false,
       "matched": 0
     }
   ],
   "quota": {
-    "yta_used_today": 1,
-    "yta_server_remaining": 9,
+    "yta_used_today": 0,
+    "yta_server_remaining": null,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -250,8 +250,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 25,
-    "gemini_est_video_hours_today": 6.723,
+    "gemini_calls_today": 4,
+    "gemini_est_video_hours_today": 1.725,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -261,18 +261,18 @@
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
-    "expired": 1,
+    "expired": 0,
     "left_pending": 0,
     "waiting_for_gemini": 0
   },
   "gemini_stats": {
-    "attempted": 12,
-    "ready": 1,
+    "attempted": 4,
+    "ready": 3,
     "not_speaking": 0,
     "busy": 0,
     "errors": 0,
     "left_pending": 0,
-    "budget_out": 2,
+    "budget_out": 0,
     "chunked": 1,
     "text_mode": 0,
     "quota_wait": 0
@@ -471,6 +471,188 @@
       "quotes_grade_count": {
         "1차-A": 6,
         "1차-B": 1,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "P1diMFXnD0A",
+      "url": "https://www.youtube.com/watch?v=P1diMFXnD0A",
+      "channel": "Bianco Research",
+      "channel_id": "UCsHvbh9xvK12_1-A6GeY3qQ",
+      "channel_mode": "filter",
+      "person": "Jim Bianco",
+      "tier": 3,
+      "role": "core",
+      "match": "x_self_link",
+      "title": "Rational Dissent Episode 019. How Much Drawdown Is Too Much Drawdown?",
+      "description": "As violent market swings and political headlines spark fresh fears that the AI bubble is popping, we weigh historical drawdowns against record corporate profit margins to answer the ultimate investor question: is it time to step aside, or stay the course?\n\nChapters\n00:00 - Teaser & Sponsor\n01:35 - Welcome & Defining the Line in a Market Sell-Off\n02:42 - How Great Investors Handle Drawdowns\n06:01 - Historical Context & Recent Volatility\n11:20 - Shiller P/E, Record Margins & The Bull Case for AI\n18:49 - Valuation as an Expectations Tool vs. a Timing Tool\n21:25 - Political Headwinds & Extreme Daily Swings\n29:55 - Passive Investing & Final Takeaways\n\nLearn more about Bianco Research: https://www.biancoresearch.com/\nSign up for a free trial of Bianco Research here: https://www.biancoresearch.com/free-trial/?source=YT112726\n\n+++++++\nForeside Fund Services, LLC is not affiliated with, or endorsed by WisdomTree, Jim Bianco, or Bianco Research, or any of their respective affiliates.",
+      "published_at": "2026-11-27T20:30:06+00:00",
+      "first_seen_at": "2026-11-29T10:10:34+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-11-29T10:10:34+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Jim Bianco appears on screen and speaks during multiple segments of the video, discussing stock market valuations, labor share of income, profit margins, and economic strength.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Jim Bianco argues that while traditional valuation metrics like the Shiller PE ratio (around 38) look historically high, elevated valuations are supported by structurally lower labor costs, record-high profit margins, and strong corporate profit growth driven by automation and technology. He views high valuations as an indicator of lower expected future returns (around 6% for equities) rather than an immediate sell signal, noting no underlying economic weakness prior to the market sell-off.",
+        "invalidation": "A reversal in labor efficiency or a significant macroeconomic contraction that undermines corporate margins and profit growth.",
+        "targets": [],
+        "timeframe": "Next couple of years"
+      },
+      "quotes": [
+        {
+          "t": "0:23",
+          "t_sec": 23,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "There's no indication through yesterday that there's any weakness in the economy. Now, whether or not the stock market sell-off changes that is a different question, but going into it, there was no signs that there was weakness in the economy.",
+          "url": "https://www.youtube.com/watch?v=P1diMFXnD0A&t=23s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "14:41",
+          "t_sec": 881,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "You'll notice that the labor share of income is going straight down, meaning that the average company is spending less and less on labor to get the same amount of product or to restate that, more left over for shareholders or capital expansion.",
+          "url": "https://www.youtube.com/watch?v=P1diMFXnD0A&t=881s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "16:13",
+          "t_sec": 973,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "that is leading to companies being a lot more efficient and a lot more profitable. So you would pay for more income or you'd pay a higher multiple for a company that has that characteristic and that might be part of what we're seeing, you know, as far as maybe the market, I'm not saying the market's cheap, but maybe the market isn't as fully or overvalued as it would be on face value.",
+          "url": "https://www.youtube.com/watch?v=P1diMFXnD0A&t=973s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "17:52",
+          "t_sec": 1072,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "what's happening is labor share of income is falling, companies are making are more profitable, margins are going up, and earnings are exploding higher.",
+          "url": "https://www.youtube.com/watch?v=P1diMFXnD0A&t=1072s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "19:15",
+          "t_sec": 1155,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "Valuation is not a timing tool, you know, just oh, the market's overvalued, that's it, sell it.",
+          "url": "https://www.youtube.com/watch?v=P1diMFXnD0A&t=1155s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "19:48",
+          "t_sec": 1188,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "Valuation is more best looked at as an expectations tool. When I pay up for a company and I pay a large multiple, what do I expect to get in the future? And historically the answer has been lower returns, not necessarily negative returns.",
+          "url": "https://www.youtube.com/watch?v=P1diMFXnD0A&t=1188s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "20:49",
+          "t_sec": 1249,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "over the next couple of years that the markets will be a 4-5-6 market, you know, 4% return on cash, 5% return on bonds, and 6% return on stocks.",
+          "url": "https://www.youtube.com/watch?v=P1diMFXnD0A&t=1249s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-11-29T10:10:34+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "0:23",
+          "point": "There was no evidence of macroeconomic weakness entering the stock market sell-off.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "short_term"
+        },
+        {
+          "t": "12:14",
+          "point": "The Shiller PE ratio near 38 represents the second-highest valuation level in history, trailing only the 1999 tech bubble.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "long_term"
+        },
+        {
+          "t": "14:41",
+          "point": "Labor's share of national income has steadily declined as companies spend less on labor relative to output due to technology and automation.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "long_term"
+        },
+        {
+          "t": "15:45",
+          "point": "Falling labor costs have pushed corporate operating and profit margins to record highs, making companies significantly more efficient and profitable.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "16:13",
+          "point": "Higher corporate profit margins justify higher valuation multiples, meaning stocks may not be as overvalued as headline metrics suggest.",
+          "condition": "If tech-driven labor efficiency gains continue",
+          "conviction": "base_case",
+          "horizon": "long_term"
+        },
+        {
+          "t": "17:05",
+          "point": "Corporate profits grew 21.3% year-over-year, an unprecedented acceleration six years into an economic recovery.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "19:15",
+          "point": "Valuation is an expectations framework rather than a market timing tool for short-term selling.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "long_term"
+        },
+        {
+          "t": "20:49",
+          "point": "Investors should expect a 4-5-6 return environment over the next couple of years: 4% on cash, 5% on bonds, and 6% on stocks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium_term"
+        }
+      ],
+      "gemini_prompt_tokens": 61339,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 7,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -2830,29 +3012,344 @@
       "transcript_chars": 45574,
       "transcript_url": null,
       "name_mentions": 1,
-      "appearance_confirmed": null,
+      "appearance_confirmed": true,
       "appearance_excerpt": "s breaking things. Hello, good morning everyone. My name is David. pleased to be moderating this fireside chat with Jam Carson. People  [0:30] haven't checked out Jam, you should do so. He's all over YouTube. I've interviewed myself a couple times. Um, this is a great followup to our conversation that we've had a coupl",
       "error_count": 0,
       "last_error": null,
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-11-29T10:10:34+09:00",
+      "gemini_mode": "video_chunks_2",
+      "person_speaks": true,
+      "gemini_evidence": "Cem Karsan speaks extensively as a panel guest discussing macroeconomic cycles, market financialization, interest rates, debt, AI capex, Fed policy, quantitative easing, and S&P 500 predictions. / Cem Karsan speaks extensively throughout the panel discussion (39:30 to 50:24) on market intervention, QE, options, gold, small/mid-caps, stablecoins, and real estate.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Cem Karsan expects a 25% to 40% drawdown in the S&P 500 over the next six months post-midterm due to debt refinancing pressure and tightening credit, before eventual government intervention and QE force equity purchases. | Cem Karsan expects reduced administration market support post-midterms to lead to market weakness, which will eventually force massive quantitative easing and higher inflation. He advocates using options for tail-risk management and sees strong opportunities in cash-flow-positive small/mid-caps, gold, stablecoins, and real estate."
+      },
+      "quotes": [
+        {
+          "t": "13:15",
+          "t_sec": 795,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "2026 is the beginning of a multi-year refinancing period where people have to make a decision.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=795s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.8,
+          "caption_sec": 771,
+          "caption_checked": true
+        },
+        {
+          "t": "17:07",
+          "t_sec": 1027,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "How does the U.S. now face a market that's too big to fail, market's got to be supported at $300 trillion...",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=1027s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 99.0,
+          "caption_sec": 1016,
+          "caption_checked": true
+        },
+        {
+          "t": "18:31",
+          "t_sec": 1111,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "We're already starting to see credit default swaps explode higher across the books. That was your early warning sign.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=1111s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 0,
+          "caption_checked": true
+        },
+        {
+          "t": "20:07",
+          "t_sec": 1207,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "They have reached a point where it is unsustainable at this moment without something dramatically big, massive QE, and a buying and supporting of the equity market, which they will do in my opinion.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=1207s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1200,
+          "caption_checked": true
+        },
+        {
+          "t": "20:44",
+          "t_sec": 1244,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "The debasement is coming. It's the only way to continue to finance this debt.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=1244s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1230,
+          "caption_checked": true
+        },
+        {
+          "t": "23:24",
+          "t_sec": 1404,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I strongly believe that in the next 6 to 8 months we will be embarking on a new form of QE.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=1404s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 91.1,
+          "caption_sec": 1384,
+          "caption_checked": true
+        },
+        {
+          "t": "27:11",
+          "t_sec": 1631,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "So they will not just be printing money, they will be buying equities. Just not yet.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=1631s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1626,
+          "caption_checked": true
+        },
+        {
+          "t": "35:16",
+          "t_sec": 2116,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I think eventually gold and crypto will fall in that bucket, but I think right now, with the U.S. dollar in its kind of dominant spot where there is no real alternative, that is where the flight to safety is going: to cash.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2116s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 95.4,
+          "caption_sec": 2099,
+          "caption_checked": true
+        },
+        {
+          "t": "37:21",
+          "t_sec": 2241,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I've been calling 25 to 40% in the S&P sometime in the next 6 months for, you know, post-midterm.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2241s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 53.8,
+          "caption_sec": 2963,
+          "caption_conflict": true,
+          "caption_checked": true
+        },
+        {
+          "t": "40:58",
+          "t_sec": 2458,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "Yes, they will do massive QE and they will be okay with the inflation. Inflation is kind of the point. If you're going to inflate away your debt...",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2458s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 94.3,
+          "caption_sec": 2435,
+          "caption_checked": true
+        },
+        {
+          "t": "41:44",
+          "t_sec": 2504,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I do think that gold will find a bottom before, because sovereigns itself are are looking for hard assets.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2504s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 94.2,
+          "caption_sec": 2496,
+          "caption_checked": true
+        },
+        {
+          "t": "42:11",
+          "t_sec": 2531,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I would look at a lot of small and mid-cap that's been, you know, right now that's baby being thrown out with the bathwater, that have great balance sheets, and that aren't dependent on capital flows, that have enough cash flow.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2531s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 91.4,
+          "caption_sec": 2527,
+          "caption_checked": true
+        },
+        {
+          "t": "43:18",
+          "t_sec": 2598,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "Options are not a asset class. Vol is not an asset class. They are not some other thing that you should be worried about. They are the underlying distribution that underlies every single asset.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2598s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.4,
+          "caption_sec": 2589,
+          "caption_checked": true
+        },
+        {
+          "t": "48:58",
+          "t_sec": 2938,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I think we are within the next two years going to find stablecoin policy towards stablecoin dramatically change, and it's going to become a huge part of the infrastructure of American government.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2938s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 95.3,
+          "caption_sec": 2930,
+          "caption_checked": true
+        },
+        {
+          "t": "49:41",
+          "t_sec": 2981,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "So I do think real estate's good, particularly with Democrats coming into office. I think you're going to see new policies supporting first-time home buyers.",
+          "url": "https://www.youtube.com/watch?v=l57zBc50Xk4&t=2981s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.1,
+          "caption_sec": 2963,
+          "caption_checked": true
+        }
+      ],
       "gemini_error_count": 0,
       "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "자막 확보, 인용 대기",
-      "appearance_source": null,
-      "transcript_retained": true,
+      "evidence_ready_at": "2026-11-29T10:10:34+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
       "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
+        "1차-A": 14,
+        "1차-B": 1,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [
+        {
+          "t": "01:13",
+          "point": "Long-term macroeconomic and political cycles span 40 to 80 years, driven by structural tension between free-market capitalism and social fairness.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "03:00",
+          "point": "The 42-year supply-side model since 1982 fueled lower interest rates, deregulation, globalization, and growing wealth inequality.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:14",
+          "point": "Millennials reaching political power will drive a structural shift toward economic populism and wealth redistribution, peaking around 2036.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "07:05",
+          "point": "Global market capitalization reaching $300 trillion has made asset markets the primary engine of economic liquidity rather than just a passive reflection of GDP.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "13:15",
+          "point": "A major corporate and sovereign debt refinancing cycle begins in 2026 as low-interest debt issued during 2020-2021 must be rolled over at higher rates.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "2026 and beyond"
+        },
+        {
+          "t": "15:02",
+          "point": "Aggressive corporate debt issuance to finance AI capital expenditures is crowding out sovereign debt and driving structural upward pressure on yields.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "18:31",
+          "point": "Widening credit default swap spreads serve as an early warning sign that financial leverage and circular tech-funding loops are beginning to break.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "20:07",
+          "point": "Systemic leverage will force the Federal Reserve and US Treasury to implement massive new quantitative easing to support the $300 trillion global equity market.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "next 6 to 8 months"
+        },
+        {
+          "t": "20:44",
+          "point": "US dollar debasement is inevitable as monetization is the only viable mechanism to service unsustainable public and corporate debt levels.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "27:11",
+          "point": "US policy will evolve into right-wing populism, using sovereign wealth vehicles and direct equity purchases to distribute capital to citizens while supporting stock prices.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "35:16",
+          "point": "Initial market stress drives flight-to-safety flows into US dollar cash, while hard assets like gold and crypto will outshine after broad debasement begins.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "37:21",
+          "point": "The S&P 500 is projected to experience a 25% to 40% decline in the next six months post-midterms before aggressive policy intervention occurs.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "next 6 months"
+        },
+        {
+          "t": "39:35",
+          "point": "The administration aggressively supported financial markets leading up to the midterms, but stepping away post-midterm leaves markets vulnerable without intervention.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "40:58",
+          "point": "Policymakers will ultimately deploy massive quantitative easing and accept higher inflation to inflate away elevated national debt.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "41:44",
+          "point": "Gold is expected to find a price bottom ahead of equities as sovereign nations actively seek hard reserve assets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "42:11",
+          "point": "Discrepancies in small and mid-cap equities present attractive buying opportunities for companies with strong balance sheets and positive cash flows.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 97286
     },
     {
       "video_id": "aIBwhyRgywY",
@@ -3085,29 +3582,199 @@
       "transcript_chars": null,
       "transcript_url": null,
       "name_mentions": null,
-      "appearance_confirmed": null,
+      "appearance_confirmed": true,
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": "tier 3: captions are kept for the tiers that drive judgments",
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-11-29T10:10:34+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Bob Elliott appears in person throughout the video and discusses his macroeconomic outlook, AI CapEx spending, productivity trends, and stock market positioning.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Bob Elliott is bearish on US equities, expecting stocks to fall into bear territory as the high expectations for an AI-driven nominal growth boom unwind and real-economy productivity remains stagnant despite heavy tech CapEx.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": ""
+      },
+      "quotes": [
+        {
+          "t": "0:25",
+          "t_sec": 25,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "Well I think if you scan across the markets, they're telling you one thing that's pretty clear, which is that the hopes for a nominal growth boom that we had had building over the course of the summer are basically dashed.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=25s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "1:21",
+          "t_sec": 81,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "And so we're just in the process of unwinding that. If we all recognize that we're going to not have as much of an AI boom and we're going to have slower growth in the rest of the economy as asset prices fall, we could easily see stocks fall into bear territory and we could see bonds rally 100 basis points from here.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=81s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "2:04",
+          "t_sec": 124,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "AI has a $3 trillion problem. And that $3 trillion problem is in order to justify all the CapEx that was planned, that is still planned actually, you need to be able to generate $3 trillion of revenue on an annualized basis by 2030.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=124s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "6:26",
+          "t_sec": 386,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "Productivity growth is actually zero. Zero productivity growth in the US economy once you take into consideration all of the CapEx spend that's going on.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=386s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "13:03",
+          "t_sec": 783,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "The peak moment of risk is where everybody is very bullish and baking in those sort of extraordinary expectations, when the reality starts to disappoint those expectations. And that's the turning point that we're at right now.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=783s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "16:34",
+          "t_sec": 994,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "That chart highlights much more likely we're seeing boring traditional macroeconomic linkages as a function of a CapEx cycle so far than we are seeing something that is extraordinary.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=994s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "25:15",
+          "t_sec": 1515,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "What I'm seeing is somewhere between linear, flatlining linear, or slowing linear to flatlining, and it's just not going to work. It's just not going to make it, right? You're not going to get to 3 trillion in three years if you're slowing linear growth at $120 billion today.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=1515s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "33:40",
+          "t_sec": 2020,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "Probably the biggest lesson right now is we've been in a 4-year period where it's like buy, like go long, and the riskier and the more extreme the better. And it's time, this is a good opportunity.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=2020s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "39:03",
+          "t_sec": 2343,
+          "speaker": "Bob Elliott",
+          "topic": "us_equities",
+          "text": "At some point there's a transition here. And actually the tech stocks and the chips and various areas like that might be the first place where we start to see almost too much pessimism priced into the market relative to essentially too much optimism in the rest of the market.",
+          "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ&t=2343s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
       "gemini_error_count": 0,
       "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
+      "evidence_ready_at": "2026-11-29T10:10:34+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
       "transcript_retained": false,
       "quotes_grade_count": {
         "1차-A": 0,
-        "1차-B": 0,
+        "1차-B": 9,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [
+        {
+          "t": "0:25",
+          "point": "The market is signaling that hopes for an AI-driven nominal growth boom built over the summer have essentially faded.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "1:21",
+          "point": "As the market unwinds high AI growth expectations, US stocks could fall into bear market territory while bond yields drop substantially.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "2:04",
+          "point": "The tech sector faces a 3 trillion dollar annual revenue hurdle by 2030 to justify planned AI CapEx, an expectation unlikely to be met.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "6:26",
+          "point": "When adjusting for massive capital expenditure, productivity growth in the US economy is currently zero.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "13:03",
+          "point": "Markets are at a turning point where extreme bullish expectations for AI productivity gains are meeting disappointing economic realities.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "15:41",
+          "point": "Revenue per employee for the non-tech S&P 493 has remained flat for a decade, proving AI has not yet yielded real-economy productivity gains.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "20:00",
+          "point": "A deceleration in hyperscaler CapEx growth will transition tech spending from a driver of corporate earnings growth to a drag on it.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "21:20",
+          "point": "Revenue trajectories for leading LLM providers are flattening toward linear growth, making projected multi-trillion-dollar valuations unsustainable.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "34:07",
+          "point": "Investors should take advantage of current market levels to reduce concentrated tech exposure and diversify into bonds, cash, or gold.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "39:03",
+          "point": "Over time, tech and semiconductor stocks may reach a point of excessive pessimism, while the non-tech broader market remains overly optimistic.",
+          "condition": "",
+          "conviction": "hypothetical",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 77483
     },
     {
       "video_id": "-JKIFpnsjN4",
@@ -3361,171 +4028,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "9cR-SnyehwI",
-      "url": "https://www.youtube.com/watch?v=9cR-SnyehwI",
-      "channel": "Joseph Wang",
-      "channel_id": "UCsJxlgjWIOcuEbOJZ591V3Q",
-      "channel_mode": "dedicated",
-      "person": "Joseph Wang",
-      "tier": 4,
-      "role": "shadow",
-      "match": "dedicated_channel",
-      "title": "Markets Weekly November 21, 2026",
-      "description": "#federalreserve  #marketsanalysis\n00:00 - Intro \n00:38 - RIP AI Trade\n11:01 - Potential Catalysts\n\nFor macro courses:\nwww.centralbanking101.com\n\nMy best seller on monetary policy:\nhttps://www.amazon.com/dp/0999136771",
-      "published_at": "2026-11-21T20:01:57Z",
-      "first_seen_at": "2026-11-22T05:20:30+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "shadow: captions are reserved for the core 11",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-11-23T10:10:44+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Joseph Wang appears on camera speaking throughout the entire video about macro market dynamics and equities.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "The AI trade and data center capex boom are slowing due to tighter credit, regulatory resistance, and supply headwinds. Equities are expected to grind down slowly over the coming months despite potential short-term tactical bear market rallies, as the Fed will maintain restrictive policy until inflation is fully controlled.",
-        "invalidation": "The market begins pricing in Fed rate cuts rather than just an end to rate hikes.",
-        "targets": [],
-        "timeframe": "Next few weeks to months"
-      },
-      "quotes": [
-        {
-          "t": "00:13",
-          "t_sec": 13,
-          "speaker": "Joseph Wang",
-          "topic": "AI trade",
-          "text": "I think it's pretty clear now that the AI trade is over.",
-          "url": "https://www.youtube.com/watch?v=9cR-SnyehwI&t=13s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "06:47",
-          "t_sec": 407,
-          "speaker": "Joseph Wang",
-          "topic": "Data center build-out",
-          "text": "So all of this is telling you that the data center build out is going to slow. It's not ending, but it is going to slow.",
-          "url": "https://www.youtube.com/watch?v=9cR-SnyehwI&t=407s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "12:00",
-          "t_sec": 720,
-          "speaker": "Joseph Wang",
-          "topic": "US equity rally",
-          "text": "We're going to have a really rip roaring bear market rally that could be fierce.",
-          "url": "https://www.youtube.com/watch?v=9cR-SnyehwI&t=720s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "12:54",
-          "t_sec": 774,
-          "speaker": "Joseph Wang",
-          "topic": "Fed monetary policy",
-          "text": "10% correction in equity markets is not going to cause the Fed the pivot.",
-          "url": "https://www.youtube.com/watch?v=9cR-SnyehwI&t=774s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "15:36",
-          "t_sec": 936,
-          "speaker": "Joseph Wang",
-          "topic": "US equities outlook",
-          "text": "I continue to think, like I've been saying for the past few months, that we were just going to grind down slowly.",
-          "url": "https://www.youtube.com/watch?v=9cR-SnyehwI&t=936s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "16:15",
-          "t_sec": 975,
-          "speaker": "Joseph Wang",
-          "topic": "Equity buying signal",
-          "text": "I guess the clue that I would be looking for is that the market begins to price in not just no more hikes, but maybe towards some cuts, I think that would be a time to begin to look at buying.",
-          "url": "https://www.youtube.com/watch?v=9cR-SnyehwI&t=975s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-11-23T10:10:44+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 6,
-        "excluded_speaker_mismatch": 0
-      },
-      "key_points": [
-        {
-          "t": "01:21",
-          "point": "The AI data center build-out is slowing due to financing challenges for neo-clouds, regulatory opposition at state levels, and tighter GPU export controls.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "07:11",
-          "point": "The SEC investigation into Nvidia's accounting acts as a significant headwind for the leading stock of the AI market.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "08:58",
-          "point": "Incoming equity supply from insider lock-up expirations at companies like Anthropic will create ongoing selling pressure in equity markets.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "11:21",
-          "point": "High implied volatility and put options unwinding could trigger a sharp, short-term bear market rally.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        },
-        {
-          "t": "12:21",
-          "point": "The Federal Reserve will not pivot or cut rates in response to a 10% equity decline, as high real rates are being intentionally maintained to tame inflation.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "15:36",
-          "point": "US equity markets are expected to continue grinding down slowly over the next several months rather than experience a rapid V-shaped recovery.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "16:15",
-          "point": "Investors should wait until market pricing shifts toward Federal Reserve rate cuts before considering significant equity re-entry.",
-          "condition": "Market starts pricing in Fed rate cuts",
-          "conviction": "hypothetical",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 32843
     }
   ],
   "person_index": {
@@ -3533,20 +4035,27 @@
     "lookback_hours": 72,
     "note": "Finding aid only, never evidence. Entries newer than the run's checkpoint (by the clock named here) are this run's new material. A person with at least one entry where noise_hint is false after the checkpoint must not be listed under '새 발언 없음'; read the full record before writing about it. noise_hint=true marks only obvious noise (games, bare reactions with nothing quoted); everything else still needs judging. If the checkpoint is older than lookback_hours, scan the full feed instead.",
     "people": {
+      "Bob Elliott": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-11-29T10:10:34+09:00",
+            "url": "https://www.youtube.com/watch?v=GN-JtfMPmWQ",
+            "kind": "video",
+            "preview": "ELITE Macro Strategist: Jensen Huang's RETURN won't SAVE the AI Bubble?!",
+            "grade": "1차-B",
+            "published_at": "2026-11-23T14:00:20+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
       "Cem Karsan": {
         "role": "core",
         "count": 4,
         "non_noise": 4,
         "items": [
-          {
-            "at": "2026-11-25T21:10:41+09:00",
-            "url": "https://www.youtube.com/watch?v=D4Eg4LXl-lw",
-            "kind": "video",
-            "preview": "Washington Wants The Market Even Lower | Weekly Roundup",
-            "grade": "1차-A",
-            "published_at": "2026-11-25T11:00:12Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-11-27T10:10:32+09:00",
             "url": "https://www.youtube.com/watch?v=RiTZElBIvis",
@@ -3573,6 +4082,15 @@
             "grade": "1차-A",
             "published_at": "2026-11-23T21:47:23+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-11-29T10:10:34+09:00",
+            "url": "https://www.youtube.com/watch?v=l57zBc50Xk4",
+            "kind": "video",
+            "preview": "Crisis Climax In 6 Months: What Investors Can Do NOW | Cem Karsan",
+            "grade": "1차-A",
+            "published_at": "2026-11-23T16:47:35+00:00",
+            "noise_hint": false
           }
         ]
       },
@@ -3597,6 +4115,22 @@
             "preview": "‘I'm In 100% Cash’: Strategist Called Market Crash, Reveals What's Next | Darius Dale",
             "grade": "1차-A",
             "published_at": "2026-11-26T03:39:36+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Jim Bianco": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-11-29T10:10:34+09:00",
+            "url": "https://www.youtube.com/watch?v=P1diMFXnD0A",
+            "kind": "video",
+            "preview": "Rational Dissent Episode 019. How Much Drawdown Is Too Much Drawdown?",
+            "grade": "1차-B",
+            "published_at": "2026-11-27T20:30:06+00:00",
             "noise_hint": false
           }
         ]
