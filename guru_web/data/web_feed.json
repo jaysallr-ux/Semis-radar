@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-11-30T21:05:30+09:00",
+  "generated_at": "2026-12-01T10:05:29+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -14,7 +14,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 1,
+      "items_in_window": 0,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -24,7 +24,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 2,
+      "items_in_window": 1,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -54,7 +54,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 3,
+      "items_in_window": 4,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -76,7 +76,7 @@
       "error": null,
       "official_source_ok": true,
       "items_in_window": 9,
-      "scoring_items": 2,
+      "scoring_items": 1,
       "pending_items": 0
     },
     {
@@ -85,7 +85,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 7,
+      "items_in_window": 6,
       "scoring_items": 1,
       "pending_items": 0
     },
@@ -95,7 +95,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 2,
+      "items_in_window": 1,
       "scoring_items": 1,
       "pending_items": 0
     },
@@ -105,7 +105,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 5,
+      "items_in_window": 4,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -125,8 +125,8 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 4,
-      "scoring_items": 1,
+      "items_in_window": 7,
+      "scoring_items": 3,
       "pending_items": 0
     },
     {
@@ -145,7 +145,7 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 5,
+      "items_in_window": 3,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -157,7 +157,7 @@
       "error": null,
       "official_source_ok": true,
       "items_in_window": 3,
-      "scoring_items": 2,
+      "scoring_items": 1,
       "pending_items": 0
     },
     {
@@ -172,17 +172,17 @@
     }
   ],
   "stats": {
-    "discovered": 136,
-    "new_items": 6,
-    "decoded": 7,
-    "bodies": 0,
-    "quotes_verified": 0,
+    "discovered": 139,
+    "new_items": 12,
+    "decoded": 13,
+    "bodies": 4,
+    "quotes_verified": 2,
     "video_candidates": 0,
-    "gemini_calls": 0,
+    "gemini_calls": 2,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 0,
+    "calls_today": 2,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -192,6 +192,156 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "video_page",
+      "title": "BTIG's Jonathan Krinsky: Fade S&P strength above 7,300",
+      "outlet": "CNBC",
+      "published_at": "2026-11-30T22:19:27+00:00",
+      "discovered_at": "2026-12-01T10:05:29+09:00",
+      "article_url": "https://www.cnbc.com/video/2026/11/30/btigs-jonathan-krinsky-fade-sp-strength-above-7300.html",
+      "canonical_url": "https://www.cnbc.com/video/2026/11/30/btigs-jonathan-krinsky-fade-sp-strength-above-7300.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0,
+      "yt_searched": true
+    },
+    {
+      "person": "Ryan Detrick",
+      "tier": 2,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "EXCLUSIVE: Ryan Detrick Picks Favorite Magnificent Seven Stock for 2027 – ‘Become More of a Defensive Play’",
+      "outlet": "Benzinga",
+      "published_at": "2026-11-30T20:31:45+00:00",
+      "discovered_at": "2026-12-01T10:05:29+09:00",
+      "article_url": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63726049/ryan-detrick-picks-favorite-magnificent-seven-stock-for-2027-become-more-of-a-defensive-play",
+      "canonical_url": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63726049/ryan-detrick-picks-favorite-magnificent-seven-stock-for-2027-become-more-of-a-defensive-play",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "AI Rally Creates a ‘Catch-22’ for Equity Markets, BTIG’s Krinsky Says",
+      "outlet": "www.tokenpost.com",
+      "published_at": "2026-11-30T18:43:40+00:00",
+      "discovered_at": "2026-12-01T10:05:29+09:00",
+      "article_url": "https://www.tokenpost.com/news/investing/65307",
+      "canonical_url": "https://www.tokenpost.com/news/investing/65307",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "When the AI trade goes up, yields go up, and thus breadth and rate-sensitive stocks come under pressure,",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Krinsky said"
+        }
+      ],
+      "direction_hint": "bearish",
+      "evidence_grade": "1차-인용",
+      "evidence_ready_at": "2026-12-01T10:05:29+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Rallying AI stocks create ‘catch-22’ for the market – BTIG’s Jonathan Krinsky",
+      "outlet": "Seeking Alpha",
+      "published_at": "2026-11-30T18:38:57+00:00",
+      "discovered_at": "2026-12-01T10:05:29+09:00",
+      "article_url": "https://seekingalpha.com/news/4677480-rallying-ai-stocks-create-catch-22-for-the-market-btigs-jonathan-krinsky",
+      "canonical_url": "https://seekingalpha.com/news/4677480-rallying-ai-stocks-create-catch-22-for-the-market-btigs-jonathan-krinsky",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "When the AI trade goes up, yields go up, and thus breadth and rate-sensitive stocks come under pressure",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Krinsky explained"
+        }
+      ],
+      "direction_hint": "bearish",
+      "evidence_grade": "1차-인용",
+      "evidence_ready_at": "2026-12-01T10:05:29+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
+    {
+      "person": "Ryan Detrick",
+      "tier": 2,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Ryan Detrick: Scheduled to discuss recent market rally and weekly outlook on SXM Business",
+      "outlet": "Traders Union",
+      "published_at": "2026-11-30T14:55:25+00:00",
+      "discovered_at": "2026-12-01T10:05:29+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4472540-detrick-market-rally-outlook/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4472540-detrick-market-rally-outlook/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Mike Wilson",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Morgan Stanley’s Mike Wilson Says Don’t Wait For The Fed To Buy Stocks",
+      "outlet": "The Wealth Advisor",
+      "published_at": "2026-11-30T14:09:19+00:00",
+      "discovered_at": "2026-12-01T10:05:29+09:00",
+      "article_url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-dont-wait-fed-buy-stocks",
+      "canonical_url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-dont-wait-fed-buy-stocks",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Andy Constan",
+      "tier": 2,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Narrow gamma profile research is useful if used among many factors, Andy Constan notes",
+      "outlet": "Traders Union",
+      "published_at": "2026-11-30T12:25:09+00:00",
+      "discovered_at": "2026-12-01T10:05:29+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4469546-investing-strategies-no-single-solution/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4469546-investing-strategies-no-single-solution/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
     {
       "person": "Mike Wilson",
       "tier": 4,
@@ -1007,227 +1157,6 @@
       "gemini_status": "ready",
       "gemini_error_count": 0,
       "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Lyn Alden",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Bitcoin outperformed gold after Iran War broke out, Lyn Alden notes",
-      "outlet": "Traders Union",
-      "published_at": "2026-11-23T23:55:08+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4384213-bitcoin-gold-iran-war/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4384213-bitcoin-gold-iran-war/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Katie Stockton",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "video_page",
-      "title": "Fairlead's Katie Stockton charts the technicals on Nvidia",
-      "outlet": "CNBC",
-      "published_at": "2026-11-23T22:48:57+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/11/23/katie-stockton-charts-the-technicals-on-nvidia.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/11/23/katie-stockton-charts-the-technicals-on-nvidia.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Jim Bianco",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "video_page",
-      "title": "Market researcher Jim Bianco on importance of the Feds upcoming December meeting after market swings",
-      "outlet": "CNBC",
-      "published_at": "2026-11-23T22:48:54+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/11/23/market-researcher-jim-bianco-on-importance-of-the-feds-upcoming-december-meeting-after-market-swings.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/11/23/market-researcher-jim-bianco-on-importance-of-the-feds-upcoming-december-meeting-after-market-swings.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "tasty Crumbs with Cem Karsan",
-      "outlet": "tastylive",
-      "published_at": "2026-11-23T22:14:54+00:00",
-      "discovered_at": "2026-11-25T10:05:26+09:00",
-      "article_url": "https://www.tastylive.com/shows/tasty-crumbs-with-cem-karsan/episodes/tasty-crumbs-with-cem-karsan-11-23-2026",
-      "canonical_url": "https://www.tastylive.com/shows/tasty-crumbs-with-cem-karsan/episodes/tasty-crumbs-with-cem-karsan-11-23-2026",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "official_blog",
-      "title": "15 Things to Know About This Sell-Off",
-      "outlet": "Carson Group",
-      "published_at": "2026-11-23T19:55:20+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://www.carsongroup.com/insights/blog/15-things-to-know-about-this-sell-off/",
-      "canonical_url": "https://www.carsongroup.com/insights/blog/15-things-to-know-about-this-sell-off/",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "We’ve been optimistic for a long time, and this sell-off has hurt a lot of investors.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Ryan Detrick, Chief Market Strategist"
-        },
-        {
-          "text": "We remain optimistic that some type of low is near, and we think there are still plenty of positives out there that investors shouldn’t forget about.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Ryan Detrick, Chief Market Strategist"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차",
-      "evidence_ready_at": "2026-11-24T10:05:28+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Nvidia adds almost $1 trillion in market cap in two hours, Ryan Detrick notes",
-      "outlet": "Traders Union",
-      "published_at": "2026-11-23T16:40:40+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4379356-nvidia-record-market-gain/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4379356-nvidia-record-market-gain/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Morgan Stanley's Mike Wilson Says The Market Just Handed Investors A Rare Buying Opportunity",
-      "outlet": "The Wealth Advisor",
-      "published_at": "2026-11-23T14:41:38+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-market-just-handed-investors-rare-buying-opportunity",
-      "canonical_url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-market-just-handed-investors-rare-buying-opportunity",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "This is the fat pitch we have patiently been waiting for, and we're not going to miss it",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson and his team wrote Monday"
-        },
-        {
-          "text": "Markets bottom on bad news and deleveraging",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson's team wrote"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-11-24T10:05:28+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Darius Dale",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Bitcoin Could Fall Another 40% if Stocks Crater by Christmas, Darius Dale Warns",
-      "outlet": "Benzinga",
-      "published_at": "2026-11-23T13:50:07+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://www.benzinga.com/crypto/cryptocurrency/26/11/63525569/bitcoin-could-fall-another-40-if-stocks-crater-by-christmas-darius-dale-warns",
-      "canonical_url": "https://www.benzinga.com/crypto/cryptocurrency/26/11/63525569/bitcoin-could-fall-another-40-if-stocks-crater-by-christmas-darius-dale-warns",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Katie Stockton",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "video_page",
-      "title": "The market could snap back as soon as sentiment shifts, says Fairlead's Katie Stockton",
-      "outlet": "CNBC",
-      "published_at": "2026-11-23T12:45:33+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/11/23/the-market-could-snap-back-as-soon-as-sentiment-shifts-says-fairleads-katie-stockton.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/11/23/the-market-could-snap-back-as-soon-as-sentiment-shifts-says-fairleads-katie-stockton.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Policy action may stay limited until market repricing deepens, Bob Elliott notes",
-      "outlet": "Traders Union",
-      "published_at": "2026-11-23T12:25:12+00:00",
-      "discovered_at": "2026-11-24T10:05:28+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4372705-policy-response-market-repricing/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4372705-policy-response-market-repricing/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -1237,8 +1166,8 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-11-29T10:05:37+09:00",
@@ -1248,23 +1177,23 @@
             "grade": "제목·설명만 확인",
             "published_at": "2026-11-28T15:55:30+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-01T10:05:29+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4469546-investing-strategies-no-single-solution/",
+            "kind": "news_article",
+            "preview": "Narrow gamma profile research is useful if used among many factors, Andy Constan notes",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-11-30T12:25:09+00:00",
+            "noise_hint": false
           }
         ]
       },
       "Bob Elliott": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-11-28T10:05:27+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4444792-us-economic-strength-3q/",
-            "kind": "news_article",
-            "preview": "Bob Elliott: Underlying U.S. economic strength in 3Q lagged headline GDP",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-11-27T14:25:20+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-11-29T10:05:37+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4455239-ai-investment-consumer-spending/",
@@ -1281,6 +1210,40 @@
             "preview": "Bob Elliott: Cross market moves suggest weaker growth even as equity bulls argue for new highs",
             "grade": "제목·설명만 확인",
             "published_at": "2026-11-29T17:25:11+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Jonathan Krinsky": {
+        "role": "observer",
+        "count": 3,
+        "non_noise": 3,
+        "items": [
+          {
+            "at": "2026-12-01T10:05:29+09:00",
+            "url": "https://www.cnbc.com/video/2026/11/30/btigs-jonathan-krinsky-fade-sp-strength-above-7300.html",
+            "kind": "video_page",
+            "preview": "BTIG's Jonathan Krinsky: Fade S&P strength above 7,300",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-11-30T22:19:27+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-01T10:05:29+09:00",
+            "url": "https://www.tokenpost.com/news/investing/65307",
+            "kind": "news_article",
+            "preview": "AI Rally Creates a ‘Catch-22’ for Equity Markets, BTIG’s Krinsky Says",
+            "grade": "1차-인용",
+            "published_at": "2026-11-30T18:43:40+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-01T10:05:29+09:00",
+            "url": "https://seekingalpha.com/news/4677480-rallying-ai-stocks-create-catch-22-for-the-market-btigs-jonathan-krinsky",
+            "kind": "news_article",
+            "preview": "Rallying AI stocks create ‘catch-22’ for the market – BTIG’s Jonathan Krinsky",
+            "grade": "1차-인용",
+            "published_at": "2026-11-30T18:38:57+00:00",
             "noise_hint": false
           }
         ]
@@ -1303,8 +1266,8 @@
       },
       "Mike Wilson": {
         "role": "observer",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-11-30T21:05:30+09:00",
@@ -1314,21 +1277,39 @@
             "grade": "제목·설명만 확인",
             "published_at": "2026-11-30T11:51:00+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-01T10:05:29+09:00",
+            "url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-dont-wait-fed-buy-stocks",
+            "kind": "news_article",
+            "preview": "Morgan Stanley’s Mike Wilson Says Don’t Wait For The Fed To Buy Stocks",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-11-30T14:09:19+00:00",
+            "noise_hint": false
           }
         ]
       },
-      "Warren Pies": {
+      "Ryan Detrick": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
-            "at": "2026-11-28T10:05:27+09:00",
-            "url": "https://www.tradingview.com/news/invezz:caa5e28ff094b:0-warren-pies-says-recent-market-sell-off-not-because-of-ai/",
+            "at": "2026-12-01T10:05:29+09:00",
+            "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63726049/ryan-detrick-picks-favorite-magnificent-seven-stock-for-2027-become-more-of-a-defensive-play",
             "kind": "news_article",
-            "preview": "Warren Pies says recent market sell-off not because of AI",
-            "grade": "1차-인용",
-            "published_at": "2026-11-27T16:09:48+00:00",
+            "preview": "EXCLUSIVE: Ryan Detrick Picks Favorite Magnificent Seven Stock for 2027 – ‘Become More of a Defensi…",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-11-30T20:31:45+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-01T10:05:29+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4472540-detrick-market-rally-outlook/",
+            "kind": "news_article",
+            "preview": "Ryan Detrick: Scheduled to discuss recent market rally and weekly outlook on SXM Business",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-11-30T14:55:25+00:00",
             "noise_hint": false
           }
         ]
