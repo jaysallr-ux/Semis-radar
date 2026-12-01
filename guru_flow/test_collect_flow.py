@@ -231,3 +231,34 @@ def test_commaless_index_levels_but_not_years():
     for s in ("outlook for 2026", "in 2026", "S&P 500 2026 forecast", "back to 2022 levels", "since 2019,",
               "below 2026.", "S&P 500 in 2026", "the Russell 2000 index"):
         assert cf.levels_of(s) == [], s
+
+
+# ---------- firm-title discovery (headline names Nomura, body names McElligott) ----------
+
+FIRM_BODY = page("<p>Nomura's Charlie McElligott said a close above 7,043 would flip the 12-month CTA signal to long, "
+                 "implying about $16 billion of S&amp;P 500 futures buying.</p>")
+NO_PERSON = page("<p>Nomura economists said trend followers had already covered most of their equity shorts this week "
+                 "as volatility fell and the index recovered its losses.</p>")
+
+
+def test_firm_title_kept_when_body_names_person(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    items = [("Rebound flips Nomura's trend signal to buy as Goldman sees more systematic selling", "CEO Economy",
+              "f1", "Tue, 25 Nov 2026 14:00:00 GMT")]
+    out = cf.run(make_http(items, {"f1": ("https://ceo.com/f1", FIRM_BODY)}), NOW, CFG)
+    assert len(out["notes"]) == 1
+    n = out["notes"][0]
+    assert n["judgable"] and n["sources"][0]["via"] == "firm_title"
+    assert out["run_stats"]["firm_confirmed"] == 1 and out["run_stats"]["found"] == 1   # two queries, one link
+
+
+def test_firm_title_without_person_is_rejected_once(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    items = [("Nomura says trend followers covered shorts", "Outlet", "f2", "Tue, 25 Nov 2026 14:00:00 GMT"),
+             ("Nomura CTA note behind paywall", "Bloomberg", "f3", "Tue, 25 Nov 2026 15:00:00 GMT")]
+    pages = {"f2": ("https://o.com/f2", NO_PERSON), "f3": ("https://bbg.com/f3", None)}
+    out = cf.run(make_http(items, pages), NOW, CFG)
+    assert out["notes"] == [] and out["run_stats"]["firm_rejected"] == 2
+    assert set(out["rejected_links"]) == {"https://news.google.com/rss/articles/f2", "https://news.google.com/rss/articles/f3"}
+    out = cf.run(make_http(items, pages), NOW + timedelta(hours=12), CFG)
+    assert out["run_stats"]["firm_candidates"] == 0 and out["notes"] == []

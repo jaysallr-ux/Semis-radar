@@ -6,7 +6,9 @@ Shadow means
 - It runs on its own workflow and writes only guru_flow/data/.
 
 What it does
-1. Google News RSS for each tracked flow strategist (no YouTube, no X).
+1. Google News RSS for each tracked flow strategist (no YouTube, no X): a name query, plus an optional firm query
+   for headlines that name only the firm ("Rebound flips Nomura's trend signal to buy"). A firm-only headline needs a
+   flow word and is kept only if its body names the person; otherwise it is dropped and remembered in rejected_links.
 2. Resolves the publisher URL and reads only the article's own paragraphs (<p> inside <article> when there is
    one), skipping nav, asides, footers, related-story lists, newsletter and ad blocks.
 3. Sorts every kept sentence into one of three kinds. Article bodies are never stored, only short sentences.
@@ -219,6 +221,19 @@ def name_hit(person: dict, text: str) -> bool:
 
 def surname_hit(person: dict, text: str) -> bool:
     return any(re.search(r"\b" + re.escape(s) + r"\b", text or "", re.I) for s in person["surnames"])
+
+
+FLOW_TITLE = (r"\bCTAs?\b|\btrend\b|trend[- ]follow|systematic|\bquants?\b|\bgamma\b|vol(?:atility)?[- ](?:control|target)"
+              r"|leveraged ETF|positioning|\bflows?\b|de-?lever|re-?lever|short[- ]cover|squeeze|buyback|\bopex\b"
+              r"|options? expir|\bhedg")
+
+
+def firm_flow_title(person: dict, title: str) -> bool:
+    """Title names the firm (not the person) and a flow topic: 'Rebound flips Nomura's trend signal to buy'.
+    Only a candidate: it is kept only if the article body then names the person."""
+    t = (title or "").replace("’", "'")
+    firm = any(re.search(r"\b" + re.escape(f) + r"\b", t, re.I) for f in person.get("firm_names", []))
+    return firm and bool(re.search(FLOW_TITLE, t, re.I))
 
 
 def attributed(person: dict, sent: str) -> bool:
@@ -537,7 +552,8 @@ def run(http: Http | None = None, now: datetime | None = None, cfg: dict | None 
     now = now or now_utc()
     cfg = cfg or load_json(CONFIG_PATH, {})
     people = {p["person"]: p for p in cfg["people"]}
-    notes: list[dict] = load_json(NOTES_PATH, {}).get("notes", [])
+    prev = load_json(NOTES_PATH, {})
+    notes: list[dict] = prev.get("notes", [])
     stats = {"found": 0, "new_sources": 0, "new_notes": 0, "merged": 0, "retried": 0, "retry_recovered": 0, "errors": {}}
 
     # 1. retry sources whose body was not read yet. A recovered source may turn out to quote the same sentence as
@@ -563,23 +579,55 @@ def run(http: Http | None = None, now: datetime | None = None, cfg: dict | None 
     seen_links = {s["gnews_link"] for n in notes for s in n["sources"]}
     seen_urls = {s["url"] for n in notes for s in n["sources"] if s.get("url")}
     fetch_left = cfg["max_fetch_per_run"]
+    # Firm-title candidates that did not confirm the person in the body. Remembered so they are not fetched again.
+    rejected: dict = {k: v for k, v in prev.get("rejected_links", {}).items()
+                      if now - parse_ts(v["at"]) <= timedelta(days=cfg["discovery_days"] + 2)}
+    for k in ("firm_candidates", "firm_confirmed", "firm_rejected"):
+        stats[k] = 0
     for p in cfg["people"]:
-        q = " OR ".join(f'"{x}"' for x in p["names"] + p.get("headline_names", []))
-        try:
-            found = gnews_search(http, q, cfg["discovery_days"])
-        except Exception as e:
-            stats["errors"][p["person"]] = f"google news 실패 ({str(e)[:80]})"
-            continue
+        queries = [("name", " OR ".join(f'"{x}"' for x in p["names"] + p.get("headline_names", [])))]
+        if p.get("firm_query"):
+            queries.append(("firm", p["firm_query"]))
+        found, run_links = [], set()
+        for kind, q in queries:
+            try:
+                hits = gnews_search(http, q, cfg["discovery_days"])
+            except Exception as e:
+                stats["errors"][f"{p['person']}/{kind}"] = f"google news 실패 ({str(e)[:80]})"
+                continue
+            stats[f"found_{kind}"] = stats.get(f"found_{kind}", 0) + len(hits)
+            for h in hits:
+                if h["gnews_link"] not in run_links:
+                    run_links.add(h["gnews_link"])
+                    found.append(h)
         for f in sorted(found, key=lambda x: x["published_at"]):
             stats["found"] += 1
-            if f["gnews_link"] in seen_links:
+            if f["gnews_link"] in seen_links or f["gnews_link"] in rejected:
                 continue
-            if not (name_hit(p, f["title"]) or surname_hit(p, f["title"])):
+            by_name = name_hit(p, f["title"]) or surname_hit(p, f["title"])
+            if not by_name and not firm_flow_title(p, f["title"]):
                 continue
-            seen_links.add(f["gnews_link"])
             src = {"title": f["title"], "outlet": f["outlet"], "url": "", "gnews_link": f["gnews_link"],
                    "published_at": f["published_at"], "body_status": "title_only", "attempts": 0, "excerpts": []}
-            if fetch_left > 0:
+            if not by_name:
+                # The person is only in the body, if at all: must read the body now, else drop (never a title-only note).
+                if fetch_left <= 0:
+                    continue
+                stats["firm_candidates"] += 1
+                fetch_left -= 1
+                fetch_source(http, p, src, now, cfg)
+                if src["body_status"] not in ("read", "mention_only"):
+                    stats["firm_rejected"] += 1
+                    rejected[f["gnews_link"]] = {"at": iso_kst(now), "status": src["body_status"], "title": f["title"][:160]}
+                    continue
+                stats["firm_confirmed"] += 1
+                src["via"] = "firm_title"
+                seen_links.add(f["gnews_link"])
+                if src.get("url") and src["url"] in seen_urls:
+                    continue
+            else:
+                seen_links.add(f["gnews_link"])
+            if by_name and fetch_left > 0:
                 fetch_left -= 1
                 fetch_source(http, p, src, now, cfg)
                 if src.get("url") and src["url"] in seen_urls:
@@ -594,7 +642,8 @@ def run(http: Http | None = None, now: datetime | None = None, cfg: dict | None 
     m = metrics(notes)
     out = {"schema": "guru-flow/v2", "mode": "shadow",
            "note": "그림자 수집 전용. 정본(Macro Guru 보고서·감사·T1/T2 판정·경보)은 이 파일을 읽지 않는다.",
-           "generated_at": iso_kst(now), "data_ok": not stats["errors"], "run_stats": stats, "metrics": m, "notes": notes}
+           "generated_at": iso_kst(now), "data_ok": not stats["errors"], "run_stats": stats, "metrics": m, "notes": notes,
+           "rejected_links": rejected}
     write_json(NOTES_PATH, out)
 
     window_lo = now - timedelta(days=cfg["digest_days"])
@@ -626,7 +675,9 @@ def main() -> int:
     out = run()
     s, m = out["run_stats"], out["metrics"]
     print(f"found={s['found']} new_sources={s['new_sources']} new_notes={s['new_notes']} merged={s['merged']} "
-          f"retried={s['retried']} recovered={s['retry_recovered']} | notes={m['notes']} "
+          f"retried={s['retried']} recovered={s['retry_recovered']} | found_name={s.get('found_name', 0)} "
+          f"found_firm={s.get('found_firm', 0)} firm_candidates={s['firm_candidates']} "
+          f"firm_confirmed={s['firm_confirmed']} firm_rejected={s['firm_rejected']} | notes={m['notes']} "
           f"body_read%={m['body_read_rate_pct']} own%={m['own_statement_rate_pct']} levels={m['own_statement_with_levels']} "
           f"errors={s['errors']}")
     return 0
