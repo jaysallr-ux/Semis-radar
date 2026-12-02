@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-02T10:05:30+09:00",
+  "generated_at": "2026-12-02T21:05:29+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -125,7 +125,7 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 6,
+      "items_in_window": 5,
       "scoring_items": 3,
       "pending_items": 0
     },
@@ -172,13 +172,13 @@
     }
   ],
   "stats": {
-    "discovered": 143,
-    "new_items": 13,
-    "decoded": 15,
-    "bodies": 5,
-    "quotes_verified": 12,
+    "discovered": 142,
+    "new_items": 5,
+    "decoded": 7,
+    "bodies": 0,
+    "quotes_verified": 0,
     "video_candidates": 0,
-    "gemini_calls": 3,
+    "gemini_calls": 0,
     "gemini_skipped_cap": 0
   },
   "gemini": {
@@ -1115,26 +1115,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Jonathan Krinsky",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "BTIG's Krinsky Called the S&P 500's Slide to 7,000 and the Bounce That Followed. Now He Says the Bottom Isn't In.",
-      "outlet": "BigGo Finance",
-      "published_at": "2026-11-25T12:05:00+00:00",
-      "discovered_at": "2026-11-26T10:05:26+09:00",
-      "article_url": "https://finance.biggo.com/news/9a52dc0b-af22-480e-b19e-714733faa90b",
-      "canonical_url": "https://finance.biggo.com/news/9a52dc0b-af22-480e-b19e-714733faa90b",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
     }
   ],
   "person_index": {
@@ -1144,18 +1124,9 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-11-29T10:05:37+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4455524-long-call-options-risk/",
-            "kind": "news_article",
-            "preview": "Andy Constan: Fully paid long call options use financing leverage and involve risk",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-11-28T15:55:30+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-01T10:05:29+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4469546-investing-strategies-no-single-solution/",
@@ -1169,18 +1140,9 @@
       },
       "Bob Elliott": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-11-29T10:05:37+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4455239-ai-investment-consumer-spending/",
-            "kind": "news_article",
-            "preview": "High cost imports limit AI investment benefits, Bob Elliott notes",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-11-28T14:26:33+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-11-30T10:05:31+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4461056-cross-market-signals-growth/",
@@ -1285,18 +1247,9 @@
       },
       "Lyn Alden": {
         "role": "core",
-        "count": 4,
-        "non_noise": 4,
+        "count": 3,
+        "non_noise": 3,
         "items": [
-          {
-            "at": "2026-11-29T21:05:28+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4457486-lynalden-calls-crypto-scam/",
-            "kind": "news_article",
-            "preview": "Lyn Alden: Most crypto is a scam according to personal assessment",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-11-29T04:25:07+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-01T21:05:34+09:00",
             "url": "https://www.ndtvprofit.com/markets/indias-2027-outlook-looks-better-lyn-alden-says-heres-what-shes-watching-12399874",
