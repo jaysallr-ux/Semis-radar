@@ -1,28 +1,28 @@
 {
   "schema": "guru-manifest-catchup/v1",
-  "built_at": "2026-12-02T10:40:31+09:00",
+  "built_at": "2026-12-03T10:40:45+09:00",
   "note": "Use only when manifest.json's window lower_exclusive values differ from the stored 11:00 checkpoints (an earlier 11:00 run was missed or not saved). Pick the one set whose window.x/yt/web.lower_exclusive equal the checkpoints AO/AQ/AS exactly and use it exactly like manifest.json (its own rids and expected_records); write set=<id> in the COVERAGE row. If no set matches, the manifest check fails.",
   "sets": [
     {
       "set": "C2",
       "window": {
         "x": {
-          "lower_exclusive": "2026-11-30T10:15:49+09:00",
-          "upper": "2026-12-02T10:15:53+09:00",
+          "lower_exclusive": "2026-12-01T10:15:48+09:00",
+          "upper": "2026-12-03T10:15:55+09:00",
           "feed_regenerated_today": true
         },
         "yt": {
-          "lower_exclusive": "2026-11-30T10:10:36+09:00",
-          "upper": "2026-12-02T10:10:39+09:00",
+          "lower_exclusive": "2026-12-01T10:10:39+09:00",
+          "upper": "2026-12-03T10:10:43+09:00",
           "feed_regenerated_today": true
         },
         "web": {
-          "lower_exclusive": "2026-11-30T10:05:31+09:00",
-          "upper": "2026-12-02T10:05:30+09:00",
+          "lower_exclusive": "2026-12-01T10:05:29+09:00",
+          "upper": "2026-12-03T10:05:32+09:00",
           "feed_regenerated_today": true
         }
       },
-      "expected_records": 83,
+      "expected_records": 90,
       "rids": [
         "R001",
         "R002",
@@ -106,7 +106,14 @@
         "R080",
         "R081",
         "R082",
-        "R083"
+        "R083",
+        "R084",
+        "R085",
+        "R086",
+        "R087",
+        "R088",
+        "R089",
+        "R090"
       ],
       "by_person": {
         "Cem Karsan": [
@@ -118,14 +125,14 @@
           "R006",
           "R007",
           "R008",
-          "R009"
-        ],
-        "Darius Dale": [
+          "R009",
           "R010",
           "R011",
           "R012",
           "R013",
-          "R014",
+          "R014"
+        ],
+        "Darius Dale": [
           "R015",
           "R016",
           "R017",
@@ -133,23 +140,23 @@
           "R019",
           "R020",
           "R021",
-          "R022"
+          "R022",
+          "R023"
         ],
         "Mark Newton": [
-          "R023",
           "R024",
-          "R025"
-        ],
-        "Warren Pies": [
+          "R025",
           "R026",
           "R027",
-          "R028"
+          "R028",
+          "R029"
         ],
-        "Andy Constan": [
-          "R029",
+        "Warren Pies": [
           "R030",
           "R031",
-          "R032",
+          "R032"
+        ],
+        "Andy Constan": [
           "R033",
           "R034",
           "R035",
@@ -162,112 +169,73 @@
           "R042",
           "R043",
           "R044",
-          "R045"
-        ],
-        "Bob Elliott": [
+          "R045",
           "R046",
           "R047",
-          "R048",
+          "R048"
+        ],
+        "Bob Elliott": [
           "R049",
           "R050",
-          "R051"
-        ],
-        "Jim Bianco": [
+          "R051",
           "R052",
           "R053",
-          "R054",
+          "R054"
+        ],
+        "Jim Bianco": [
           "R055",
           "R056",
           "R057",
-          "R058"
+          "R058",
+          "R059",
+          "R060"
         ],
         "Lyn Alden": [
-          "R059",
-          "R060",
           "R061",
           "R062",
           "R063",
           "R064",
-          "R065"
-        ],
-        "Marko Papic": [
+          "R065",
           "R066",
-          "R067"
-        ],
-        "Joseph Wang": [
+          "R067",
           "R068",
           "R069",
           "R070",
           "R071"
         ],
-        "Jonathan Krinsky": [
+        "Marko Papic": [
           "R072",
-          "R073",
-          "R074"
+          "R073"
         ],
-        "Katie Stockton": [
+        "Joseph Wang": [
+          "R074",
           "R075",
           "R076",
-          "R077",
-          "R078"
+          "R077"
         ],
-        "Mike Wilson": [
+        "Katie Stockton": [
+          "R078",
           "R079",
           "R080",
-          "R081",
+          "R081"
+        ],
+        "Mike Wilson": [
           "R082",
-          "R083"
+          "R083",
+          "R084",
+          "R085",
+          "R086",
+          "R087",
+          "R088",
+          "R089"
+        ],
+        "Scott Rubner": [
+          "R090"
         ]
       },
       "records": [
         {
           "rid": "R001",
-          "feed": "X",
-          "person": "Cem Karsan",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T02:10:09+09:00",
-          "url": "https://x.com/jam_croissant/status/2127450120212160949",
-          "kind": "post",
-          "preview": "Tasty Crumbs is back today at @tastyliveshow with @JermalChandler 🍒🥐 Join us from the studios at 3pm CT (4pm ET) as we break down the tape …"
-        },
-        {
-          "rid": "R002",
-          "feed": "X",
-          "person": "Cem Karsan",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T03:02:42+09:00",
-          "url": "https://x.com/jam_croissant/status/2127463344764334541",
-          "kind": "post",
-          "preview": "The first industrial revolution brought massive inequality, and the West answered with the modern welfare state. @Nouriel Roubini thinks we…",
-          "video": "본인 발언 없음 · 검증 인용 0개"
-        },
-        {
-          "rid": "R003",
-          "feed": "X",
-          "person": "Cem Karsan",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T05:49:00+09:00",
-          "url": "https://x.com/jam_croissant/status/2127505194787524640",
-          "kind": "post",
-          "preview": "Tasty Crumbs goes live in 10 minutes with @JermalChandler on @tastyliveshow 🍒🥐"
-        },
-        {
-          "rid": "R004",
-          "feed": "X",
-          "person": "Cem Karsan",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T09:40:00+09:00",
-          "url": "https://x.com/jam_croissant/status/2127563328037736686",
-          "kind": "post",
-          "preview": "@Nouriel Roubini says tariffs, geopolitics and oil shocks are all second order. Tech is first order, lifting US potential growth from 2% to…",
-          "video": "본인 발언 없음 · 검증 인용 0개"
-        },
-        {
-          "rid": "R005",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -282,7 +250,7 @@
           ]
         },
         {
-          "rid": "R006",
+          "rid": "R002",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -294,21 +262,99 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R007",
-          "feed": "YouTube",
+          "rid": "R003",
+          "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
           "tier": 1,
-          "at": "2026-12-01T10:10:39+09:00",
-          "published_at": "2026-11-30T23:19:22Z",
-          "url": "https://www.youtube.com/watch?v=plzeKanDXJg",
-          "kind": "video",
-          "channel": "tastylive",
-          "grade": "1차-A",
-          "preview": "Cem Karsan: This Is a Topping Process, Not the Top"
+          "at": "2026-12-02T10:28:00+09:00",
+          "url": "https://x.com/jam_croissant/status/2127937795368902872",
+          "kind": "post",
+          "preview": "Why are bond yields rising? Inflation, debt, or the Fed? @Nouriel Roubini walks through all three and says it's not a Fed story, and in the…",
+          "video": "본인 발언 없음 · 검증 인용 0개"
+        },
+        {
+          "rid": "R004",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-02T15:08:13+09:00",
+          "url": "https://x.com/jam_croissant/status/2128008316806730206",
+          "kind": "post",
+          "preview": "The deeper philosophy behind Buffett's wisdom distilled into 5 principles: 1/Never confuse complexity with intelligence. 2/Never sacrifice …"
+        },
+        {
+          "rid": "R005",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-02T15:30:51+09:00",
+          "url": "https://x.com/jam_croissant/status/2128014012453679185",
+          "kind": "quote_post",
+          "quoted_author": "DeanChristians",
+          "quoted_at": "2026-12-01"
+        },
+        {
+          "rid": "R006",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T05:08:22+09:00",
+          "url": "https://x.com/jam_croissant/status/2128219744222454032",
+          "kind": "post",
+          "preview": "Hopping on with @MarioNawfal LIVE in 5 minutes."
+        },
+        {
+          "rid": "R007",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T05:30:07+09:00",
+          "url": "https://x.com/jam_croissant/status/2128225220347498747",
+          "kind": "post",
+          "preview": "I’ll be on @tastyliveshow today at 3pm CT (4pm ET) 🍒🥐"
         },
         {
           "rid": "R008",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T05:49:00+09:00",
+          "url": "https://x.com/jam_croissant/status/2128229970447335442",
+          "kind": "post",
+          "preview": "Live in 10 minutes on @tastyliveshow 🍒🥐"
+        },
+        {
+          "rid": "R009",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T07:13:47+09:00",
+          "url": "https://x.com/jam_croissant/status/2128251307215728991",
+          "kind": "quote_post",
+          "preview": "🖨️ 💵; ➕📈",
+          "quoted_author": "TocRadio",
+          "quoted_at": "2026-12-03"
+        },
+        {
+          "rid": "R010",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T09:47:00+09:00",
+          "url": "https://x.com/jam_croissant/status/2128289866270056948",
+          "kind": "post",
+          "preview": "ICYMI, here's my chat today with @marionawfal. We talked about where the AI trade goes from here, what's happening with the U.S. dollar in …"
+        },
+        {
+          "rid": "R011",
           "feed": "YouTube",
           "person": "Cem Karsan",
           "role": "core",
@@ -322,7 +368,21 @@
           "preview": "AI Stocks Roar Back as Nvidia Erases Morning Drop | Monday Nov 30 Live Trading"
         },
         {
-          "rid": "R009",
+          "rid": "R012",
+          "feed": "YouTube",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T23:10:47Z",
+          "url": "https://www.youtube.com/watch?v=lvHxIhiR5P8",
+          "kind": "video",
+          "channel": "tastylive",
+          "grade": "1차-A",
+          "preview": "Cem Karsan: We Are Circling the Drain of the Biggest Opex Ever"
+        },
+        {
+          "rid": "R013",
           "feed": "web",
           "person": "Cem Karsan",
           "role": "core",
@@ -336,76 +396,18 @@
           "preview": "tasty Crumbs with Cem Karsan"
         },
         {
-          "rid": "R010",
-          "feed": "X",
-          "person": "Darius Dale",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-11-30T23:12:09+09:00",
-          "url": "https://x.com/DariusDale42/status/2127405325129028095",
-          "kind": "quote_post",
-          "preview": "You may not pass go or collect $200 if you do not yet have an answer to this poignant question.",
-          "quoted_author": "42Macro",
-          "quoted_at": "2026-11-30",
-          "video": "본인 발언 없음 · 검증 인용 0개"
-        },
-        {
-          "rid": "R011",
-          "feed": "X",
-          "person": "Darius Dale",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T01:13:55+09:00",
-          "url": "https://x.com/DariusDale42/status/2127435968944677219",
-          "kind": "quote_post",
-          "preview": "Sorry to interrupt my regularly scheduled broadcasting, but my brain is still trying to comprehend how our beloved @Seahawks lost to the Br…",
-          "quoted_author": "SeahawkNerd",
-          "quoted_at": "2026-11-30"
-        },
-        {
-          "rid": "R012",
-          "feed": "X",
-          "person": "Darius Dale",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T01:23:03+09:00",
-          "url": "https://x.com/DariusDale42/status/2127438268862026118",
-          "kind": "quote_post",
-          "preview": "Well, at least we still have @jaxon_smith1. Is it too soon for us to feel Detroit Megatron vibes? Asking for a friend… 🤣",
-          "quoted_author": "BaldyNFL",
-          "quoted_at": "2026-12-01",
-          "video": "본인 발언 없음 · 검증 인용 0개"
-        },
-        {
-          "rid": "R013",
-          "feed": "X",
-          "person": "Darius Dale",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T04:37:36+09:00",
-          "url": "https://x.com/DariusDale42/status/2127487226267476100",
-          "kind": "quote_post",
-          "preview": "Reminder: You don't need to buy the bottom to maximize upside capture across a full market cycle(s). The people who have the discipline req…",
-          "quoted_author": "DariusDale42",
-          "quoted_at": "2026-11-24",
-          "repost_of_older": "인용한 원글은 2026-11-24 게시 (이번 창 이전)"
-        },
-        {
           "rid": "R014",
-          "feed": "X",
-          "person": "Darius Dale",
+          "feed": "web",
+          "person": "Cem Karsan",
           "role": "core",
           "tier": 1,
-          "at": "2026-12-01T06:37:59+09:00",
-          "url": "https://x.com/DariusDale42/status/2127517523234992495",
-          "kind": "quote_post",
-          "preview": "Question: What do corporate insiders—who are buying shares at a significant pace—know that the investing public does not? Answer:",
-          "quoted_author": "42Macro",
-          "quoted_at": "2026-12-01",
-          "video": "1차-B · 검증 인용 7개",
-          "same_interview_as": [
-            "R020"
-          ]
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T22:25:18+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4515005-us-stocks-double-economy/",
+          "kind": "news_article",
+          "outlet": "Traders Union",
+          "grade": "제목·설명만 확인",
+          "preview": "A real crisis could come by June, Cem Karsan expects"
         },
         {
           "rid": "R015",
@@ -429,16 +431,8 @@
           "at": "2026-12-01T10:26:07+09:00",
           "url": "https://x.com/DariusDale42/status/2127574936051187884",
           "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 7개 묶음",
+          "preview": "다른 계정에 단 답글 4개 묶음",
           "items": [
-            {
-              "at": "2026-11-30T11:06:02+09:00",
-              "url": "https://x.com/DariusDale42/status/2127222590628327854",
-              "preview": "@MikeDugar Good. Watching Sam Darnold play football every week is INFURIATING.",
-              "in_reply_to": [
-                "@MikeDugar: Mike Macdonald on whether a QB change is on the table: “I’m not going to say if it’s on the table o…"
-              ]
-            },
             {
               "at": "2026-12-01T04:41:52+09:00",
               "url": "https://x.com/DariusDale42/status/2127488303209615848",
@@ -446,25 +440,8 @@
               "in_reply_to": [
                 "@tejkothari: @DariusDale42 @Seahawks @49ers @nyjets niner fan here. i don’t blame darnold. o-line issues and pla…",
                 "@DariusDale42: Sorry to interrupt my regularly scheduled broadcasting, but my brain is still trying to comprehend …"
-              ]
-            },
-            {
-              "at": "2026-12-01T04:42:15+09:00",
-              "url": "https://x.com/DariusDale42/status/2127488398709395868",
-              "preview": "@HTXXRP @Seahawks @49ers @nyjets Congrats!",
-              "in_reply_to": [
-                "@HTXXRP: @DariusDale42 @Seahawks @49ers @nyjets Darnold seemed to be doing the Bo nix special shirt pass spe…",
-                "@DariusDale42: Sorry to interrupt my regularly scheduled broadcasting, but my brain is still trying to comprehend …"
-              ]
-            },
-            {
-              "at": "2026-12-01T04:43:12+09:00",
-              "url": "https://x.com/DariusDale42/status/2127488636451184695",
-              "preview": "@GaryBohm5 @jaxon_smith1 Agreed. I tweeted that a month or so ago and still believe it to be true. His separation vs. both zone and man cov…",
-              "in_reply_to": [
-                "@GaryBohm5: @DariusDale42 @jaxon_smith1 we might be watching the greatest WR in history.",
-                "@DariusDale42: Well, at least we still have @jaxon_smith1. Is it too soon for us to feel Detroit Megatron vibes? A…"
-              ]
+              ],
+              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
             },
             {
               "at": "2026-12-01T04:44:02+09:00",
@@ -473,7 +450,8 @@
               "in_reply_to": [
                 "@StructureNedge: @DariusDale42 @Seahawks @49ers @nyjets NFL quarterback is one the hardest jobs in sports. NFL has 3…",
                 "@DariusDale42: Sorry to interrupt my regularly scheduled broadcasting, but my brain is still trying to comprehend …"
-              ]
+              ],
+              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
             },
             {
               "at": "2026-12-01T04:44:59+09:00",
@@ -482,7 +460,8 @@
               "in_reply_to": [
                 "@ServedChilled_: @DariusDale42 @Seahawks @49ers @nyjets Niners blew up your OL with 9 sacks. Seattle offense isn’t t…",
                 "@DariusDale42: Sorry to interrupt my regularly scheduled broadcasting, but my brain is still trying to comprehend …"
-              ]
+              ],
+              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
             },
             {
               "at": "2026-12-01T10:26:07+09:00",
@@ -507,7 +486,10 @@
           "preview": "Important.",
           "quoted_author": "42Macro",
           "quoted_at": "2026-12-02",
-          "video": "1차-B · 검증 인용 2개"
+          "video": "1차-B · 검증 인용 2개",
+          "same_interview_as": [
+            "R022"
+          ]
         },
         {
           "rid": "R018",
@@ -535,34 +517,30 @@
         },
         {
           "rid": "R020",
-          "feed": "YouTube",
+          "feed": "X",
           "person": "Darius Dale",
           "role": "core",
           "tier": 1,
-          "at": "2026-12-01T10:10:39+09:00",
-          "published_at": "2026-11-30T21:00:02Z",
-          "url": "https://www.youtube.com/watch?v=MsPur-z0dns",
-          "kind": "video",
-          "channel": "42 Macro",
-          "grade": "1차-A",
-          "preview": "The Macro Minute: Is Corporate Insider Buying an Early Signal or a False Start?",
-          "same_interview_as": [
-            "R014"
-          ]
+          "at": "2026-12-02T21:40:13+09:00",
+          "url": "https://x.com/DariusDale42/status/2128106965511348451",
+          "kind": "quote_post",
+          "preview": "If you’re an investment process nerd, this is the half-hour conversation for you. Enjoy!",
+          "quoted_author": "42Macro",
+          "quoted_at": "2026-12-02"
         },
         {
           "rid": "R021",
-          "feed": "YouTube",
+          "feed": "X",
           "person": "Darius Dale",
           "role": "core",
           "tier": 1,
-          "at": "2026-12-01T10:10:39+09:00",
-          "published_at": "2026-11-30T14:00:12Z",
-          "url": "https://www.youtube.com/watch?v=uA8f4Gr8d4o",
-          "kind": "video",
-          "channel": "42 Macro",
-          "grade": "1차-A",
-          "preview": "Do SPY and QQQ Have to Decline 20% and 30-40%, Respectively, Before the Fed Hits Ctrl+P?"
+          "at": "2026-12-03T07:09:57+09:00",
+          "url": "https://x.com/DariusDale42/status/2128250345407267046",
+          "kind": "quote_post",
+          "preview": "Crucial.",
+          "quoted_author": "42Macro",
+          "quoted_at": "2026-12-03",
+          "video": "1차-B · 검증 인용 2개"
         },
         {
           "rid": "R022",
@@ -576,10 +554,27 @@
           "kind": "video",
           "channel": "42 Macro",
           "grade": "1차-A",
-          "preview": "The Macro Minute: A Potential U.S. Stake in NVIDIA Gives Bears a New Risk to Price"
+          "preview": "The Macro Minute: A Potential U.S. Stake in NVIDIA Gives Bears a New Risk to Price",
+          "same_interview_as": [
+            "R017"
+          ]
         },
         {
           "rid": "R023",
+          "feed": "YouTube",
+          "person": "Darius Dale",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T21:00:22Z",
+          "url": "https://www.youtube.com/watch?v=W3pnhonil1s",
+          "kind": "video",
+          "channel": "42 Macro",
+          "grade": "1차-A",
+          "preview": "The Macro Minute: Will U.S. Energy Reform Change the AI Race?"
+        },
+        {
+          "rid": "R024",
           "feed": "X",
           "person": "Mark Newton",
           "role": "core",
@@ -592,7 +587,7 @@
           "quoted_at": "2026-12-02"
         },
         {
-          "rid": "R024",
+          "rid": "R025",
           "feed": "X",
           "person": "Mark Newton",
           "role": "core",
@@ -603,7 +598,32 @@
           "preview": "Nice four-day bounce which has helped hourly RSI near overbought conditions while weekly MACD still quite negatively sloped. Cross-asset vo…"
         },
         {
-          "rid": "R025",
+          "rid": "R026",
+          "feed": "X",
+          "person": "Mark Newton",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T09:15:51+09:00",
+          "url": "https://x.com/MarkNewtonCMT/status/2128282026667122986",
+          "kind": "quote_post",
+          "preview": "Come join as i lay out my vision for 2027 Tomorrow, Thursday, 12/3/26. Tough, choppy market of rotation for most of 2026. Many who thought …",
+          "quoted_author": "FundstratDirect",
+          "quoted_at": "2026-12-03",
+          "video": "1차-B · 검증 인용 5개"
+        },
+        {
+          "rid": "R027",
+          "feed": "X",
+          "person": "Mark Newton",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T09:23:32+09:00",
+          "url": "https://x.com/MarkNewtonCMT/status/2128283959805268294",
+          "kind": "post",
+          "preview": "Profitable Biotech has scaled the heights from #27 to now #4 on IBD's sector list of 145. No mean reversion out of this group despite some …"
+        },
+        {
+          "rid": "R028",
           "feed": "web",
           "person": "Mark Newton",
           "role": "core",
@@ -617,20 +637,21 @@
           "preview": "Fundstrat's Mark Newton Explains What's Fueled Dow's Five-Day Win Streak"
         },
         {
-          "rid": "R026",
-          "feed": "X",
-          "person": "Warren Pies",
+          "rid": "R029",
+          "feed": "web",
+          "person": "Mark Newton",
           "role": "core",
           "tier": 1,
-          "at": "2026-12-01T06:12:46+09:00",
-          "url": "https://x.com/WarrenPies/status/2127511178649776426",
-          "kind": "quote_post",
-          "preview": "Hard to take this article seriously. Author cites the decline in Ornn B200s from 11/8 to 11/24, which is the square highlighted in the char…",
-          "quoted_author": "knowledge_vital",
-          "quoted_at": "2026-12-01"
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T14:45:12+00:00",
+          "url": "https://qz.com/mark-newton-explains-dow-five-day-win-streak",
+          "kind": "news_article",
+          "outlet": "qz.com",
+          "grade": "제목·설명만 확인",
+          "preview": "Fundstrat's Mark Newton on what fueled Dow's win streak"
         },
         {
-          "rid": "R027",
+          "rid": "R030",
           "feed": "X",
           "person": "Warren Pies",
           "role": "core",
@@ -638,95 +659,37 @@
           "at": "2026-12-01T06:19:51+09:00",
           "url": "https://x.com/WarrenPies/status/2127512958662332788",
           "kind": "post",
-          "preview": "S&P 500 The rally stalled right under the 50% retracement level. Going back to 1950, there have been 29 cases where the S&P 500 entered int…"
-        },
-        {
-          "rid": "R028",
-          "feed": "X",
-          "person": "Warren Pies",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-12-01T08:08:26+09:00",
-          "url": "https://x.com/WarrenPies/status/2127540285643059354",
-          "kind": "reply",
-          "preview": "@BushidoSteak Hike AFTER a 10% correction. So, lagging hikes in your terminology.",
-          "in_reply_to": [
-            "@BushidoSteak: @WarrenPies Lagging hikes or leading hikes in previous setups? December will be a lagging hike",
-            "@WarrenPies: What's interesting is that the failure cases almost all occurred when the Fed was hiking. Bottom ca…"
-          ]
-        },
-        {
-          "rid": "R029",
-          "feed": "X",
-          "person": "Andy Constan",
-          "role": "core",
-          "tier": 2,
-          "at": "2026-11-30T21:12:34+09:00",
-          "url": "https://x.com/dampedspring/status/2127375232298033487",
-          "kind": "quote_post",
-          "preview": "Agree with this. Would rephrase however. There are no silver bullets in investing OTOH if you treat narrow gamma profile centric research a…",
-          "quoted_author": "Alpha_Ex_LLC",
-          "quoted_at": "2026-11-30"
-        },
-        {
-          "rid": "R030",
-          "feed": "X",
-          "person": "Andy Constan",
-          "role": "core",
-          "tier": 2,
-          "at": "2026-12-01T00:03:53+09:00",
-          "url": "https://x.com/dampedspring/status/2127418345981100182",
-          "kind": "quote_post",
-          "preview": "Sign up. Should be informative. I listen closely to Luigi",
-          "quoted_author": "LButtiglione_",
-          "quoted_at": "2026-12-01"
+          "preview": "S&P 500 The rally stalled right under the 50% retracement level. Going back to 1950, there have been 29 cases where the S&P 500 entered int…",
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
         },
         {
           "rid": "R031",
           "feed": "X",
-          "person": "Andy Constan",
+          "person": "Warren Pies",
           "role": "core",
-          "tier": 2,
-          "at": "2026-12-01T05:35:11+09:00",
-          "url": "https://x.com/dampedspring/status/2127501717273202805",
+          "tier": 1,
+          "at": "2026-12-03T03:10:23+09:00",
+          "url": "https://x.com/WarrenPies/status/2128190054539366910",
           "kind": "post",
-          "preview": "At least by this measure hedge funds bought the lows and the \"pain trade\" isn't up for them"
+          "preview": "Of late, it has taken equity weakness to remove hike expectations. But, with each rebound, hikes return -10/5 to 11/5 QQQ -14%/SFRZ7 -47 bp…"
         },
         {
           "rid": "R032",
           "feed": "X",
-          "person": "Andy Constan",
+          "person": "Warren Pies",
           "role": "core",
-          "tier": 2,
-          "at": "2026-12-01T06:08:50+09:00",
-          "url": "https://x.com/dampedspring/status/2127510189095981234",
-          "kind": "post",
-          "preview": "Nice close."
+          "tier": 1,
+          "at": "2026-12-03T07:28:02+09:00",
+          "url": "https://x.com/WarrenPies/status/2128254894067052812",
+          "kind": "reply",
+          "preview": "@options_insight During the cut cycle, one of the most bullish FOMC set ups was to see the futures market price in a more dovish outcome. T…",
+          "in_reply_to": [
+            "@options_insight: @WarrenPies Feels like equity market is front running a dovish FOMC",
+            "@WarrenPies: Of late, it has taken equity weakness to remove hike expectations. But, with each rebound, hikes re…"
+          ]
         },
         {
           "rid": "R033",
-          "feed": "X",
-          "person": "Andy Constan",
-          "role": "core",
-          "tier": 2,
-          "at": "2026-12-01T06:27:33+09:00",
-          "url": "https://x.com/dampedspring/status/2127514897793642988",
-          "kind": "post",
-          "preview": "Riskier and worse than SPY with high fees since inception. Got Leveraged Beta?"
-        },
-        {
-          "rid": "R034",
-          "feed": "X",
-          "person": "Andy Constan",
-          "role": "core",
-          "tier": 2,
-          "at": "2026-12-01T09:00:09+09:00",
-          "url": "https://x.com/dampedspring/status/2127553298752311696",
-          "kind": "post",
-          "preview": "While the theater of the congressional hearings will be just that I am fascinated what happens after. I have no idea what the facts are but…"
-        },
-        {
-          "rid": "R035",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -737,7 +700,7 @@
           "preview": "Up 400 handles since covering my shorts. Hmmmm."
         },
         {
-          "rid": "R036",
+          "rid": "R034",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -748,7 +711,7 @@
           "preview": "$AMZN"
         },
         {
-          "rid": "R037",
+          "rid": "R035",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -759,7 +722,7 @@
           "preview": "Sold some Xmas Eve zb put spreads."
         },
         {
-          "rid": "R038",
+          "rid": "R036",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -770,7 +733,7 @@
           "preview": "Sometimes I think that investing and collecting are the same thing. When I scan the markets I think Got it Got it Need it Have duplicates c…"
         },
         {
-          "rid": "R039",
+          "rid": "R037",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -781,7 +744,7 @@
           "preview": "The circle of life continues to drive markets. Issuance headwind to assets of all sorts and growth stimulative but already massively expect…"
         },
         {
-          "rid": "R040",
+          "rid": "R038",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -794,7 +757,7 @@
           "quoted_at": "2026-12-02"
         },
         {
-          "rid": "R041",
+          "rid": "R039",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -805,7 +768,7 @@
           "preview": "Welp my feed has completely flipped bullish. Momo guys, TA guys, beta bois and feds not tight enough bonds are going to crash guys. All bul…"
         },
         {
-          "rid": "R042",
+          "rid": "R040",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -832,71 +795,87 @@
           ]
         },
         {
+          "rid": "R041",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-02T20:10:58+09:00",
+          "url": "https://x.com/dampedspring/status/2128084505286078572",
+          "kind": "post",
+          "preview": "I'm a big fan of the impact in the day or two before the JHEQX collar expiry and it's day trading roll impact. That said Gamma Bros will te…"
+        },
+        {
+          "rid": "R042",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T05:00:12+09:00",
+          "url": "https://x.com/dampedspring/status/2128217688933843061",
+          "kind": "post",
+          "preview": "I'm struggling with the physics. The sliding dog does not seem to be being pulled. Steep down hill with the lead dogs just keeping up with …",
+          "video": "본인 발언 없음 · 검증 인용 0개"
+        },
+        {
           "rid": "R043",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
           "tier": 2,
-          "at": "2026-12-02T09:33:15+09:00",
-          "url": "https://x.com/dampedspring/status/2127924017545752756",
+          "at": "2026-12-03T06:00:53+09:00",
+          "url": "https://x.com/dampedspring/status/2128232961221026062",
+          "kind": "post",
+          "preview": "Wow. Unchanged day. stir getting juicy."
+        },
+        {
+          "rid": "R044",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T06:03:52+09:00",
+          "url": "https://x.com/dampedspring/status/2128233714354368836",
+          "kind": "quote_post",
+          "preview": "Back to short last night at 7408 on ES. Making us work for it today.",
+          "quoted_author": "dampedspring",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R045",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T06:21:41+09:00",
+          "url": "https://x.com/dampedspring/status/2128238197415293205",
+          "kind": "post",
+          "preview": "Commodites continue to be the best. Domesting and ROW equities tied at meh returns after USD richens. Every other asset underperfoming cash…"
+        },
+        {
+          "rid": "R046",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T06:44:47+09:00",
+          "url": "https://x.com/dampedspring/status/2128244010968064439",
+          "kind": "quote_post",
+          "preview": "Every headline is bad for bonds. This one is at least old school RINO. Cut taxes for rich people who hold assets . Budget deficit increasin…",
+          "quoted_author": "financialjuice",
+          "quoted_at": "2026-12-03"
+        },
+        {
+          "rid": "R047",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T09:22:48+09:00",
+          "url": "https://x.com/dampedspring/status/2128283776010662325",
           "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 8개 묶음",
+          "preview": "다른 계정에 단 답글 6개 묶음",
           "items": [
-            {
-              "at": "2026-11-29T23:19:07+09:00",
-              "url": "https://x.com/dampedspring/status/2127044692558971229",
-              "preview": "@aurelius28 Eventually yes. But along the way grift works pretty well",
-              "in_reply_to": [
-                "@aurelius28: @dampedspring If anything it's yet another data point that management competence and character are …",
-                "@dampedspring: I love me a good bank failure weekend. This one has been a mess for 3 years. It's a case study in r…"
-              ],
-              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-            },
-            {
-              "at": "2026-11-30T01:41:45+09:00",
-              "url": "https://x.com/dampedspring/status/2127080584262328466",
-              "preview": "@TheFlowHorse Worked with hyperliquid",
-              "in_reply_to": [
-                "@TheFlowHorse: You should always be asking yourself, \"Why are they telling me this now?\""
-              ],
-              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-            },
-            {
-              "at": "2026-11-30T01:52:38+09:00",
-              "url": "https://x.com/dampedspring/status/2127083323906212260",
-              "preview": "@fcfinvest Do you track RMD related selling?",
-              "in_reply_to": [
-                "@fcfinvest: The market is not a perfect machine. But if it were: $135bn of new money hits near-record negative …"
-              ],
-              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-            },
-            {
-              "at": "2026-11-30T02:31:42+09:00",
-              "url": "https://x.com/dampedspring/status/2127093157418401877",
-              "preview": "@dodgeforthrast Def a rookie at craps",
-              "in_reply_to": [
-                "@dodgeforthrast: @dampedspring andy, we call it 'aces' at the craps table. only rookies say snake eyes. 😎",
-                "@dampedspring: On a fair craps table with simple bets. The odds of snake eyes is is one in 36. If an influencer ha…"
-              ],
-              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-            },
-            {
-              "at": "2026-11-30T19:41:30+09:00",
-              "url": "https://x.com/dampedspring/status/2127352315531403727",
-              "preview": "@JaredKubin @DratchCap 99% market segmentation to attract investors. 1% actual view Marketing",
-              "in_reply_to": [
-                "@JaredKubin: @DratchCap Like you said… he’s at least taking a differentiated view and laying it all on the line",
-                "@DratchCap: Durational Awareness (where SALP gets it wrong, imho) First, Leopold is in the arena. Whether you l…"
-              ]
-            },
-            {
-              "at": "2026-12-01T09:20:39+09:00",
-              "url": "https://x.com/dampedspring/status/2127558460598616354",
-              "preview": "@StevenMandrapa Amen.",
-              "in_reply_to": [
-                "@StevenMandrapa: Most people are better off doing less. I know for myself trading was about learning which levers yo…"
-              ]
-            },
             {
               "at": "2026-12-01T23:54:00+09:00",
               "url": "https://x.com/dampedspring/status/2127778243243618334",
@@ -914,125 +893,107 @@
                 "@RealAranwu: @jnconkle @dampedspring I know, Im a long time client of Andy's",
                 "@jnconkle: @RealAranwu @dampedspring this is an Andy play. The CEO was talking smack too lol"
               ]
+            },
+            {
+              "at": "2026-12-03T05:32:09+09:00",
+              "url": "https://x.com/dampedspring/status/2128225732673614219",
+              "preview": "@betrade6 I identify as genx",
+              "in_reply_to": [
+                "@betrade6: @dampedspring lol boomer post man",
+                "@dampedspring: I'm struggling with the physics. The sliding dog does not seem to be being pulled. Steep down hill …"
+              ]
+            },
+            {
+              "at": "2026-12-03T05:43:17+09:00",
+              "url": "https://x.com/dampedspring/status/2128228532056727764",
+              "preview": "@jdw100 @betrade6 While I am by birthday the youngest boomer. I beleive the differentiating feature of GenX is a mother who worked full tim…",
+              "in_reply_to": [
+                "@jdw100: @dampedspring @betrade6 Why? Serious question.",
+                "@dampedspring: @betrade6 I identify as genx"
+              ]
+            },
+            {
+              "at": "2026-12-03T09:20:41+09:00",
+              "url": "https://x.com/dampedspring/status/2128283242230927378",
+              "preview": "@cykros Haha",
+              "in_reply_to": [
+                "@cykros: @dampedspring Andy we're gonna have to ask you to get a power of attorney in order to continue main…",
+                "@dampedspring: I'm struggling with the physics. The sliding dog does not seem to be being pulled. Steep down hill …"
+              ]
+            },
+            {
+              "at": "2026-12-03T09:22:48+09:00",
+              "url": "https://x.com/dampedspring/status/2128283776010662325",
+              "preview": "@jnconkle @sanskarimata @NegativeConvex Started with the 7400/6900. Sold the 6900/6400 on the first trip to 7000 for more than I paid for t…",
+              "in_reply_to": [
+                "@jnconkle: @sanskarimata @dampedspring @NegativeConvex would imagine he was long 7400p then sold the 6900 and …",
+                "@sanskarimata: @dampedspring @jnconkle @NegativeConvex Wait is it 2.6% at risk? The runner and hedged part confuse…"
+              ]
             }
           ]
         },
         {
-          "rid": "R044",
-          "feed": "YouTube",
-          "person": "Andy Constan",
-          "role": "core",
-          "tier": 2,
-          "at": "2026-12-01T10:10:39+09:00",
-          "published_at": "2026-11-30T17:09:57Z",
-          "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg",
-          "kind": "video",
-          "channel": "Excess Returns",
-          "grade": "1차-A",
-          "preview": "The Fourth Turning Is Here. Buybacks Are Reversing. Who Buys Stocks Now?"
-        },
-        {
-          "rid": "R045",
+          "rid": "R048",
           "feed": "web",
           "person": "Andy Constan",
           "role": "core",
           "tier": 2,
-          "at": "2026-12-01T10:05:29+09:00",
-          "published_at": "2026-11-30T12:25:09+00:00",
-          "url": "https://tradersunion.com/news/market-voices/show/4469546-investing-strategies-no-single-solution/",
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T21:25:11+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4514474-commodities-equities-performance-year/",
           "kind": "news_article",
           "outlet": "Traders Union",
           "grade": "제목·설명만 확인",
-          "preview": "Narrow gamma profile research is useful if used among many factors, Andy Constan notes"
-        },
-        {
-          "rid": "R046",
-          "feed": "X",
-          "person": "Bob Elliott",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T19:07:55+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2127343862947418170",
-          "kind": "post",
-          "preview": "Hey early risers, swinging by BloombergTV at the top of the hour. Check it out!"
-        },
-        {
-          "rid": "R047",
-          "feed": "X",
-          "person": "Bob Elliott",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T21:15:00+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2127375843370614794",
-          "kind": "post",
-          "preview": "Households Cut Back Even At Market Highs Consumers started to look exhausted even as asset prices were at highs. The moves since likely onl…"
-        },
-        {
-          "rid": "R048",
-          "feed": "X",
-          "person": "Bob Elliott",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-12-01T07:02:09+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2127523605332607424",
-          "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 2개 묶음",
-          "items": [
-            {
-              "at": "2026-12-01T06:53:11+09:00",
-              "url": "https://x.com/BobEUnlimited/status/2127521348205633577",
-              "preview": "@wideofthepost Good way to frame it.",
-              "in_reply_to": [
-                "@wideofthepost: There is a massive financial bubble in the economy now, that’s not in question. What we’re debating…"
-              ]
-            },
-            {
-              "at": "2026-12-01T07:02:09+09:00",
-              "url": "https://x.com/BobEUnlimited/status/2127523605332607424",
-              "preview": "@nicknyc2016 @TheStreet Naw.. he just looks at data that shows the reality.",
-              "in_reply_to": [
-                "@nicknyc2016: @TheStreet @BobEUnlimited Like really? AI is not improving corporate efficiency?? Does this guy liv…",
-                "@TheStreet: Current rally: Bounce or bottom? Santa Claus rally or new market lows? Recession or no recession? B…"
-              ]
-            }
-          ]
+          "preview": "Commodities lead this year while other assets lag, Andy Constan notes"
         },
         {
           "rid": "R049",
-          "feed": "YouTube",
+          "feed": "X",
           "person": "Bob Elliott",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-01T10:10:39+09:00",
-          "published_at": "2026-11-30T18:56:35Z",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI",
-          "kind": "video",
-          "channel": "Bloomberg Podcasts",
-          "grade": "1차-B",
-          "preview": "Bloomberg Surveillance TV: November 30th, 2026 | Bloomberg Surveillance",
-          "same_interview_as": [
-            "R050"
-          ]
+          "at": "2026-12-02T21:15:00+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128100620649279966",
+          "kind": "post",
+          "preview": "Oil Market Nadir? The combination of slowing flow out of Hormuz and SPRs and rising Chinese demand points to a tight physical market ahead …"
         },
         {
           "rid": "R050",
-          "feed": "YouTube",
+          "feed": "X",
           "person": "Bob Elliott",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-01T10:10:39+09:00",
-          "published_at": "2026-11-30T16:17:48Z",
-          "url": "https://www.youtube.com/watch?v=MxztzdqFttk",
-          "kind": "video",
-          "channel": "Bloomberg Television",
-          "grade": "1차-B",
-          "preview": "Bloomberg Surveillance 11/30/2026",
-          "same_interview_as": [
-            "R049"
-          ]
+          "at": "2026-12-02T23:15:06+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128130841897238622",
+          "kind": "post",
+          "preview": "Lotta talk about gas disinflation here particularly from falling cracks, but its a real question ahead given its required refinery runs alr…"
         },
         {
           "rid": "R051",
+          "feed": "X",
+          "person": "Bob Elliott",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T02:15:00+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128176115625947630",
+          "kind": "post",
+          "preview": "Funny, I'm not seeing any of the finance elite quoting my favorite Buffett insight (from the 2016 annual letter)."
+        },
+        {
+          "rid": "R052",
+          "feed": "X",
+          "person": "Bob Elliott",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T05:15:00+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128221414255649149",
+          "kind": "quote_post",
+          "preview": "Amazing to see the growth of @altruist over a few short years and happy our investors could benefit from their incredible success!",
+          "quoted_author": "UnlimitedFnds",
+          "quoted_at": "2026-12-03"
+        },
+        {
+          "rid": "R053",
           "feed": "web",
           "person": "Bob Elliott",
           "role": "core",
@@ -1046,33 +1007,21 @@
           "preview": "Bob Elliott's Contrarian Investment Pick Is A Four-Letter Word"
         },
         {
-          "rid": "R052",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T16:16:04+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127300616330571899",
-          "kind": "quote_post",
-          "preview": "Chris Farley acted, and Bob Odenkirk (\"Better Call Saul\") wrote it. Rolling Stone voted this the best skit of the first 50 years of SNL Bot…",
-          "quoted_author": "Debrahj37",
-          "quoted_at": "2026-11-30",
-          "video": "본인 발언 없음 · 검증 인용 0개"
-        },
-        {
-          "rid": "R053",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-12-01T02:54:52+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127461375207202927",
-          "kind": "post",
-          "preview": "Year-over-year earnings at all U.S. companies are 21.3% higher than a year ago. We've never seen this kind of acceleration six years into a…",
-          "video": "1차-B · 검증 인용 6개"
-        },
-        {
           "rid": "R054",
+          "feed": "web",
+          "person": "Bob Elliott",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T12:25:19+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4505596-oil-market-tightness-forecast/",
+          "kind": "news_article",
+          "outlet": "Traders Union",
+          "grade": "제목·설명만 확인",
+          "preview": "Oil market may tighten due to supply and demand trends, Bob Elliott notes"
+        },
+        {
+          "rid": "R055",
           "feed": "X",
           "person": "Jim Bianco",
           "role": "core",
@@ -1083,37 +1032,6 @@
           "preview": "Bitcoin tick chart, arrow is when this was released (relief $BTC was not going to get hacked)",
           "quoted_author": "AnthropicAI",
           "quoted_at": "2026-12-01"
-        },
-        {
-          "rid": "R055",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-12-01T14:33:19+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127637144764055573",
-          "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 2개 묶음",
-          "items": [
-            {
-              "at": "2026-11-30T17:08:28+09:00",
-              "url": "https://x.com/BiancoResearch/status/2127313801561194795",
-              "preview": "@losslandscape He was an SNL writer at that time.",
-              "in_reply_to": [
-                "@losslandscape: @biancoresearch I had no idea Odenkirk wrote that one.",
-                "@biancoresearch: Chris Farley acted, and Bob Odenkirk (\"Better Call Saul\") wrote it. Rolling Stone voted this the be…"
-              ]
-            },
-            {
-              "at": "2026-12-01T14:33:19+09:00",
-              "url": "https://x.com/BiancoResearch/status/2127637144764055573",
-              "preview": "@SBrew60657 If you attend, you’re an alumni",
-              "in_reply_to": [
-                "@SBrew60657: @biancoresearch With all due respect, Odenkirk got his degree from SIU-Carbondale. Yes, he attended…",
-                "@biancoresearch: Chris Farley acted, and Bob Odenkirk (\"Better Call Saul\") wrote it. Rolling Stone voted this the be…"
-              ]
-            }
-          ]
         },
         {
           "rid": "R056",
@@ -1136,24 +1054,8 @@
           "at": "2026-12-01T22:29:06+09:00",
           "url": "https://x.com/BiancoResearch/status/2127756877819752751",
           "kind": "repost_bundle",
-          "preview": "예전 글·영상 재공유 4개 묶음 (원본 2022-12-01~2026-11-29)",
+          "preview": "예전 글·영상 재공유 2개 묶음 (원본 2022-12-01~2026-11-28)",
           "items": [
-            {
-              "at": "2026-11-30T12:49:21+09:00",
-              "url": "https://x.com/BiancoResearch/status/2127248591869587555",
-              "preview": "This is astonishing... The Diary Of A CEO podcast has a closing tradition where each guest leaves a question for the next guest. When inves…",
-              "quoted_author": "CEOinterview",
-              "quoted_at": "2026-11-29",
-              "video": "1차-B · 검증 인용 1개"
-            },
-            {
-              "at": "2026-12-01T02:55:53+09:00",
-              "url": "https://x.com/BiancoResearch/status/2127461630032417169",
-              "preview": "@AlexMalitas @gblaha44 Full episode:",
-              "quoted_author": "biancoresearch",
-              "quoted_at": "2026-11-28",
-              "video": "1차-B · 검증 인용 9개"
-            },
             {
               "at": "2026-12-01T13:12:29+09:00",
               "url": "https://x.com/BiancoResearch/status/2127616800112222240",
@@ -1187,6 +1089,50 @@
         {
           "rid": "R059",
           "feed": "X",
+          "person": "Jim Bianco",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T06:47:50+09:00",
+          "url": "https://x.com/BiancoResearch/status/2128244776487239874",
+          "kind": "quote_post",
+          "preview": "Late November/Early December is when most strategists write their 2027 outlook. @KevRGordon (correctly) quipped that in late November 2026 …",
+          "quoted_author": "tracyalloway",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R060",
+          "feed": "X",
+          "person": "Jim Bianco",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T09:17:30+09:00",
+          "url": "https://x.com/BiancoResearch/status/2128282442020835597",
+          "kind": "reply_bundle",
+          "preview": "다른 계정에 단 답글 2개 묶음",
+          "items": [
+            {
+              "at": "2026-12-01T14:33:19+09:00",
+              "url": "https://x.com/BiancoResearch/status/2127637144764055573",
+              "preview": "@SBrew60657 If you attend, you’re an alumni",
+              "in_reply_to": [
+                "@SBrew60657: @biancoresearch With all due respect, Odenkirk got his degree from SIU-Carbondale. Yes, he attended…",
+                "@biancoresearch: Chris Farley acted, and Bob Odenkirk (\"Better Call Saul\") wrote it. Rolling Stone voted this the be…"
+              ]
+            },
+            {
+              "at": "2026-12-03T09:17:30+09:00",
+              "url": "https://x.com/BiancoResearch/status/2128282442020835597",
+              "preview": "@StructuraMkts @KevRGordon @LizAnnSonders Most of the 2027 takes rolling out now won't even make it to December 31st, 2026, before they nee…",
+              "in_reply_to": [
+                "@StructuraMkts: @biancoresearch @KevRGordon @LizAnnSonders Still writing the 2026 one is the most honest take I've …",
+                "@biancoresearch: Late November/Early December is when most strategists write their 2027 outlook. @KevRGordon (correc…"
+              ]
+            }
+          ]
+        },
+        {
+          "rid": "R061",
+          "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
           "tier": 3,
@@ -1196,7 +1142,7 @@
           "preview": "This spike in Fed repo usage is being sensationalized, but remember it's quarter-end. These spikes happen then. It'll relax, but what it si…"
         },
         {
-          "rid": "R060",
+          "rid": "R062",
           "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
@@ -1210,7 +1156,7 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R061",
+          "rid": "R063",
           "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
@@ -1223,15 +1169,28 @@
           "quoted_at": "2026-12-02"
         },
         {
-          "rid": "R062",
+          "rid": "R064",
           "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-02T09:48:05+09:00",
-          "url": "https://x.com/LynAldenContact/status/2127927750539305005",
+          "at": "2026-12-02T08:40:57+09:00",
+          "url": "https://x.com/LynAldenContact/status/2127910855958294918",
+          "kind": "quote_post",
+          "preview": "Back in high school I was reading through Buffett's shareholder letters. I was into value investing first, before shifting toward the more …",
+          "quoted_author": "BoringBiz_",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R065",
+          "feed": "X",
+          "person": "Lyn Alden",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-02T11:41:15+09:00",
+          "url": "https://x.com/LynAldenContact/status/2127956228945093047",
           "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 4개 묶음",
+          "preview": "다른 계정에 단 답글 10개 묶음",
           "items": [
             {
               "at": "2026-12-02T06:20:48+09:00",
@@ -1268,11 +1227,90 @@
                 "@redyori: @LynAldenContact Scarily, it also fits very well the description of an AI agent. Used to love that …",
                 "@LynAldenContact: If I used an alarm clock, I’d set it to this."
               ]
+            },
+            {
+              "at": "2026-12-02T10:48:22+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127942921316086165",
+              "preview": "@Nostre_damus It’s rough out there today. 😔",
+              "in_reply_to": [
+                "@Nostre_damus: My favorite actor and my favorite investor gone on the same day what are the odds"
+              ]
+            },
+            {
+              "at": "2026-12-02T10:52:35+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127943983108088187",
+              "preview": "@Nostre_damus He considered it rat poison but also there’s blood in the streets. Value investors everywhere like:",
+              "in_reply_to": [
+                "@Nostre_damus: In honor of Warren Buffett, I will be shorting Bitcoin this is for you big guy"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:24:26+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127951998205272356",
+              "preview": "@grok @gzlz_alex @ktreywalsh @grok why didn't mention you mention the Frieza meme. What is she talking about?",
+              "in_reply_to": [
+                "@grok: @gzlz_alex @LynAldenContact @ktreywalsh Lyn is updating her chart of Berkshire Hathaway stock price…",
+                "@gzlz_alex: @LynAldenContact @ktreywalsh @grok what does this mean?"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:26:12+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127952444600840615",
+              "preview": "@improvingtrader @ktreywalsh You're comparing Berkshire to dogecoin? As though it's comparable to Berkshire vs gold? Gold has been investab…",
+              "in_reply_to": [
+                "@improvingtrader: @LynAldenContact @ktreywalsh wow...\"look\" he underperformed another \"store of value\" ...what an idi…",
+                "@LynAldenContact: @ktreywalsh Here's the final result. Even stronger for gold. But in Buffett's defense, this dataset…"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:36:33+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127955048596664665",
+              "preview": "@improvingtrader @ktreywalsh Read the room. My post was responding to a post saying that despite his loss vs gold in recent decades, it was…",
+              "in_reply_to": [
+                "@improvingtrader: @LynAldenContact @ktreywalsh I am calling out a bullshit post that should be taken down, esp on suc…",
+                "@LynAldenContact: @improvingtrader @ktreywalsh You're comparing Berkshire to dogecoin? As though it's comparable to B…"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:41:15+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127956228945093047",
+              "preview": "@jyn_urso If she was extremely aggressive with no cause this could be excusable for safety. But it's probably not. Holding someone down har…",
+              "in_reply_to": [
+                "@jyn_urso: Fascist state. There’s no reason for this to be excusable."
+              ]
             }
           ]
         },
         {
-          "rid": "R063",
+          "rid": "R066",
+          "feed": "X",
+          "person": "Lyn Alden",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T08:33:13+09:00",
+          "url": "https://x.com/LynAldenContact/status/2128271297977217354",
+          "kind": "quote_post",
+          "preview": "Crypto scams reached such a public scale and exhausted all major narratives at this point. Bitcoin, stablecoins, and some tech rails are th…",
+          "quoted_author": "CorySwan",
+          "quoted_at": "2026-12-03",
+          "video": "본인 발언 없음 · 검증 인용 0개"
+        },
+        {
+          "rid": "R067",
+          "feed": "X",
+          "person": "Lyn Alden",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T09:03:44+09:00",
+          "url": "https://x.com/LynAldenContact/status/2128278979446546772",
+          "kind": "quote_post",
+          "preview": "The no-full-stop drive thru pickup at 1:11.",
+          "quoted_author": "TrungTPhan",
+          "quoted_at": "2026-12-02",
+          "video": "본인 발언 없음 · 검증 인용 0개"
+        },
+        {
+          "rid": "R068",
           "feed": "web",
           "person": "Lyn Alden",
           "role": "core",
@@ -1286,7 +1324,7 @@
           "preview": "India's 2027 Outlook Looks Better, Lyn Alden Says. Here's What She's Watching"
         },
         {
-          "rid": "R064",
+          "rid": "R069",
           "feed": "web",
           "person": "Lyn Alden",
           "role": "core",
@@ -1300,7 +1338,7 @@
           "preview": "Video | India's 2027 Outlook Improves, Lyn Alden Flags Key Factors To Watch"
         },
         {
-          "rid": "R065",
+          "rid": "R070",
           "feed": "web",
           "person": "Lyn Alden",
           "role": "core",
@@ -1314,7 +1352,21 @@
           "preview": "Social Security trust fund is expected to deplete rapidly, Lyn Alden notes"
         },
         {
-          "rid": "R066",
+          "rid": "R071",
+          "feed": "web",
+          "person": "Lyn Alden",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T23:41:32+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4515425-crypto-scams-public-narratives/",
+          "kind": "news_article",
+          "outlet": "Traders Union",
+          "grade": "제목·설명만 확인",
+          "preview": "Lyn Alden: Crypto scams have exhausted all major narratives"
+        },
+        {
+          "rid": "R072",
           "feed": "X",
           "person": "Marko Papic",
           "role": "core",
@@ -1325,21 +1377,36 @@
           "preview": "Elections in British Columbia and Victoria - one month from each other - are quite interesting... Left-wing incumbent replaced by center-ri…"
         },
         {
-          "rid": "R067",
+          "rid": "R073",
           "feed": "X",
           "person": "Marko Papic",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-01T20:46:47+09:00",
-          "url": "https://x.com/Geo_papic/status/2127731129566245247",
-          "kind": "reply",
-          "preview": "@gave_vincent @BurggrabenH Ball don't lie.",
-          "in_reply_to": [
-            "@gave_vincent: Dear @BurggrabenH Actually, I have been using the line that “the PBoC is the new Bundesbank and the…"
+          "at": "2026-12-03T02:48:18+09:00",
+          "url": "https://x.com/Geo_papic/status/2128184494955847831",
+          "kind": "reply_bundle",
+          "preview": "다른 계정에 단 답글 2개 묶음",
+          "items": [
+            {
+              "at": "2026-12-01T20:46:47+09:00",
+              "url": "https://x.com/Geo_papic/status/2127731129566245247",
+              "preview": "@gave_vincent @BurggrabenH Ball don't lie.",
+              "in_reply_to": [
+                "@gave_vincent: Dear @BurggrabenH Actually, I have been using the line that “the PBoC is the new Bundesbank and the…"
+              ]
+            },
+            {
+              "at": "2026-12-03T02:48:18+09:00",
+              "url": "https://x.com/Geo_papic/status/2128184494955847831",
+              "preview": "@m14smileyboi @JacobShap Thank you as well! Really appreciate that.",
+              "in_reply_to": [
+                "@m14smileyboi: @Geo_papic @JacobShap Thanks guys for everything you do."
+              ]
+            }
           ]
         },
         {
-          "rid": "R068",
+          "rid": "R074",
           "feed": "X",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -1350,7 +1417,7 @@
           "preview": "Market seems to perceive a Fed that will hike until something breaks. Higher equity prices or stronger economic news just prices in more hi…"
         },
         {
-          "rid": "R069",
+          "rid": "R075",
           "feed": "X",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -1361,7 +1428,7 @@
           "preview": "I'm not worried about U.S. inflation next few years. Pretty clear that there are strong political incentives to tackle this. U.S. is relati…"
         },
         {
-          "rid": "R070",
+          "rid": "R076",
           "feed": "X",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -1376,7 +1443,7 @@
           ]
         },
         {
-          "rid": "R071",
+          "rid": "R077",
           "feed": "web",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -1390,85 +1457,45 @@
           "preview": "Joseph Wang: Market interprets Fed as likely to continue rate hikes until a disruption occurs"
         },
         {
-          "rid": "R072",
-          "feed": "web",
-          "person": "Jonathan Krinsky",
-          "role": "observer",
-          "tier": 4,
-          "at": "2026-12-01T10:05:29+09:00",
-          "published_at": "2026-11-30T22:19:27+00:00",
-          "url": "https://www.cnbc.com/video/2026/11/30/btigs-jonathan-krinsky-fade-sp-strength-above-7300.html",
-          "kind": "video_page",
-          "outlet": "CNBC",
-          "grade": "제목·설명만 확인",
-          "preview": "BTIG's Jonathan Krinsky: Fade S&P strength above 7,300"
-        },
-        {
-          "rid": "R073",
-          "feed": "web",
-          "person": "Jonathan Krinsky",
-          "role": "observer",
-          "tier": 4,
-          "at": "2026-12-01T10:05:29+09:00",
-          "published_at": "2026-11-30T18:43:40+00:00",
-          "url": "https://www.tokenpost.com/news/investing/65307",
-          "kind": "news_article",
-          "outlet": "www.tokenpost.com",
-          "grade": "1차-인용",
-          "preview": "AI Rally Creates a ‘Catch-22’ for Equity Markets, BTIG’s Krinsky Says"
-        },
-        {
-          "rid": "R074",
-          "feed": "web",
-          "person": "Jonathan Krinsky",
-          "role": "observer",
-          "tier": 4,
-          "at": "2026-12-01T10:05:29+09:00",
-          "published_at": "2026-11-30T18:38:57+00:00",
-          "url": "https://seekingalpha.com/news/4677480-rallying-ai-stocks-create-catch-22-for-the-market-btigs-jonathan-krinsky",
-          "kind": "news_article",
-          "outlet": "Seeking Alpha",
-          "grade": "1차-인용",
-          "preview": "Rallying AI stocks create ‘catch-22’ for the market – BTIG’s Jonathan Krinsky"
-        },
-        {
-          "rid": "R075",
+          "rid": "R078",
           "feed": "X",
           "person": "Katie Stockton",
           "role": "observer",
           "tier": 4,
-          "at": "2026-12-01T03:55:49+09:00",
-          "url": "https://x.com/StocktonKatie/status/2127476714305462532",
+          "at": "2026-12-02T10:20:54+09:00",
+          "url": "https://x.com/StocktonKatie/status/2127936009916571785",
+          "kind": "quote_post",
+          "preview": "I feel so fortunate for this brief moment, thank you for sharing @pboockvar",
+          "quoted_author": "pboockvar",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R079",
+          "feed": "X",
+          "person": "Katie Stockton",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T02:53:55+09:00",
+          "url": "https://x.com/StocktonKatie/status/2128185910361567522",
           "kind": "post",
-          "preview": "I was glad to find myself escaping the Nor’easter for Texas sunshine, green pastures, and big football at @TAMU this weekend - grateful for…"
+          "preview": "What will your approach to the markets look like in 2027? Start the new year with Fairlead Technical Intelligence™, an educational tool pro…"
         },
         {
-          "rid": "R076",
+          "rid": "R080",
           "feed": "X",
           "person": "Katie Stockton",
           "role": "observer",
           "tier": 4,
-          "at": "2026-12-01T04:41:53+09:00",
-          "url": "https://x.com/StocktonKatie/status/2127488304593433032",
-          "kind": "post",
-          "preview": "Fairlead offers new stock ideas, every week, not only in our research, but also on @CNBCPro and Substack. Recent highlights: a potential co…"
-        },
-        {
-          "rid": "R077",
-          "feed": "X",
-          "person": "Katie Stockton",
-          "role": "observer",
-          "tier": 4,
-          "at": "2026-12-01T07:15:26+09:00",
-          "url": "https://x.com/StocktonKatie/status/2127526945856622946",
+          "at": "2026-12-03T02:55:19+09:00",
+          "url": "https://x.com/StocktonKatie/status/2128186263098347777",
           "kind": "reply",
-          "preview": "Special thanks @NorcomDavid who made us feel like honorary Aggies!",
+          "preview": "Offer Terms Code TI20 applies to new Technical Intelligence subscriptions started by 11:59 PM ET on December 15, 2026. The 20% discount app…",
           "in_reply_to": [
-            "@StocktonKatie: I was glad to find myself escaping the Nor’easter for Texas sunshine, green pastures, and big footb…"
+            "@StocktonKatie: What will your approach to the markets look like in 2027? Start the new year with Fairlead Technica…"
           ]
         },
         {
-          "rid": "R078",
+          "rid": "R081",
           "feed": "web",
           "person": "Katie Stockton",
           "role": "observer",
@@ -1482,35 +1509,42 @@
           "preview": "Katie Stockton sees SpaceX merger hopes giving Tesla shares a boost"
         },
         {
-          "rid": "R079",
-          "feed": "web",
+          "rid": "R082",
+          "feed": "YouTube",
           "person": "Mike Wilson",
           "role": "observer",
           "tier": 4,
-          "at": "2026-11-30T21:05:30+09:00",
-          "published_at": "2026-11-30T11:51:00+00:00",
-          "url": "https://www.marketwatch.com/story/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson-59e032ac",
-          "kind": "news_article",
-          "outlet": "MarketWatch",
-          "grade": "제목·설명만 확인",
-          "preview": "The next phase of the bull market is about to begin. Here’s what to buy, according to Morgan Stanley’s Mike Wilson."
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T14:05:40Z",
+          "url": "https://www.youtube.com/watch?v=Nfc1nlPtQkU",
+          "kind": "video",
+          "channel": "Bloomberg Television",
+          "grade": "1차-B",
+          "preview": "Buffett Legacy Will Last 'Hundreds of Years': Mike Wilson of Morgan Stanley",
+          "same_interview_as": [
+            "R083",
+            "R089"
+          ]
         },
         {
-          "rid": "R080",
-          "feed": "web",
+          "rid": "R083",
+          "feed": "YouTube",
           "person": "Mike Wilson",
           "role": "observer",
           "tier": 4,
-          "at": "2026-12-01T10:05:29+09:00",
-          "published_at": "2026-11-30T14:09:19+00:00",
-          "url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-dont-wait-fed-buy-stocks",
-          "kind": "news_article",
-          "outlet": "The Wealth Advisor",
-          "grade": "제목·설명만 확인",
-          "preview": "Morgan Stanley’s Mike Wilson Says Don’t Wait For The Fed To Buy Stocks"
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T12:42:38Z",
+          "url": "https://www.youtube.com/watch?v=fDQIn6us28U",
+          "kind": "video",
+          "channel": "Bloomberg Podcasts",
+          "grade": "1차-B",
+          "preview": "Buffett Legacy Will Last 'Hundreds of Years': Morgan Stanley's Mike Wilson",
+          "same_interview_as": [
+            "R082"
+          ]
         },
         {
-          "rid": "R081",
+          "rid": "R084",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -1524,7 +1558,7 @@
           "preview": "Morgan Stanley’s Mike Wilson: “The Next Leg of the Bull Market Is Beginning.” Broadcom, Not Nvidia, Leads It"
         },
         {
-          "rid": "R082",
+          "rid": "R085",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -1538,7 +1572,7 @@
           "preview": "Mike Wilson: Slower Earnings Growth \"Is Not a Contraction\""
         },
         {
-          "rid": "R083",
+          "rid": "R086",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -1550,10 +1584,81 @@
           "outlet": "24/7 Wall St.",
           "grade": "1차-인용",
           "preview": "Morgan Stanley’s Mike Wilson Says the Stock Market Correction Is Over"
+        },
+        {
+          "rid": "R087",
+          "feed": "web",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T19:30:19+00:00",
+          "url": "https://www.cnbc.com/video/2026/12/02/you-can-be-aggressive-again-with-stocks-says-morgan-stanleys-mike-wilson.html",
+          "kind": "video_page",
+          "outlet": "CNBC",
+          "grade": "제목·설명만 확인",
+          "preview": "You can be aggressive again with stocks, says Morgan Stanley's Mike Wilson"
+        },
+        {
+          "rid": "R088",
+          "feed": "web",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T11:47:25+00:00",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/mike-wilson-says-market-done-114725295.html",
+          "kind": "news_article",
+          "outlet": "Yahoo Finance",
+          "grade": "1차-인용",
+          "preview": "Mike Wilson Says “the Market Has Done Much of the Fed’s Work for It”"
+        },
+        {
+          "rid": "R089",
+          "feed": "web",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T00:00:00+00:00",
+          "url": "https://www.bloomberg.com/news/videos/2026-12-02/buffett-legacy-will-last-hundreds-of-years-mike-wilson-video",
+          "kind": "video_page",
+          "outlet": "Bloomberg.com",
+          "grade": "제목·설명만 확인",
+          "preview": "Watch Buffett Legacy Will Last 'Hundreds of Years': Mike Wilson of Morgan Stanley",
+          "same_interview_as": [
+            "R082"
+          ]
+        },
+        {
+          "rid": "R090",
+          "feed": "web",
+          "person": "Scott Rubner",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T19:52:31+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-02/citadel-securities-rubner-says-rout-primed-stocks-for-a-rebound",
+          "kind": "news_article",
+          "outlet": "Bloomberg.com",
+          "grade": "제목·설명만 확인",
+          "preview": "Citadel Securities’ Rubner Says Rout Primed Stocks for a Rebound"
         }
       ],
-      "watch_only_count": 15,
+      "watch_only_count": 14,
       "watch_only": [
+        {
+          "person": "Ryan Detrick",
+          "at": "2026-12-03T02:05:43+09:00",
+          "url": "https://x.com/RyanDetrick/status/2128173779419279447",
+          "preview": "CCC spreads have tightened 56 bps over the past two days, from 14.09% to 13.53%, including Monday's 38 bp drop, the biggest one-day tighten…"
+        },
+        {
+          "person": "Ryan Detrick",
+          "at": "2026-12-02T23:58:00+09:00",
+          "url": "https://x.com/RyanDetrick/status/2128141640107778339",
+          "preview": "It is early, but looking like another strong breadth day so far."
+        },
         {
           "person": "Ryan Detrick",
           "at": "2026-12-02T08:13:39+09:00",
@@ -1610,43 +1715,31 @@
         },
         {
           "person": "Ryan Detrick",
-          "at": "2026-11-30T23:58:16+09:00",
-          "url": "https://x.com/RyanDetrick/status/2127416929866469514",
-          "preview": "ChatGPT started four years ago today. Here are the biggest winners the past four years. 📈"
-        },
-        {
-          "person": "Ryan Detrick",
-          "at": "2026-11-30T23:53:59+09:00",
-          "url": "https://x.com/RyanDetrick/status/2127415852484149389",
-          "preview": "I'm set to join @janetonthemoney on @SXMBusiness at 10am ET to discuss the big rally last week and what could be on tap this week. 🎧 on @SI…"
-        },
-        {
-          "person": "Ryan Detrick",
-          "at": "2026-11-30T22:34:43+09:00",
-          "url": "https://x.com/RyanDetrick/status/2127395904202154020",
-          "preview": "🧐🧐🧐"
-        },
-        {
-          "person": "Ryan Detrick",
-          "at": "2026-12-02T08:19:55+09:00",
-          "url": "https://x.com/RyanDetrick/status/2127905563665137939",
+          "at": "2026-12-03T07:29:31+09:00",
+          "url": "https://x.com/RyanDetrick/status/2128255265417928996",
           "preview": "다른 계정에 단 답글 3개 묶음"
         },
         {
           "person": "Ryan Detrick",
-          "at": "2026-12-01T10:05:29+09:00",
-          "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63726049/ryan-detrick-picks-favorite-magnificent-seven-stock-for-2027-become-more-of-a-defensive-play",
-          "preview": "EXCLUSIVE: Ryan Detrick Picks Favorite Magnificent Seven Stock for 2027 – ‘Become More of a Defensive Play’"
+          "at": "2026-12-03T10:05:32+09:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4511060-ccc-spreads-tighten-markets/",
+          "preview": "CCC spreads fall 56 basis points to 13.53 percent, Ryan Detrick notes"
         },
         {
           "person": "Ryan Detrick",
-          "at": "2026-12-01T10:05:29+09:00",
-          "url": "https://tradersunion.com/news/market-voices/show/4472540-detrick-market-rally-outlook/",
-          "preview": "Ryan Detrick: Scheduled to discuss recent market rally and weekly outlook on SXM Business"
+          "at": "2026-12-03T10:05:32+09:00",
+          "url": "https://www.carsongroup.com/insights/blog/what-a-difference-a-week-makes-fvf-ep-217/",
+          "preview": "What a Difference a Week Makes (FvF Ep. 217)"
         }
       ],
       "auto_excluded_count": 3,
       "auto_excluded": [
+        {
+          "person": "Andy Constan",
+          "at": "2026-12-02T19:15:56+09:00",
+          "url": "https://x.com/dampedspring/status/2128070655836848619",
+          "preview": "Wordle 1,992 5/6* ⬜⬜⬜🟨⬜ ⬜🟨🟨⬜⬜ ⬜⬜⬜🟨🟨 ⬜🟩🟩⬜🟨 🟩🟩🟩🟩🟩 This one might make me quit this game."
+        },
         {
           "person": "Andy Constan",
           "at": "2026-12-02T08:20:16+09:00",
@@ -1657,12 +1750,6 @@
           "at": "2026-12-01T20:24:56+09:00",
           "url": "https://x.com/dampedspring/status/2127725630456516652",
           "preview": "Wordle 1,991 3/6* 🟩⬜🟨⬜🟩 🟩🟩⬜⬜🟩 🟩🟩🟩🟩🟩"
-        },
-        {
-          "person": "Andy Constan",
-          "at": "2026-11-30T19:38:06+09:00",
-          "url": "https://x.com/dampedspring/status/2127351459993866320",
-          "preview": "Wordle 1,990 6/6* ⬜⬜⬜🟨⬜ 🟨🟨🟨⬜⬜ ⬜🟩🟨⬜🟨 ⬜🟩🟩🟩⬜ ⬜🟩🟩🟩🟩 🟩🟩🟩🟩🟩"
         }
       ]
     },
@@ -1670,22 +1757,22 @@
       "set": "C3",
       "window": {
         "x": {
-          "lower_exclusive": "2026-11-29T10:15:48+09:00",
-          "upper": "2026-12-02T10:15:53+09:00",
+          "lower_exclusive": "2026-11-30T10:15:49+09:00",
+          "upper": "2026-12-03T10:15:55+09:00",
           "feed_regenerated_today": true
         },
         "yt": {
-          "lower_exclusive": "2026-11-29T10:10:34+09:00",
-          "upper": "2026-12-02T10:10:39+09:00",
+          "lower_exclusive": "2026-11-30T10:10:36+09:00",
+          "upper": "2026-12-03T10:10:43+09:00",
           "feed_regenerated_today": true
         },
         "web": {
-          "lower_exclusive": "2026-11-29T10:05:37+09:00",
-          "upper": "2026-12-02T10:05:30+09:00",
+          "lower_exclusive": "2026-11-30T10:05:31+09:00",
+          "upper": "2026-12-03T10:05:32+09:00",
           "feed_regenerated_today": true
         }
       },
-      "expected_records": 104,
+      "expected_records": 126,
       "rids": [
         "R001",
         "R002",
@@ -1790,7 +1877,29 @@
         "R101",
         "R102",
         "R103",
-        "R104"
+        "R104",
+        "R105",
+        "R106",
+        "R107",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113",
+        "R114",
+        "R115",
+        "R116",
+        "R117",
+        "R118",
+        "R119",
+        "R120",
+        "R121",
+        "R122",
+        "R123",
+        "R124",
+        "R125",
+        "R126"
       ],
       "by_person": {
         "Cem Karsan": [
@@ -1804,9 +1913,7 @@
           "R008",
           "R009",
           "R010",
-          "R011"
-        ],
-        "Darius Dale": [
+          "R011",
           "R012",
           "R013",
           "R014",
@@ -1814,47 +1921,47 @@
           "R016",
           "R017",
           "R018",
-          "R019",
+          "R019"
+        ],
+        "Darius Dale": [
           "R020",
           "R021",
           "R022",
           "R023",
           "R024",
-          "R025"
-        ],
-        "Mark Newton": [
+          "R025",
           "R026",
           "R027",
-          "R028"
-        ],
-        "Warren Pies": [
+          "R028",
           "R029",
           "R030",
           "R031",
-          "R032"
-        ],
-        "Andy Constan": [
+          "R032",
           "R033",
           "R034",
-          "R035",
+          "R035"
+        ],
+        "Mark Newton": [
           "R036",
           "R037",
           "R038",
           "R039",
           "R040",
-          "R041",
+          "R041"
+        ],
+        "Warren Pies": [
           "R042",
           "R043",
           "R044",
-          "R045",
+          "R045"
+        ],
+        "Andy Constan": [
           "R046",
           "R047",
           "R048",
           "R049",
           "R050",
-          "R051"
-        ],
-        "Bob Elliott": [
+          "R051",
           "R052",
           "R053",
           "R054",
@@ -1865,16 +1972,16 @@
           "R059",
           "R060",
           "R061",
-          "R062"
-        ],
-        "Jim Bianco": [
+          "R062",
           "R063",
           "R064",
           "R065",
           "R066",
           "R067",
           "R068",
-          "R069",
+          "R069"
+        ],
+        "Bob Elliott": [
           "R070",
           "R071",
           "R072",
@@ -1882,77 +1989,77 @@
           "R074",
           "R075",
           "R076",
-          "R077"
-        ],
-        "Lyn Alden": [
+          "R077",
           "R078",
           "R079",
-          "R080",
+          "R080"
+        ],
+        "Jim Bianco": [
           "R081",
           "R082",
           "R083",
           "R084",
           "R085",
-          "R086"
-        ],
-        "Marko Papic": [
+          "R086",
           "R087",
           "R088"
         ],
-        "Joseph Wang": [
+        "Lyn Alden": [
           "R089",
           "R090",
           "R091",
-          "R092"
-        ],
-        "Jonathan Krinsky": [
+          "R092",
           "R093",
           "R094",
-          "R095"
-        ],
-        "Katie Stockton": [
+          "R095",
           "R096",
           "R097",
           "R098",
           "R099"
         ],
-        "Mike Wilson": [
+        "Marko Papic": [
           "R100",
-          "R101",
+          "R101"
+        ],
+        "Joseph Wang": [
           "R102",
           "R103",
-          "R104"
+          "R104",
+          "R105"
+        ],
+        "Jonathan Krinsky": [
+          "R106",
+          "R107",
+          "R108"
+        ],
+        "Katie Stockton": [
+          "R109",
+          "R110",
+          "R111",
+          "R112",
+          "R113",
+          "R114",
+          "R115"
+        ],
+        "Mike Wilson": [
+          "R116",
+          "R117",
+          "R118",
+          "R119",
+          "R120",
+          "R121",
+          "R122",
+          "R123",
+          "R124",
+          "R125"
+        ],
+        "Scott Rubner": [
+          "R126"
         ]
       },
       "records": [
         {
           "rid": "R001",
-          "feed": "X",
-          "person": "Cem Karsan",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-11-30T07:30:20+09:00",
-          "url": "https://x.com/jam_croissant/status/2127168307627487488",
-          "kind": "quote_post",
-          "quoted_author": "jam_croissant",
-          "quoted_at": "2022-07-06",
-          "repost_of_older": "인용한 원글은 2022-07-06 게시 (이번 창 이전)"
-        },
-        {
-          "rid": "R002",
-          "feed": "X",
-          "person": "Cem Karsan",
-          "role": "core",
-          "tier": 1,
-          "at": "2026-11-30T08:53:49+09:00",
-          "url": "https://x.com/jam_croissant/status/2127189317185335700",
-          "kind": "quote_post",
-          "preview": "👂",
-          "quoted_author": "elonmusk",
-          "quoted_at": "2026-11-30"
-        },
-        {
-          "rid": "R003",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -1963,7 +2070,7 @@
           "preview": "Tasty Crumbs is back today at @tastyliveshow with @JermalChandler 🍒🥐 Join us from the studios at 3pm CT (4pm ET) as we break down the tape …"
         },
         {
-          "rid": "R004",
+          "rid": "R002",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -1975,7 +2082,7 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R005",
+          "rid": "R003",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -1986,7 +2093,7 @@
           "preview": "Tasty Crumbs goes live in 10 minutes with @JermalChandler on @tastyliveshow 🍒🥐"
         },
         {
-          "rid": "R006",
+          "rid": "R004",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -1998,7 +2105,7 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R007",
+          "rid": "R005",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -2013,7 +2120,7 @@
           ]
         },
         {
-          "rid": "R008",
+          "rid": "R006",
           "feed": "X",
           "person": "Cem Karsan",
           "role": "core",
@@ -2025,7 +2132,99 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
+          "rid": "R007",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-02T10:28:00+09:00",
+          "url": "https://x.com/jam_croissant/status/2127937795368902872",
+          "kind": "post",
+          "preview": "Why are bond yields rising? Inflation, debt, or the Fed? @Nouriel Roubini walks through all three and says it's not a Fed story, and in the…",
+          "video": "본인 발언 없음 · 검증 인용 0개"
+        },
+        {
+          "rid": "R008",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-02T15:08:13+09:00",
+          "url": "https://x.com/jam_croissant/status/2128008316806730206",
+          "kind": "post",
+          "preview": "The deeper philosophy behind Buffett's wisdom distilled into 5 principles: 1/Never confuse complexity with intelligence. 2/Never sacrifice …"
+        },
+        {
           "rid": "R009",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-02T15:30:51+09:00",
+          "url": "https://x.com/jam_croissant/status/2128014012453679185",
+          "kind": "quote_post",
+          "quoted_author": "DeanChristians",
+          "quoted_at": "2026-12-01"
+        },
+        {
+          "rid": "R010",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T05:08:22+09:00",
+          "url": "https://x.com/jam_croissant/status/2128219744222454032",
+          "kind": "post",
+          "preview": "Hopping on with @MarioNawfal LIVE in 5 minutes."
+        },
+        {
+          "rid": "R011",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T05:30:07+09:00",
+          "url": "https://x.com/jam_croissant/status/2128225220347498747",
+          "kind": "post",
+          "preview": "I’ll be on @tastyliveshow today at 3pm CT (4pm ET) 🍒🥐"
+        },
+        {
+          "rid": "R012",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T05:49:00+09:00",
+          "url": "https://x.com/jam_croissant/status/2128229970447335442",
+          "kind": "post",
+          "preview": "Live in 10 minutes on @tastyliveshow 🍒🥐"
+        },
+        {
+          "rid": "R013",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T07:13:47+09:00",
+          "url": "https://x.com/jam_croissant/status/2128251307215728991",
+          "kind": "quote_post",
+          "preview": "🖨️ 💵; ➕📈",
+          "quoted_author": "TocRadio",
+          "quoted_at": "2026-12-03"
+        },
+        {
+          "rid": "R014",
+          "feed": "X",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T09:47:00+09:00",
+          "url": "https://x.com/jam_croissant/status/2128289866270056948",
+          "kind": "post",
+          "preview": "ICYMI, here's my chat today with @marionawfal. We talked about where the AI trade goes from here, what's happening with the U.S. dollar in …"
+        },
+        {
+          "rid": "R015",
           "feed": "YouTube",
           "person": "Cem Karsan",
           "role": "core",
@@ -2039,7 +2238,7 @@
           "preview": "Cem Karsan: This Is a Topping Process, Not the Top"
         },
         {
-          "rid": "R010",
+          "rid": "R016",
           "feed": "YouTube",
           "person": "Cem Karsan",
           "role": "core",
@@ -2053,7 +2252,21 @@
           "preview": "AI Stocks Roar Back as Nvidia Erases Morning Drop | Monday Nov 30 Live Trading"
         },
         {
-          "rid": "R011",
+          "rid": "R017",
+          "feed": "YouTube",
+          "person": "Cem Karsan",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T23:10:47Z",
+          "url": "https://www.youtube.com/watch?v=lvHxIhiR5P8",
+          "kind": "video",
+          "channel": "tastylive",
+          "grade": "1차-A",
+          "preview": "Cem Karsan: We Are Circling the Drain of the Biggest Opex Ever"
+        },
+        {
+          "rid": "R018",
           "feed": "web",
           "person": "Cem Karsan",
           "role": "core",
@@ -2067,18 +2280,21 @@
           "preview": "tasty Crumbs with Cem Karsan"
         },
         {
-          "rid": "R012",
-          "feed": "X",
-          "person": "Darius Dale",
+          "rid": "R019",
+          "feed": "web",
+          "person": "Cem Karsan",
           "role": "core",
           "tier": 1,
-          "at": "2026-11-30T03:27:04+09:00",
-          "url": "https://x.com/DariusDale42/status/2127107089960996914",
-          "kind": "post",
-          "preview": "I’m deceased. 😂"
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T22:25:18+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4515005-us-stocks-double-economy/",
+          "kind": "news_article",
+          "outlet": "Traders Union",
+          "grade": "제목·설명만 확인",
+          "preview": "A real crisis could come by June, Cem Karsan expects"
         },
         {
-          "rid": "R013",
+          "rid": "R020",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2092,7 +2308,7 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R014",
+          "rid": "R021",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2105,7 +2321,7 @@
           "quoted_at": "2026-11-30"
         },
         {
-          "rid": "R015",
+          "rid": "R022",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2119,7 +2335,7 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R016",
+          "rid": "R023",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2133,7 +2349,7 @@
           "repost_of_older": "인용한 원글은 2026-11-24 게시 (이번 창 이전)"
         },
         {
-          "rid": "R017",
+          "rid": "R024",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2146,11 +2362,11 @@
           "quoted_at": "2026-12-01",
           "video": "1차-B · 검증 인용 7개",
           "same_interview_as": [
-            "R023"
+            "R032"
           ]
         },
         {
-          "rid": "R018",
+          "rid": "R025",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2163,7 +2379,7 @@
           "quoted_at": "2026-12-01"
         },
         {
-          "rid": "R019",
+          "rid": "R026",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2238,7 +2454,7 @@
           ]
         },
         {
-          "rid": "R020",
+          "rid": "R027",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2249,10 +2465,13 @@
           "preview": "Important.",
           "quoted_author": "42Macro",
           "quoted_at": "2026-12-02",
-          "video": "1차-B · 검증 인용 2개"
+          "video": "1차-B · 검증 인용 2개",
+          "same_interview_as": [
+            "R034"
+          ]
         },
         {
-          "rid": "R021",
+          "rid": "R028",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2265,7 +2484,7 @@
           "quoted_at": "2026-12-02"
         },
         {
-          "rid": "R022",
+          "rid": "R029",
           "feed": "X",
           "person": "Darius Dale",
           "role": "core",
@@ -2276,7 +2495,34 @@
           "preview": "RIP to Warren Buffett. It's fitting that God took him home on Giving Tuesday. Few human beings have given more to their discipline than Mr.…"
         },
         {
-          "rid": "R023",
+          "rid": "R030",
+          "feed": "X",
+          "person": "Darius Dale",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-02T21:40:13+09:00",
+          "url": "https://x.com/DariusDale42/status/2128106965511348451",
+          "kind": "quote_post",
+          "preview": "If you’re an investment process nerd, this is the half-hour conversation for you. Enjoy!",
+          "quoted_author": "42Macro",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R031",
+          "feed": "X",
+          "person": "Darius Dale",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T07:09:57+09:00",
+          "url": "https://x.com/DariusDale42/status/2128250345407267046",
+          "kind": "quote_post",
+          "preview": "Crucial.",
+          "quoted_author": "42Macro",
+          "quoted_at": "2026-12-03",
+          "video": "1차-B · 검증 인용 2개"
+        },
+        {
+          "rid": "R032",
           "feed": "YouTube",
           "person": "Darius Dale",
           "role": "core",
@@ -2289,11 +2535,11 @@
           "grade": "1차-A",
           "preview": "The Macro Minute: Is Corporate Insider Buying an Early Signal or a False Start?",
           "same_interview_as": [
-            "R017"
+            "R024"
           ]
         },
         {
-          "rid": "R024",
+          "rid": "R033",
           "feed": "YouTube",
           "person": "Darius Dale",
           "role": "core",
@@ -2307,7 +2553,7 @@
           "preview": "Do SPY and QQQ Have to Decline 20% and 30-40%, Respectively, Before the Fed Hits Ctrl+P?"
         },
         {
-          "rid": "R025",
+          "rid": "R034",
           "feed": "YouTube",
           "person": "Darius Dale",
           "role": "core",
@@ -2318,10 +2564,27 @@
           "kind": "video",
           "channel": "42 Macro",
           "grade": "1차-A",
-          "preview": "The Macro Minute: A Potential U.S. Stake in NVIDIA Gives Bears a New Risk to Price"
+          "preview": "The Macro Minute: A Potential U.S. Stake in NVIDIA Gives Bears a New Risk to Price",
+          "same_interview_as": [
+            "R027"
+          ]
         },
         {
-          "rid": "R026",
+          "rid": "R035",
+          "feed": "YouTube",
+          "person": "Darius Dale",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T21:00:22Z",
+          "url": "https://www.youtube.com/watch?v=W3pnhonil1s",
+          "kind": "video",
+          "channel": "42 Macro",
+          "grade": "1차-A",
+          "preview": "The Macro Minute: Will U.S. Energy Reform Change the AI Race?"
+        },
+        {
+          "rid": "R036",
           "feed": "X",
           "person": "Mark Newton",
           "role": "core",
@@ -2334,7 +2597,7 @@
           "quoted_at": "2026-12-02"
         },
         {
-          "rid": "R027",
+          "rid": "R037",
           "feed": "X",
           "person": "Mark Newton",
           "role": "core",
@@ -2345,7 +2608,32 @@
           "preview": "Nice four-day bounce which has helped hourly RSI near overbought conditions while weekly MACD still quite negatively sloped. Cross-asset vo…"
         },
         {
-          "rid": "R028",
+          "rid": "R038",
+          "feed": "X",
+          "person": "Mark Newton",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T09:15:51+09:00",
+          "url": "https://x.com/MarkNewtonCMT/status/2128282026667122986",
+          "kind": "quote_post",
+          "preview": "Come join as i lay out my vision for 2027 Tomorrow, Thursday, 12/3/26. Tough, choppy market of rotation for most of 2026. Many who thought …",
+          "quoted_author": "FundstratDirect",
+          "quoted_at": "2026-12-03",
+          "video": "1차-B · 검증 인용 5개"
+        },
+        {
+          "rid": "R039",
+          "feed": "X",
+          "person": "Mark Newton",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T09:23:32+09:00",
+          "url": "https://x.com/MarkNewtonCMT/status/2128283959805268294",
+          "kind": "post",
+          "preview": "Profitable Biotech has scaled the heights from #27 to now #4 on IBD's sector list of 145. No mean reversion out of this group despite some …"
+        },
+        {
+          "rid": "R040",
           "feed": "web",
           "person": "Mark Newton",
           "role": "core",
@@ -2359,18 +2647,21 @@
           "preview": "Fundstrat's Mark Newton Explains What's Fueled Dow's Five-Day Win Streak"
         },
         {
-          "rid": "R029",
-          "feed": "X",
-          "person": "Warren Pies",
+          "rid": "R041",
+          "feed": "web",
+          "person": "Mark Newton",
           "role": "core",
           "tier": 1,
-          "at": "2026-11-30T07:17:34+09:00",
-          "url": "https://x.com/WarrenPies/status/2127165095977664915",
-          "kind": "post",
-          "preview": "Last Wednesday, I spoke with @TheJudgeCNBC to discuss the current market set-up. Topics covered: -Why bottoms are trickier during Fed tight…"
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T14:45:12+00:00",
+          "url": "https://qz.com/mark-newton-explains-dow-five-day-win-streak",
+          "kind": "news_article",
+          "outlet": "qz.com",
+          "grade": "제목·설명만 확인",
+          "preview": "Fundstrat's Mark Newton on what fueled Dow's win streak"
         },
         {
-          "rid": "R030",
+          "rid": "R042",
           "feed": "X",
           "person": "Warren Pies",
           "role": "core",
@@ -2383,7 +2674,7 @@
           "quoted_at": "2026-12-01"
         },
         {
-          "rid": "R031",
+          "rid": "R043",
           "feed": "X",
           "person": "Warren Pies",
           "role": "core",
@@ -2394,44 +2685,49 @@
           "preview": "S&P 500 The rally stalled right under the 50% retracement level. Going back to 1950, there have been 29 cases where the S&P 500 entered int…"
         },
         {
-          "rid": "R032",
+          "rid": "R044",
           "feed": "X",
           "person": "Warren Pies",
           "role": "core",
           "tier": 1,
-          "at": "2026-12-01T08:08:26+09:00",
-          "url": "https://x.com/WarrenPies/status/2127540285643059354",
-          "kind": "reply",
-          "preview": "@BushidoSteak Hike AFTER a 10% correction. So, lagging hikes in your terminology.",
-          "in_reply_to": [
-            "@BushidoSteak: @WarrenPies Lagging hikes or leading hikes in previous setups? December will be a lagging hike",
-            "@WarrenPies: What's interesting is that the failure cases almost all occurred when the Fed was hiking. Bottom ca…"
+          "at": "2026-12-03T03:10:23+09:00",
+          "url": "https://x.com/WarrenPies/status/2128190054539366910",
+          "kind": "post",
+          "preview": "Of late, it has taken equity weakness to remove hike expectations. But, with each rebound, hikes return -10/5 to 11/5 QQQ -14%/SFRZ7 -47 bp…"
+        },
+        {
+          "rid": "R045",
+          "feed": "X",
+          "person": "Warren Pies",
+          "role": "core",
+          "tier": 1,
+          "at": "2026-12-03T07:28:02+09:00",
+          "url": "https://x.com/WarrenPies/status/2128254894067052812",
+          "kind": "reply_bundle",
+          "preview": "다른 계정에 단 답글 2개 묶음",
+          "items": [
+            {
+              "at": "2026-12-01T08:08:26+09:00",
+              "url": "https://x.com/WarrenPies/status/2127540285643059354",
+              "preview": "@BushidoSteak Hike AFTER a 10% correction. So, lagging hikes in your terminology.",
+              "in_reply_to": [
+                "@BushidoSteak: @WarrenPies Lagging hikes or leading hikes in previous setups? December will be a lagging hike",
+                "@WarrenPies: What's interesting is that the failure cases almost all occurred when the Fed was hiking. Bottom ca…"
+              ]
+            },
+            {
+              "at": "2026-12-03T07:28:02+09:00",
+              "url": "https://x.com/WarrenPies/status/2128254894067052812",
+              "preview": "@options_insight During the cut cycle, one of the most bullish FOMC set ups was to see the futures market price in a more dovish outcome. T…",
+              "in_reply_to": [
+                "@options_insight: @WarrenPies Feels like equity market is front running a dovish FOMC",
+                "@WarrenPies: Of late, it has taken equity weakness to remove hike expectations. But, with each rebound, hikes re…"
+              ]
+            }
           ]
         },
         {
-          "rid": "R033",
-          "feed": "X",
-          "person": "Andy Constan",
-          "role": "core",
-          "tier": 2,
-          "at": "2026-11-29T20:26:19+09:00",
-          "url": "https://x.com/dampedspring/status/2127001204274213065",
-          "kind": "post",
-          "preview": "I love me a good bank failure weekend. This one has been a mess for 3 years. It's a case study in regulatory arbitrage/crazy cross ownershi…"
-        },
-        {
-          "rid": "R034",
-          "feed": "X",
-          "person": "Andy Constan",
-          "role": "core",
-          "tier": 2,
-          "at": "2026-11-29T23:54:44+09:00",
-          "url": "https://x.com/dampedspring/status/2127053652770660634",
-          "kind": "post",
-          "preview": "On a fair craps table with simple bets. The odds of snake eyes is is one in 36. If an influencer had a vested interest, meaning received mo…"
-        },
-        {
-          "rid": "R035",
+          "rid": "R046",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2444,7 +2740,7 @@
           "quoted_at": "2026-11-30"
         },
         {
-          "rid": "R036",
+          "rid": "R047",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2457,7 +2753,7 @@
           "quoted_at": "2026-12-01"
         },
         {
-          "rid": "R037",
+          "rid": "R048",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2468,7 +2764,7 @@
           "preview": "At least by this measure hedge funds bought the lows and the \"pain trade\" isn't up for them"
         },
         {
-          "rid": "R038",
+          "rid": "R049",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2479,7 +2775,7 @@
           "preview": "Nice close."
         },
         {
-          "rid": "R039",
+          "rid": "R050",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2490,7 +2786,7 @@
           "preview": "Riskier and worse than SPY with high fees since inception. Got Leveraged Beta?"
         },
         {
-          "rid": "R040",
+          "rid": "R051",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2501,7 +2797,7 @@
           "preview": "While the theater of the congressional hearings will be just that I am fascinated what happens after. I have no idea what the facts are but…"
         },
         {
-          "rid": "R041",
+          "rid": "R052",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2512,7 +2808,7 @@
           "preview": "Up 400 handles since covering my shorts. Hmmmm."
         },
         {
-          "rid": "R042",
+          "rid": "R053",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2523,7 +2819,7 @@
           "preview": "$AMZN"
         },
         {
-          "rid": "R043",
+          "rid": "R054",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2534,7 +2830,7 @@
           "preview": "Sold some Xmas Eve zb put spreads."
         },
         {
-          "rid": "R044",
+          "rid": "R055",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2545,7 +2841,7 @@
           "preview": "Sometimes I think that investing and collecting are the same thing. When I scan the markets I think Got it Got it Need it Have duplicates c…"
         },
         {
-          "rid": "R045",
+          "rid": "R056",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2556,7 +2852,7 @@
           "preview": "The circle of life continues to drive markets. Issuance headwind to assets of all sorts and growth stimulative but already massively expect…"
         },
         {
-          "rid": "R046",
+          "rid": "R057",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2569,7 +2865,7 @@
           "quoted_at": "2026-12-02"
         },
         {
-          "rid": "R047",
+          "rid": "R058",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2580,7 +2876,7 @@
           "preview": "Welp my feed has completely flipped bullish. Momo guys, TA guys, beta bois and feds not tight enough bonds are going to crash guys. All bul…"
         },
         {
-          "rid": "R048",
+          "rid": "R059",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
@@ -2607,35 +2903,87 @@
           ]
         },
         {
-          "rid": "R049",
+          "rid": "R060",
           "feed": "X",
           "person": "Andy Constan",
           "role": "core",
           "tier": 2,
-          "at": "2026-12-02T09:33:15+09:00",
-          "url": "https://x.com/dampedspring/status/2127924017545752756",
+          "at": "2026-12-02T20:10:58+09:00",
+          "url": "https://x.com/dampedspring/status/2128084505286078572",
+          "kind": "post",
+          "preview": "I'm a big fan of the impact in the day or two before the JHEQX collar expiry and it's day trading roll impact. That said Gamma Bros will te…"
+        },
+        {
+          "rid": "R061",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T05:00:12+09:00",
+          "url": "https://x.com/dampedspring/status/2128217688933843061",
+          "kind": "post",
+          "preview": "I'm struggling with the physics. The sliding dog does not seem to be being pulled. Steep down hill with the lead dogs just keeping up with …",
+          "video": "본인 발언 없음 · 검증 인용 0개"
+        },
+        {
+          "rid": "R062",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T06:00:53+09:00",
+          "url": "https://x.com/dampedspring/status/2128232961221026062",
+          "kind": "post",
+          "preview": "Wow. Unchanged day. stir getting juicy."
+        },
+        {
+          "rid": "R063",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T06:03:52+09:00",
+          "url": "https://x.com/dampedspring/status/2128233714354368836",
+          "kind": "quote_post",
+          "preview": "Back to short last night at 7408 on ES. Making us work for it today.",
+          "quoted_author": "dampedspring",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R064",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T06:21:41+09:00",
+          "url": "https://x.com/dampedspring/status/2128238197415293205",
+          "kind": "post",
+          "preview": "Commodites continue to be the best. Domesting and ROW equities tied at meh returns after USD richens. Every other asset underperfoming cash…"
+        },
+        {
+          "rid": "R065",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T06:44:47+09:00",
+          "url": "https://x.com/dampedspring/status/2128244010968064439",
+          "kind": "quote_post",
+          "preview": "Every headline is bad for bonds. This one is at least old school RINO. Cut taxes for rich people who hold assets . Budget deficit increasin…",
+          "quoted_author": "financialjuice",
+          "quoted_at": "2026-12-03"
+        },
+        {
+          "rid": "R066",
+          "feed": "X",
+          "person": "Andy Constan",
+          "role": "core",
+          "tier": 2,
+          "at": "2026-12-03T09:22:48+09:00",
+          "url": "https://x.com/dampedspring/status/2128283776010662325",
           "kind": "reply_bundle",
           "preview": "다른 계정에 단 답글 12개 묶음",
           "items": [
-            {
-              "at": "2026-11-29T07:56:26+09:00",
-              "url": "https://x.com/dampedspring/status/2126812488394256792",
-              "preview": "@JunK_OperatoR @_sierratrading",
-              "in_reply_to": [
-                "@JunK_OperatoR: @_sierratrading “This Andy Guy” 😂😂😂. @dampedspring Oh grey beard, maybe this will finally turn you …",
-                "@_sierratrading: This Andy guy is not the first to point out this ginormous hole in the MM positioning framework and…"
-              ],
-              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-            },
-            {
-              "at": "2026-11-29T20:03:56+09:00",
-              "url": "https://x.com/dampedspring/status/2126995571147727251",
-              "preview": "@EZsilkwood During the drawdown phase (Mar - Sept if it happens) It's mildly bullish all assets and growth and inflation stimulative purely…",
-              "in_reply_to": [
-                "@EZsilkwood: @dampedspring Thanks Any TGA drawdown thoughts on rates Andy?",
-                "@dampedspring: It's a totally reasonable view that the TGA could be drawn down to zero in 2027. It 💯 will be if th…"
-              ]
-            },
             {
               "at": "2026-11-29T23:19:07+09:00",
               "url": "https://x.com/dampedspring/status/2127044692558971229",
@@ -2643,7 +2991,8 @@
               "in_reply_to": [
                 "@aurelius28: @dampedspring If anything it's yet another data point that management competence and character are …",
                 "@dampedspring: I love me a good bank failure weekend. This one has been a mess for 3 years. It's a case study in r…"
-              ]
+              ],
+              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
             },
             {
               "at": "2026-11-30T01:41:45+09:00",
@@ -2651,7 +3000,8 @@
               "preview": "@TheFlowHorse Worked with hyperliquid",
               "in_reply_to": [
                 "@TheFlowHorse: You should always be asking yourself, \"Why are they telling me this now?\""
-              ]
+              ],
+              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
             },
             {
               "at": "2026-11-30T01:52:38+09:00",
@@ -2659,7 +3009,8 @@
               "preview": "@fcfinvest Do you track RMD related selling?",
               "in_reply_to": [
                 "@fcfinvest: The market is not a perfect machine. But if it were: $135bn of new money hits near-record negative …"
-              ]
+              ],
+              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
             },
             {
               "at": "2026-11-30T02:31:42+09:00",
@@ -2668,25 +3019,8 @@
               "in_reply_to": [
                 "@dodgeforthrast: @dampedspring andy, we call it 'aces' at the craps table. only rookies say snake eyes. 😎",
                 "@dampedspring: On a fair craps table with simple bets. The odds of snake eyes is is one in 36. If an influencer ha…"
-              ]
-            },
-            {
-              "at": "2026-11-30T05:29:11+09:00",
-              "url": "https://x.com/dampedspring/status/2127137819802181719",
-              "preview": "@jnconkle @nipacrand I was saying the guys tweet you QT was ironic as it was in absolutes itself. 😅",
-              "in_reply_to": [
-                "@jnconkle: @nipacrand @dampedspring i do think maybe from a career perspective, for a public figure, if not a …",
-                "@nipacrand: @dampedspring @jnconkle Only the sith deal in absolutes"
-              ]
-            },
-            {
-              "at": "2026-11-30T06:52:16+09:00",
-              "url": "https://x.com/dampedspring/status/2127158729095209447",
-              "preview": "@ptuomov @priceactionlab @GestaltU That's my big problem with digital hard wallet keys and physical gold. Gun to a loved one's head and it'…",
-              "in_reply_to": [
-                "@ptuomov: @priceactionlab @GestaltU @dampedspring So the mob will kill you and extract the gold tooth?",
-                "@priceactionlab: @ptuomov @GestaltU @dampedspring But in hard times, a gold tooth can pay for a month's food."
-              ]
+              ],
+              "late_found": "늦게 발견 (이번 창에서 처음 수집)"
             },
             {
               "at": "2026-11-30T19:41:30+09:00",
@@ -2722,11 +3056,47 @@
                 "@RealAranwu: @jnconkle @dampedspring I know, Im a long time client of Andy's",
                 "@jnconkle: @RealAranwu @dampedspring this is an Andy play. The CEO was talking smack too lol"
               ]
+            },
+            {
+              "at": "2026-12-03T05:32:09+09:00",
+              "url": "https://x.com/dampedspring/status/2128225732673614219",
+              "preview": "@betrade6 I identify as genx",
+              "in_reply_to": [
+                "@betrade6: @dampedspring lol boomer post man",
+                "@dampedspring: I'm struggling with the physics. The sliding dog does not seem to be being pulled. Steep down hill …"
+              ]
+            },
+            {
+              "at": "2026-12-03T05:43:17+09:00",
+              "url": "https://x.com/dampedspring/status/2128228532056727764",
+              "preview": "@jdw100 @betrade6 While I am by birthday the youngest boomer. I beleive the differentiating feature of GenX is a mother who worked full tim…",
+              "in_reply_to": [
+                "@jdw100: @dampedspring @betrade6 Why? Serious question.",
+                "@dampedspring: @betrade6 I identify as genx"
+              ]
+            },
+            {
+              "at": "2026-12-03T09:20:41+09:00",
+              "url": "https://x.com/dampedspring/status/2128283242230927378",
+              "preview": "@cykros Haha",
+              "in_reply_to": [
+                "@cykros: @dampedspring Andy we're gonna have to ask you to get a power of attorney in order to continue main…",
+                "@dampedspring: I'm struggling with the physics. The sliding dog does not seem to be being pulled. Steep down hill …"
+              ]
+            },
+            {
+              "at": "2026-12-03T09:22:48+09:00",
+              "url": "https://x.com/dampedspring/status/2128283776010662325",
+              "preview": "@jnconkle @sanskarimata @NegativeConvex Started with the 7400/6900. Sold the 6900/6400 on the first trip to 7000 for more than I paid for t…",
+              "in_reply_to": [
+                "@jnconkle: @sanskarimata @dampedspring @NegativeConvex would imagine he was long 7400p then sold the 6900 and …",
+                "@sanskarimata: @dampedspring @jnconkle @NegativeConvex Wait is it 2.6% at risk? The runner and hedged part confuse…"
+              ]
             }
           ]
         },
         {
-          "rid": "R050",
+          "rid": "R067",
           "feed": "YouTube",
           "person": "Andy Constan",
           "role": "core",
@@ -2740,7 +3110,7 @@
           "preview": "The Fourth Turning Is Here. Buybacks Are Reversing. Who Buys Stocks Now?"
         },
         {
-          "rid": "R051",
+          "rid": "R068",
           "feed": "web",
           "person": "Andy Constan",
           "role": "core",
@@ -2754,67 +3124,21 @@
           "preview": "Narrow gamma profile research is useful if used among many factors, Andy Constan notes"
         },
         {
-          "rid": "R052",
-          "feed": "X",
-          "person": "Bob Elliott",
+          "rid": "R069",
+          "feed": "web",
+          "person": "Andy Constan",
           "role": "core",
-          "tier": 3,
-          "at": "2026-11-29T23:15:00+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2127043653575356472",
-          "kind": "post",
-          "preview": "Real economy companies have to spend an additional ~3tln/yr by 2030 to justify all the planned US AI-related capex. Since there are no sign…"
+          "tier": 2,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T21:25:11+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4514474-commodities-equities-performance-year/",
+          "kind": "news_article",
+          "outlet": "Traders Union",
+          "grade": "제목·설명만 확인",
+          "preview": "Commodities lead this year while other assets lag, Andy Constan notes"
         },
         {
-          "rid": "R053",
-          "feed": "X",
-          "person": "Bob Elliott",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T00:47:30+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2127066934755868825",
-          "kind": "post",
-          "preview": "When will AI make untangling Christmas lights easier? Asking for a friend."
-        },
-        {
-          "rid": "R054",
-          "feed": "X",
-          "person": "Bob Elliott",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T02:15:00+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2127088952029143533",
-          "kind": "repost_bundle",
-          "preview": "예전 글·영상 재공유 2개 묶음 (원본 2026-11-24~2026-11-28)",
-          "items": [
-            {
-              "at": "2026-11-29T22:00:00+09:00",
-              "url": "https://x.com/BobEUnlimited/status/2127024779190518019",
-              "preview": "Notable how the cross market reaction was far more skeptical than the equity market that the Jensen announcement marked a bottom. This week…",
-              "quoted_author": "BobEUnlimited",
-              "quoted_at": "2026-11-24"
-            },
-            {
-              "at": "2026-11-30T02:15:00+09:00",
-              "url": "https://x.com/BobEUnlimited/status/2127088952029143533",
-              "preview": "Interesting to see how the cross market action points pretty clearly to a weaker growth environment just as equity bulls are pushing like h…",
-              "quoted_author": "prometheusmacro",
-              "quoted_at": "2026-11-28"
-            }
-          ]
-        },
-        {
-          "rid": "R055",
-          "feed": "X",
-          "person": "Bob Elliott",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T05:15:08+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2127134287233216734",
-          "kind": "post",
-          "preview": "The $WLFI drama reminded me to check in on my favorite shitcoin. Old enough to remember when it's market cap was larger than the average co…"
-        },
-        {
-          "rid": "R056",
+          "rid": "R070",
           "feed": "X",
           "person": "Bob Elliott",
           "role": "core",
@@ -2825,7 +3149,7 @@
           "preview": "Hey early risers, swinging by BloombergTV at the top of the hour. Check it out!"
         },
         {
-          "rid": "R057",
+          "rid": "R071",
           "feed": "X",
           "person": "Bob Elliott",
           "role": "core",
@@ -2836,7 +3160,7 @@
           "preview": "Households Cut Back Even At Market Highs Consumers started to look exhausted even as asset prices were at highs. The moves since likely onl…"
         },
         {
-          "rid": "R058",
+          "rid": "R072",
           "feed": "X",
           "person": "Bob Elliott",
           "role": "core",
@@ -2844,25 +3168,8 @@
           "at": "2026-12-01T07:02:09+09:00",
           "url": "https://x.com/BobEUnlimited/status/2127523605332607424",
           "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 4개 묶음",
+          "preview": "다른 계정에 단 답글 2개 묶음",
           "items": [
-            {
-              "at": "2026-11-29T21:58:07+09:00",
-              "url": "https://x.com/BobEUnlimited/status/2127024305028690170",
-              "preview": "@conorsen Nope, but thats a different question in terms of the transmission. Asset price sensitive consumers dissaving driving an economy i…",
-              "in_reply_to": [
-                "@conorsen: @BobEUnlimited But would asset prices (let’s be honest, tech stocks) be up without all those import…",
-                "@BobEUnlimited: The folks who believe AI investment is driving the economy miss that the vast majority of the value…"
-              ]
-            },
-            {
-              "at": "2026-11-30T06:33:10+09:00",
-              "url": "https://x.com/BobEUnlimited/status/2127153922494144524",
-              "preview": "@stevehou @TheStalwart Well worth it. You might find a better deal on the company site. Some good deals there.",
-              "in_reply_to": [
-                "@stevehou: Is this a reasonable amount of money to spend on a Chinese roomba if it brings me happiness @TheSta…"
-              ]
-            },
             {
               "at": "2026-12-01T06:53:11+09:00",
               "url": "https://x.com/BobEUnlimited/status/2127521348205633577",
@@ -2883,7 +3190,53 @@
           ]
         },
         {
-          "rid": "R059",
+          "rid": "R073",
+          "feed": "X",
+          "person": "Bob Elliott",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-02T21:15:00+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128100620649279966",
+          "kind": "post",
+          "preview": "Oil Market Nadir? The combination of slowing flow out of Hormuz and SPRs and rising Chinese demand points to a tight physical market ahead …"
+        },
+        {
+          "rid": "R074",
+          "feed": "X",
+          "person": "Bob Elliott",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-02T23:15:06+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128130841897238622",
+          "kind": "post",
+          "preview": "Lotta talk about gas disinflation here particularly from falling cracks, but its a real question ahead given its required refinery runs alr…"
+        },
+        {
+          "rid": "R075",
+          "feed": "X",
+          "person": "Bob Elliott",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T02:15:00+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128176115625947630",
+          "kind": "post",
+          "preview": "Funny, I'm not seeing any of the finance elite quoting my favorite Buffett insight (from the 2016 annual letter)."
+        },
+        {
+          "rid": "R076",
+          "feed": "X",
+          "person": "Bob Elliott",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T05:15:00+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128221414255649149",
+          "kind": "quote_post",
+          "preview": "Amazing to see the growth of @altruist over a few short years and happy our investors could benefit from their incredible success!",
+          "quoted_author": "UnlimitedFnds",
+          "quoted_at": "2026-12-03"
+        },
+        {
+          "rid": "R077",
           "feed": "YouTube",
           "person": "Bob Elliott",
           "role": "core",
@@ -2896,11 +3249,11 @@
           "grade": "1차-B",
           "preview": "Bloomberg Surveillance TV: November 30th, 2026 | Bloomberg Surveillance",
           "same_interview_as": [
-            "R060"
+            "R078"
           ]
         },
         {
-          "rid": "R060",
+          "rid": "R078",
           "feed": "YouTube",
           "person": "Bob Elliott",
           "role": "core",
@@ -2913,25 +3266,11 @@
           "grade": "1차-B",
           "preview": "Bloomberg Surveillance 11/30/2026",
           "same_interview_as": [
-            "R059"
+            "R077"
           ]
         },
         {
-          "rid": "R061",
-          "feed": "web",
-          "person": "Bob Elliott",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T10:05:31+09:00",
-          "published_at": "2026-11-29T17:25:11+00:00",
-          "url": "https://tradersunion.com/news/market-voices/show/4461056-cross-market-signals-growth/",
-          "kind": "news_article",
-          "outlet": "Traders Union",
-          "grade": "제목·설명만 확인",
-          "preview": "Bob Elliott: Cross market moves suggest weaker growth even as equity bulls argue for new highs"
-        },
-        {
-          "rid": "R062",
+          "rid": "R079",
           "feed": "web",
           "person": "Bob Elliott",
           "role": "core",
@@ -2945,96 +3284,21 @@
           "preview": "Bob Elliott's Contrarian Investment Pick Is A Four-Letter Word"
         },
         {
-          "rid": "R063",
-          "feed": "X",
-          "person": "Jim Bianco",
+          "rid": "R080",
+          "feed": "web",
+          "person": "Bob Elliott",
           "role": "core",
           "tier": 3,
-          "at": "2026-11-29T09:56:18+09:00",
-          "url": "https://x.com/BiancoResearch/status/2126842653367218481",
-          "kind": "post",
-          "preview": "Four factors can explain 90% of where the Shiller P/E is. Take out unemployment, and that drops to 40%. From this week's Rational Dissent w…",
-          "video": "1차-B · 검증 인용 11개 · 전사가 이번 창에 완료"
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T12:25:19+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4505596-oil-market-tightness-forecast/",
+          "kind": "news_article",
+          "outlet": "Traders Union",
+          "grade": "제목·설명만 확인",
+          "preview": "Oil market may tighten due to supply and demand trends, Bob Elliott notes"
         },
         {
-          "rid": "R064",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-29T09:56:40+09:00",
-          "url": "https://x.com/BiancoResearch/status/2126842746480541977",
-          "kind": "quote_post",
-          "preview": "@AlexMalitas @gblaha44 Full episode:",
-          "quoted_author": "biancoresearch",
-          "in_reply_to": [
-            "@biancoresearch: Four factors can explain 90% of where the Shiller P/E is. Take out unemployment, and that drops to …"
-          ],
-          "quoted_at": "2026-11-28",
-          "video": "1차-B · 검증 인용 1개 · 전사가 이번 창에 완료"
-        },
-        {
-          "rid": "R065",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-29T22:25:41+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127031245204787441",
-          "kind": "quote_post",
-          "preview": "@AlexMalitas @gblaha44 Full episode:",
-          "quoted_author": "biancoresearch",
-          "in_reply_to": [
-            "@biancoresearch: The week ended November 20 was one of the worst for stocks in decades. They were down almost 9%. Fr…"
-          ],
-          "quoted_at": "2026-11-28",
-          "video": "1차-B · 검증 인용 9개"
-        },
-        {
-          "rid": "R066",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T02:49:52+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127097727985352932",
-          "kind": "post",
-          "preview": "The labor share of income is going straight down. The hope is AI will let this decades-long trend keep accelerating lower. From this week's…",
-          "video": "1차-B · 검증 인용 1개"
-        },
-        {
-          "rid": "R067",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T02:51:52+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127098230894911774",
-          "kind": "quote_post",
-          "preview": "@AlexMalitas @gblaha44 Full episode:",
-          "quoted_author": "biancoresearch",
-          "in_reply_to": [
-            "@biancoresearch: The labor share of income is going straight down. The hope is AI will let this decades-long trend k…"
-          ],
-          "quoted_at": "2026-11-28",
-          "video": "1차-B · 검증 인용 9개"
-        },
-        {
-          "rid": "R068",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-30T12:49:21+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127248591869587555",
-          "kind": "quote_post",
-          "preview": "This is astonishing... The Diary Of A CEO podcast has a closing tradition where each guest leaves a question for the next guest. When inves…",
-          "quoted_author": "CEOinterview",
-          "quoted_at": "2026-11-29",
-          "video": "1차-B · 검증 인용 1개"
-        },
-        {
-          "rid": "R069",
+          "rid": "R081",
           "feed": "X",
           "person": "Jim Bianco",
           "role": "core",
@@ -3048,7 +3312,7 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R070",
+          "rid": "R082",
           "feed": "X",
           "person": "Jim Bianco",
           "role": "core",
@@ -3060,24 +3324,7 @@
           "video": "1차-B · 검증 인용 6개"
         },
         {
-          "rid": "R071",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-12-01T02:55:53+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127461630032417169",
-          "kind": "quote_post",
-          "preview": "@AlexMalitas @gblaha44 Full episode:",
-          "quoted_author": "biancoresearch",
-          "in_reply_to": [
-            "@biancoresearch: Year-over-year earnings at all U.S. companies are 21.3% higher than a year ago. We've never seen th…"
-          ],
-          "quoted_at": "2026-11-28",
-          "video": "1차-B · 검증 인용 9개"
-        },
-        {
-          "rid": "R072",
+          "rid": "R083",
           "feed": "X",
           "person": "Jim Bianco",
           "role": "core",
@@ -3090,29 +3337,97 @@
           "quoted_at": "2026-12-01"
         },
         {
-          "rid": "R073",
+          "rid": "R084",
           "feed": "X",
           "person": "Jim Bianco",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-01T13:12:29+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127616800112222240",
-          "kind": "quote_post",
-          "preview": "4 years ago today.",
-          "quoted_author": "sama",
-          "quoted_at": "2022-12-01",
-          "repost_of_older": "인용한 원글은 2022-12-01 게시 (이번 창 이전)"
+          "at": "2026-12-01T22:28:33+09:00",
+          "url": "https://x.com/BiancoResearch/status/2127756741680959534",
+          "kind": "post",
+          "preview": "How much drawdown is too much? Munger, Lynch and Marks give three answers, and they don't all agree. Munger: \"That's not a warning, it's a …",
+          "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R074",
+          "rid": "R085",
           "feed": "X",
           "person": "Jim Bianco",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-01T14:33:19+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127637144764055573",
+          "at": "2026-12-01T22:29:06+09:00",
+          "url": "https://x.com/BiancoResearch/status/2127756877819752751",
+          "kind": "repost_bundle",
+          "preview": "예전 글·영상 재공유 4개 묶음 (원본 2022-12-01~2026-11-29)",
+          "items": [
+            {
+              "at": "2026-11-30T12:49:21+09:00",
+              "url": "https://x.com/BiancoResearch/status/2127248591869587555",
+              "preview": "This is astonishing... The Diary Of A CEO podcast has a closing tradition where each guest leaves a question for the next guest. When inves…",
+              "quoted_author": "CEOinterview",
+              "quoted_at": "2026-11-29",
+              "video": "1차-B · 검증 인용 1개"
+            },
+            {
+              "at": "2026-12-01T02:55:53+09:00",
+              "url": "https://x.com/BiancoResearch/status/2127461630032417169",
+              "preview": "@AlexMalitas @gblaha44 Full episode:",
+              "quoted_author": "biancoresearch",
+              "quoted_at": "2026-11-28",
+              "video": "1차-B · 검증 인용 9개"
+            },
+            {
+              "at": "2026-12-01T13:12:29+09:00",
+              "url": "https://x.com/BiancoResearch/status/2127616800112222240",
+              "preview": "4 years ago today.",
+              "quoted_author": "sama",
+              "quoted_at": "2022-12-01"
+            },
+            {
+              "at": "2026-12-01T22:29:06+09:00",
+              "url": "https://x.com/BiancoResearch/status/2127756877819752751",
+              "preview": "Full episode:",
+              "quoted_author": "biancoresearch",
+              "quoted_at": "2026-11-28",
+              "video": "1차-B · 검증 인용 12개"
+            }
+          ]
+        },
+        {
+          "rid": "R086",
+          "feed": "X",
+          "person": "Jim Bianco",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-02T08:01:47+09:00",
+          "url": "https://x.com/BiancoResearch/status/2127900998056448409",
+          "kind": "quote_post",
+          "preview": "2026 is poised to be the first year in American history with a declining population. (detailed in the repost below)",
+          "quoted_author": "business",
+          "quoted_at": "2026-12-01"
+        },
+        {
+          "rid": "R087",
+          "feed": "X",
+          "person": "Jim Bianco",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T06:47:50+09:00",
+          "url": "https://x.com/BiancoResearch/status/2128244776487239874",
+          "kind": "quote_post",
+          "preview": "Late November/Early December is when most strategists write their 2027 outlook. @KevRGordon (correctly) quipped that in late November 2026 …",
+          "quoted_author": "tracyalloway",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R088",
+          "feed": "X",
+          "person": "Jim Bianco",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T09:17:30+09:00",
+          "url": "https://x.com/BiancoResearch/status/2128282442020835597",
           "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 2개 묶음",
+          "preview": "다른 계정에 단 답글 3개 묶음",
           "items": [
             {
               "at": "2026-11-30T17:08:28+09:00",
@@ -3131,66 +3446,20 @@
                 "@SBrew60657: @biancoresearch With all due respect, Odenkirk got his degree from SIU-Carbondale. Yes, he attended…",
                 "@biancoresearch: Chris Farley acted, and Bob Odenkirk (\"Better Call Saul\") wrote it. Rolling Stone voted this the be…"
               ]
+            },
+            {
+              "at": "2026-12-03T09:17:30+09:00",
+              "url": "https://x.com/BiancoResearch/status/2128282442020835597",
+              "preview": "@StructuraMkts @KevRGordon @LizAnnSonders Most of the 2027 takes rolling out now won't even make it to December 31st, 2026, before they nee…",
+              "in_reply_to": [
+                "@StructuraMkts: @biancoresearch @KevRGordon @LizAnnSonders Still writing the 2026 one is the most honest take I've …",
+                "@biancoresearch: Late November/Early December is when most strategists write their 2027 outlook. @KevRGordon (correc…"
+              ]
             }
           ]
         },
         {
-          "rid": "R075",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-12-01T22:28:33+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127756741680959534",
-          "kind": "post",
-          "preview": "How much drawdown is too much? Munger, Lynch and Marks give three answers, and they don't all agree. Munger: \"That's not a warning, it's a …",
-          "video": "본인 발언 없음 · 검증 인용 0개"
-        },
-        {
-          "rid": "R076",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-12-01T22:29:06+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127756877819752751",
-          "kind": "quote_post",
-          "preview": "Full episode:",
-          "quoted_author": "biancoresearch",
-          "in_reply_to": [
-            "@biancoresearch: How much drawdown is too much? Munger, Lynch and Marks give three answers, and they don't all agree…"
-          ],
-          "quoted_at": "2026-11-28",
-          "video": "1차-B · 검증 인용 12개"
-        },
-        {
-          "rid": "R077",
-          "feed": "X",
-          "person": "Jim Bianco",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-12-02T08:01:47+09:00",
-          "url": "https://x.com/BiancoResearch/status/2127900998056448409",
-          "kind": "quote_post",
-          "preview": "2026 is poised to be the first year in American history with a declining population. (detailed in the repost below)",
-          "quoted_author": "business",
-          "quoted_at": "2026-12-01"
-        },
-        {
-          "rid": "R078",
-          "feed": "X",
-          "person": "Lyn Alden",
-          "role": "core",
-          "tier": 3,
-          "at": "2026-11-29T13:12:23+09:00",
-          "url": "https://x.com/LynAldenContact/status/2126892000238551164",
-          "kind": "quote_post",
-          "preview": "We know almost all crypto is a scam at this point but I’m still like",
-          "quoted_author": "fintechfrank",
-          "quoted_at": "2026-11-28"
-        },
-        {
-          "rid": "R079",
+          "rid": "R089",
           "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
@@ -3201,7 +3470,7 @@
           "preview": "This spike in Fed repo usage is being sensationalized, but remember it's quarter-end. These spikes happen then. It'll relax, but what it si…"
         },
         {
-          "rid": "R080",
+          "rid": "R090",
           "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
@@ -3215,7 +3484,7 @@
           "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R081",
+          "rid": "R091",
           "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
@@ -3228,32 +3497,29 @@
           "quoted_at": "2026-12-02"
         },
         {
-          "rid": "R082",
+          "rid": "R092",
           "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-02T09:48:05+09:00",
-          "url": "https://x.com/LynAldenContact/status/2127927750539305005",
+          "at": "2026-12-02T08:40:57+09:00",
+          "url": "https://x.com/LynAldenContact/status/2127910855958294918",
+          "kind": "quote_post",
+          "preview": "Back in high school I was reading through Buffett's shareholder letters. I was into value investing first, before shifting toward the more …",
+          "quoted_author": "BoringBiz_",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R093",
+          "feed": "X",
+          "person": "Lyn Alden",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-02T11:41:15+09:00",
+          "url": "https://x.com/LynAldenContact/status/2127956228945093047",
           "kind": "reply_bundle",
-          "preview": "다른 계정에 단 답글 6개 묶음",
+          "preview": "다른 계정에 단 답글 10개 묶음",
           "items": [
-            {
-              "at": "2026-11-29T13:34:17+09:00",
-              "url": "https://x.com/LynAldenContact/status/2126897512539652249",
-              "preview": "@MarioNawfal I think video games are video games. Some guys play GTA6, some play BG3, some play Hitman, which is about literal murder. Many…",
-              "in_reply_to": [
-                "@MarioNawfal: 🎮 Busty clickbait influencer: “If you go to the red-light district in GTA 6 while you have a girlfr…"
-              ]
-            },
-            {
-              "at": "2026-11-29T13:42:19+09:00",
-              "url": "https://x.com/LynAldenContact/status/2126899534290923925",
-              "preview": "@philosophymeme0 1) What",
-              "in_reply_to": [
-                "@philosophymeme0: "
-              ]
-            },
             {
               "at": "2026-12-02T06:20:48+09:00",
               "url": "https://x.com/LynAldenContact/status/2127875587154780338",
@@ -3289,25 +3555,90 @@
                 "@redyori: @LynAldenContact Scarily, it also fits very well the description of an AI agent. Used to love that …",
                 "@LynAldenContact: If I used an alarm clock, I’d set it to this."
               ]
+            },
+            {
+              "at": "2026-12-02T10:48:22+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127942921316086165",
+              "preview": "@Nostre_damus It’s rough out there today. 😔",
+              "in_reply_to": [
+                "@Nostre_damus: My favorite actor and my favorite investor gone on the same day what are the odds"
+              ]
+            },
+            {
+              "at": "2026-12-02T10:52:35+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127943983108088187",
+              "preview": "@Nostre_damus He considered it rat poison but also there’s blood in the streets. Value investors everywhere like:",
+              "in_reply_to": [
+                "@Nostre_damus: In honor of Warren Buffett, I will be shorting Bitcoin this is for you big guy"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:24:26+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127951998205272356",
+              "preview": "@grok @gzlz_alex @ktreywalsh @grok why didn't mention you mention the Frieza meme. What is she talking about?",
+              "in_reply_to": [
+                "@grok: @gzlz_alex @LynAldenContact @ktreywalsh Lyn is updating her chart of Berkshire Hathaway stock price…",
+                "@gzlz_alex: @LynAldenContact @ktreywalsh @grok what does this mean?"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:26:12+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127952444600840615",
+              "preview": "@improvingtrader @ktreywalsh You're comparing Berkshire to dogecoin? As though it's comparable to Berkshire vs gold? Gold has been investab…",
+              "in_reply_to": [
+                "@improvingtrader: @LynAldenContact @ktreywalsh wow...\"look\" he underperformed another \"store of value\" ...what an idi…",
+                "@LynAldenContact: @ktreywalsh Here's the final result. Even stronger for gold. But in Buffett's defense, this dataset…"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:36:33+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127955048596664665",
+              "preview": "@improvingtrader @ktreywalsh Read the room. My post was responding to a post saying that despite his loss vs gold in recent decades, it was…",
+              "in_reply_to": [
+                "@improvingtrader: @LynAldenContact @ktreywalsh I am calling out a bullshit post that should be taken down, esp on suc…",
+                "@LynAldenContact: @improvingtrader @ktreywalsh You're comparing Berkshire to dogecoin? As though it's comparable to B…"
+              ]
+            },
+            {
+              "at": "2026-12-02T11:41:15+09:00",
+              "url": "https://x.com/LynAldenContact/status/2127956228945093047",
+              "preview": "@jyn_urso If she was extremely aggressive with no cause this could be excusable for safety. But it's probably not. Holding someone down har…",
+              "in_reply_to": [
+                "@jyn_urso: Fascist state. There’s no reason for this to be excusable."
+              ]
             }
           ]
         },
         {
-          "rid": "R083",
-          "feed": "web",
+          "rid": "R094",
+          "feed": "X",
           "person": "Lyn Alden",
           "role": "core",
           "tier": 3,
-          "at": "2026-11-29T21:05:28+09:00",
-          "published_at": "2026-11-29T04:25:07+00:00",
-          "url": "https://tradersunion.com/news/market-voices/show/4457486-lynalden-calls-crypto-scam/",
-          "kind": "news_article",
-          "outlet": "Traders Union",
-          "grade": "제목·설명만 확인",
-          "preview": "Lyn Alden: Most crypto is a scam according to personal assessment"
+          "at": "2026-12-03T08:33:13+09:00",
+          "url": "https://x.com/LynAldenContact/status/2128271297977217354",
+          "kind": "quote_post",
+          "preview": "Crypto scams reached such a public scale and exhausted all major narratives at this point. Bitcoin, stablecoins, and some tech rails are th…",
+          "quoted_author": "CorySwan",
+          "quoted_at": "2026-12-03",
+          "video": "본인 발언 없음 · 검증 인용 0개"
         },
         {
-          "rid": "R084",
+          "rid": "R095",
+          "feed": "X",
+          "person": "Lyn Alden",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T09:03:44+09:00",
+          "url": "https://x.com/LynAldenContact/status/2128278979446546772",
+          "kind": "quote_post",
+          "preview": "The no-full-stop drive thru pickup at 1:11.",
+          "quoted_author": "TrungTPhan",
+          "quoted_at": "2026-12-02",
+          "video": "본인 발언 없음 · 검증 인용 0개"
+        },
+        {
+          "rid": "R096",
           "feed": "web",
           "person": "Lyn Alden",
           "role": "core",
@@ -3321,7 +3652,7 @@
           "preview": "India's 2027 Outlook Looks Better, Lyn Alden Says. Here's What She's Watching"
         },
         {
-          "rid": "R085",
+          "rid": "R097",
           "feed": "web",
           "person": "Lyn Alden",
           "role": "core",
@@ -3335,7 +3666,7 @@
           "preview": "Video | India's 2027 Outlook Improves, Lyn Alden Flags Key Factors To Watch"
         },
         {
-          "rid": "R086",
+          "rid": "R098",
           "feed": "web",
           "person": "Lyn Alden",
           "role": "core",
@@ -3349,7 +3680,21 @@
           "preview": "Social Security trust fund is expected to deplete rapidly, Lyn Alden notes"
         },
         {
-          "rid": "R087",
+          "rid": "R099",
+          "feed": "web",
+          "person": "Lyn Alden",
+          "role": "core",
+          "tier": 3,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T23:41:32+00:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4515425-crypto-scams-public-narratives/",
+          "kind": "news_article",
+          "outlet": "Traders Union",
+          "grade": "제목·설명만 확인",
+          "preview": "Lyn Alden: Crypto scams have exhausted all major narratives"
+        },
+        {
+          "rid": "R100",
           "feed": "X",
           "person": "Marko Papic",
           "role": "core",
@@ -3360,21 +3705,36 @@
           "preview": "Elections in British Columbia and Victoria - one month from each other - are quite interesting... Left-wing incumbent replaced by center-ri…"
         },
         {
-          "rid": "R088",
+          "rid": "R101",
           "feed": "X",
           "person": "Marko Papic",
           "role": "core",
           "tier": 3,
-          "at": "2026-12-01T20:46:47+09:00",
-          "url": "https://x.com/Geo_papic/status/2127731129566245247",
-          "kind": "reply",
-          "preview": "@gave_vincent @BurggrabenH Ball don't lie.",
-          "in_reply_to": [
-            "@gave_vincent: Dear @BurggrabenH Actually, I have been using the line that “the PBoC is the new Bundesbank and the…"
+          "at": "2026-12-03T02:48:18+09:00",
+          "url": "https://x.com/Geo_papic/status/2128184494955847831",
+          "kind": "reply_bundle",
+          "preview": "다른 계정에 단 답글 2개 묶음",
+          "items": [
+            {
+              "at": "2026-12-01T20:46:47+09:00",
+              "url": "https://x.com/Geo_papic/status/2127731129566245247",
+              "preview": "@gave_vincent @BurggrabenH Ball don't lie.",
+              "in_reply_to": [
+                "@gave_vincent: Dear @BurggrabenH Actually, I have been using the line that “the PBoC is the new Bundesbank and the…"
+              ]
+            },
+            {
+              "at": "2026-12-03T02:48:18+09:00",
+              "url": "https://x.com/Geo_papic/status/2128184494955847831",
+              "preview": "@m14smileyboi @JacobShap Thank you as well! Really appreciate that.",
+              "in_reply_to": [
+                "@m14smileyboi: @Geo_papic @JacobShap Thanks guys for everything you do."
+              ]
+            }
           ]
         },
         {
-          "rid": "R089",
+          "rid": "R102",
           "feed": "X",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -3385,7 +3745,7 @@
           "preview": "Market seems to perceive a Fed that will hike until something breaks. Higher equity prices or stronger economic news just prices in more hi…"
         },
         {
-          "rid": "R090",
+          "rid": "R103",
           "feed": "X",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -3396,7 +3756,7 @@
           "preview": "I'm not worried about U.S. inflation next few years. Pretty clear that there are strong political incentives to tackle this. U.S. is relati…"
         },
         {
-          "rid": "R091",
+          "rid": "R104",
           "feed": "X",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -3411,7 +3771,7 @@
           ]
         },
         {
-          "rid": "R092",
+          "rid": "R105",
           "feed": "web",
           "person": "Joseph Wang",
           "role": "shadow",
@@ -3425,7 +3785,7 @@
           "preview": "Joseph Wang: Market interprets Fed as likely to continue rate hikes until a disruption occurs"
         },
         {
-          "rid": "R093",
+          "rid": "R106",
           "feed": "web",
           "person": "Jonathan Krinsky",
           "role": "observer",
@@ -3439,7 +3799,7 @@
           "preview": "BTIG's Jonathan Krinsky: Fade S&P strength above 7,300"
         },
         {
-          "rid": "R094",
+          "rid": "R107",
           "feed": "web",
           "person": "Jonathan Krinsky",
           "role": "observer",
@@ -3453,7 +3813,7 @@
           "preview": "AI Rally Creates a ‘Catch-22’ for Equity Markets, BTIG’s Krinsky Says"
         },
         {
-          "rid": "R095",
+          "rid": "R108",
           "feed": "web",
           "person": "Jonathan Krinsky",
           "role": "observer",
@@ -3467,7 +3827,7 @@
           "preview": "Rallying AI stocks create ‘catch-22’ for the market – BTIG’s Jonathan Krinsky"
         },
         {
-          "rid": "R096",
+          "rid": "R109",
           "feed": "X",
           "person": "Katie Stockton",
           "role": "observer",
@@ -3478,7 +3838,7 @@
           "preview": "I was glad to find myself escaping the Nor’easter for Texas sunshine, green pastures, and big football at @TAMU this weekend - grateful for…"
         },
         {
-          "rid": "R097",
+          "rid": "R110",
           "feed": "X",
           "person": "Katie Stockton",
           "role": "observer",
@@ -3489,7 +3849,7 @@
           "preview": "Fairlead offers new stock ideas, every week, not only in our research, but also on @CNBCPro and Substack. Recent highlights: a potential co…"
         },
         {
-          "rid": "R098",
+          "rid": "R111",
           "feed": "X",
           "person": "Katie Stockton",
           "role": "observer",
@@ -3503,7 +3863,45 @@
           ]
         },
         {
-          "rid": "R099",
+          "rid": "R112",
+          "feed": "X",
+          "person": "Katie Stockton",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-02T10:20:54+09:00",
+          "url": "https://x.com/StocktonKatie/status/2127936009916571785",
+          "kind": "quote_post",
+          "preview": "I feel so fortunate for this brief moment, thank you for sharing @pboockvar",
+          "quoted_author": "pboockvar",
+          "quoted_at": "2026-12-02"
+        },
+        {
+          "rid": "R113",
+          "feed": "X",
+          "person": "Katie Stockton",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T02:53:55+09:00",
+          "url": "https://x.com/StocktonKatie/status/2128185910361567522",
+          "kind": "post",
+          "preview": "What will your approach to the markets look like in 2027? Start the new year with Fairlead Technical Intelligence™, an educational tool pro…"
+        },
+        {
+          "rid": "R114",
+          "feed": "X",
+          "person": "Katie Stockton",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T02:55:19+09:00",
+          "url": "https://x.com/StocktonKatie/status/2128186263098347777",
+          "kind": "reply",
+          "preview": "Offer Terms Code TI20 applies to new Technical Intelligence subscriptions started by 11:59 PM ET on December 15, 2026. The 20% discount app…",
+          "in_reply_to": [
+            "@StocktonKatie: What will your approach to the markets look like in 2027? Start the new year with Fairlead Technica…"
+          ]
+        },
+        {
+          "rid": "R115",
           "feed": "web",
           "person": "Katie Stockton",
           "role": "observer",
@@ -3517,7 +3915,42 @@
           "preview": "Katie Stockton sees SpaceX merger hopes giving Tesla shares a boost"
         },
         {
-          "rid": "R100",
+          "rid": "R116",
+          "feed": "YouTube",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T14:05:40Z",
+          "url": "https://www.youtube.com/watch?v=Nfc1nlPtQkU",
+          "kind": "video",
+          "channel": "Bloomberg Television",
+          "grade": "1차-B",
+          "preview": "Buffett Legacy Will Last 'Hundreds of Years': Mike Wilson of Morgan Stanley",
+          "same_interview_as": [
+            "R117",
+            "R125"
+          ]
+        },
+        {
+          "rid": "R117",
+          "feed": "YouTube",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:10:43+09:00",
+          "published_at": "2026-12-02T12:42:38Z",
+          "url": "https://www.youtube.com/watch?v=fDQIn6us28U",
+          "kind": "video",
+          "channel": "Bloomberg Podcasts",
+          "grade": "1차-B",
+          "preview": "Buffett Legacy Will Last 'Hundreds of Years': Morgan Stanley's Mike Wilson",
+          "same_interview_as": [
+            "R116"
+          ]
+        },
+        {
+          "rid": "R118",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -3531,7 +3964,7 @@
           "preview": "The next phase of the bull market is about to begin. Here’s what to buy, according to Morgan Stanley’s Mike Wilson."
         },
         {
-          "rid": "R101",
+          "rid": "R119",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -3545,7 +3978,7 @@
           "preview": "Morgan Stanley’s Mike Wilson Says Don’t Wait For The Fed To Buy Stocks"
         },
         {
-          "rid": "R102",
+          "rid": "R120",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -3559,7 +3992,7 @@
           "preview": "Morgan Stanley’s Mike Wilson: “The Next Leg of the Bull Market Is Beginning.” Broadcom, Not Nvidia, Leads It"
         },
         {
-          "rid": "R103",
+          "rid": "R121",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -3573,7 +4006,7 @@
           "preview": "Mike Wilson: Slower Earnings Growth \"Is Not a Contraction\""
         },
         {
-          "rid": "R104",
+          "rid": "R122",
           "feed": "web",
           "person": "Mike Wilson",
           "role": "observer",
@@ -3585,10 +4018,81 @@
           "outlet": "24/7 Wall St.",
           "grade": "1차-인용",
           "preview": "Morgan Stanley’s Mike Wilson Says the Stock Market Correction Is Over"
+        },
+        {
+          "rid": "R123",
+          "feed": "web",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T19:30:19+00:00",
+          "url": "https://www.cnbc.com/video/2026/12/02/you-can-be-aggressive-again-with-stocks-says-morgan-stanleys-mike-wilson.html",
+          "kind": "video_page",
+          "outlet": "CNBC",
+          "grade": "제목·설명만 확인",
+          "preview": "You can be aggressive again with stocks, says Morgan Stanley's Mike Wilson"
+        },
+        {
+          "rid": "R124",
+          "feed": "web",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T11:47:25+00:00",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/mike-wilson-says-market-done-114725295.html",
+          "kind": "news_article",
+          "outlet": "Yahoo Finance",
+          "grade": "1차-인용",
+          "preview": "Mike Wilson Says “the Market Has Done Much of the Fed’s Work for It”"
+        },
+        {
+          "rid": "R125",
+          "feed": "web",
+          "person": "Mike Wilson",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T00:00:00+00:00",
+          "url": "https://www.bloomberg.com/news/videos/2026-12-02/buffett-legacy-will-last-hundreds-of-years-mike-wilson-video",
+          "kind": "video_page",
+          "outlet": "Bloomberg.com",
+          "grade": "제목·설명만 확인",
+          "preview": "Watch Buffett Legacy Will Last 'Hundreds of Years': Mike Wilson of Morgan Stanley",
+          "same_interview_as": [
+            "R116"
+          ]
+        },
+        {
+          "rid": "R126",
+          "feed": "web",
+          "person": "Scott Rubner",
+          "role": "observer",
+          "tier": 4,
+          "at": "2026-12-03T10:05:32+09:00",
+          "published_at": "2026-12-02T19:52:31+00:00",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-02/citadel-securities-rubner-says-rout-primed-stocks-for-a-rebound",
+          "kind": "news_article",
+          "outlet": "Bloomberg.com",
+          "grade": "제목·설명만 확인",
+          "preview": "Citadel Securities’ Rubner Says Rout Primed Stocks for a Rebound"
         }
       ],
-      "watch_only_count": 17,
+      "watch_only_count": 19,
       "watch_only": [
+        {
+          "person": "Ryan Detrick",
+          "at": "2026-12-03T02:05:43+09:00",
+          "url": "https://x.com/RyanDetrick/status/2128173779419279447",
+          "preview": "CCC spreads have tightened 56 bps over the past two days, from 14.09% to 13.53%, including Monday's 38 bp drop, the biggest one-day tighten…"
+        },
+        {
+          "person": "Ryan Detrick",
+          "at": "2026-12-02T23:58:00+09:00",
+          "url": "https://x.com/RyanDetrick/status/2128141640107778339",
+          "preview": "It is early, but looking like another strong breadth day so far."
+        },
         {
           "person": "Ryan Detrick",
           "at": "2026-12-02T08:13:39+09:00",
@@ -3663,21 +4167,21 @@
         },
         {
           "person": "Ryan Detrick",
-          "at": "2026-11-30T07:06:43+09:00",
-          "url": "https://x.com/RyanDetrick/status/2127162366597173577",
-          "preview": "Talking about a rare buy signal with @SPYJared of @YahooFinance"
+          "at": "2026-12-03T07:29:31+09:00",
+          "url": "https://x.com/RyanDetrick/status/2128255265417928996",
+          "preview": "다른 계정에 단 답글 4개 묶음"
         },
         {
           "person": "Ryan Detrick",
-          "at": "2026-11-29T22:11:34+09:00",
-          "url": "https://x.com/RyanDetrick/status/2127027692599968085",
-          "preview": "We won't always be right. We won't always be wrong. But the @CarsonResearch team will ALWAYS be actionable and present 💪 Times of fear are …"
+          "at": "2026-12-03T10:05:32+09:00",
+          "url": "https://tradersunion.com/news/market-voices/show/4511060-ccc-spreads-tighten-markets/",
+          "preview": "CCC spreads fall 56 basis points to 13.53 percent, Ryan Detrick notes"
         },
         {
           "person": "Ryan Detrick",
-          "at": "2026-12-02T08:19:55+09:00",
-          "url": "https://x.com/RyanDetrick/status/2127905563665137939",
-          "preview": "다른 계정에 단 답글 5개 묶음"
+          "at": "2026-12-03T10:05:32+09:00",
+          "url": "https://www.carsongroup.com/insights/blog/what-a-difference-a-week-makes-fvf-ep-217/",
+          "preview": "What a Difference a Week Makes (FvF Ep. 217)"
         },
         {
           "person": "Ryan Detrick",
@@ -3696,6 +4200,12 @@
       "auto_excluded": [
         {
           "person": "Andy Constan",
+          "at": "2026-12-02T19:15:56+09:00",
+          "url": "https://x.com/dampedspring/status/2128070655836848619",
+          "preview": "Wordle 1,992 5/6* ⬜⬜⬜🟨⬜ ⬜🟨🟨⬜⬜ ⬜⬜⬜🟨🟨 ⬜🟩🟩⬜🟨 🟩🟩🟩🟩🟩 This one might make me quit this game."
+        },
+        {
+          "person": "Andy Constan",
           "at": "2026-12-02T08:20:16+09:00",
           "url": "https://x.com/dampedspring/status/2127905652156874976"
         },
@@ -3710,12 +4220,6 @@
           "at": "2026-11-30T19:38:06+09:00",
           "url": "https://x.com/dampedspring/status/2127351459993866320",
           "preview": "Wordle 1,990 6/6* ⬜⬜⬜🟨⬜ 🟨🟨🟨⬜⬜ ⬜🟩🟨⬜🟨 ⬜🟩🟩🟩⬜ ⬜🟩🟩🟩🟩 🟩🟩🟩🟩🟩"
-        },
-        {
-          "person": "Andy Constan",
-          "at": "2026-11-29T19:19:04+09:00",
-          "url": "https://x.com/dampedspring/status/2126984279632625848",
-          "preview": "Wordle 1,989 3/6* ⬜🟨⬜⬜🟨 ⬜🟨🟨🟨⬜ 🟩🟩🟩🟩🟩"
         }
       ]
     }
