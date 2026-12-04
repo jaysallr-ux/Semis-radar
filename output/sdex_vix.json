@@ -2,11 +2,11 @@
  "schema": "sdex-vix/v2",
  "mode": "OBSERVATION_ONLY",
  "action": "NO_ACTION_SIGNAL",
- "generated_at_kst": "2026-12-04T23:37:48+09:00",
+ "generated_at_kst": "2026-12-04T23:38:44+09:00",
  "run_date_kst": "2026-12-04",
  "run_slot": "OFF_WINDOW",
  "valid_for_report_date": null,
- "run_id": "47355906623",
+ "run_id": "47356085916",
  "rule": {
   "threshold": 2.0,
   "lookback_sessions": 20,
@@ -39,36 +39,46 @@
    "latest_obs": "2026-12-04"
   }
  },
- "data_status": "CONFLICT",
+ "data_status": "OK",
  "expected_latest_session": "2026-12-03",
  "latest_session": "2026-12-03",
  "latest": {
   "sdex": 61.32,
   "vix": 35.0,
   "vix_src": "CBOE",
-  "ratio": null,
-  "note": "VIX CBOE 35.0 vs FRED 18.46"
+  "ratio": 1.752,
+  "note": null
  },
  "window_status": {
   "sessions": 21,
-  "valid": 20,
+  "valid": 21,
   "missing": [],
-  "conflict": [
-   "2026-12-03"
-  ]
+  "conflict": []
  },
  "indeterminate_recent": [],
- "active_alerts": [],
+ "active_alerts": [
+  {
+   "signal_date": "2026-12-03",
+   "ratio": 1.752,
+   "first_detected_at": "2026-12-04T23:38:44+09:00",
+   "delay_sessions": 0,
+   "kind": "NEW",
+   "ideal_entry_session": "2026-12-04",
+   "actual_entry_session": "2026-12-07",
+   "announce": "FIRST",
+   "announce_day": 1
+  }
+ ],
  "last_signal": {
-  "signal_date": "2026-11-20",
-  "ratio": 1.8686,
-  "kind": "LIVE_OBS_REGISTERED",
-  "first_detected_at": null,
-  "delay_sessions": null,
+  "signal_date": "2026-12-03",
+  "ratio": 1.752,
+  "kind": "NEW",
+  "first_detected_at": "2026-12-04T23:38:44+09:00",
+  "delay_sessions": 0,
   "perf": {
    "ideal": {
-    "entry_session": "2026-11-23",
-    "entry_open": 7227.41,
+    "entry_session": "2026-12-04",
+    "entry_open": 7351.69,
     "basis": "SIGNAL_NEXT_OPEN",
     "1M": null,
     "MAE_low_1M": null,
@@ -84,9 +94,9 @@
     "end_1Y": null
    },
    "actual": {
-    "entry_session": "2026-11-25",
-    "entry_open": 7060.33,
-    "basis": "RESEARCH_REPLAY_APPROX",
+    "entry_session": "2026-12-07",
+    "entry_open": null,
+    "basis": "LIVE_DETECTION",
     "1M": null,
     "MAE_low_1M": null,
     "end_1M": null,
@@ -119,6 +129,7 @@
   "frozen": true
  },
  "report_lines": [
-  "⚠️ SDEX/VIX 판정 보류 — 원천 데이터 충돌 (VIX CBOE 35.0 vs FRED 18.46) | 최근 신호 2026-11-20"
+  "🔔 SDEX/VIX 1.75 — 투매 신호 발생 (신호일 2026-12-03, 20거래일 유지 조건 충족) | 과거 1개월 상승률 81.8% / 중앙값 +6.02% | 역사적 최악 추가 하락 -24.86% | 관측 전용",
+  "🟢 SDEX/VIX 현재 1.75 | 최근 신호 2026-12-03"
  ]
 }
