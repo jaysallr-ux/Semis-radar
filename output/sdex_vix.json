@@ -2,70 +2,13 @@
  "schema": "sdex-vix/v2",
  "mode": "OBSERVATION_ONLY",
  "action": "NO_ACTION_SIGNAL",
- "generated_at_kst": "2026-12-04T23:35:28+09:00",
+ "generated_at_kst": "2026-12-04T23:36:38+09:00",
  "run_date_kst": "2026-12-04",
  "run_slot": "OFF_WINDOW",
  "valid_for_report_date": null,
- "run_id": "47355507174",
- "rule": {
-  "threshold": 2.0,
-  "lookback_sessions": 20,
-  "frozen": true,
-  "basis": "daily close confirmed, next-session open tracking"
- },
- "tolerance": {
-  "VIX": 0.02,
-  "SDEX": 0.01
- },
- "sources": {
-  "SDEX_FRED": {
-   "last_updated": "2026-12-03 22:44:38-06",
-   "observation_end": "2026-12-03",
-   "latest_obs": "2026-12-03"
-  },
-  "VIX_CBOE": {
-   "last_modified": "Fri, 04 Dec 2026 02:21:05 GMT",
-   "FAILTEST_OVERRIDE": "직전 24일 VIX<=25 캡, 2026-12-03 VIX=35.0",
-   "latest_obs": "2026-12-03"
-  },
-  "VIX_FRED": {
-   "last_updated": "2026-12-03 08:38:32-06",
-   "observation_end": "2026-12-02",
-   "latest_obs": "2026-12-02"
-  },
-  "SPX": {
-   "source": "yfinance ^GSPC",
-   "latest_obs": "2026-12-04"
-  }
- },
- "data_status": "INDETERMINATE",
- "expected_latest_session": "2026-12-03",
- "latest_session": "2026-12-03",
- "latest": {
-  "sdex": 61.32,
-  "vix": 35.0,
-  "vix_src": "CBOE",
-  "ratio": 1.752,
-  "note": null
- },
- "window_status": {
-  "sessions": 21,
-  "valid": 13,
-  "missing": [],
-  "conflict": [
-   "2026-11-05",
-   "2026-11-06",
-   "2026-11-17",
-   "2026-11-19",
-   "2026-11-20",
-   "2026-11-23",
-   "2026-11-24",
-   "2026-11-25"
-  ]
- },
- "indeterminate_recent": [
-  "2026-12-03"
- ],
+ "run_id": "47355709820",
+ "data_status": "ERROR",
+ "latest": null,
  "active_alerts": [],
  "last_signal": {
   "signal_date": "2026-11-20",
@@ -116,17 +59,7 @@
    }
   }
  },
- "history_stats": {
-  "basis": "TradingView 일봉 2013-06~2026-03, 신호 11건(2026-11-20 제외), 다음 거래일 시가 진입",
-  "1M_up_pct": 81.8,
-  "1M_median_pct": 6.02,
-  "3M_median_pct": 10.07,
-  "worst_MAE_pct": -24.86,
-  "worst_MAE_case": "2020-02-27 (장중 저가 기준)",
-  "n": 11,
-  "frozen": true
- },
  "report_lines": [
-  "⚠️ SDEX/VIX 1.75 판정 보류 — 최근 20거래일 결측으로 판정 불가 () | 최근 신호 2026-11-20"
+  "⚠️ SDEX/VIX 수집 실패 (워크플로우 오류) — 오늘 판정 보류, 기존 탐지 신호는 위에 유지 | 최근 신호 2026-11-20"
  ]
 }
