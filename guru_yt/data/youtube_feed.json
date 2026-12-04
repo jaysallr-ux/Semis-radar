@@ -1,13 +1,13 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-04T10:10:40+09:00",
+  "generated_at": "2026-12-04T21:10:50+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-04T06:20:38+09:00",
-    "merged_from_discovery": 2,
+    "last_discovery_at": "2026-12-04T10:10:40+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
@@ -58,7 +58,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-16T18:00:18+09:00",
+      "oldest_rss": "2026-10-18T00:00:10+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -102,7 +102,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-01T23:31:59+09:00",
+      "oldest_rss": "2026-12-02T04:00:26+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -157,7 +157,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-30T02:00:10+09:00",
+      "oldest_rss": "2026-11-30T11:36:31+09:00",
       "gap_possible": false,
       "matched": 6
     },
@@ -201,7 +201,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-03T18:27:57+09:00",
+      "oldest_rss": "2026-12-04T00:10:17+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -212,8 +212,8 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-04T00:49:53+09:00",
-      "gap_possible": true,
+      "oldest_rss": "2026-12-04T03:44:28+09:00",
+      "gap_possible": false,
       "matched": 0
     },
     {
@@ -223,7 +223,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-03T00:00:17+09:00",
+      "oldest_rss": "2026-12-03T04:30:39+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -234,7 +234,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-30T08:30:29+09:00",
+      "oldest_rss": "2026-11-30T11:30:03+09:00",
       "gap_possible": false,
       "matched": 0
     }
@@ -250,14 +250,14 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 5,
-    "gemini_est_video_hours_today": 0.162,
+    "gemini_calls_today": 15,
+    "gemini_est_video_hours_today": 1.377,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 2,
-    "ready": 2,
+    "attempted": 0,
+    "ready": 0,
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
@@ -266,14 +266,14 @@
     "waiting_for_gemini": 0
   },
   "gemini_stats": {
-    "attempted": 5,
+    "attempted": 10,
     "ready": 1,
     "not_speaking": 0,
     "busy": 0,
     "errors": 0,
     "left_pending": 0,
-    "budget_out": 2,
-    "chunked": 1,
+    "budget_out": 1,
+    "chunked": 2,
     "text_mode": 0,
     "quota_wait": 0
   },
@@ -450,29 +450,343 @@
       "transcript_chars": 102644,
       "transcript_url": null,
       "name_mentions": 47,
-      "appearance_confirmed": null,
+      "appearance_confirmed": true,
       "appearance_excerpt": "Welcome to thoughtful money. I'm thoughtful money founder and your host Adam Tagert and I'm very excited for the latest Darius Dale return to this channel. Darius, how are you, my friend? >> Adam, I am so happy to see you, man. I've been watching you from afar as a friend, a business partner, and and just  [1:00] someo",
       "error_count": 0,
       "last_error": null,
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-04T21:10:50+09:00",
+      "gemini_mode": "video_chunks_3",
+      "person_speaks": true,
+      "gemini_evidence": "Darius Dale appears on screen starting at 0:49 and speaks throughout the video regarding macro regime modeling, Federal Reserve policy expectations, market risk management, and asset allocation strate / Darius Dale appears on camera speaking throughout the segment about macroeconomics, R-star models, Fed policy, market positioning, and asset allocation strategies. / Darius Dale speaks in the clip ",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Darius Dale maintains a mixed near-term to bullish medium-term outlook on US equities. His model currently holds a high cash defensive posture due to a risk-off inflation regime signal triggered in late September, but he expects the worst of the recent market drawdown is likely behind us and plans to pivot to an offensive posture in coming weeks ahead of an anticipated Fed policy pivot. | Darius Dale maintains a cautious stance on US equities in the near term due to unpriced risks around AI capex political pushback, sticky inflation, and concentrated tech positioning, while anticipating a major buying opportunity once the Fed implements a structurally dovish pivot."
+      },
+      "quotes": [
+        {
+          "t": "0:01",
+          "t_sec": 1,
+          "speaker": "Darius Dale",
+          "topic": "Monetary Policy / Fed Pivot",
+          "text": "The Fed will have the academic framework to implement not just a cyclical dovish pivot next year, which they will do in our opinion, they will implement a structurally dovish pivot next year in our opinion which will culminate in something that looks like a Fed Treasury Accord 2.0.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=1s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.8,
+          "caption_sec": 0,
+          "caption_checked": true
+        },
+        {
+          "t": "0:15",
+          "t_sec": 15,
+          "speaker": "Darius Dale",
+          "topic": "US Equities / Risk Exposure",
+          "text": "So this is part of the reason why we don't think we're in a secular bear market going back to the beginning of our conversation, which is why we think KISS and Dr. Mo will increase our exposure in the coming weeks to, you know, broad risk and various risk factors that are further out on the risk spectrum, because we ultimately think that's coming.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=15s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.8,
+          "caption_sec": 4214,
+          "caption_checked": true
+        },
+        {
+          "t": "2:35",
+          "t_sec": 155,
+          "speaker": "Darius Dale",
+          "topic": "Market Regime",
+          "text": "our market regime nowcasting system, which we've spoken about on this program in months past, in years past, pivoted us to a risk-off market regime condition in late September, I want to say on September 30th.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=155s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 93.1,
+          "caption_sec": 122,
+          "caption_checked": true
+        },
+        {
+          "t": "3:48",
+          "t_sec": 228,
+          "speaker": "Darius Dale",
+          "topic": "Portfolio Positioning",
+          "text": "eventually, you know, we'll go from being, you know, pretty defensive- pretty defensively positioned to pretty offensively positioned, that's our current expectation based on our fundamental research",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=228s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 93.8,
+          "caption_sec": 215,
+          "caption_checked": true
+        },
+        {
+          "t": "8:55",
+          "t_sec": 535,
+          "speaker": "Darius Dale",
+          "topic": "Risk Management",
+          "text": "The reason you want to manage risk in your portfolio is because it creates more money in the future relative to buy and hold investment strategies.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=535s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 80.8,
+          "caption_sec": 551,
+          "caption_checked": true
+        },
+        {
+          "t": "9:32",
+          "t_sec": 572,
+          "speaker": "Darius Dale",
+          "topic": "Risk Management",
+          "text": "It's better to be a buy and hold investor than it is to have bad risk management.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=572s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 551,
+          "caption_checked": true
+        },
+        {
+          "t": "31:35",
+          "t_sec": 1895,
+          "speaker": "Darius Dale",
+          "topic": "US Equities / Market Bottom",
+          "text": "I would argue that the worst is behind us based on everything we know today, but that doesn't necessarily mean we're out of the woods.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=1895s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1894,
+          "caption_checked": true
+        },
+        {
+          "t": "38:16",
+          "t_sec": 2296,
+          "speaker": "Darius Dale",
+          "topic": "US Equities / Earnings Expectations",
+          "text": "Because we're still at cycle highs for expected growth, there may need to be another leg down, maybe even blowing through that nipple bottom low... because ultimately we do believe that numbers probably need to come down.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=2296s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 79.1,
+          "caption_sec": 2291,
+          "caption_checked": true
+        },
+        {
+          "t": "52:13",
+          "t_sec": 3133,
+          "speaker": "Darius Dale",
+          "topic": "interest rates",
+          "text": "The markets are currently priced for three hikes. We think they'll do two more hikes, one in December, one in March.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=3133s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.3,
+          "caption_sec": 3117,
+          "caption_checked": true
+        },
+        {
+          "t": "55:23",
+          "t_sec": 3323,
+          "speaker": "Darius Dale",
+          "topic": "monetary policy",
+          "text": "The real effective Fed funds rate is now 50 basis points below the lower bound of our R-star range.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=3323s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.0,
+          "caption_sec": 3298,
+          "caption_checked": true
+        },
+        {
+          "t": "56:07",
+          "t_sec": 3367,
+          "speaker": "Darius Dale",
+          "topic": "market risk",
+          "text": "We think there's a risk of a cascading sequence of degrossing across the global buyside because everyone is in concentrated tech names and the Fed is about to take away the liquidity punch bowl.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=3367s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 99.5,
+          "caption_sec": 3359,
+          "caption_checked": true
+        },
+        {
+          "t": "61:14",
+          "t_sec": 3674,
+          "speaker": "Darius Dale",
+          "topic": "Fed policy",
+          "text": "use the findings of the five task forces to pivot the Fed's reaction function permanently in a dovish manner.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=3674s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.2,
+          "caption_sec": 3663,
+          "caption_checked": true
+        },
+        {
+          "t": "81:20",
+          "t_sec": 4880,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "I think only two out of five people actually, you know, have enough money to retire when it's time to retire, which is a very low number by the way.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=4880s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 4860,
+          "caption_checked": true
+        },
+        {
+          "t": "81:28",
+          "t_sec": 4888,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "There's two elements to the retirement crisis that need to be solved, which is how much money do you have when it's time to retire, and how does that money compound and avoid drawdowns when you're in retirement.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=4888s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 99.0,
+          "caption_sec": 4860,
+          "caption_checked": true
+        },
+        {
+          "t": "83:12",
+          "t_sec": 4992,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "System reset. That's the only way to get out of it. Full system reset. Full 4th Turning.",
+          "url": "https://www.youtube.com/watch?v=paYeS0Da_8A&t=4992s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.4,
+          "caption_sec": 4982,
+          "caption_checked": true
+        }
+      ],
       "gemini_error_count": 0,
       "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "자막 확보, 인용 대기",
-      "appearance_source": null,
-      "transcript_retained": true,
+      "evidence_ready_at": "2026-12-04T21:10:50+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
       "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
+        "1차-A": 13,
+        "1차-B": 2,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [
+        {
+          "t": "0:01",
+          "point": "The Federal Reserve is expected to execute both a cyclical and structural dovish pivot, culminating in a framework akin to a Fed-Treasury Accord 2.0.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "0:15",
+          "point": "The market is not in a secular bear market, and risk exposure across asset classes will be increased in the coming weeks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "2:35",
+          "point": "The 42 Macro regime model successfully shifted portfolio allocations into a defensive, cash-heavy stance at the end of September.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "8:55",
+          "point": "Dynamic risk management outperforms passive buy-and-hold strategies by preventing severe drawdowns and enhancing long-term compound growth.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "31:35",
+          "point": "While current market data indicates the worst of the recent equity correction has likely passed, a retest of the lows remains possible.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "38:16",
+          "point": "Elevated consensus earnings and growth estimates present a downside risk of an additional market leg lower if estimates are revised downward.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "41:11",
+          "point": "Financial markets have not fully priced in the potential risk of a politically-driven slowdown or regulatory pushback against data center construction and AI capex.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "42:51",
+          "point": "If AI capex expectations drop in early 2025, investors chasing short-term market V-bottoms risk making a severe type-2 error ahead of much lower market lows.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "44:26",
+          "point": "A prolonged, persistent downturn will ultimately be prevented by an inevitable Fed pivot and liquidity-positive policies such as a Fed-Treasury Accord 2.0.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "46:41",
+          "point": "Federal government intervention to override state and local restrictions on AI data centers will likely only occur if market distress creates enough panic.",
+          "condition": "",
+          "conviction": "hypothetical",
+          "horizon": ""
+        },
+        {
+          "t": "52:13",
+          "point": "The Fed is projected to hike interest rates two more times—in December and March—before pausing.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "55:23",
+          "point": "Because the real effective Fed funds rate remains below the equilibrium R-star range, monetary policy remains too easy, risking an acceleration in sticky inflation.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "61:14",
+          "point": "Internal Fed task force findings will allow monetary policymakers to permanently pivot toward a structurally dovish stance.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "64:50",
+          "point": "To absorb massive Treasury debt supply, the Fed and Treasury will employ balance sheet flexibilities, buybacks, and bank deregulation to support bond markets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "81:20",
+          "point": "Only about two out of five people currently have enough money saved when it comes time for them to retire.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "81:28",
+          "point": "Solving the retirement crisis requires addressing both the total capital accumulated at retirement and how that capital compounds while avoiding drawdowns during retirement.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 166235
     },
     {
       "video_id": "Ozxb1EaY-Tk",
@@ -3705,8 +4019,8 @@
       },
       "Darius Dale": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-02T10:10:39+09:00",
@@ -3733,6 +4047,15 @@
             "preview": "The Macro Minute: What Does the NSA and CISA Warning Mean for the AI Trade?",
             "grade": "1차-A",
             "published_at": "2026-12-03T21:00:03Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-04T21:10:50+09:00",
+            "url": "https://www.youtube.com/watch?v=paYeS0Da_8A",
+            "kind": "video",
+            "preview": "Exert Caution Now But Get Ready For A \"Phenomenal Year\" Once The Fed Pivots | Darius Dale",
+            "grade": "1차-A",
+            "published_at": "2026-12-03T02:16:01Z",
             "noise_hint": false
           }
         ]
