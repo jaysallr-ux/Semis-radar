@@ -6,6 +6,7 @@ import obs_engine as E
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 KST = ZoneInfo("Asia/Seoul")
+START = "2025-08-01"
 
 
 def tv(sym, col="close"):
@@ -20,7 +21,7 @@ def main(first_release_csv):
     vix_all, sdex_tv, spx_open = tv("VIX"), tv("SDEX"), tv("SPX", "open")
     start = fr["date"].min()
     ledger, log = [], []
-    day = pd.Timestamp("2024-02-01")
+    day = pd.Timestamp(START)
     end = pd.Timestamp("2026-12-04")
     hist = sdex_tv[sdex_tv.index < start]
     while day <= end:
@@ -33,7 +34,7 @@ def main(first_release_csv):
         log.append({"run": day.strftime("%Y-%m-%d"), "status": st["data_status"], "latest": st["latest_session"], "new": [e["signal_date"] for e in st["new_signals"]]})
         day += pd.Timedelta(days=1)
     stale = [l for l in log if l["status"] == "STALE" and pd.Timestamp(l["run"]).weekday() < 5]
-    out = {"window": "2024-02-01..2026-12-04 daily 17:00 KST", "assumption": "SDEX avail = FRED first-release US date + 1 day 14:00 KST; VIX(CBOE) avail = session date + 1 day 07:00 KST", "ledger": ledger, "weekday_runs": sum(1 for l in log if pd.Timestamp(l["run"]).weekday() < 5), "weekday_stale_runs": len(stale), "stale_examples": stale[:30]}
+    out = {"window": f"{START}..2026-12-04 daily 17:00 KST (approx: FRED vintage is date-level)", "assumption": "SDEX avail = FRED first-release US date + 1 day 14:00 KST; VIX(CBOE) avail = session date + 1 day 07:00 KST", "ledger": ledger, "calendar_runs": len(log), "weekday_runs": sum(1 for l in log if pd.Timestamp(l["run"]).weekday() < 5), "nyse_sessions_in_window": len(E.sessions(START, "2026-12-03")), "weekday_stale_runs": len(stale), "stale_examples": stale[:30]}
     return out
 
 

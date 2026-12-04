@@ -1,30 +1,30 @@
 {
- "window": "2024-02-01..2026-12-04 daily 17:00 KST",
+ "window": "2025-08-01..2026-12-04 daily 17:00 KST (approx: FRED vintage is date-level)",
  "assumption": "SDEX avail = FRED first-release US date + 1 day 14:00 KST; VIX(CBOE) avail = session date + 1 day 07:00 KST",
  "ledger": [
   {
    "signal_date": "2024-08-05",
-   "first_detected_at": "2024-08-06T17:00:00+09:00",
-   "delay_sessions": 0,
+   "first_detected_at": "2025-08-01T17:00:00+09:00",
+   "delay_sessions": 247,
    "ratio": 1.8215,
    "status": "OBSERVATION_ONLY",
    "action": "NO_ACTION_SIGNAL",
    "ideal_entry_session": "2024-08-06",
-   "actual_entry_session": "2024-08-06",
+   "actual_entry_session": null,
    "ideal_entry_open": 5206.42,
-   "actual_entry_open": 5206.42
+   "actual_entry_open": null
   },
   {
    "signal_date": "2025-04-04",
-   "first_detected_at": "2025-04-05T17:00:00+09:00",
-   "delay_sessions": 0,
+   "first_detected_at": "2025-08-01T17:00:00+09:00",
+   "delay_sessions": 80,
    "ratio": 1.5257,
    "status": "OBSERVATION_ONLY",
    "action": "NO_ACTION_SIGNAL",
    "ideal_entry_session": "2025-04-07",
-   "actual_entry_session": "2025-04-07",
+   "actual_entry_session": null,
    "ideal_entry_open": 4953.79,
-   "actual_entry_open": 4953.79
+   "actual_entry_open": null
   },
   {
    "signal_date": "2026-03-27",
@@ -51,7 +51,9 @@
    "actual_entry_open": 7060.33
   }
  ],
- "weekday_runs": 742,
+ "calendar_runs": 491,
+ "weekday_runs": 351,
+ "nyse_sessions_in_window": 338,
  "weekday_stale_runs": 15,
  "stale_examples": [
   {
