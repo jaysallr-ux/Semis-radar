@@ -127,6 +127,13 @@ def t_conflict_and_tolerance():
     vf3 = {d: 20.01 for d in ss}
     res, _ = M.run(NOW, s, v, vf3, init())
     assert res["data_status"] == "OK"
+    sig_v, vf4 = dict(v), dict(v)
+    sig_v[ss[-1]] = 60.0 / 1.8
+    vf4[ss[-6]] = 21.0
+    vf4.pop(ss[-1])
+    res, led = M.run(NOW, s, sig_v, vf4, init())
+    out = M.assemble(NOW, res, led, STATS, {})
+    assert res["data_status"] == "INDETERMINATE" and led["signals"] == [] and ss[-6].strftime("%Y-%m-%d") + " 충돌" in out["report_lines"][-1], out["report_lines"]
 
 
 def t_holiday_ignored():
