@@ -130,6 +130,7 @@ def t_conflict_and_tolerance():
     sig_v, vf4 = dict(v), dict(v)
     sig_v[ss[-1]] = 60.0 / 1.8
     vf4[ss[-6]] = 21.0
+    vf4.pop(ss[-1])
     res, led = M.run(NOW, s, sig_v, vf4, init())
     out = M.assemble(NOW, res, led, STATS, {})
     assert res["data_status"] == "INDETERMINATE" and led["signals"] == [] and ss[-6].strftime("%Y-%m-%d") + " 충돌" in out["report_lines"][-1], out["report_lines"]
