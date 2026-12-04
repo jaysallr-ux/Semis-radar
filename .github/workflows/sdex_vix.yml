@@ -1,0 +1,64 @@
+name: sdex-vix
+
+on:
+  schedule:
+    - cron: "40 7 * * 1-5"  # KST 16:40
+    - cron: "5 8 * * 1-5"   # KST 17:05 (재시도, 같은 날 결과 덮어씀·알람 중복 없음)
+  workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/sdex_vix.yml"
+      - "sdex_vix/*.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sdex-vix
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install requests pandas pandas_market_calendars
+
+      - name: Tests
+        working-directory: sdex_vix
+        run: python test_sdex_vix.py
+
+      - name: Observe SDEX/VIX
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python sdex_vix/sdex_vix.py
+
+      - name: Mark failure
+        if: failure()
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          now = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Seoul"))
+          out = {"schema": "sdex-vix/v1", "mode": "OBSERVATION_ONLY", "action": "NO_ACTION_SIGNAL", "generated_at_kst": now.isoformat(timespec="seconds"), "run_date_kst": now.date().isoformat(), "run_id": os.environ.get("GITHUB_RUN_ID"), "data_status": "ERROR", "alerts_today": [], "report_lines": ["⚠️ SDEX/VIX 수집 실패 (워크플로우 오류) — 판정 보류"]}
+          os.makedirs("output", exist_ok=True)
+          json.dump(out, open("output/sdex_vix.json", "w"), indent=1, ensure_ascii=False)
+          PY
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "semis-radar-bot"
+          git config user.email "semis-radar-bot@users.noreply.github.com"
+          git add output/sdex_vix.json output/sdex_vix_fetch_log.csv sdex_vix/state/ledger.json || true
+          git commit -m "sdex-vix $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')" || echo "변경 없음"
+          git pull --rebase
+          git push
