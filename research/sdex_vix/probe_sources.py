@@ -69,7 +69,6 @@ def nasdaq():
         ("giw_overview_page", "GET", "https://indexes.nasdaq.com/Index/Overview/SDEX", {}),
         ("api_nasdaq_historical", "GET", f"https://api.nasdaq.com/api/quote/SDEX/historical?assetclass=index&fromdate=2017-01-01&todate={today}&limit=9999", {"headers": {"Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}}),
         ("api_nasdaq_info", "GET", "https://api.nasdaq.com/api/quote/SDEX/info?assetclass=index", {"headers": {"Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}}),
-        ("giw_terms", "GET", "https://indexes.nasdaq.com/Home/TermsOfUse", {}),
     ]
     parsed = None
     for name, m, url, kw in cands:
@@ -81,14 +80,15 @@ def nasdaq():
             js = r.json()
         except Exception:
             js = None
-        if name.startswith("giw_historydata") and isinstance(js, list) and js and parsed is None:
-            df = pd.DataFrame(js)
+        if name.startswith("giw_historydata") and isinstance(js, dict) and js.get("aaData") and parsed is None:
+            df = pd.DataFrame(js["aaData"])
             res[name]["keys"] = list(df.columns)[:15]
-            dc = next((c for c in df.columns if "date" in c.lower()), None)
+            res[name]["sample"] = df.head(3).to_dict("records")
+            dc = next((c for c in df.columns if c in ("TimeStamp", "Date", "TradeDate")), None)
             vc = next((c for c in ["Value", "value", "Close", "close", "IndexValue"] if c in df.columns), None)
             if dc and vc:
-                d = df[dc].astype(str).str.extract(r"(\d{10,13})")[0]
-                dates = pd.to_datetime(d.astype("int64"), unit="ms") if d.notna().all() else pd.to_datetime(df[dc])
+                dates = pd.to_datetime(df[dc].astype(str).str[:10])
+                res[name]["null_close_dates"] = dates[pd.to_numeric(df[vc], errors="coerce").isna()].dt.strftime("%Y-%m-%d").tolist()[:20]
                 parsed = pd.Series(pd.to_numeric(df[vc], errors="coerce").values, index=dates.dt.normalize()).dropna().sort_index()
                 res[name]["parsed_from"] = name
         if name == "api_nasdaq_historical" and js and parsed is None:
@@ -98,6 +98,22 @@ def nasdaq():
                 res[name]["parsed_from"] = name
             except Exception as e:
                 res[name]["parse_error"] = str(e)[:200]
+        if name == "giw_overview_page":
+            import re
+            links = sorted(set(re.findall(r'href="([^"]*(?:[Tt]erms|[Ll]egal|[Dd]isclaimer|[Pp]rivacy)[^"]*)"', r.text)))
+            res[name]["legal_links"] = links[:10]
+            for lk in links[:4]:
+                u = lk if lk.startswith("http") else "https://indexes.nasdaq.com" + lk
+                rr, mm = req("GET", u)
+                if rr is not None and rr.status_code == 200:
+                    low = rr.text.lower()
+                    mm["mentions"] = {k: low.count(k) for k in ["automated", "scrap", "robot", "spider", "crawl", "redistribut", "commercial", "personal", "non-commercial"]}
+                    i = low.find("automated")
+                    mm["automated_ctx"] = rr.text[max(i - 300, 0):i + 300] if i >= 0 else None
+                    j = low.find("scrap")
+                    mm["scrap_ctx"] = rr.text[max(j - 300, 0):j + 300] if j >= 0 else None
+                mm.pop("head", None)
+                res["legal_" + u.split("/")[-1][:30]] = mm
         if name == "giw_terms":
             low = r.text.lower()
             res[name]["mentions"] = {k: (k in low) for k in ["automated", "scrap", "robot", "spider", "redistribut", "commercial", "personal"]}
