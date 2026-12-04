@@ -55,7 +55,9 @@ def render_lines(out, stats):
     if st == "OK":
         lines.append(f"🟢 SDEX/VIX {lt['ratio']:.2f} | 신규 투매 신호 없음{tail}" if not out.get("active_alerts") else f"🟢 SDEX/VIX 현재 {lt['ratio']:.2f}{tail}")
     elif st == "INDETERMINATE":
-        lines.append(f"⚠️ SDEX/VIX {lt['ratio']:.2f} 판정 보류 — 최근 20거래일 결측으로 판정 불가 ({', '.join(out['window_status']['missing'])}){tail}")
+        ws = out.get("window_status") or {}
+        bad = [f"{d} 결측" for d in ws.get("missing", [])] + [f"{d} 충돌" for d in ws.get("conflict", [])]
+        lines.append(f"⚠️ SDEX/VIX {lt['ratio']:.2f} 판정 보류 — 최근 20거래일 결측·충돌로 판정 불가 ({', '.join(bad)}){tail}")
     elif st == "CONFLICT":
         lines.append(f"⚠️ SDEX/VIX 판정 보류 — 원천 데이터 충돌 ({lt.get('note')}){tail}")
     elif st == "ERROR":

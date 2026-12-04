@@ -14,5 +14,19 @@ def fake(start=M.HIST_START):
     return s, meta
 
 
+_orig_fred = M.fetch_fred
+
+
+def fake_fred(sid, start=M.HIST_START):
+    s, meta = _orig_fred(sid, start)
+    if sid == "VIXCLS":
+        days = sorted(s)
+        for d in days[-25:]:
+            s[d] = min(s[d], 25.0)
+        meta["FAILTEST_OVERRIDE"] = "직전 25일 VIX<=25 캡"
+    return s, meta
+
+
 M.fetch_cboe = fake
+M.fetch_fred = fake_fred
 M.main()
