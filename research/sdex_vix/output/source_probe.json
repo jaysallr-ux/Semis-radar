@@ -1,0 +1,193 @@
+{
+ "run_utc": "2026-12-04T14:00:50.802006+00:00",
+ "run_kst": "2026-12-04T23:00:50.802006+09:00",
+ "cboe_vix": {
+  "meta": {
+   "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+   "method": "GET",
+   "status": 200,
+   "secs": 0.17,
+   "content_type": "text/csv",
+   "last_modified": "Fri, 04 Dec 2026 02:11:03 GMT",
+   "date_hdr": "Fri, 04 Dec 2026 14:00:50 GMT",
+   "cache": "Miss from cloudfront",
+   "bytes": 475573,
+   "head": "DATE,OPEN,HIGH,LOW,CLOSE\n01/02/1990,17.240000,17.240000,17.240000,17.240000\n01/03/1990,18.190000,18.190000,18.190000,18.190000\n01/04/1990,19.220000,19.220000,19.220000,19.220000\n01/05/1990,20.110000,20.110000,20.110000,20.110000\n01/08/1990,20.260000,20.260000,20.260000,20.260000\n01/09/1990,22.200000"
+  },
+  "range": [
+   "1990-01-02",
+   "2026-12-03"
+  ],
+  "latest_date": "2026-12-03",
+  "latest_close": 18.46,
+  "n_common": 3524,
+  "abs_diff_max": 0.15,
+  "n_diff_gt_0.01": 5,
+  "worst": {
+   "2018-02-02": [
+    17.31,
+    17.16
+   ],
+   "2018-01-31": [
+    13.54,
+    13.58
+   ],
+   "2018-01-22": [
+    11.03,
+    11.05
+   ],
+   "2018-01-26": [
+    11.08,
+    11.1
+   ],
+   "2018-01-30": [
+    14.79,
+    14.8
+   ],
+   "2018-02-01": [
+    13.47,
+    13.48
+   ],
+   "2018-01-24": [
+    11.47,
+    11.46
+   ],
+   "2013-02-25": [
+    18.99,
+    18.99001
+   ]
+  },
+  "only_cboe": [
+   "2022-06-20",
+   "2022-07-04",
+   "2022-09-05",
+   "2022-11-24",
+   "2024-09-02",
+   "2026-01-19",
+   "2026-02-16",
+   "2026-05-25",
+   "2026-06-19",
+   "2026-07-03",
+   "2026-09-07",
+   "2026-11-26"
+  ],
+  "only_tv": [],
+  "ratio_threshold_mismatch": [],
+  "signals_cboe_vix": [
+   "2015-08-24",
+   "2018-12-24",
+   "2020-02-27",
+   "2020-10-28",
+   "2021-01-27",
+   "2022-03-07",
+   "2022-04-26",
+   "2022-09-23",
+   "2024-08-05",
+   "2025-04-04",
+   "2026-03-27",
+   "2026-11-20"
+  ],
+  "signals_tv_vix": [
+   "2015-08-24",
+   "2018-12-24",
+   "2020-02-27",
+   "2020-10-28",
+   "2021-01-27",
+   "2022-03-07",
+   "2022-04-26",
+   "2022-09-23",
+   "2024-08-05",
+   "2025-04-04",
+   "2026-03-27",
+   "2026-11-20"
+  ],
+  "signals_equal": true
+ },
+ "nasdaq_sdex": {
+  "giw_historydata_post": {
+   "url": "https://indexes.nasdaqomx.com/Index/HistoryData",
+   "method": "POST",
+   "status": 200,
+   "secs": 0.25,
+   "content_type": "application/json; charset=utf-8",
+   "last_modified": null,
+   "date_hdr": "Fri, 04 Dec 2026 14:00:51 GMT",
+   "cache": null,
+   "bytes": 2403931,
+   "head": "{\"sEcho\":1,\"iTotalRecords\":2416,\"iTotalDisplayRecords\":2416,\"aaData\":[{\"TimeStamp\":\"2026-12-04T00:00:00\",\"Divisor\":null,\"MarketValue\":null,\"Close\":null,\"High\":0.00000000000,\"Low\":0.00000000000,\"NetChange\":0.00000000000,\"BaseValue\":null,\"PreviousClose\":null,\"PctChange\":null,\"Value\":null,\"TotalShares\""
+  },
+  "giw_historydata_post_nasdaq_host": {
+   "url": "https://indexes.nasdaq.com/Index/HistoryData",
+   "method": "POST",
+   "status": 200,
+   "secs": 0.62,
+   "content_type": "application/json; charset=utf-8",
+   "last_modified": null,
+   "date_hdr": "Fri, 04 Dec 2026 14:00:51 GMT",
+   "cache": null,
+   "bytes": 2403931,
+   "head": "{\"sEcho\":1,\"iTotalRecords\":2416,\"iTotalDisplayRecords\":2416,\"aaData\":[{\"TimeStamp\":\"2026-12-04T00:00:00\",\"Divisor\":null,\"MarketValue\":null,\"Close\":null,\"High\":0.00000000000,\"Low\":0.00000000000,\"NetChange\":0.00000000000,\"BaseValue\":null,\"PreviousClose\":null,\"PctChange\":null,\"Value\":null,\"TotalShares\""
+  },
+  "giw_history_page": {
+   "url": "https://indexes.nasdaq.com/Index/History/SDEX",
+   "method": "GET",
+   "status": 200,
+   "secs": 0.24,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "date_hdr": "Fri, 04 Dec 2026 14:00:52 GMT",
+   "cache": null,
+   "bytes": 69111,
+   "head": "<!DOCTYPE html>\n<!-- paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/ -->\n<!--[if lt IE 7]> <html class=\"no-js lt-ie9 lt-ie8 lt-ie7\" lang=\"en\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js lt-ie9 lt-ie8\" lang=\"en\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js lt-ie9\""
+  },
+  "giw_overview_page": {
+   "url": "https://indexes.nasdaq.com/Index/Overview/SDEX",
+   "method": "GET",
+   "status": 200,
+   "secs": 0.18,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "date_hdr": "Fri, 04 Dec 2026 14:00:52 GMT",
+   "cache": null,
+   "bytes": 76570,
+   "head": "<!DOCTYPE html>\n<!-- paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/ -->\n<!--[if lt IE 7]> <html class=\"no-js lt-ie9 lt-ie8 lt-ie7\" lang=\"en\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js lt-ie9 lt-ie8\" lang=\"en\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js lt-ie9\""
+  },
+  "api_nasdaq_historical": {
+   "url": "https://api.nasdaq.com/api/quote/SDEX/historical?assetclass=index&fromdate=2017-01-01&todate=2026-12-04&limit=9999",
+   "method": "GET",
+   "status": 200,
+   "secs": 1.09,
+   "content_type": "application/json; charset=utf-8",
+   "last_modified": null,
+   "date_hdr": "Fri, 04 Dec 2026 14:00:53 GMT",
+   "cache": null,
+   "bytes": 142,
+   "head": "{\"data\":null,\"message\":null,\"status\":{\"rCode\":400,\"bCodeMessage\":[{\"code\":1001,\"errorMessage\":\"Symbol not exists.\"}],\"developerMessage\":null}}",
+   "parse_error": "'NoneType' object is not subscriptable"
+  },
+  "api_nasdaq_info": {
+   "url": "https://api.nasdaq.com/api/quote/SDEX/info?assetclass=index",
+   "method": "GET",
+   "status": 200,
+   "secs": 1.05,
+   "content_type": "application/json; charset=utf-8",
+   "last_modified": null,
+   "date_hdr": "Fri, 04 Dec 2026 14:00:54 GMT",
+   "cache": null,
+   "bytes": 142,
+   "head": "{\"data\":null,\"message\":null,\"status\":{\"rCode\":400,\"bCodeMessage\":[{\"code\":1001,\"errorMessage\":\"Symbol not exists.\"}],\"developerMessage\":null}}"
+  },
+  "giw_terms": {
+   "url": "https://indexes.nasdaq.com/Home/TermsOfUse",
+   "method": "GET",
+   "status": 404,
+   "secs": 0.06,
+   "content_type": null,
+   "last_modified": null,
+   "date_hdr": "Fri, 04 Dec 2026 14:00:54 GMT",
+   "cache": null,
+   "bytes": 0,
+   "head": ""
+  }
+ }
+}
