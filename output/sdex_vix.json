@@ -1,0 +1,120 @@
+{
+ "schema": "sdex-vix/v2",
+ "mode": "OBSERVATION_ONLY",
+ "action": "NO_ACTION_SIGNAL",
+ "generated_at_kst": "2026-12-04T23:41:52+09:00",
+ "run_date_kst": "2026-12-04",
+ "run_slot": "OFF_WINDOW",
+ "valid_for_report_date": null,
+ "run_id": "47356630533",
+ "rule": {
+  "threshold": 2.0,
+  "lookback_sessions": 20,
+  "frozen": true,
+  "basis": "daily close confirmed, next-session open tracking"
+ },
+ "tolerance": {
+  "VIX": 0.02,
+  "SDEX": 0.01
+ },
+ "sources": {
+  "SDEX_FRED": {
+   "last_updated": "2026-12-03 22:44:38-06",
+   "observation_end": "2026-12-03",
+   "latest_obs": "2026-12-03"
+  },
+  "VIX_CBOE": {
+   "last_modified": "Fri, 04 Dec 2026 02:21:05 GMT",
+   "latest_obs": "2026-12-03"
+  },
+  "VIX_FRED": {
+   "last_updated": "2026-12-04 08:37:28-06",
+   "observation_end": "2026-12-03",
+   "latest_obs": "2026-12-03"
+  },
+  "SPX": {
+   "source": "yfinance ^GSPC",
+   "latest_obs": "2026-12-04"
+  }
+ },
+ "data_status": "OK",
+ "expected_latest_session": "2026-12-03",
+ "latest_session": "2026-12-03",
+ "latest": {
+  "sdex": 61.32,
+  "vix": 18.46,
+  "vix_src": "CBOE",
+  "ratio": 3.3218,
+  "note": null
+ },
+ "window_status": {
+  "sessions": 21,
+  "valid": 21,
+  "missing": [],
+  "conflict": []
+ },
+ "indeterminate_recent": [],
+ "active_alerts": [],
+ "last_signal": {
+  "signal_date": "2026-11-20",
+  "ratio": 1.8686,
+  "kind": "LIVE_OBS_REGISTERED",
+  "first_detected_at": null,
+  "delay_sessions": null,
+  "perf": {
+   "ideal": {
+    "entry_session": "2026-11-23",
+    "entry_open": 7227.41,
+    "basis": "SIGNAL_NEXT_OPEN",
+    "1M": null,
+    "MAE_low_1M": null,
+    "end_1M": null,
+    "3M": null,
+    "MAE_low_3M": null,
+    "end_3M": null,
+    "6M": null,
+    "MAE_low_6M": null,
+    "end_6M": null,
+    "1Y": null,
+    "MAE_low_1Y": null,
+    "end_1Y": null
+   },
+   "actual": {
+    "entry_session": "2026-11-25",
+    "entry_open": 7060.33,
+    "basis": "RESEARCH_REPLAY_APPROX",
+    "1M": null,
+    "MAE_low_1M": null,
+    "end_1M": null,
+    "3M": null,
+    "MAE_low_3M": null,
+    "end_3M": null,
+    "6M": null,
+    "MAE_low_6M": null,
+    "end_6M": null,
+    "1Y": null,
+    "MAE_low_1Y": null,
+    "end_1Y": null,
+    "same_end_as_ideal": {
+     "1M": null,
+     "3M": null,
+     "6M": null,
+     "1Y": null
+    }
+   }
+  }
+ },
+ "history_stats": {
+  "basis": "TradingView 일봉 2013-06~2026-03, 신호 11건(2026-11-20 제외), 다음 거래일 시가 진입",
+  "1M_up_pct": 81.8,
+  "1M_median_pct": 6.02,
+  "3M_median_pct": 10.07,
+  "worst_MAE_pct": -24.86,
+  "worst_MAE_case": "2020-02-27 (장중 저가 기준)",
+  "n": 11,
+  "frozen": true
+ },
+ "report_lines": [
+  "🟢 SDEX/VIX 3.32 | 신규 투매 신호 없음 | 최근 신호 2026-11-20"
+ ]
+}
