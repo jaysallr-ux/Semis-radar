@@ -1,4 +1,4 @@
-import io, json, re, os
+import io, json, re, os, time
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import requests
@@ -13,9 +13,22 @@ THR, LB = 2.0, 20
 KST, CT = ZoneInfo("Asia/Seoul"), ZoneInfo("America/Chicago")
 
 
+def get(url, tries=4):
+    err = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, headers=UA, timeout=(15, 180))
+            r.raise_for_status()
+            return r
+        except Exception as e:
+            err = e
+            print(f"retry {i+1}/{tries} {url}: {e}")
+            time.sleep(15 * (i + 1))
+    raise err
+
+
 def fred_csv(sid):
-    r = requests.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", headers=UA, timeout=60)
-    r.raise_for_status()
+    r = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=2013-01-01")
     df = pd.read_csv(io.StringIO(r.text))
     df.columns = ["date", "v"]
     df["date"] = pd.to_datetime(df["date"])
@@ -25,7 +38,10 @@ def fred_csv(sid):
 
 
 def fred_updated(sid):
-    r = requests.get(f"https://fred.stlouisfed.org/series/{sid}", headers=UA, timeout=60)
+    try:
+        r = get(f"https://fred.stlouisfed.org/series/{sid}", tries=2)
+    except Exception as e:
+        return {"raw": None, "error": str(e)}
     m = re.search(r"Updated:\s*</?[^>]*>?\s*([A-Z][a-z]{2} \d{1,2}, \d{4} \d{1,2}:\d{2} [AP]M) (CST|CDT)", r.text) or re.search(r"([A-Z][a-z]{2} \d{1,2}, \d{4} \d{1,2}:\d{2} [AP]M) (CST|CDT)", r.text)
     if not m:
         return {"raw": None}
