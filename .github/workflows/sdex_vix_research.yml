@@ -31,6 +31,8 @@ jobs:
         run: pip install requests pandas pandas_market_calendars
 
       - name: Compare FRED vs TradingView
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python research/sdex_vix/compare_fred.py
 
       - name: Commit results

@@ -1,5 +1,5 @@
 import io, json, re, os, time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import requests
 import pandas as pd
@@ -13,40 +13,59 @@ THR, LB = 2.0, 20
 KST, CT = ZoneInfo("Asia/Seoul"), ZoneInfo("America/Chicago")
 
 
-def get(url, tries=4):
+API = "https://api.stlouisfed.org/fred/"
+KEY = os.environ.get("FRED_API_KEY", "")
+
+
+def get(path, params, tries=4):
+    if not KEY:
+        raise SystemExit("FRED_API_KEY 없음")
+    q = dict(params, api_key=KEY, file_type="json")
     err = None
     for i in range(tries):
         try:
-            r = requests.get(url, headers=UA, timeout=(15, 180))
+            r = requests.get(API + path, params=q, headers=UA, timeout=(15, 90))
             r.raise_for_status()
-            return r
+            return r.json()
         except Exception as e:
-            err = e
-            print(f"retry {i+1}/{tries} {url}: {e}")
-            time.sleep(15 * (i + 1))
-    raise err
+            err = str(e).replace(KEY, "***")
+            print(f"retry {i+1}/{tries} {path} {params.get('series_id')}: {err}")
+            time.sleep(10 * (i + 1))
+    raise RuntimeError(err)
 
 
 def fred_csv(sid):
-    r = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=2013-01-01")
-    df = pd.read_csv(io.StringIO(r.text))
-    df.columns = ["date", "v"]
+    j = get("series/observations", {"series_id": sid, "observation_start": "2013-01-01"})
+    df = pd.DataFrame(j["observations"])[["date", "value"]]
     df["date"] = pd.to_datetime(df["date"])
-    raw_missing = df[pd.to_numeric(df["v"], errors="coerce").isna()]["date"].dt.strftime("%Y-%m-%d").tolist()
-    df["v"] = pd.to_numeric(df["v"], errors="coerce")
-    return df.dropna().set_index("date")["v"], raw_missing
+    raw_missing = df[df["value"] == "."]["date"].dt.strftime("%Y-%m-%d").tolist()
+    df["v"] = pd.to_numeric(df["value"], errors="coerce")
+    return df.dropna(subset=["v"]).set_index("date")["v"], raw_missing
 
 
 def fred_updated(sid):
+    out = {}
     try:
-        r = get(f"https://fred.stlouisfed.org/series/{sid}", tries=2)
+        m = get("series", {"series_id": sid})["seriess"][0]
+        lu = m.get("last_updated")
+        out["last_updated_raw"] = lu
+        t = pd.Timestamp(lu[:19]).tz_localize(timezone(timedelta(hours=int(lu[19:22])))) if lu else None
+        if t is not None:
+            out["last_updated_kst"] = t.tz_convert(KST).isoformat()
+        out["observation_end"] = m.get("observation_end")
     except Exception as e:
-        return {"raw": None, "error": str(e)}
-    m = re.search(r"Updated:\s*</?[^>]*>?\s*([A-Z][a-z]{2} \d{1,2}, \d{4} \d{1,2}:\d{2} [AP]M) (CST|CDT)", r.text) or re.search(r"([A-Z][a-z]{2} \d{1,2}, \d{4} \d{1,2}:\d{2} [AP]M) (CST|CDT)", r.text)
-    if not m:
-        return {"raw": None}
-    t = datetime.strptime(m.group(1), "%b %d, %Y %I:%M %p").replace(tzinfo=CT)
-    return {"raw": f"{m.group(1)} {m.group(2)}", "utc": t.astimezone(timezone.utc).isoformat(), "kst": t.astimezone(KST).isoformat()}
+        out["meta_error"] = str(e)
+    try:
+        j = get("series/observations", {"series_id": sid, "observation_start": "2024-01-01", "output_type": 4, "realtime_start": "1776-07-04", "realtime_end": "9999-12-31"})
+        o = pd.DataFrame(j["observations"])
+        o = o[o["value"] != "."]
+        lag = (pd.to_datetime(o["realtime_start"]) - pd.to_datetime(o["date"])).dt.days
+        o["lag"] = lag.values
+        o["wd"] = pd.to_datetime(o["date"]).dt.day_name()
+        out["first_release_lag_days"] = {"n": int(len(lag)), "dist": {str(k): int(v) for k, v in lag.value_counts().sort_index().items()}, "by_weekday_median": o.groupby("wd")["lag"].median().to_dict(), "last10": o.tail(10)[["date", "realtime_start"]].values.tolist(), "distinct_vintages": int(o["realtime_start"].nunique())}
+    except Exception as e:
+        out["vintage_error"] = str(e)
+    return out
 
 
 def tv(sym):
@@ -119,10 +138,10 @@ def main():
     new = not os.path.exists(log)
     with open(log, "a") as fp:
         if new:
-            fp.write("run_utc,run_kst,series,fred_updated_raw,fred_updated_kst,latest_obs\n")
+            fp.write("run_utc,run_kst,series,last_updated_raw,last_updated_kst,latest_obs\n")
         for k, sid in SERIES.items():
             u = res[k]["fred_updated"]
-            fp.write(f"{res['run_utc']},{res['run_kst']},{sid},{u.get('raw')},{u.get('kst')},{fred[k].index.max().strftime('%Y-%m-%d')}\n")
+            fp.write(f"{res['run_utc']},{res['run_kst']},{sid},{u.get('last_updated_raw')},{u.get('last_updated_kst')},{fred[k].index.max().strftime('%Y-%m-%d')}\n")
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ("worst_days",)} if isinstance(v, dict) else v for k, v in res.items()}, indent=1, ensure_ascii=False)[:6000])
 
 
