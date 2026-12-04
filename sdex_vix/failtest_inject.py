@@ -5,9 +5,12 @@ _orig = M.fetch_cboe
 
 def fake(start=M.HIST_START):
     s, meta = _orig(start)
-    last = max(s)
+    days = sorted(s)
+    last = days[-1]
+    for d in days[-25:-1]:
+        s[d] = min(s[d], 25.0)
     s[last] = 35.0
-    meta["FAILTEST_OVERRIDE"] = f"{last.date()} VIX=35.0"
+    meta["FAILTEST_OVERRIDE"] = f"직전 24일 VIX<=25 캡, {last.date()} VIX=35.0"
     return s, meta
 
 
