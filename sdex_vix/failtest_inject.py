@@ -1,0 +1,15 @@
+# FAILTEST 전용 (운영 PR에 넣지 않음): 최신 거래일 CBOE VIX를 35로 덮어써서 실제 실행 경로로 NEW 신호를 만든다.
+import sdex_vix as M
+_orig = M.fetch_cboe
+
+
+def fake(start=M.HIST_START):
+    s, meta = _orig(start)
+    last = max(s)
+    s[last] = 35.0
+    meta["FAILTEST_OVERRIDE"] = f"{last.date()} VIX=35.0"
+    return s, meta
+
+
+M.fetch_cboe = fake
+M.main()
