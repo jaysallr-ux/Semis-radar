@@ -1,10 +1,12 @@
 {
- "schema": "sdex-vix/v1",
+ "schema": "sdex-vix/v2",
  "mode": "OBSERVATION_ONLY",
  "action": "NO_ACTION_SIGNAL",
- "generated_at_kst": "2026-12-04T23:09:27+09:00",
+ "generated_at_kst": "2026-12-04T23:16:57+09:00",
  "run_date_kst": "2026-12-04",
- "run_id": "47350908729",
+ "run_slot": "OFF_WINDOW",
+ "valid_for_report_date": null,
+ "run_id": "47352219009",
  "rule": {
   "threshold": 2.0,
   "lookback_sessions": 20,
@@ -22,16 +24,21 @@
    "latest_obs": "2026-12-03"
   },
   "VIX_CBOE": {
-   "last_modified": "Fri, 04 Dec 2026 02:21:05 GMT",
+   "last_modified": "Fri, 04 Dec 2026 02:11:03 GMT",
    "latest_obs": "2026-12-03"
   },
   "VIX_FRED": {
    "last_updated": "2026-12-03 08:38:32-06",
    "observation_end": "2026-12-02",
    "latest_obs": "2026-12-02"
+  },
+  "SPX": {
+   "source": "yfinance ^GSPC",
+   "latest_obs": "2026-12-03"
   }
  },
  "data_status": "OK",
+ "expected_latest_session": "2026-12-03",
  "latest_session": "2026-12-03",
  "latest": {
   "sdex": 61.32,
@@ -47,19 +54,39 @@
   "conflict": []
  },
  "indeterminate_recent": [],
- "alerts_today": [],
+ "active_alerts": [],
  "last_signal": {
   "signal_date": "2026-11-20",
   "ratio": 1.8686,
   "kind": "LIVE_OBS_REGISTERED",
-  "alert": false,
   "first_detected_at": null,
-  "research_replay_detected_kst": "2026-11-25 (근사: FRED 최초 공개 2026-11-24 US)",
-  "delay_sessions_research": 2,
-  "ideal_entry_session": "2026-11-23",
-  "status": "OBSERVATION_ONLY",
-  "action": "NO_ACTION_SIGNAL",
-  "oos_ledger_no": 1
+  "delay_sessions": null,
+  "perf": {
+   "ideal": {
+    "entry_session": "2026-11-23",
+    "entry_open": 7227.41,
+    "1M": null,
+    "3M": null,
+    "6M": null,
+    "1Y": null,
+    "MAE_low_1M": null,
+    "MAE_low_3M": null,
+    "MAE_low_6M": null,
+    "MAE_low_1Y": null
+   },
+   "actual": {
+    "entry_session": "2026-11-25",
+    "entry_open": 7060.33,
+    "1M": null,
+    "3M": null,
+    "6M": null,
+    "1Y": null,
+    "MAE_low_1M": null,
+    "MAE_low_3M": null,
+    "MAE_low_6M": null,
+    "MAE_low_1Y": null
+   }
+  }
  },
  "history_stats": {
   "basis": "TradingView 일봉 2013-06~2026-03, 신호 11건(2026-11-20 제외), 다음 거래일 시가 진입",
@@ -72,6 +99,6 @@
   "frozen": true
  },
  "report_lines": [
-  "🟢 SDEX/VIX 3.32 | 신규 투매 신호 없음"
+  "🟢 SDEX/VIX 3.32 | 신규 투매 신호 없음 | 최근 신호 2026-11-20"
  ]
 }
