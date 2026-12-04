@@ -38,7 +38,7 @@ jobs:
       - name: Observe SDEX/VIX
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: echo "FAILTEST forced failure"; exit 1
+        run: python sdex_vix/sdex_vix.py
 
       - name: Mark failure (장부 유지, 기존 탐지 신호 재안내)
         if: failure()
