@@ -29,7 +29,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install
-        run: pip install requests pandas pandas_market_calendars
+        run: pip install requests pandas pandas_market_calendars yfinance
 
       - name: Tests
         working-directory: sdex_vix
@@ -40,18 +40,11 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python sdex_vix/sdex_vix.py
 
-      - name: Mark failure
+      - name: Mark failure (장부 유지, 기존 탐지 신호 재안내)
         if: failure()
         run: |
-          python - <<'PY'
-          import json, os
-          from datetime import datetime, timezone
-          from zoneinfo import ZoneInfo
-          now = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Seoul"))
-          out = {"schema": "sdex-vix/v1", "mode": "OBSERVATION_ONLY", "action": "NO_ACTION_SIGNAL", "generated_at_kst": now.isoformat(timespec="seconds"), "run_date_kst": now.date().isoformat(), "run_id": os.environ.get("GITHUB_RUN_ID"), "data_status": "ERROR", "alerts_today": [], "report_lines": ["⚠️ SDEX/VIX 수집 실패 (워크플로우 오류) — 판정 보류"]}
-          os.makedirs("output", exist_ok=True)
-          json.dump(out, open("output/sdex_vix.json", "w"), indent=1, ensure_ascii=False)
-          PY
+          python3 -c "import json; json.load(open('sdex_vix/state/ledger.json'))" || git checkout -- sdex_vix/state/ledger.json
+          python3 sdex_vix/failsafe.py
 
       - name: Commit results
         if: always()

@@ -1,104 +1,175 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import pandas as pd
 import sdex_vix as M
+import report as R
+import failsafe as F
 
 KST = ZoneInfo("Asia/Seoul")
-NOW = datetime(2026, 12, 4, 17, 0, tzinfo=KST)
+NOW = datetime(2026, 12, 4, 16, 45, tzinfo=KST)
+STATS = {"1M_up_pct": 81.8, "1M_median_pct": 6.02, "worst_MAE_pct": -24.86}
 
 
-def series(last_ratio=1.9, drop_sdex=(), conflict=None):
-    ss = M.closed_sessions(NOW, "2026-06-01")
-    sdex = {d: 60.0 for d in ss}
-    vc = {d: 20.0 for d in ss}
-    vc[ss[-1]] = 60.0 / last_ratio
-    vf = {d: 20.0 for d in ss[:-1]}
-    for i in drop_sdex:
-        sdex.pop(ss[i])
-    if conflict is not None:
-        vf[ss[conflict]] = 20.5
-    return ss, sdex, vc, vf
+def kst(y, m, d, h=16, mi=45):
+    return datetime(y, m, d, h, mi, tzinfo=KST)
 
 
-def init():
-    return {"initialized": True, "signals": []}
+def init(at="2026-01-01T00:00:00+09:00"):
+    return {"initialized": True, "initialized_at": at, "signals": []}
 
 
-def t_new_and_dedupe():
-    ss, s, vc, vf = series()
-    r, led = M.run(NOW, s, vc, vf, init())
-    assert r["data_status"] == "OK" and [e["kind"] for e in r["alerts_today"]] == ["NEW"], r
-    assert r["alerts_today"][0]["signal_date"] == ss[-1].strftime("%Y-%m-%d")
-    r2, led = M.run(NOW, s, vc, vf, led)
-    assert len(led["signals"]) == 1 and len(r2["alerts_today"]) == 1
-    r3, led = M.run(datetime(2026, 12, 5, 17, 0, tzinfo=KST), s, vc, vf, led)
-    assert r3["alerts_today"] == [] and len(led["signals"]) == 1
+def flat(now=NOW, start="2026-06-01"):
+    ss = M.closed_sessions(now, start)
+    return ss, {d: 60.0 for d in ss}, {d: 20.0 for d in ss}
 
 
-def t_bootstrap_suppressed():
-    ss, s, vc, vf = series()
-    r, led = M.run(NOW, s, vc, vf, {})
-    assert r["alerts_today"] == [] and led["signals"][0]["kind"] == "BOOTSTRAP" and led["initialized"]
+def with_signal(now=NOW, ratio=1.9, at=-1):
+    ss, s, v = flat(now)
+    v[ss[at]] = 60.0 / ratio
+    return ss, s, v
+
+
+def full(now, s, v, led, spx=None):
+    res, led = M.run(now, s, v, {}, led, spx)
+    return M.assemble(now, res, led, STATS, {}), led
+
+
+def t_new_reannounce_dedupe():
+    ss, s, v = with_signal()
+    out, led = full(NOW, s, v, init())
+    a = out["active_alerts"]
+    assert len(a) == 1 and a[0]["kind"] == "NEW" and a[0]["announce"] == "FIRST", out
+    out, led = full(kst(2026, 12, 4, 17, 5), s, v, led)
+    assert len(led["signals"]) == 1 and out["active_alerts"][0]["announce"] == "FIRST"
+    days = [kst(2026, 12, 7), kst(2026, 12, 8), kst(2026, 12, 9), kst(2026, 12, 10), kst(2026, 12, 11)]
+    seen = []
+    for d in days:
+        out, led = full(d, s, v, led)
+        seen.append([x["announce_day"] for x in out["active_alerts"]])
+    assert seen == [[2], [3], [4], [5], []], seen
+    assert any("재안내 2/5" in l for l in R.render_lines(dict(full(days[0], s, v, led)[0]), STATS))
+    assert "최근 신호 " + ss[-1].strftime("%Y-%m-%d") in out["report_lines"][-1]
+
+
+def t_failure_after_success_keeps_alert():
+    ss, s, v = with_signal()
+    out, led = full(NOW, s, v, init())
+    fo = F.build(kst(2026, 12, 4, 17, 5), led, STATS)
+    assert fo["data_status"] == "ERROR" and len(fo["active_alerts"]) == 1 and fo["active_alerts"][0]["signal_date"] == ss[-1].strftime("%Y-%m-%d")
+    assert any("🔔" in l for l in fo["report_lines"]) and any("수집 실패" in l for l in fo["report_lines"])
+    fo2 = F.build(kst(2026, 12, 7, 16, 45), led, STATS)
+    assert fo2["active_alerts"][0]["announce"] == "REMINDER"
+
+
+def t_bootstrap_empty_ledger():
+    ss, s, v = with_signal()
+    out, led = full(NOW, s, v, {})
+    assert led["initialized_at"] and led["signals"][0]["kind"] == "NEW" and len(out["active_alerts"]) == 1
+    ss2, s2, v2 = with_signal(at=-30)
+    out, led = full(NOW, s2, v2, {})
+    assert led["signals"][0]["kind"] == "BOOTSTRAP" and out["active_alerts"] == []
+
+
+def t_old_signal_before_init_is_bootstrap():
+    ss, s, v = with_signal(at=-30)
+    out, led = full(NOW, s, v, init(at="2026-12-04T00:00:00+09:00"))
+    assert led["signals"][0]["kind"] == "BOOTSTRAP" and not led["signals"][0]["alert"] and out["active_alerts"] == []
 
 
 def t_gap_indeterminate():
-    ss, s, vc, vf = series(drop_sdex=(-5,))
-    r, led = M.run(NOW, s, vc, vf, init())
-    assert r["data_status"] == "INDETERMINATE" and r["alerts_today"] == [] and led["signals"] == [], r
+    ss, s, v = with_signal()
+    s.pop(ss[-5])
+    out, led = full(NOW, s, v, init())
+    assert out["data_status"] == "INDETERMINATE" and led["signals"] == [] and out["active_alerts"] == []
 
 
 def t_stale_latest():
-    ss, s, vc, vf = series(drop_sdex=(-1,))
-    r, _ = M.run(NOW, s, vc, vf, init())
-    assert r["data_status"] == "STALE" and r["alerts_today"] == []
-    assert any("Nasdaq" in x for x in M.render_line(r, {}))
+    ss, s, v = flat()
+    s.pop(ss[-1])
+    out, _ = full(NOW, s, v, init())
+    assert out["data_status"] == "STALE" and any("Nasdaq" in l for l in out["report_lines"])
 
 
 def t_recovered_while_stale():
-    ss = M.closed_sessions(NOW, "2026-06-01")
-    s = {d: 60.0 for d in ss[:-1]}
-    vc = {d: 20.0 for d in ss}
-    vc[ss[-4]] = 60.0 / 1.85
-    r, led = M.run(NOW, s, vc, {}, init())
-    a = r["alerts_today"]
-    assert r["data_status"] == "STALE" and len(a) == 1 and a[0]["kind"] == "RECOVERED" and a[0]["delay_sessions"] == 3, r
-    lines = M.render_line(r, {})
-    assert any("복구" in x for x in lines) and any("지연" in x for x in lines)
+    ss, s, v = with_signal(at=-4)
+    s.pop(ss[-1])
+    out, led = full(NOW, s, v, init())
+    a = out["active_alerts"]
+    assert out["data_status"] == "STALE" and len(a) == 1 and a[0]["kind"] == "RECOVERED" and a[0]["delay_sessions"] == 3
 
 
-def t_conflict():
-    ss, s, vc, vf = series(last_ratio=2.5, conflict=-2)
-    r, _ = M.run(NOW, s, vc, vf, init())
-    assert "conflict" in r["window_status"] and r["window_status"]["conflict"] == [ss[-2].strftime("%Y-%m-%d")], r
-
-
-def t_threshold_side_conflict_within_tol():
-    ss = M.closed_sessions(NOW, "2026-06-01")
+def t_long_outage_recovery_and_far_entry():
+    now = kst(2026, 12, 4)
+    ss = M.closed_sessions(now, "2024-06-01")
     s = {d: 60.0 for d in ss}
-    vc = {d: 20.0 for d in ss}
-    vf = dict(vc)
-    vc[ss[-1]] = 30.01
-    vf[ss[-1]] = 29.995
-    r, _ = M.run(NOW, s, vc, vf, init())
-    assert r["data_status"] == "CONFLICT", r
+    v = {d: 20.0 for d in ss}
+    sig = ss[-460]
+    v[sig] = 60.0 / 1.8
+    known_s = {d: x for d, x in s.items() if d < ss[-470]}
+    out, led = full(kst(2025, 2, 1), known_s, v, init(at="2024-07-01T00:00:00+09:00"))
+    assert led["signals"] == []
+    out, led = full(now, s, v, led)
+    e = led["signals"][0]
+    assert e["kind"] == "RECOVERED" and e["signal_date"] == sig.strftime("%Y-%m-%d") and e["delay_sessions"] >= 450
+    assert pd.Timestamp(e["actual_entry_session"]) > ss[-2] and e["ideal_entry_session"] == ss[-459].strftime("%Y-%m-%d")
 
 
-def t_tolerance_ok():
-    ss = M.closed_sessions(NOW, "2026-06-01")
-    s = {d: 60.0 for d in ss}
-    vc = {d: 20.0 for d in ss}
-    vf = {d: 20.01 for d in ss}
-    r, _ = M.run(NOW, s, vc, vf, init())
-    assert r["data_status"] == "OK" and r["window_status"]["conflict"] == []
+def t_conflict_and_tolerance():
+    ss, s, v = flat()
+    vf = dict(v)
+    vf[ss[-1]] = 20.5
+    res, _ = M.run(NOW, s, v, vf, init())
+    assert res["data_status"] == "CONFLICT"
+    v2, vf2 = dict(v), dict(v)
+    v2[ss[-1]], vf2[ss[-1]] = 30.01, 29.995
+    res, led = M.run(NOW, s, v2, vf2, init())
+    assert res["data_status"] == "CONFLICT" and led["signals"] == []
+    vf3 = {d: 20.01 for d in ss}
+    res, _ = M.run(NOW, s, v, vf3, init())
+    assert res["data_status"] == "OK"
 
 
 def t_holiday_ignored():
-    ss = M.closed_sessions(NOW, "2026-06-01")
+    ss, s, v = flat()
+    v[pd.Timestamp("2026-11-26")] = 99.0
+    res, _ = M.run(NOW, s, v, {}, init())
+    assert res["data_status"] == "OK"
+
+
+def t_oos_tracking():
+    now = kst(2026, 12, 4)
+    ss = M.closed_sessions(now, "2026-01-01")
     s = {d: 60.0 for d in ss}
-    vc = {d: 20.0 for d in ss}
-    vc[pd.Timestamp("2026-11-26")] = 99.0
-    r, _ = M.run(NOW, s, vc, {}, init())
-    assert r["data_status"] == "OK"
+    v = {d: 20.0 for d in ss}
+    sig = ss[-80]
+    v[sig] = 60.0 / 1.8
+    det = kst(sig.year, sig.month, sig.day) + timedelta(days=1)
+    known = {d: x for d, x in s.items() if d <= sig}
+    out, led = full(det, known, v, init())
+    after = M.sessions_after(sig)
+    spx = pd.DataFrame({"open": 100.0, "low": 95.0, "close": 110.0}, index=pd.DatetimeIndex(ss))
+    out, led = full(now, s, v, led, spx)
+    p = led["signals"][0]["perf"]["ideal"]
+    assert p["entry_open"] == 100.0 and p["1M"] == 10.0 and p["MAE_low_1M"] == -5.0 and p["3M"] == 10.0
+    assert p["6M"] is None and p["1Y"] is None
+    spx2 = spx.drop(after[30])
+    led2 = {"initialized": True, "initialized_at": "2026-01-01T00:00:00+09:00", "signals": [dict(led["signals"][0], perf={})]}
+    out, led2 = full(now, s, v, led2, spx2)
+    p2 = led2["signals"][0]["perf"]["ideal"]
+    assert p2["1M"] == 10.0 and p2["3M"] is None
+    out, led3 = full(now, s, v, {"initialized": True, "initialized_at": "2026-01-01T00:00:00+09:00", "signals": [dict(led["signals"][0], perf={})]}, None)
+    assert led3["signals"][0]["perf"]["ideal"]["entry_open"] is None
+
+
+def t_freshness_slot():
+    assert R.report_slot(kst(2026, 12, 4, 16, 45)) == "SCHEDULED_WINDOW"
+    assert R.report_slot(kst(2026, 12, 4, 17, 39)) == "SCHEDULED_WINDOW"
+    assert R.report_slot(kst(2026, 12, 4, 9, 0)) == "OFF_WINDOW"
+    ss, s, v = flat(kst(2026, 12, 4, 9, 0))
+    out, _ = full(kst(2026, 12, 4, 9, 0), s, v, init())
+    assert out["valid_for_report_date"] is None
+    out, _ = full(NOW, *flat()[1:], init())
+    assert out["valid_for_report_date"] == "2026-12-04"
 
 
 if __name__ == "__main__":

@@ -22,20 +22,34 @@
 - STALE: 최신 거래일 데이터 미수신 (신호 없음이 아님)
 - INDETERMINATE: 최신일 비율 < 2.0인데 직전 20일에 결측 → 판정 불가
 - CONFLICT: 원천 충돌
-- ERROR: 워크플로우 실패
+- ERROR: 워크플로우 실패 (신호 이벤트는 장부 기준으로 계속 보고)
 - 신호 종류: NEW(지연 0) / RECOVERED(늦게 들어온 과거 신호, delay_sessions 기록) / BOOTSTRAP(배포 전 과거 신호, 알람 없음)
 
 ## 지연 복구
-매 실행마다 최근 400일 전체를 재판정 → 장부(state/ledger.json)에 없는 신호는 signal_date, first_detected_at, delay_sessions, ideal_entry_session, actual_entry_session과 함께 기록. 알람은 탐지 당일(KST)에만 alerts_today로 나감 → 중복 없음. 장부 파일이 없으면 BOOTSTRAP 모드로 알람 없이 등록.
+- 매 실행마다 FRED 전체 이력(2017-05~) 재판정. 기간 제한 없음 → 장기 장애 뒤에도 늦게 들어온 신호를 RECOVERED로 기록 (signal_date, first_detected_at, delay_sessions)
+- 실제 진입일 탐색 제한 없음 (탐지 후 첫 NYSE 시가)
+- 장부 초기화 시점(initialized_at) 7일 이전 신호는 BOOTSTRAP(알람 없음) → 배포 첫날 과거 신호가 알람으로 쏟아지지 않음
+
+## 알람 누락 방지
+- 데이터 수집 상태(data_status)와 신호 이벤트(장부·active_alerts)를 분리. active_alerts는 매번 장부에서 다시 계산
+- 신호는 최초 탐지일 포함 5 평일 동안 매일 재안내 ([재안내 n/5]). GPT 예약이 며칠 실패해도 다음 보고에서 받음
+- 평상시 줄에도 "최근 신호 YYYY-MM-DD"가 항상 붙음
+- 수집 실패 시 failsafe.py가 장부만 읽어서 ERROR + 기존 활성 신호를 그대로 출력 (장부는 수정 안 함). 16:40 성공 후 17:05 실패해도 신호 유지
+
+## OOS 성과 추적
+- 대상: NEW, RECOVERED, LIVE_OBS_REGISTERED(2026-11-20)
+- ideal(신호 다음 거래일 시가) / actual(탐지 후 첫 시가) 각각 진입가, 1M/3M/6M/1Y 수익률(21/63/126/252거래일 종가), 장중 저가 MAE
+- SPX: yfinance ^GSPC → stooq 순. 기간 미도래·데이터 미수신은 null 유지
 
 ## 17:40 GPT 보고에 넣을 문구 (예약 프롬프트에 추가)
 ```
 [SDEX/VIX 관측 — 관측 전용, 매매·사이즈 판단 금지, 반도체·PBR 판정과 섞지 말 것]
-https://raw.githubusercontent.com/jaysallr-ux/Semis-radar/main/output/sdex_vix.json 을 읽는다.
-- 파일이 없거나, run_date_kst가 오늘(KST)이 아니거나, data_status가 ERROR면
-  "⚠️ SDEX/VIX 수집 실패/미실행 — 이전 데이터 사용 안 함" 한 줄만 출력.
-- 그 외에는 report_lines를 순서대로 그대로 출력. 숫자 재계산·해석 추가 금지.
+GitHub 커넥터 fetch_file로 jaysallr-ux/Semis-radar 저장소 main 브랜치의 output/sdex_vix.json 을 직접 조회한다.
+- 파일을 못 읽었거나, valid_for_report_date가 오늘(KST)이 아니면
+  "⚠️ SDEX/VIX 수집 미실행/지연 — 이전 데이터 사용 안 함" 한 줄만 출력.
+- 그 외에는 report_lines를 순서대로 그대로 출력 (data_status가 ERROR여도 report_lines에 기존 신호가 있으면 그대로 출력). 숫자 재계산·해석 추가 금지.
 ```
+valid_for_report_date는 실행 시각이 KST 16:30~17:39일 때만 그날 날짜가 들어감 → 같은 날 아침 수동 실행분이나 이전 파일을 최신 결과로 오인하지 않음.
 
 ## 참고: 연구 검증
 연구 브랜치 `sdex-vix-research`의 research/sdex_vix 참고 (백테스트·원천 대조·근사 리플레이).
