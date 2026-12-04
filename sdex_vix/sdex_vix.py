@@ -47,6 +47,10 @@ def open_ts(day):
     return _SCH.at[pd.Timestamp(day), "market_open"].to_pydatetime()
 
 
+def close_ts(day):
+    return _SCH.at[pd.Timestamp(day), "market_close"].to_pydatetime()
+
+
 def _get(url, params=None, tries=3, timeout=(15, 90)):
     err = None
     for i in range(tries):
@@ -145,31 +149,66 @@ def evaluate(rows):
     return sig, indet
 
 
-def track(entry, spx):
-    """OOS 성과: 이상적 진입(신호 다음 거래일 시가) / 실제 가능 진입(탐지 후 첫 시가). 미확정·미수신은 null."""
-    sd = pd.Timestamp(entry["signal_date"])
-    perf = entry.setdefault("perf", {})
+def _hold(spx, now, es, n):
+    """진입 세션 시가 → 진입 세션 포함 n번째 거래일 종가. 마감 안 된 봉·미수신이면 None."""
+    after = [es] + sessions_after(es)
+    if len(after) < n:
+        return None, None, None
+    win = after[:n]
+    end = win[-1]
+    if close_ts(end) > now or any(d not in spx.index for d in win):
+        return None, None, end
+    e = float(spx.at[es, "open"])
+    return round((float(spx.at[end, "close"]) / e - 1) * 100, 2), round(min(min(float(spx.at[d, "low"]) for d in win) / e - 1, 0) * 100, 2), end
+
+
+def _to_end(spx, now, es, end):
+    if end is None or es > end or close_ts(end) > now:
+        return None
+    win = [es] + [d for d in sessions_after(es) if d <= end]
+    if any(d not in spx.index for d in win):
+        return None
+    return round((float(spx.at[end, "close"]) / float(spx.at[es, "open"]) - 1) * 100, 2)
+
+
+def track(entry, spx, now):
+    """OOS 성과. ideal/actual 각각 자기 진입일 시가부터 21/63/126/252거래일 보유 성과.
+    actual의 same_end_as_ideal은 ideal 종료일 종가 기준 비교(actual 진입이 그보다 늦으면 null).
+    미마감 봉·미수신은 null. SPX 데이터가 없으면 기존 값을 유지."""
+    if spx is None or not len(spx):
+        return entry
+    old = entry.get("perf") or {}
+    perf = {}
+    ideal_ends = {}
     for label, key in (("ideal", "ideal_entry_session"), ("actual", "actual_entry_session")):
         es = entry.get(key)
-        p = perf.setdefault(label, {"entry_session": es, "entry_open": None, **{h: None for h in HORIZONS}, **{"MAE_low_" + h: None for h in HORIZONS}})
-        p["entry_session"] = es
-        if not es or spx is None or not len(spx):
-            continue
-        es = pd.Timestamp(es)
-        if es in spx.index and p["entry_open"] is None:
-            p["entry_open"] = round(float(spx.at[es, "open"]), 2)
-        if p["entry_open"] is None:
-            continue
-        after = sessions_after(sd)
-        for h, n in HORIZONS.items():
-            if p[h] is not None or len(after) < n:
-                continue
-            end = after[n - 1]
-            win = [d for d in after[:n] if d >= es]
-            if end not in spx.index or any(d not in spx.index for d in win):
-                continue
-            p[h] = round((float(spx.at[end, "close"]) / p["entry_open"] - 1) * 100, 2)
-            p["MAE_low_" + h] = round(min(min(float(spx.at[d, "low"]) for d in win) / p["entry_open"] - 1, 0) * 100, 2) if win else None
+        p = {"entry_session": es, "entry_open": None, "basis": None}
+        if label == "actual":
+            p["basis"] = "RESEARCH_REPLAY_APPROX" if entry.get("kind") == "LIVE_OBS_REGISTERED" else "LIVE_DETECTION"
+        else:
+            p["basis"] = "SIGNAL_NEXT_OPEN"
+        for h in HORIZONS:
+            p[h] = None
+            p["MAE_low_" + h] = None
+            p["end_" + h] = None
+        if es:
+            es_t = pd.Timestamp(es)
+            if es_t in spx.index and open_ts(es_t) <= now:
+                p["entry_open"] = round(float(spx.at[es_t, "open"]), 2)
+                for h, n in HORIZONS.items():
+                    r, m, end = _hold(spx, now, es_t, n)
+                    p[h], p["MAE_low_" + h] = r, m
+                    p["end_" + h] = end.strftime("%Y-%m-%d") if end is not None and r is not None else None
+                    if label == "ideal":
+                        ideal_ends[h] = end
+            if label == "actual":
+                p["same_end_as_ideal"] = {h: (_to_end(spx, now, es_t, ideal_ends.get(h)) if p["entry_open"] is not None else None) for h in HORIZONS}
+        prev = old.get(label) or {}
+        for k, v in prev.items():
+            if p.get(k) is None and v is not None and k not in ("basis",) and prev.get("entry_session") == es:
+                p[k] = v
+        perf[label] = p
+    entry["perf"] = perf
     return entry
 
 
@@ -195,7 +234,7 @@ def run(now, sdex, vix_cboe, vix_fred, ledger_doc, spx=None):
     entries.sort(key=lambda e: e["signal_date"])
     for e in entries:
         if e.get("kind") in TRACK_KINDS:
-            track(e, spx)
+            track(e, spx, now)
     latest = rows[-1] if rows else None
     if latest is None or latest["status"] == "MISSING":
         data_status = "STALE"

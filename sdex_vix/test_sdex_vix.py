@@ -136,7 +136,69 @@ def t_holiday_ignored():
     assert res["data_status"] == "OK"
 
 
-def t_oos_tracking():
+def _spx_lin(ss):
+    import numpy as np
+    x = np.arange(len(ss), dtype=float)
+    return pd.DataFrame({"open": 100.0 + x, "low": 99.0 + x, "close": 100.5 + x}, index=pd.DatetimeIndex(ss))
+
+
+def _entry(sig, ideal, actual, kind="RECOVERED"):
+    return {"signal_date": sig.strftime("%Y-%m-%d"), "kind": kind, "ideal_entry_session": ideal.strftime("%Y-%m-%d"), "actual_entry_session": actual.strftime("%Y-%m-%d") if actual is not None else None}
+
+
+def t_oos_own_entry_basis():
+    now = kst(2026, 12, 4)
+    ss = M.closed_sessions(now, "2025-01-01")
+    spx = _spx_lin(ss)
+    pos = {d: i for i, d in enumerate(ss)}
+    sig = ss[-100]
+    ideal, actual = ss[-99], ss[-70]
+    e = M.track(_entry(sig, ideal, actual), spx, now)
+    pi, pa = e["perf"]["ideal"], e["perf"]["actual"]
+    ii, ia = pos[ideal], pos[actual]
+    assert pi["entry_open"] == 100.0 + ii and pi["1M"] == round(((100.5 + ii + 20) / (100.0 + ii) - 1) * 100, 2) and pi["end_1M"] == ss[ii + 20].strftime("%Y-%m-%d")
+    assert pa["entry_open"] == 100.0 + ia and pa["1M"] == round(((100.5 + ia + 20) / (100.0 + ia) - 1) * 100, 2) and pa["end_1M"] == ss[ia + 20].strftime("%Y-%m-%d")
+    assert pa["MAE_low_1M"] == round((99.0 + ia) / (100.0 + ia) * 100 - 100, 2)
+    assert pa["same_end_as_ideal"]["1M"] is None
+    assert pa["same_end_as_ideal"]["3M"] == round(((100.5 + ii + 62) / (100.0 + ia) - 1) * 100, 2)
+    assert pi["6M"] is None and pa["6M"] is None and pa["3M"] == round(((100.5 + ia + 62) / (100.0 + ia) - 1) * 100, 2)
+    assert pa["basis"] == "LIVE_DETECTION" and pi["basis"] == "SIGNAL_NEXT_OPEN"
+
+
+def t_oos_delay_over_252():
+    now = kst(2026, 12, 4)
+    ss = M.closed_sessions(now, "2024-06-01")
+    spx = _spx_lin(ss)
+    sig = ss[-400]
+    e = M.track(_entry(sig, ss[-399], ss[-120]), spx, now)
+    pi, pa = e["perf"]["ideal"], e["perf"]["actual"]
+    assert pi["1Y"] is not None and pa["1Y"] is None and pa["3M"] is not None
+    assert all(pa["same_end_as_ideal"][h] is None for h in ("1M", "3M", "6M", "1Y"))
+
+
+def t_oos_unconfirmed_bar_and_missing():
+    ss = M.closed_sessions(kst(2026, 12, 4), "2026-01-01")
+    allss = ss + [pd.Timestamp("2026-12-04")]
+    spx = _spx_lin(allss)
+    ideal = ss[-20]
+    mid_session = datetime(2026, 12, 5, 1, 0, tzinfo=KST)
+    e = M.track(_entry(ss[-21], ideal, ideal), spx, mid_session)
+    assert e["perf"]["ideal"]["1M"] is None
+    e = M.track(_entry(ss[-21], ideal, ideal), spx, kst(2026, 12, 5, 16, 45))
+    assert e["perf"]["ideal"]["1M"] is not None
+    e = M.track(_entry(ss[-60], ss[-59], ss[-59]), spx.drop(ss[-50]), kst(2026, 12, 4))
+    assert e["perf"]["ideal"]["1M"] is None and e["perf"]["ideal"]["entry_open"] is not None
+    keep = M.track(dict(e), None, kst(2026, 12, 4))
+    assert keep["perf"] == e["perf"]
+
+
+def t_oos_research_basis():
+    ss = M.closed_sessions(kst(2026, 12, 4), "2026-06-01")
+    e = M.track(_entry(ss[-10], ss[-9], ss[-7], kind="LIVE_OBS_REGISTERED"), _spx_lin(ss), kst(2026, 12, 4))
+    assert e["perf"]["actual"]["basis"] == "RESEARCH_REPLAY_APPROX"
+
+
+def t_oos_via_run():
     now = kst(2026, 12, 4)
     ss = M.closed_sessions(now, "2026-01-01")
     s = {d: 60.0 for d in ss}
@@ -144,21 +206,11 @@ def t_oos_tracking():
     sig = ss[-80]
     v[sig] = 60.0 / 1.8
     det = kst(sig.year, sig.month, sig.day) + timedelta(days=1)
-    known = {d: x for d, x in s.items() if d <= sig}
-    out, led = full(det, known, v, init())
-    after = M.sessions_after(sig)
+    out, led = full(det, {d: x for d, x in s.items() if d <= sig}, v, init())
     spx = pd.DataFrame({"open": 100.0, "low": 95.0, "close": 110.0}, index=pd.DatetimeIndex(ss))
     out, led = full(now, s, v, led, spx)
     p = led["signals"][0]["perf"]["ideal"]
-    assert p["entry_open"] == 100.0 and p["1M"] == 10.0 and p["MAE_low_1M"] == -5.0 and p["3M"] == 10.0
-    assert p["6M"] is None and p["1Y"] is None
-    spx2 = spx.drop(after[30])
-    led2 = {"initialized": True, "initialized_at": "2026-01-01T00:00:00+09:00", "signals": [dict(led["signals"][0], perf={})]}
-    out, led2 = full(now, s, v, led2, spx2)
-    p2 = led2["signals"][0]["perf"]["ideal"]
-    assert p2["1M"] == 10.0 and p2["3M"] is None
-    out, led3 = full(now, s, v, {"initialized": True, "initialized_at": "2026-01-01T00:00:00+09:00", "signals": [dict(led["signals"][0], perf={})]}, None)
-    assert led3["signals"][0]["perf"]["ideal"]["entry_open"] is None
+    assert p["entry_open"] == 100.0 and p["1M"] == 10.0 and p["MAE_low_1M"] == -5.0 and p["3M"] == 10.0 and p["6M"] is None
 
 
 def t_freshness_slot():
