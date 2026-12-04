@@ -6,7 +6,7 @@ on:
       - sdex-vix-research
     paths:
       - ".github/workflows/sdex_vix_research.yml"
-      - "research/sdex_vix/compare_fred.py"
+      - "research/sdex_vix/*.py"
       - "research/sdex_vix/run.trigger"
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  compare:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -30,16 +30,28 @@ jobs:
       - name: Install
         run: pip install requests pandas pandas_market_calendars
 
-      - name: Compare FRED vs TradingView
+      - name: Engine tests
+        working-directory: research/sdex_vix
+        run: python test_engine.py
+
+      - name: Probe CBOE VIX and Nasdaq SDEX
+        working-directory: research/sdex_vix
+        run: python probe_sources.py
+
+      - name: FRED first release + replay
+        working-directory: research/sdex_vix
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python research/sdex_vix/compare_fred.py
+        run: |
+          python fetch_first_release.py
+          python replay.py output/fred_first_release_sdex.csv
 
       - name: Commit results
+        if: always()
         run: |
           git config user.name "semis-radar-bot"
           git config user.email "semis-radar-bot@users.noreply.github.com"
-          git add research/sdex_vix/output/fred_vs_tv.json research/sdex_vix/output/fred_update_log.csv
-          git commit -m "sdex-vix research: fred vs tv $(date -u +'%Y-%m-%d %H:%M')" || echo "변경 없음"
+          git add research/sdex_vix/output/ || true
+          git commit -m "sdex-vix research: source probe + replay $(date -u +'%Y-%m-%d %H:%M')" || echo "변경 없음"
           git pull --rebase origin sdex-vix-research
           git push origin HEAD:sdex-vix-research
