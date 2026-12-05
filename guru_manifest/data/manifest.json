@@ -1,25 +1,25 @@
 {
   "schema": "guru-manifest/v1",
-  "built_at": "2026-12-05T10:40:34+09:00",
+  "built_at": "2026-12-05T16:03:25+09:00",
   "note": "A repost_bundle record holds one person's quote posts of material published before this window (items: own text, quoted author and quoted_at, the original date); resolve it like a reply_bundle, and date any statement from the quoted material by quoted_at, never by the re-share. A reply_bundle record holds one person's replies to other accounts (items: each reply, its URL and the post it answers); resolve it with one rid and one source entry, and show only the items with substance. rid is fixed for this manifest. Every rid in records must be resolved in the report: cited by a source number [n] (several rids may share one [n] when they are the same appearance), or listed as noise by rid. auto_excluded records are games and bare reactions removed by code; they have no rid and need no handling. watch_only records (people flagged watch_only, e.g. Ryan Detrick) have no rid either: they are not shown in the reading section and are checked only for their T2 trigger. expected_records is the count to print; never recount.",
   "window": {
     "x": {
       "lower_exclusive": "2026-12-04T10:15:46+09:00",
-      "upper": "2026-12-05T10:15:56+09:00",
+      "upper": "2026-12-05T16:02:21+09:00",
       "feed_regenerated_today": true
     },
     "yt": {
       "lower_exclusive": "2026-12-04T10:10:40+09:00",
-      "upper": "2026-12-05T10:10:36+09:00",
+      "upper": "2026-12-05T16:02:10+09:00",
       "feed_regenerated_today": true
     },
     "web": {
       "lower_exclusive": "2026-12-04T10:05:59+09:00",
-      "upper": "2026-12-05T10:05:29+09:00",
+      "upper": "2026-12-05T16:02:01+09:00",
       "feed_regenerated_today": true
     }
   },
-  "expected_records": 61,
+  "expected_records": 65,
   "rids": [
     "R001",
     "R002",
@@ -81,7 +81,11 @@
     "R058",
     "R059",
     "R060",
-    "R061"
+    "R061",
+    "R062",
+    "R063",
+    "R064",
+    "R065"
   ],
   "by_person": {
     "Cem Karsan": [
@@ -92,10 +96,10 @@
       "R005",
       "R006",
       "R007",
-      "R008"
+      "R008",
+      "R009"
     ],
     "Darius Dale": [
-      "R009",
       "R010",
       "R011",
       "R012",
@@ -108,19 +112,19 @@
       "R019",
       "R020",
       "R021",
-      "R022"
-    ],
-    "Mark Newton": [
+      "R022",
       "R023"
     ],
+    "Mark Newton": [
+      "R024"
+    ],
     "Warren Pies": [
-      "R024",
       "R025",
       "R026",
-      "R027"
+      "R027",
+      "R028"
     ],
     "Andy Constan": [
-      "R028",
       "R029",
       "R030",
       "R031",
@@ -134,36 +138,40 @@
       "R039",
       "R040",
       "R041",
-      "R042"
+      "R042",
+      "R043"
     ],
     "Bob Elliott": [
-      "R043",
       "R044",
-      "R045"
+      "R045",
+      "R046",
+      "R047"
     ],
     "Jim Bianco": [
-      "R046",
-      "R047",
       "R048",
       "R049",
       "R050",
       "R051",
-      "R052"
+      "R052",
+      "R053",
+      "R054"
     ],
     "Lyn Alden": [
-      "R053",
-      "R054",
       "R055",
-      "R056"
-    ],
-    "Marko Papic": [
+      "R056",
       "R057",
       "R058"
     ],
-    "Joseph Wang": [
+    "Marko Papic": [
       "R059",
       "R060",
-      "R061"
+      "R061",
+      "R062"
+    ],
+    "Joseph Wang": [
+      "R063",
+      "R064",
+      "R065"
     ]
   },
   "records": [
@@ -271,6 +279,20 @@
     },
     {
       "rid": "R009",
+      "feed": "web",
+      "person": "Cem Karsan",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-05T16:02:01+09:00",
+      "published_at": "2026-12-04T18:36:34+00:00",
+      "url": "https://www.tastylive.com/shows/tasty-guests/episodes/tasty-guests-cem-karsan-12-04-2026",
+      "kind": "news_article",
+      "outlet": "tastylive",
+      "grade": "제목·설명만 확인",
+      "preview": "tasty GUESTS Cem Karsan"
+    },
+    {
+      "rid": "R010",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -281,7 +303,7 @@
       "preview": "Boy, these @RamsNFL uniforms are a whole eyesore."
     },
     {
-      "rid": "R010",
+      "rid": "R011",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -292,7 +314,7 @@
       "preview": "HOT TAKE: The U.S.'s geostrategic battle with China is a PSYOP, and the greater the share of the investing public that recognizes this, the…"
     },
     {
-      "rid": "R011",
+      "rid": "R012",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -305,7 +327,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R012",
+      "rid": "R013",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -318,7 +340,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R013",
+      "rid": "R014",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -330,7 +352,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R014",
+      "rid": "R015",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -342,7 +364,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R015",
+      "rid": "R016",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -355,7 +377,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R016",
+      "rid": "R017",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -368,7 +390,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R017",
+      "rid": "R018",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -379,7 +401,7 @@
       "preview": "ICYMI... why? This analysis is too important to miss if you have more than a few thousand bucks invested in the stock market. Enjoy the lif…"
     },
     {
-      "rid": "R018",
+      "rid": "R019",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -392,7 +414,7 @@
       "quoted_at": "2026-12-03"
     },
     {
-      "rid": "R019",
+      "rid": "R020",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -405,7 +427,7 @@
       "quoted_at": "2026-12-05"
     },
     {
-      "rid": "R020",
+      "rid": "R021",
       "feed": "X",
       "person": "Darius Dale",
       "role": "core",
@@ -472,7 +494,7 @@
       ]
     },
     {
-      "rid": "R021",
+      "rid": "R022",
       "feed": "YouTube",
       "person": "Darius Dale",
       "role": "core",
@@ -486,7 +508,7 @@
       "preview": "Exert Caution Now But Get Ready For A \"Phenomenal Year\" Once The Fed Pivots | Darius Dale"
     },
     {
-      "rid": "R022",
+      "rid": "R023",
       "feed": "YouTube",
       "person": "Darius Dale",
       "role": "core",
@@ -500,7 +522,7 @@
       "preview": "The Macro Minute: Does OpenAI’s Revenue Miss Signal a Bigger Risk for Markets?"
     },
     {
-      "rid": "R023",
+      "rid": "R024",
       "feed": "X",
       "person": "Mark Newton",
       "role": "core",
@@ -515,7 +537,7 @@
       ]
     },
     {
-      "rid": "R024",
+      "rid": "R025",
       "feed": "X",
       "person": "Warren Pies",
       "role": "core",
@@ -526,7 +548,7 @@
       "preview": "Mild Nov jobs report, but the initial market moves are likely an overreaction. Broadly, there are two camps on the FOMC: -FCI (e.g. Warsh) …"
     },
     {
-      "rid": "R025",
+      "rid": "R026",
       "feed": "X",
       "person": "Warren Pies",
       "role": "core",
@@ -537,7 +559,7 @@
       "preview": "Over the past few weeks, GPU availability has begun rising. In our data, this is the first time B200 availability has been >0% since July. …"
     },
     {
-      "rid": "R026",
+      "rid": "R027",
       "feed": "X",
       "person": "Warren Pies",
       "role": "core",
@@ -550,7 +572,7 @@
       "quoted_at": "2026-12-05"
     },
     {
-      "rid": "R027",
+      "rid": "R028",
       "feed": "X",
       "person": "Warren Pies",
       "role": "core",
@@ -592,7 +614,7 @@
       ]
     },
     {
-      "rid": "R028",
+      "rid": "R029",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -606,7 +628,7 @@
       ]
     },
     {
-      "rid": "R029",
+      "rid": "R030",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -619,7 +641,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R030",
+      "rid": "R031",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -630,7 +652,7 @@
       "preview": "It's NEVER the big one unless the 2 year rallies a point!"
     },
     {
-      "rid": "R031",
+      "rid": "R032",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -641,7 +663,7 @@
       "preview": "Its happening in less than 5 hours! Sign up and join this webinar with me and @LButtiglione_ Ugh, so promotional, it makes me throw up in m…"
     },
     {
-      "rid": "R032",
+      "rid": "R033",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -654,7 +676,7 @@
       "quoted_at": "2026-12-03"
     },
     {
-      "rid": "R033",
+      "rid": "R034",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -665,7 +687,7 @@
       "preview": "I've been buying the dip in equities in the pajama session in December. I think I've discovered the best source of alpha ever. 😂🤦🏻‍♂️😜"
     },
     {
-      "rid": "R034",
+      "rid": "R035",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -676,7 +698,7 @@
       "preview": "$CRCL $MSTR $MTPLF. This aged well. First half is DATs are ponzi. Second is stable coins growth is wildly overestimated"
     },
     {
-      "rid": "R035",
+      "rid": "R036",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -689,7 +711,7 @@
       "quoted_at": "2026-12-03"
     },
     {
-      "rid": "R036",
+      "rid": "R037",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -702,7 +724,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R037",
+      "rid": "R038",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -713,7 +735,7 @@
       "preview": "Gonna own some BTC this weekend I guess"
     },
     {
-      "rid": "R038",
+      "rid": "R039",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -724,7 +746,7 @@
       "preview": "At current BTC price MSTR will report a 29BN loss for Q4 2026. What sort of P/E do you put on that?"
     },
     {
-      "rid": "R039",
+      "rid": "R040",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -735,7 +757,7 @@
       "preview": "The correct term is \"Fugly\" $NVDA delays filing"
     },
     {
-      "rid": "R040",
+      "rid": "R041",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -746,7 +768,7 @@
       "preview": "So are the rest of the tech bro company's financial accounting fugly too? The hyperscalers are legit pro's so doubtful but the newbies. Pro…"
     },
     {
-      "rid": "R041",
+      "rid": "R042",
       "feed": "X",
       "person": "Andy Constan",
       "role": "core",
@@ -812,7 +834,7 @@
       ]
     },
     {
-      "rid": "R042",
+      "rid": "R043",
       "feed": "web",
       "person": "Andy Constan",
       "role": "core",
@@ -826,7 +848,7 @@
       "preview": "Andy Constan: Webinar on macro economy and markets to be held soon"
     },
     {
-      "rid": "R043",
+      "rid": "R044",
       "feed": "X",
       "person": "Bob Elliott",
       "role": "core",
@@ -837,7 +859,7 @@
       "preview": "Weakest Hand In A Slowing Market Sure the flat OpenAI ARR growth is bad for them, particularly as they spend >2x what they earn just to get…"
     },
     {
-      "rid": "R044",
+      "rid": "R045",
       "feed": "X",
       "person": "Bob Elliott",
       "role": "core",
@@ -848,7 +870,7 @@
       "preview": "Kinda the worst payrolls data combo you could get. Cycle lows in nominal income growth but also a falling unemployment rate which means the…"
     },
     {
-      "rid": "R045",
+      "rid": "R046",
       "feed": "X",
       "person": "Bob Elliott",
       "role": "core",
@@ -888,7 +910,18 @@
       ]
     },
     {
-      "rid": "R046",
+      "rid": "R047",
+      "feed": "X",
+      "person": "Bob Elliott",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T12:27:27+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2129055019244958201",
+      "kind": "post",
+      "preview": "Oh, shit."
+    },
+    {
+      "rid": "R048",
       "feed": "X",
       "person": "Jim Bianco",
       "role": "core",
@@ -904,7 +937,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R047",
+      "rid": "R049",
       "feed": "X",
       "person": "Jim Bianco",
       "role": "core",
@@ -917,7 +950,7 @@
       "quoted_at": "2026-12-04"
     },
     {
-      "rid": "R048",
+      "rid": "R050",
       "feed": "X",
       "person": "Jim Bianco",
       "role": "core",
@@ -930,7 +963,7 @@
       "quoted_at": "2026-12-05"
     },
     {
-      "rid": "R049",
+      "rid": "R051",
       "feed": "X",
       "person": "Jim Bianco",
       "role": "core",
@@ -942,7 +975,7 @@
       "video": "1차-B · 검증 인용 2개"
     },
     {
-      "rid": "R050",
+      "rid": "R052",
       "feed": "X",
       "person": "Jim Bianco",
       "role": "core",
@@ -956,7 +989,7 @@
       ]
     },
     {
-      "rid": "R051",
+      "rid": "R053",
       "feed": "X",
       "person": "Jim Bianco",
       "role": "core",
@@ -969,7 +1002,7 @@
       "quoted_at": "2026-12-03"
     },
     {
-      "rid": "R052",
+      "rid": "R054",
       "feed": "X",
       "person": "Jim Bianco",
       "role": "core",
@@ -982,7 +1015,7 @@
       "quoted_at": "2026-12-05"
     },
     {
-      "rid": "R053",
+      "rid": "R055",
       "feed": "X",
       "person": "Lyn Alden",
       "role": "core",
@@ -997,7 +1030,7 @@
       ]
     },
     {
-      "rid": "R054",
+      "rid": "R056",
       "feed": "X",
       "person": "Lyn Alden",
       "role": "core",
@@ -1012,7 +1045,7 @@
       ]
     },
     {
-      "rid": "R055",
+      "rid": "R057",
       "feed": "X",
       "person": "Lyn Alden",
       "role": "core",
@@ -1026,7 +1059,7 @@
       "repost_of_older": "인용한 원글은 2026-12-03 게시 (이번 창 이전)"
     },
     {
-      "rid": "R056",
+      "rid": "R058",
       "feed": "X",
       "person": "Lyn Alden",
       "role": "core",
@@ -1118,7 +1151,7 @@
       ]
     },
     {
-      "rid": "R057",
+      "rid": "R059",
       "feed": "X",
       "person": "Marko Papic",
       "role": "core",
@@ -1131,7 +1164,7 @@
       "quoted_at": "2026-12-05"
     },
     {
-      "rid": "R058",
+      "rid": "R060",
       "feed": "X",
       "person": "Marko Papic",
       "role": "core",
@@ -1146,7 +1179,35 @@
       ]
     },
     {
-      "rid": "R059",
+      "rid": "R061",
+      "feed": "X",
+      "person": "Marko Papic",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T12:05:54+09:00",
+      "url": "https://x.com/Geo_papic/status/2129049596026376258",
+      "kind": "quote_post",
+      "preview": "My brother-from-another-mother, colleague, part-time \"Cousin\", and yin to the Papic yang @mgertken just dropped an absolute intellectual \"b…",
+      "quoted_author": "mgertken",
+      "quoted_at": "2026-08-14",
+      "repost_of_older": "인용한 원글은 2026-08-14 게시 (이번 창 이전)"
+    },
+    {
+      "rid": "R062",
+      "feed": "X",
+      "person": "Marko Papic",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T12:10:40+09:00",
+      "url": "https://x.com/Geo_papic/status/2129050797753225463",
+      "kind": "quote_post",
+      "preview": "Definitely agree with @APompliano! I generally think that the hype about how AI is going to destroy civilization is simply PR and a \"pitch …",
+      "quoted_author": "APompliano",
+      "quoted_at": "2026-12-04",
+      "video": "본인 발언 없음 · 검증 인용 0개"
+    },
+    {
+      "rid": "R063",
       "feed": "X",
       "person": "Joseph Wang",
       "role": "shadow",
@@ -1157,7 +1218,7 @@
       "preview": "Might be a mistake for the market to focus on headline job loss rather than the steady decline in unemployment rate to 4%."
     },
     {
-      "rid": "R060",
+      "rid": "R064",
       "feed": "X",
       "person": "Joseph Wang",
       "role": "shadow",
@@ -1172,7 +1233,7 @@
       ]
     },
     {
-      "rid": "R061",
+      "rid": "R065",
       "feed": "web",
       "person": "Joseph Wang",
       "role": "shadow",
