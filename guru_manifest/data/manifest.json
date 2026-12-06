@@ -1,25 +1,25 @@
 {
   "schema": "guru-manifest/v1",
-  "built_at": "2026-12-05T16:03:25+09:00",
+  "built_at": "2026-12-06T10:40:30+09:00",
   "note": "A repost_bundle record holds one person's quote posts of material published before this window (items: own text, quoted author and quoted_at, the original date); resolve it like a reply_bundle, and date any statement from the quoted material by quoted_at, never by the re-share. A reply_bundle record holds one person's replies to other accounts (items: each reply, its URL and the post it answers); resolve it with one rid and one source entry, and show only the items with substance. rid is fixed for this manifest. Every rid in records must be resolved in the report: cited by a source number [n] (several rids may share one [n] when they are the same appearance), or listed as noise by rid. auto_excluded records are games and bare reactions removed by code; they have no rid and need no handling. watch_only records (people flagged watch_only, e.g. Ryan Detrick) have no rid either: they are not shown in the reading section and are checked only for their T2 trigger. expected_records is the count to print; never recount.",
   "window": {
     "x": {
-      "lower_exclusive": "2026-12-04T10:15:46+09:00",
-      "upper": "2026-12-05T16:02:21+09:00",
+      "lower_exclusive": "2026-12-05T16:02:21+09:00",
+      "upper": "2026-12-06T10:15:47+09:00",
       "feed_regenerated_today": true
     },
     "yt": {
-      "lower_exclusive": "2026-12-04T10:10:40+09:00",
-      "upper": "2026-12-05T16:02:10+09:00",
+      "lower_exclusive": "2026-12-05T16:02:10+09:00",
+      "upper": "2026-12-06T10:10:34+09:00",
       "feed_regenerated_today": true
     },
     "web": {
-      "lower_exclusive": "2026-12-04T10:05:59+09:00",
-      "upper": "2026-12-05T16:02:01+09:00",
+      "lower_exclusive": "2026-12-05T16:02:01+09:00",
+      "upper": "2026-12-06T10:05:29+09:00",
       "feed_regenerated_today": true
     }
   },
-  "expected_records": 65,
+  "expected_records": 28,
   "rids": [
     "R001",
     "R002",
@@ -48,50 +48,19 @@
     "R025",
     "R026",
     "R027",
-    "R028",
-    "R029",
-    "R030",
-    "R031",
-    "R032",
-    "R033",
-    "R034",
-    "R035",
-    "R036",
-    "R037",
-    "R038",
-    "R039",
-    "R040",
-    "R041",
-    "R042",
-    "R043",
-    "R044",
-    "R045",
-    "R046",
-    "R047",
-    "R048",
-    "R049",
-    "R050",
-    "R051",
-    "R052",
-    "R053",
-    "R054",
-    "R055",
-    "R056",
-    "R057",
-    "R058",
-    "R059",
-    "R060",
-    "R061",
-    "R062",
-    "R063",
-    "R064",
-    "R065"
+    "R028"
   ],
   "by_person": {
     "Cem Karsan": [
-      "R001",
-      "R002",
-      "R003",
+      "R001"
+    ],
+    "Darius Dale": [
+      "R002"
+    ],
+    "Warren Pies": [
+      "R003"
+    ],
+    "Andy Constan": [
       "R004",
       "R005",
       "R006",
@@ -99,79 +68,36 @@
       "R008",
       "R009"
     ],
-    "Darius Dale": [
+    "Bob Elliott": [
       "R010",
       "R011",
       "R012",
       "R013",
-      "R014",
+      "R014"
+    ],
+    "Jim Bianco": [
       "R015",
       "R016",
       "R017",
       "R018",
       "R019",
       "R020",
-      "R021",
+      "R021"
+    ],
+    "Lyn Alden": [
       "R022",
       "R023"
     ],
-    "Mark Newton": [
+    "Marko Papic": [
       "R024"
     ],
-    "Warren Pies": [
+    "Joseph Wang": [
       "R025",
       "R026",
-      "R027",
+      "R027"
+    ],
+    "Mike Wilson": [
       "R028"
-    ],
-    "Andy Constan": [
-      "R029",
-      "R030",
-      "R031",
-      "R032",
-      "R033",
-      "R034",
-      "R035",
-      "R036",
-      "R037",
-      "R038",
-      "R039",
-      "R040",
-      "R041",
-      "R042",
-      "R043"
-    ],
-    "Bob Elliott": [
-      "R044",
-      "R045",
-      "R046",
-      "R047"
-    ],
-    "Jim Bianco": [
-      "R048",
-      "R049",
-      "R050",
-      "R051",
-      "R052",
-      "R053",
-      "R054"
-    ],
-    "Lyn Alden": [
-      "R055",
-      "R056",
-      "R057",
-      "R058"
-    ],
-    "Marko Papic": [
-      "R059",
-      "R060",
-      "R061",
-      "R062"
-    ],
-    "Joseph Wang": [
-      "R063",
-      "R064",
-      "R065"
     ]
   },
   "records": [
@@ -181,1156 +107,658 @@
       "person": "Cem Karsan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-04T14:43:45+09:00",
-      "url": "https://x.com/jam_croissant/status/2128726933466984864",
-      "kind": "quote_post",
-      "preview": "👂",
-      "quoted_author": "HormuzLetter",
-      "quoted_at": "2026-12-04"
+      "at": "2026-12-05T08:21:00+09:00",
+      "url": "https://x.com/jam_croissant/status/2128993000797933589",
+      "kind": "reply_bundle",
+      "preview": "다른 계정에 단 답글 2개 묶음",
+      "items": [
+        {
+          "at": "2026-12-05T08:20:48+09:00",
+          "url": "https://x.com/jam_croissant/status/2128992950419927399",
+          "preview": "@ARiHBARi",
+          "in_reply_to": [
+            "@ARiHBARi: @jam_croissant another great talk ser",
+            "@jam_croissant: #🥐RUMBS"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T08:21:00+09:00",
+          "url": "https://x.com/jam_croissant/status/2128993000797933589",
+          "preview": "@Outoftweet123",
+          "in_reply_to": [
+            "@Outoftweet123: @jam_croissant Just watched it. Its a great interview! 👏",
+            "@jam_croissant: #🥐RUMBS"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        }
+      ]
     },
     {
       "rid": "R002",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Darius Dale",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-04T14:44:32+09:00",
-      "url": "https://x.com/jam_croissant/status/2128727132809429459",
-      "kind": "quote_post",
-      "quoted_author": "rickjeff78",
-      "quoted_at": "2026-12-04"
+      "at": "2026-12-05T04:06:15+09:00",
+      "url": "https://x.com/DariusDale42/status/2128928890672312370",
+      "kind": "reply_bundle",
+      "preview": "다른 계정에 단 답글 3개 묶음",
+      "items": [
+        {
+          "at": "2026-12-05T02:56:53+09:00",
+          "url": "https://x.com/DariusDale42/status/2128911432133611726",
+          "preview": "@fullportjoe Thanks, Joseph! I appreciate you, brother. Happy holidays!",
+          "in_reply_to": [
+            "@fullportjoe: This guy is on a generational run"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T02:57:38+09:00",
+          "url": "https://x.com/DariusDale42/status/2128911620768231686",
+          "preview": "@christineparma Thanks, Christine! I appreciate you, my friend. Happy holidays!",
+          "in_reply_to": [
+            "@christineparma: Love this part! 🤣 “If you actually believe their \"abundance\" pitch after studying this chart, congr…"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T04:06:15+09:00",
+          "url": "https://x.com/DariusDale42/status/2128928890672312370",
+          "preview": "@Casio99488206 @alin_grada @42Macro Thanks, mate! I can tell your respect is hard-earned and I appreciate you for it. Cheers!",
+          "in_reply_to": [
+            "@Casio99488206: @DariusDale42 @alin_grada @42Macro The fear mongering on X is a danger to newbies but Darius is def…",
+            "@DariusDale42: @alin_grada @42Macro No, I am not doing that. You're clearly too dense to recognize that I'm purpos…"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        }
+      ]
     },
     {
       "rid": "R003",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Warren Pies",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-05T00:03:36+09:00",
-      "url": "https://x.com/jam_croissant/status/2128867823309209921",
+      "at": "2026-12-06T03:15:40+09:00",
+      "url": "https://x.com/WarrenPies/status/2129278546275135547",
       "kind": "post",
-      "preview": "I’ll be on @tastyliveshow today at 9:30 CT (in about 30 minutes) 🍒🥐 Join me as we unpack the tape and the crosscurrents shaping the market."
+      "preview": "If you are curious about @3F_Research , I've attached our report from 10/29. This is how we set the table leading into the last two months …"
     },
     {
       "rid": "R004",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Andy Constan",
       "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T00:30:01+09:00",
-      "url": "https://x.com/jam_croissant/status/2128874472790807026",
+      "tier": 2,
+      "at": "2026-12-05T19:30:21+09:00",
+      "url": "https://x.com/dampedspring/status/2129161447129403746",
       "kind": "post",
-      "preview": "Live in 10 minutes on @tastyliveshow 🍒🥐"
+      "preview": "42.069 bid on Hyperliquid when it gets there."
     },
     {
       "rid": "R005",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Andy Constan",
       "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T02:48:48+09:00",
-      "url": "https://x.com/jam_croissant/status/2128909396520386933",
+      "tier": 2,
+      "at": "2026-12-05T20:15:49+09:00",
+      "url": "https://x.com/dampedspring/status/2129172888007639201",
       "kind": "quote_post",
-      "preview": "#🥐RUMBS",
-      "quoted_author": "nohopiumtrading",
-      "quoted_at": "2026-12-05"
+      "preview": "Consider joining one of Dampedspring's services with your 2027 research budget.",
+      "quoted_author": "dampedspring",
+      "quoted_at": "2025-12-02",
+      "repost_of_older": "인용한 원글은 2025-12-02 게시 (이번 창 이전)"
     },
     {
       "rid": "R006",
-      "feed": "YouTube",
-      "person": "Cem Karsan",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T10:10:36+09:00",
-      "published_at": "2026-12-04T21:18:41Z",
-      "url": "https://www.youtube.com/watch?v=-J1FzZAh5Uw",
-      "kind": "video",
-      "channel": "tastylive",
-      "grade": "1차-B",
-      "preview": "Nasdaq Sells Off as Payrolls Miss by 96,000 Jobs | Friday Dec 04 Live Trading"
-    },
-    {
-      "rid": "R007",
-      "feed": "YouTube",
-      "person": "Cem Karsan",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T10:10:36+09:00",
-      "published_at": "2026-12-04T20:43:35Z",
-      "url": "https://www.youtube.com/watch?v=RpVg5lSFwao",
-      "kind": "video",
-      "channel": "tastylive",
-      "grade": "1차-A",
-      "preview": "Cem Karsan Says Flows Prop Up Stocks Until Dec. 16. Then the Credit Problem Hits."
-    },
-    {
-      "rid": "R008",
-      "feed": "web",
-      "person": "Cem Karsan",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T10:05:29+09:00",
-      "published_at": "2026-12-04T14:45:15+00:00",
-      "url": "https://tradersunion.com/news/market-voices/show/4548396-karsan-warns-market-challenges/",
-      "kind": "news_article",
-      "outlet": "Traders Union",
-      "grade": "제목·설명만 확인",
-      "preview": "Markets could face more turbulence after midterms, Cem Karsan warns"
-    },
-    {
-      "rid": "R009",
-      "feed": "web",
-      "person": "Cem Karsan",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T16:02:01+09:00",
-      "published_at": "2026-12-04T18:36:34+00:00",
-      "url": "https://www.tastylive.com/shows/tasty-guests/episodes/tasty-guests-cem-karsan-12-04-2026",
-      "kind": "news_article",
-      "outlet": "tastylive",
-      "grade": "제목·설명만 확인",
-      "preview": "tasty GUESTS Cem Karsan"
-    },
-    {
-      "rid": "R010",
       "feed": "X",
-      "person": "Darius Dale",
+      "person": "Andy Constan",
       "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T10:53:32+09:00",
-      "url": "https://x.com/DariusDale42/status/2128668996870479973",
-      "kind": "post",
-      "preview": "Boy, these @RamsNFL uniforms are a whole eyesore."
-    },
-    {
-      "rid": "R011",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T19:15:42+09:00",
-      "url": "https://x.com/DariusDale42/status/2128795372663316732",
-      "kind": "post",
-      "preview": "HOT TAKE: The U.S.'s geostrategic battle with China is a PSYOP, and the greater the share of the investing public that recognizes this, the…"
-    },
-    {
-      "rid": "R012",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T19:18:07+09:00",
-      "url": "https://x.com/DariusDale42/status/2128795981311295524",
+      "tier": 2,
+      "at": "2026-12-05T21:27:03+09:00",
+      "url": "https://x.com/dampedspring/status/2129190815742464420",
       "kind": "quote_post",
-      "preview": "❤️+🤍+💙=💜",
-      "quoted_author": "WillJDragon",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R013",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T19:27:54+09:00",
-      "url": "https://x.com/DariusDale42/status/2128798443439075454",
-      "kind": "quote_post",
-      "preview": "In 2028? No. If we still have a K-shaped economy in 2048? Yes.",
-      "quoted_author": "mobiustrip15",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R014",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T19:28:49+09:00",
-      "url": "https://x.com/DariusDale42/status/2128798674507690260",
-      "kind": "quote_post",
-      "quoted_author": "LukeGromen",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R015",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T19:35:38+09:00",
-      "url": "https://x.com/DariusDale42/status/2128800386656227610",
-      "kind": "quote_post",
-      "quoted_author": "davelloydsf",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R016",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T22:50:22+09:00",
-      "url": "https://x.com/DariusDale42/status/2128849393893933399",
-      "kind": "quote_post",
-      "preview": "More \"red pill\" charts that the fine folks at the @federalreserve, @USTreasury, @WhiteHouse, and @congressdotgov do not want you to see. Be…",
-      "quoted_author": "DariusDale42",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R017",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T23:05:14+09:00",
-      "url": "https://x.com/DariusDale42/status/2128853136802545876",
-      "kind": "quote_post",
-      "preview": "BREAKING NEWS: The morally corrupt oligarchs who comprise the donor/Epstein class and created the tragic outcome in this chart are the same…",
-      "quoted_author": "ShilboBagins",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R018",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T04:07:54+09:00",
-      "url": "https://x.com/DariusDale42/status/2128929303047905424",
-      "kind": "post",
-      "preview": "ICYMI... why? This analysis is too important to miss if you have more than a few thousand bucks invested in the stock market. Enjoy the lif…"
-    },
-    {
-      "rid": "R019",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T04:09:30+09:00",
-      "url": "https://x.com/DariusDale42/status/2128929706133110806",
-      "kind": "quote_post",
-      "preview": "Bitcoin 4-handle... 👀",
-      "quoted_author": "DariusDale42",
-      "quoted_at": "2026-12-03"
-    },
-    {
-      "rid": "R020",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T06:04:48+09:00",
-      "url": "https://x.com/DariusDale42/status/2128958724601733152",
-      "kind": "quote_post",
-      "preview": "KISS: Dr. Mo: Testimonials:",
-      "quoted_author": "Dontshoothedata",
+      "preview": "Oh noooooo!",
+      "quoted_author": "dampedspring",
       "quoted_at": "2026-12-05"
     },
     {
-      "rid": "R021",
+      "rid": "R007",
       "feed": "X",
-      "person": "Darius Dale",
+      "person": "Andy Constan",
       "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T06:05:31+09:00",
-      "url": "https://x.com/DariusDale42/status/2128958903530430501",
+      "tier": 2,
+      "at": "2026-12-05T22:04:28+09:00",
+      "url": "https://x.com/dampedspring/status/2129200229551382622",
+      "kind": "post",
+      "preview": "I'm enjoying the 42069 meme. But if you care how I really think about BTC (you should'nt) here I a brief statement and a link to an extensi…"
+    },
+    {
+      "rid": "R008",
+      "feed": "X",
+      "person": "Andy Constan",
+      "role": "core",
+      "tier": 2,
+      "at": "2026-12-06T03:08:15+09:00",
+      "url": "https://x.com/dampedspring/status/2129276680460292100",
       "kind": "reply_bundle",
-      "preview": "다른 계정에 단 답글 6개 묶음",
+      "preview": "다른 계정에 단 답글 7개 묶음",
       "items": [
         {
-          "at": "2026-12-04T19:33:29+09:00",
-          "url": "https://x.com/DariusDale42/status/2128799845460619519",
-          "preview": "@africoinist @42Macro",
+          "at": "2026-12-05T08:11:36+09:00",
+          "url": "https://x.com/dampedspring/status/2128990632232333456",
+          "preview": "@TermTesla @munster_gene He didn't even think about the issue obviously as he was blinded by bullishness and the shiny objects",
           "in_reply_to": [
-            "@africoinist: @DariusDale42 @42Macro Can't wait to get my copy",
-            "@DariusDale42: MAJOR NEWS 🚨: @42Macro CEO Darius Dale Announces Debut Book: Many thanks to my mom, brother, relati…"
+            "@TermTesla: @munster_gene Aren’t you worried about 10Q?",
+            "@munster_gene: I thought $NVDA would be up today after yesterday’s hearings. It’s down about 8% while the Nasdaq i…"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T08:20:13+09:00",
+          "url": "https://x.com/dampedspring/status/2128992803174879526",
+          "preview": "@BCalicoreDFS Didn't trade there as far as I can tell.",
+          "in_reply_to": [
+            "@BCalicoreDFS: @dampedspring you get filled?",
+            "@dampedspring: Gonna own some BTC this weekend I guess"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T08:58:22+09:00",
+          "url": "https://x.com/dampedspring/status/2129002403706163249",
+          "preview": "@NikLentz Lunch money. Not 1% of net worth lol",
+          "in_reply_to": [
+            "@NikLentz: @dampedspring Dude.. stop it. No BTC over the weekend!",
+            "@dampedspring: Wow filled. What happened when I was at dinner?"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T20:11:01+09:00",
+          "url": "https://x.com/dampedspring/status/2129171682715701501",
+          "preview": "@WalterDeemer Curious. Why would you look at an index which has very little AUM and is mostly just calculated?",
+          "in_reply_to": [
+            "@WalterDeemer: Starting to think that when looking at \"the market\" I should get used to looking at the equally-wei…"
           ]
         },
         {
-          "at": "2026-12-04T19:34:20+09:00",
-          "url": "https://x.com/DariusDale42/status/2128800061346005250",
-          "preview": "@NikoGeorgacacos Thanks, Nik! We appreciate you. Happy Holidays!",
+          "at": "2026-12-05T20:36:12+09:00",
+          "url": "https://x.com/dampedspring/status/2129178016966386114",
+          "preview": "@BobEUnlimited @HashOverCash21 Assuming you mean .042069 but yeah. Nice price",
           "in_reply_to": [
-            "@NikoGeorgacacos: @DariusDale42 You’d have my vote",
-            "@DariusDale42: Macro Minute of the Year. I've been told by thousands of complete strangers that I should run for P…"
+            "@BobEUnlimited: @HashOverCash21 1pct of my net worth at 0.42069. Recommend @dampedspring do the same.",
+            "@HashOverCash21: @BobEUnlimited Bob, I told you not to buy Fartcoin on leverage. You just have to DCA"
           ]
         },
         {
-          "at": "2026-12-04T19:34:35+09:00",
-          "url": "https://x.com/DariusDale42/status/2128800123543056677",
-          "preview": "@SchrodingersCou @42Macro",
+          "at": "2026-12-06T02:43:36+09:00",
+          "url": "https://x.com/dampedspring/status/2129270478716178885",
+          "preview": "@jedimarkus77 @BlacklionCTA I'll be out at 47069",
           "in_reply_to": [
-            "@SchrodingersCou: @DariusDale42 @42Macro I thought it was “President Dale” !",
-            "@DariusDale42: MAJOR NEWS 🚨: @42Macro CEO Darius Dale Announces Debut Book: Many thanks to my mom, brother, relati…"
+            "@jedimarkus77: @BlacklionCTA @dampedspring 😊🥳",
+            "@BlacklionCTA: @jedimarkus77 I hope it does for @dampedspring"
           ]
         },
         {
-          "at": "2026-12-04T20:07:35+09:00",
-          "url": "https://x.com/DariusDale42/status/2128808428491428351",
-          "preview": "@awettermann Thanks, Alex! Not the best, but among the hardest working. I’ll take that. Happy Holidays!",
+          "at": "2026-12-06T03:08:15+09:00",
+          "url": "https://x.com/dampedspring/status/2129276680460292100",
+          "preview": "@thetwitabides @jedimarkus77 @BlacklionCTA Hah. Not even close",
           "in_reply_to": [
-            "@awettermann: @DariusDale42 best in the biz",
-            "@DariusDale42: HOT TAKE: The U.S.'s geostrategic battle with China is a PSYOP, and the greater the share of the in…"
-          ]
-        },
-        {
-          "at": "2026-12-05T04:23:15+09:00",
-          "url": "https://x.com/DariusDale42/status/2128933169218851034",
-          "preview": "@MacroCat1 Thanks, my friend. Let's get it done!! 🏆",
-          "in_reply_to": [
-            "@MacroCat1: @DariusDale42 Happy Holidays to you and your beautiful family, Skipper! And a big #GoDawgs for the …",
-            "@DariusDale42: @MacroCat1 Thanks, Macro Cat! I am deeply grateful for your support, my friend. Happy holidays and …"
-          ]
-        },
-        {
-          "at": "2026-12-05T06:05:31+09:00",
-          "url": "https://x.com/DariusDale42/status/2128958903530430501",
-          "preview": "@chrisedwards_va Amen, brother Chris!",
-          "in_reply_to": [
-            "@chrisedwards_va: @DariusDale42 Look up ETTD @DariusDale42 The wages of sin is death and pride goes before destructio…",
-            "@DariusDale42: "
+            "@thetwitabides: @dampedspring @jedimarkus77 @BlacklionCTA That’s a big payday at 8% of AUM.",
+            "@dampedspring: @jedimarkus77 @BlacklionCTA I'll be out at 47069"
           ]
         }
       ]
     },
     {
-      "rid": "R022",
+      "rid": "R009",
       "feed": "YouTube",
-      "person": "Darius Dale",
+      "person": "Andy Constan",
       "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T21:10:50+09:00",
-      "published_at": "2026-12-03T02:16:01Z",
-      "url": "https://www.youtube.com/watch?v=paYeS0Da_8A",
+      "tier": 2,
+      "at": "2026-12-06T10:10:34+09:00",
+      "published_at": "2026-12-05T15:34:16Z",
+      "url": "https://www.youtube.com/watch?v=dYhIkJJeTwU",
       "kind": "video",
-      "channel": "Thoughtful Money",
+      "channel": "Excess Returns",
       "grade": "1차-A",
-      "preview": "Exert Caution Now But Get Ready For A \"Phenomenal Year\" Once The Fed Pivots | Darius Dale"
+      "preview": "The Bank of Nvidia Is at Risk. The Wealth Effect Reverses at 7,000. What If the Dip Can't Be Bought?"
+    },
+    {
+      "rid": "R010",
+      "feed": "X",
+      "person": "Bob Elliott",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T20:22:40+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2129174613435265345",
+      "kind": "post",
+      "preview": "Great MacroTalk this week with @AahanPrometheus covering: - Credit calling the bluff on the AI equity bounce - Why energy stocks are still …"
+    },
+    {
+      "rid": "R011",
+      "feed": "X",
+      "person": "Bob Elliott",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T20:37:08+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2129178254552469925",
+      "kind": "reply_bundle",
+      "preview": "다른 계정에 단 답글 4개 묶음",
+      "items": [
+        {
+          "at": "2026-12-04T22:26:55+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2128843495049941301",
+          "preview": "@TCPeglow @tickerplus In a world where the LLM and the compute are commoditized, value accrues to the picks and shovels and the application…",
+          "in_reply_to": [
+            "@TCPeglow: @BobEUnlimited @tickerplus Frontier models will likely be able to do great things, IMO for the over…",
+            "@BobEUnlimited: Weakest Hand In A Slowing Market Sure the flat OpenAI ARR growth is bad for them, particularly as t…"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T20:31:23+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2129176805600870777",
+          "preview": "@Tom_Vee Yes",
+          "in_reply_to": [
+            "@Tom_Vee: Should you buy the fartcoin dip? 🤔"
+          ]
+        },
+        {
+          "at": "2026-12-05T20:33:48+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2129177413556805876",
+          "preview": "@HashOverCash21 1pct of my net worth at 0.42069. Recommend @dampedspring do the same.",
+          "in_reply_to": [
+            "@HashOverCash21: @BobEUnlimited Bob, I told you not to buy Fartcoin on leverage. You just have to DCA",
+            "@BobEUnlimited: Oh, shit."
+          ]
+        },
+        {
+          "at": "2026-12-05T20:37:08+09:00",
+          "url": "https://x.com/BobEUnlimited/status/2129178254552469925",
+          "preview": "@dampedspring @HashOverCash21 Ya ya.",
+          "in_reply_to": [
+            "@dampedspring: @BobEUnlimited @HashOverCash21 Assuming you mean .042069 but yeah. Nice price",
+            "@BobEUnlimited: @HashOverCash21 1pct of my net worth at 0.42069. Recommend @dampedspring do the same."
+          ]
+        }
+      ]
+    },
+    {
+      "rid": "R012",
+      "feed": "X",
+      "person": "Bob Elliott",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T23:15:00+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2129217982454788206",
+      "kind": "post",
+      "preview": "Swung by @BloombergTV Surveillance to kick off the week. Why the Thanksgiving-week bounce will be short-lived, the AI mania is running into…"
+    },
+    {
+      "rid": "R013",
+      "feed": "X",
+      "person": "Bob Elliott",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-06T03:48:55+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2129286915677463028",
+      "kind": "post",
+      "preview": "Nothing feels more like the holiday season in the northeast than getting the annual tree in bright sunshine and 65 degree temps."
+    },
+    {
+      "rid": "R014",
+      "feed": "YouTube",
+      "person": "Bob Elliott",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-06T10:10:34+09:00",
+      "published_at": "2026-12-05T11:14:23+00:00",
+      "url": "https://www.youtube.com/watch?v=8ow3SoLktRE",
+      "kind": "video",
+      "channel": "Bob Elliott",
+      "grade": "1차-B",
+      "preview": "Macro Talk: 2026.12.04"
+    },
+    {
+      "rid": "R015",
+      "feed": "X",
+      "person": "Jim Bianco",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T06:59:45+09:00",
+      "url": "https://x.com/BiancoResearch/status/2128972553511371205",
+      "kind": "reply",
+      "preview": "@AlexMalitas @gblaha44 Listen and watch: YouTube: Spotify: Apple: Amazon Music: Audible: iHeart: If you like the show, please rate us on Ap…",
+      "in_reply_to": [
+        "@biancoresearch: What Comes After What's Next Rational Dissent Episode 020 With @AlexMalitas and @gblaha44 Available…"
+      ],
+      "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+    },
+    {
+      "rid": "R016",
+      "feed": "X",
+      "person": "Jim Bianco",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T22:39:24+09:00",
+      "url": "https://x.com/BiancoResearch/status/2129209021341339971",
+      "kind": "post",
+      "preview": "Edison thought he invented a dictation machine. Everybody used the phonograph for music. YouTube started as a dating app. Slack started as …",
+      "video": "인용 없음 · 검증 인용 0개"
+    },
+    {
+      "rid": "R017",
+      "feed": "X",
+      "person": "Jim Bianco",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-06T03:03:55+09:00",
+      "url": "https://x.com/BiancoResearch/status/2129275591744708921",
+      "kind": "post",
+      "preview": "The day we recorded, a Wall Street Journal story said OpenAI's quarterly revenue, an unverified number, was much less than everybody though…",
+      "video": "1차-B · 검증 인용 7개"
+    },
+    {
+      "rid": "R018",
+      "feed": "X",
+      "person": "Jim Bianco",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-06T03:04:32+09:00",
+      "url": "https://x.com/BiancoResearch/status/2129275746254495996",
+      "kind": "quote_post",
+      "preview": "@AlexMalitas @gblaha44 Full episode: Listen and watch: YouTube: Spotify: Apple: Amazon Music: Audible: iHeart: Substack:",
+      "quoted_author": "biancoresearch",
+      "in_reply_to": [
+        "@biancoresearch: The day we recorded, a Wall Street Journal story said OpenAI's quarterly revenue, an unverified num…"
+      ],
+      "quoted_at": "2026-12-05",
+      "video": "1차-B · 검증 인용 11개"
+    },
+    {
+      "rid": "R019",
+      "feed": "X",
+      "person": "Jim Bianco",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-06T03:04:40+09:00",
+      "url": "https://x.com/BiancoResearch/status/2129275778257056242",
+      "kind": "reply",
+      "preview": "@AlexMalitas @gblaha44 Sign up for a free trial of Bianco Research here:",
+      "in_reply_to": [
+        "@biancoresearch: The day we recorded, a Wall Street Journal story said OpenAI's quarterly revenue, an unverified num…"
+      ]
+    },
+    {
+      "rid": "R020",
+      "feed": "X",
+      "person": "Jim Bianco",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-06T09:27:36+09:00",
+      "url": "https://x.com/BiancoResearch/status/2129372148842009006",
+      "kind": "reply_bundle",
+      "preview": "다른 계정에 단 답글 2개 묶음",
+      "items": [
+        {
+          "at": "2026-12-05T10:18:57+09:00",
+          "url": "https://x.com/BiancoResearch/status/2129022681064284203",
+          "preview": "@allaboutvol In September of 2014, when his net worth was -1 billion, the Pope visited Brazil. The joke was that he would make a special tr…",
+          "in_reply_to": [
+            "@allaboutvol: @biancoresearch 😅",
+            "@biancoresearch: He’s 90 years old and has been a billionaire for at least a generation. In 2013, his net worth was …"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-06T09:27:36+09:00",
+          "url": "https://x.com/BiancoResearch/status/2129372148842009006",
+          "preview": "@PaulD0791 @AlexMalitas Salesforce bought Slack, they did not create it.",
+          "in_reply_to": [
+            "@PaulD0791: @biancoresearch @AlexMalitas Thank you . I did not know about the history of YouTube and saleforce …",
+            "@biancoresearch: Edison thought he invented a dictation machine. Everybody used the phonograph for music. YouTube st…"
+          ]
+        }
+      ]
+    },
+    {
+      "rid": "R021",
+      "feed": "YouTube",
+      "person": "Jim Bianco",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-06T10:10:34+09:00",
+      "published_at": "2026-12-04T19:33:48+00:00",
+      "url": "https://www.youtube.com/watch?v=39l6XBXI1Yo",
+      "kind": "video",
+      "channel": "Bianco Research",
+      "grade": "1차-B",
+      "preview": "Rational Dissent Episode 020. What Comes After What's Next"
+    },
+    {
+      "rid": "R022",
+      "feed": "X",
+      "person": "Lyn Alden",
+      "role": "core",
+      "tier": 3,
+      "at": "2026-12-05T15:20:24+09:00",
+      "url": "https://x.com/LynAldenContact/status/2129098543323594855",
+      "kind": "reply_bundle",
+      "preview": "다른 계정에 단 답글 5개 묶음",
+      "items": [
+        {
+          "at": "2026-12-05T10:26:18+09:00",
+          "url": "https://x.com/LynAldenContact/status/2129024534145634394",
+          "preview": "@robsonjackie3 @dailydirtnap They didn't. There's been a lot of work on this for years, as cited in that post. But as AI has accelerated cr…",
+          "in_reply_to": [
+            "@robsonjackie3: @LynAldenContact @dailydirtnap why they wait so long @LynAldenContact ?",
+            "@LynAldenContact: @dailydirtnap There’s no CEO, but the Avengers just assembled."
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T11:04:52+09:00",
+          "url": "https://x.com/LynAldenContact/status/2129034237366206571",
+          "preview": "@lopp @DocumentingBTC The secondary proof of work comparison is not about contributing to bitcoin's security, but rather is about pointing …",
+          "in_reply_to": [
+            "@lopp: @DocumentingBTC @LynAldenContact Quantum recovered coins don't do anything to contribute to Bitcoin…",
+            "@DocumentingBTC: Why we should not freeze Satoshi’s bitcoins"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T12:10:58+09:00",
+          "url": "https://x.com/LynAldenContact/status/2129050873200341264",
+          "preview": "@craigwarmke I don't support Knut's sentence as stated. But as someone who said years ago that Knots filters wouldn't work and then was opp…",
+          "in_reply_to": [
+            "@craigwarmke: knots-coded."
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T15:19:17+09:00",
+          "url": "https://x.com/LynAldenContact/status/2129098264376938979",
+          "preview": "@nasibdar @niftynei The train is fiscal deficits.",
+          "in_reply_to": [
+            "@nasibdar: @LynAldenContact @niftynei @LynAldenContact “Nothing stops this train” downward until 1- Someone fr…",
+            "@LynAldenContact: @niftynei The main issue this cycle wasn't the drawdown magnitude. It was more-so the weak bull mar…"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T15:20:24+09:00",
+          "url": "https://x.com/LynAldenContact/status/2129098543323594855",
+          "preview": "@hodlolol @BitPaine Can we dare say five?",
+          "in_reply_to": [
+            "@hodlolol: @LynAldenContact @BitPaine I thought it could do two spheres, maybe three, but four?!",
+            "@LynAldenContact: @BitPaine Ah, they solved the ye olde Polynomial monopole degrees and infinitely many exotic four-s…"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        }
+      ]
     },
     {
       "rid": "R023",
-      "feed": "YouTube",
-      "person": "Darius Dale",
+      "feed": "X",
+      "person": "Lyn Alden",
       "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T10:10:36+09:00",
-      "published_at": "2026-12-04T21:00:02Z",
-      "url": "https://www.youtube.com/watch?v=4QVhzm-Waps",
-      "kind": "video",
-      "channel": "42 Macro",
-      "grade": "1차-A",
-      "preview": "The Macro Minute: Does OpenAI’s Revenue Miss Signal a Bigger Risk for Markets?"
+      "tier": 3,
+      "at": "2026-12-06T03:19:07+09:00",
+      "url": "https://x.com/LynAldenContact/status/2129279414659699016",
+      "kind": "post",
+      "preview": "Fun fact. A super-intelligent entity in The Stolguard Incident breaks cryptography in one scene."
     },
     {
       "rid": "R024",
       "feed": "X",
-      "person": "Mark Newton",
+      "person": "Marko Papic",
       "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T13:11:06+09:00",
-      "url": "https://x.com/MarkNewtonCMT/status/2128703616689045889",
-      "kind": "reply",
-      "preview": "@btcheartattack @FundstratDirect Poor Warren got destroyed on the Airlines. In addition to all his long-term success.. he's had some pretty…",
-      "in_reply_to": [
-        "@btcheartattack: @MarkNewtonCMT @FundstratDirect why not airlines?",
-        "@MarkNewtonCMT: @FundstratDirect 1) Avoid airlines 2) Steaks from Omaha and Cherry Cokes don't decrease longevity :)"
+      "tier": 3,
+      "at": "2026-12-06T01:17:58+09:00",
+      "url": "https://x.com/Geo_papic/status/2129248925483774449",
+      "kind": "reply_bundle",
+      "preview": "다른 계정에 단 답글 4개 묶음",
+      "items": [
+        {
+          "at": "2026-12-05T02:10:52+09:00",
+          "url": "https://x.com/Geo_papic/status/2128899852993982920",
+          "preview": "@JacobShap I mean these are always grandstanding. Nothing new there.",
+          "in_reply_to": [
+            "@JacobShap: they just can't help themselves @Geo_papic"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T02:11:37+09:00",
+          "url": "https://x.com/Geo_papic/status/2128900039577829736",
+          "preview": "@JacobShap Luka is the best.",
+          "in_reply_to": [
+            "@JacobShap: lol @Geo_papic"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-05T13:57:11+09:00",
+          "url": "https://x.com/Geo_papic/status/2129077602623090962",
+          "preview": "@k_ra_mr @APompliano Respect.",
+          "in_reply_to": [
+            "@k_ra_mr: @Geo_papic @APompliano The pilot was sensing motion. And pushing it on towards movement. The drone …",
+            "@Geo_papic: @k_ra_mr @APompliano I think that was a MOVIE thing. Wasn't it tuned to Paul's movement in the book…"
+          ],
+          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+        },
+        {
+          "at": "2026-12-06T01:17:58+09:00",
+          "url": "https://x.com/Geo_papic/status/2129248925483774449",
+          "preview": "@csgriff_ @APompliano I think you just kind of, low key, proved my first point! :)",
+          "in_reply_to": [
+            "@csgriff_: @Geo_papic @APompliano Big fan and love your book Geopolitical Alpha, but I think you are a bit off…",
+            "@Geo_papic: Definitely agree with @APompliano! I generally think that the hype about how AI is going to destroy…"
+          ]
+        }
       ]
     },
     {
       "rid": "R025",
       "feed": "X",
-      "person": "Warren Pies",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-04T23:19:18+09:00",
-      "url": "https://x.com/WarrenPies/status/2128856675318960379",
-      "kind": "post",
-      "preview": "Mild Nov jobs report, but the initial market moves are likely an overreaction. Broadly, there are two camps on the FOMC: -FCI (e.g. Warsh) …"
+      "person": "Joseph Wang",
+      "role": "shadow",
+      "tier": 4,
+      "at": "2026-12-05T00:00:13+09:00",
+      "url": "https://x.com/josephwang/status/2128866972561744045",
+      "kind": "reply",
+      "preview": "@fejau_inc @Blockworks @JasonYanowitz @MikeIppolito_ @DWBenefield Congrats!",
+      "in_reply_to": [
+        "@fejau_inc: After 3 years, today marks my last day at @Blockworks. It's been one hell of a run and can't thank …"
+      ],
+      "late_found": "늦게 발견 (이번 창에서 처음 수집)"
     },
     {
       "rid": "R026",
       "feed": "X",
-      "person": "Warren Pies",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T00:14:19+09:00",
-      "url": "https://x.com/WarrenPies/status/2128870521672741101",
+      "person": "Joseph Wang",
+      "role": "shadow",
+      "tier": 4,
+      "at": "2026-12-06T06:20:32+09:00",
+      "url": "https://x.com/josephwang/status/2129325070942392708",
       "kind": "post",
-      "preview": "Over the past few weeks, GPU availability has begun rising. In our data, this is the first time B200 availability has been >0% since July. …"
+      "preview": "Markets Weekly December 5, 2026 Thinking post-AI boom Crypto Apocalypse Hawkish Fed"
     },
     {
       "rid": "R027",
-      "feed": "X",
-      "person": "Warren Pies",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T06:57:43+09:00",
-      "url": "https://x.com/WarrenPies/status/2128972041059754255",
-      "kind": "quote_post",
-      "preview": "Post-midterm, Trump is the lamest duck in recent history. This kind of lobbying is not just ineffective, but it will have the opposite effe…",
-      "quoted_author": "zerohedge",
-      "quoted_at": "2026-12-05"
+      "feed": "YouTube",
+      "person": "Joseph Wang",
+      "role": "shadow",
+      "tier": 4,
+      "at": "2026-12-06T10:10:34+09:00",
+      "published_at": "2026-12-05T21:19:07Z",
+      "url": "https://www.youtube.com/watch?v=CGK8na-QTCI",
+      "kind": "video",
+      "channel": "Joseph Wang",
+      "grade": "1차-B",
+      "preview": "Markets Weekly December 5, 2026"
     },
     {
       "rid": "R028",
-      "feed": "X",
-      "person": "Warren Pies",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-05T07:36:06+09:00",
-      "url": "https://x.com/WarrenPies/status/2128981700491317643",
-      "kind": "reply_bundle",
-      "preview": "다른 계정에 단 답글 3개 묶음",
-      "items": [
-        {
-          "at": "2026-12-04T06:35:34+09:00",
-          "url": "https://x.com/WarrenPies/status/2128604077206470771",
-          "preview": "@sproekt5 It's tough b/c there is a mechanical bullish bid here...But, I still believe that \"don't fight the Fed\" is an important mantra.",
-          "in_reply_to": [
-            "@sproekt5: @WarrenPies yes and the market is not particularly pricing in that hawkishness",
-            "@WarrenPies: The market is likely to receive a hawkish test next week. Since 2000, there have been four times wh…"
-          ],
-          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-        },
-        {
-          "at": "2026-12-04T06:41:18+09:00",
-          "url": "https://x.com/WarrenPies/status/2128605521238536522",
-          "preview": "@sproekt5 SEP is the key",
-          "in_reply_to": [
-            "@sproekt5: @WarrenPies Yes its tricky for sure. The \"dont fight fed\" is whats having me hedge/reduce into the …",
-            "@WarrenPies: @sproekt5 It's tough b/c there is a mechanical bullish bid here...But, I still believe that \"don't …"
-          ],
-          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-        },
-        {
-          "at": "2026-12-05T07:36:06+09:00",
-          "url": "https://x.com/WarrenPies/status/2128981700491317643",
-          "preview": "@tylermacro10 So I guess he’ll lower rates soon?",
-          "in_reply_to": [
-            "@tylermacro10: @WarrenPies He controls the executive branch, that is the government",
-            "@WarrenPies: @tylermacro10 I’m not making a statement on whether it’s bullish or bearish Nvda…I’m saying his eff…"
-          ]
-        }
-      ]
-    },
-    {
-      "rid": "R029",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T12:02:10+09:00",
-      "url": "https://x.com/dampedspring/status/2128686269668430153",
-      "kind": "reply",
-      "preview": "Hedging up some of my now pretty big short here. Still short",
-      "in_reply_to": [
-        "@dampedspring: Tweaked the book. Got rid of the way OTM put spreads and any delta. Just a well defined put spread …"
-      ]
-    },
-    {
-      "rid": "R030",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T12:02:46+09:00",
-      "url": "https://x.com/dampedspring/status/2128686421401575779",
-      "kind": "quote_post",
-      "preview": "Hedging up some of my now pretty big short here. Still quite short",
-      "quoted_author": "dampedspring",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R031",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T12:09:41+09:00",
-      "url": "https://x.com/dampedspring/status/2128688159567343888",
-      "kind": "post",
-      "preview": "It's NEVER the big one unless the 2 year rallies a point!"
-    },
-    {
-      "rid": "R032",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T19:27:13+09:00",
-      "url": "https://x.com/dampedspring/status/2128798269203492998",
-      "kind": "post",
-      "preview": "Its happening in less than 5 hours! Sign up and join this webinar with me and @LButtiglione_ Ugh, so promotional, it makes me throw up in m…"
-    },
-    {
-      "rid": "R033",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T20:22:12+09:00",
-      "url": "https://x.com/dampedspring/status/2128812108594708628",
-      "kind": "quote_post",
-      "preview": "Maybe I'll go back the gold party after some of the chasers liquidate",
-      "quoted_author": "dampedspring",
-      "quoted_at": "2026-12-03"
-    },
-    {
-      "rid": "R034",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T20:25:16+09:00",
-      "url": "https://x.com/dampedspring/status/2128812878727921673",
-      "kind": "post",
-      "preview": "I've been buying the dip in equities in the pajama session in December. I think I've discovered the best source of alpha ever. 😂🤦🏻‍♂️😜"
-    },
-    {
-      "rid": "R035",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T20:50:33+09:00",
-      "url": "https://x.com/dampedspring/status/2128819240199479350",
-      "kind": "post",
-      "preview": "$CRCL $MSTR $MTPLF. This aged well. First half is DATs are ponzi. Second is stable coins growth is wildly overestimated"
-    },
-    {
-      "rid": "R036",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T23:04:18+09:00",
-      "url": "https://x.com/dampedspring/status/2128852901133197702",
-      "kind": "quote_post",
-      "preview": "\"The pivot was the 10Q\"",
-      "quoted_author": "dampedspring",
-      "quoted_at": "2026-12-03"
-    },
-    {
-      "rid": "R037",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T23:58:41+09:00",
-      "url": "https://x.com/dampedspring/status/2128866585871839501",
-      "kind": "quote_post",
-      "preview": "Starting now.",
-      "quoted_author": "dampedspring",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R038",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-05T03:41:09+09:00",
-      "url": "https://x.com/dampedspring/status/2128922571257135608",
-      "kind": "post",
-      "preview": "Gonna own some BTC this weekend I guess"
-    },
-    {
-      "rid": "R039",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-05T06:37:59+09:00",
-      "url": "https://x.com/dampedspring/status/2128967075989434826",
-      "kind": "post",
-      "preview": "At current BTC price MSTR will report a 29BN loss for Q4 2026. What sort of P/E do you put on that?"
-    },
-    {
-      "rid": "R040",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-05T06:52:38+09:00",
-      "url": "https://x.com/dampedspring/status/2128970760085516583",
-      "kind": "post",
-      "preview": "The correct term is \"Fugly\" $NVDA delays filing"
-    },
-    {
-      "rid": "R041",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-05T06:57:54+09:00",
-      "url": "https://x.com/dampedspring/status/2128972086882513202",
-      "kind": "post",
-      "preview": "So are the rest of the tech bro company's financial accounting fugly too? The hyperscalers are legit pro's so doubtful but the newbies. Pro…"
-    },
-    {
-      "rid": "R042",
-      "feed": "X",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-05T09:20:34+09:00",
-      "url": "https://x.com/dampedspring/status/2129007988161802271",
-      "kind": "reply_bundle",
-      "preview": "다른 계정에 단 답글 6개 묶음",
-      "items": [
-        {
-          "at": "2026-12-04T10:52:37+09:00",
-          "url": "https://x.com/dampedspring/status/2128668766477402259",
-          "preview": "@scandrade3 Stuck my finger in the air",
-          "in_reply_to": [
-            "@scandrade3: @dampedspring minor question. how did you price the legacy software business at 125 ?",
-            "@dampedspring: Keeping track of the correct MNAV for $MSTR despite this big selloff the MNAV is pretty stable. Jus…"
-          ]
-        },
-        {
-          "at": "2026-12-04T20:46:26+09:00",
-          "url": "https://x.com/dampedspring/status/2128818204336419074",
-          "preview": "@Bloatee1 Do you really want to know? The second half of this is a measured take",
-          "in_reply_to": [
-            "@Bloatee1: @dampedspring What do ‘stablecoins’ bring that real currencies don’t already offer?",
-            "@dampedspring: Genuine question which I guess will be answered by data soon. Are stable coins as much at risk as a…"
-          ]
-        },
-        {
-          "at": "2026-12-04T20:51:59+09:00",
-          "url": "https://x.com/dampedspring/status/2128819603325530352",
-          "preview": "@Itswow Zacian obvi",
-          "in_reply_to": [
-            "@Itswow: only one leaves the pound. the rest become candy"
-          ]
-        },
-        {
-          "at": "2026-12-05T09:16:19+09:00",
-          "url": "https://x.com/dampedspring/status/2129006921906827396",
-          "preview": "@Ambivalentvoye1 For now. Surprised the bid wasn't huge",
-          "in_reply_to": [
-            "@Ambivalentvoye1: @dampedspring Great bid, pretty close to pico bottom",
-            "@dampedspring: Wow filled. What happened when I was at dinner?"
-          ]
-        },
-        {
-          "at": "2026-12-05T09:18:42+09:00",
-          "url": "https://x.com/dampedspring/status/2129007521943986398",
-          "preview": "@Matt51459838 @options_insight Yep I bid in Coinbase which I never ever use and was watching on Bloomberg and didn't see the full until I r…",
-          "in_reply_to": [
-            "@Matt51459838: @dampedspring @options_insight Didn’t we just get a wick under 42k?",
-            "@dampedspring: "
-          ]
-        },
-        {
-          "at": "2026-12-05T09:20:34+09:00",
-          "url": "https://x.com/dampedspring/status/2129007988161802271",
-          "preview": "@BCalicoreDFS @BlacklionCTA Lunch money",
-          "in_reply_to": [
-            "@BCalicoreDFS: @dampedspring @BlacklionCTA Amazing! Big money!",
-            "@dampedspring: @BlacklionCTA @BCalicoreDFS So I put a bid in Coinbase which I have literally not opened in 5 years…"
-          ]
-        }
-      ]
-    },
-    {
-      "rid": "R043",
       "feed": "web",
-      "person": "Andy Constan",
-      "role": "core",
-      "tier": 2,
-      "at": "2026-12-04T21:05:34+09:00",
-      "published_at": "2026-12-04T10:31:16+00:00",
-      "url": "https://tradersunion.com/news/market-voices/show/4543433-macro-economy-markets-webinar/",
+      "person": "Mike Wilson",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-05T21:05:26+09:00",
+      "published_at": "2026-12-02T14:55:59+00:00",
+      "url": "https://www.moomoo.com/news/video/1006441797/buffett-legacy-will-last-hundreds-of-years-mike-wilson-of",
       "kind": "news_article",
-      "outlet": "Traders Union",
+      "outlet": "Moomoo",
       "grade": "제목·설명만 확인",
-      "preview": "Andy Constan: Webinar on macro economy and markets to be held soon"
-    },
-    {
-      "rid": "R044",
-      "feed": "X",
-      "person": "Bob Elliott",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-04T21:15:00+09:00",
-      "url": "https://x.com/BobEUnlimited/status/2128825394199670935",
-      "kind": "post",
-      "preview": "Weakest Hand In A Slowing Market Sure the flat OpenAI ARR growth is bad for them, particularly as they spend >2x what they earn just to get…"
-    },
-    {
-      "rid": "R045",
-      "feed": "X",
-      "person": "Bob Elliott",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-04T23:28:34+09:00",
-      "url": "https://x.com/BobEUnlimited/status/2128859007192375758",
-      "kind": "post",
-      "preview": "Kinda the worst payrolls data combo you could get. Cycle lows in nominal income growth but also a falling unemployment rate which means the…"
-    },
-    {
-      "rid": "R046",
-      "feed": "X",
-      "person": "Bob Elliott",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T04:05:58+09:00",
-      "url": "https://x.com/BobEUnlimited/status/2128928816882160039",
-      "kind": "reply_bundle",
-      "preview": "다른 계정에 단 답글 3개 묶음",
-      "items": [
-        {
-          "at": "2026-12-04T02:37:03+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2128544052001788253",
-          "preview": "@BluegrassFunds This chart is consistent with ANT specific growth in October.",
-          "in_reply_to": [
-            "@BluegrassFunds: @BobEUnlimited Anthropic is public and at fresh new highs and Wall Street is expecting 150%+ growth…",
-            "@BobEUnlimited: 4 months of minimal spending growth from the ramp sample (thru end of Nov). How long until the mani…"
-          ],
-          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-        },
-        {
-          "at": "2026-12-05T01:00:40+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2128882185042121054",
-          "preview": "@_KarlHungus_ No, im picking the most important thing for growth and the most important thing for policy.",
-          "in_reply_to": [
-            "@_KarlHungus_: @BobEUnlimited i hear you but in both of your posts you're cherry-picking data within the release t…",
-            "@BobEUnlimited: @_KarlHungus_ prime age participation is still right around highs"
-          ]
-        },
-        {
-          "at": "2026-12-05T04:05:58+09:00",
-          "url": "https://x.com/BobEUnlimited/status/2128928816882160039",
-          "preview": "@HighyieldHarry Anyone who has been in the VC world for more than a cup of coffee knows well that ARR is a bullshit number.",
-          "in_reply_to": [
-            "@HighyieldHarry: Are you fucking serious rn"
-          ]
-        }
-      ]
-    },
-    {
-      "rid": "R047",
-      "feed": "X",
-      "person": "Bob Elliott",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T12:27:27+09:00",
-      "url": "https://x.com/BobEUnlimited/status/2129055019244958201",
-      "kind": "post",
-      "preview": "Oh, shit."
-    },
-    {
-      "rid": "R048",
-      "feed": "X",
-      "person": "Jim Bianco",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-04T13:07:18+09:00",
-      "url": "https://x.com/BiancoResearch/status/2128702660740288743",
-      "kind": "quote_post",
-      "preview": "@adamtaggart",
-      "quoted_author": "biancoresearch",
-      "in_reply_to": [
-        "@adamtaggart: Bitcoin folks How much pressure (if any) is the recent plunge in Bitcoin placing on Michael Saylor/…"
-      ],
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R049",
-      "feed": "X",
-      "person": "Jim Bianco",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-04T15:20:49+09:00",
-      "url": "https://x.com/BiancoResearch/status/2128736262593159286",
-      "kind": "quote_post",
-      "preview": "*NASDAQ 100 FUTURES DROP 2.6% ON REPORT OF OPENAI SALES MISS 3-day tick chart of the NASDAQ 100 (NDX) futures. The red arrow is when the WS…",
-      "quoted_author": "WSJTech",
-      "quoted_at": "2026-12-04"
-    },
-    {
-      "rid": "R050",
-      "feed": "X",
-      "person": "Jim Bianco",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T06:22:49+09:00",
-      "url": "https://x.com/BiancoResearch/status/2128963259474538946",
-      "kind": "quote_post",
-      "preview": "Consumer sentiment surveys have been political polls for 20 years. @TheStalwart",
-      "quoted_author": "tracyalloway",
-      "quoted_at": "2026-12-05"
-    },
-    {
-      "rid": "R051",
-      "feed": "X",
-      "person": "Jim Bianco",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T06:59:18+09:00",
-      "url": "https://x.com/BiancoResearch/status/2128972438944006513",
-      "kind": "post",
-      "preview": "What Comes After What's Next Rational Dissent Episode 020 With @AlexMalitas and @gblaha44 Available on YT, LinkedIn, Substack, Spotify, App…",
-      "video": "1차-B · 검증 인용 2개"
-    },
-    {
-      "rid": "R052",
-      "feed": "X",
-      "person": "Jim Bianco",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T06:59:59+09:00",
-      "url": "https://x.com/BiancoResearch/status/2128972609048223911",
-      "kind": "reply",
-      "preview": "@AlexMalitas @gblaha44 Sign up for a free trial of Bianco Research here:",
-      "in_reply_to": [
-        "@biancoresearch: What Comes After What's Next Rational Dissent Episode 020 With @AlexMalitas and @gblaha44 Available…"
-      ]
-    },
-    {
-      "rid": "R053",
-      "feed": "X",
-      "person": "Jim Bianco",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T09:42:33+09:00",
-      "url": "https://x.com/BiancoResearch/status/2129013523573608841",
-      "kind": "quote_post",
-      "preview": "It has been 48 hours since the encryption warning (repost). In that time period, $BTC is down nearly 30%. It traded under $42k a few minute…",
-      "quoted_author": "AnthropicAI",
-      "quoted_at": "2026-12-03"
-    },
-    {
-      "rid": "R054",
-      "feed": "X",
-      "person": "Jim Bianco",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T09:49:15+09:00",
-      "url": "https://x.com/BiancoResearch/status/2129015208563593602",
-      "kind": "quote_post",
-      "preview": "He’s 90 years old and has been a billionaire for at least a generation. In 2013, his net worth was estimated at more than $26 billion. This…",
-      "quoted_author": "business",
-      "quoted_at": "2026-12-05"
-    },
-    {
-      "rid": "R055",
-      "feed": "X",
-      "person": "Lyn Alden",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-04T11:41:48+09:00",
-      "url": "https://x.com/LynAldenContact/status/2128681142559584368",
-      "kind": "reply",
-      "preview": "@BitPaine This is why I'm here. Why I bother with this asset.",
-      "in_reply_to": [
-        "@LynAldenContact: @BitPaine Timelocks are less bad than permanent freezing/burning. But it's a governance decision th…",
-        "@BitPaine: @LynAldenContact For what it’s worth, I’m very sympathetic and would probably support an intermedia…"
-      ]
-    },
-    {
-      "rid": "R056",
-      "feed": "X",
-      "person": "Lyn Alden",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-04T12:26:34+09:00",
-      "url": "https://x.com/LynAldenContact/status/2128692410641183093",
-      "kind": "reply",
-      "preview": "@BitPaine Imagine a chad Bitcoin network at the 50-year mark. -Satoshi created it and left. -People tried to change the block size and fail…",
-      "in_reply_to": [
-        "@LynAldenContact: @BitPaine This is why I'm here. Why I bother with this asset.",
-        "@LynAldenContact: @BitPaine Timelocks are less bad than permanent freezing/burning. But it's a governance decision th…"
-      ]
-    },
-    {
-      "rid": "R057",
-      "feed": "X",
-      "person": "Lyn Alden",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T04:15:33+09:00",
-      "url": "https://x.com/LynAldenContact/status/2128931228460195925",
-      "kind": "quote_post",
-      "preview": "Effectively zero usage of the repo facility today.",
-      "quoted_author": "LynAldenContact",
-      "quoted_at": "2026-12-03",
-      "repost_of_older": "인용한 원글은 2026-12-03 게시 (이번 창 이전)"
-    },
-    {
-      "rid": "R058",
-      "feed": "X",
-      "person": "Lyn Alden",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T09:40:26+09:00",
-      "url": "https://x.com/LynAldenContact/status/2129012991064473788",
-      "kind": "reply_bundle",
-      "preview": "다른 계정에 단 답글 9개 묶음",
-      "items": [
-        {
-          "at": "2026-12-04T09:56:03+09:00",
-          "url": "https://x.com/LynAldenContact/status/2128654530292154746",
-          "preview": "@MikeIppolito_ Here's my steelman for not freezing Satoshi's coins. -Satoshi's coins are 5% of the network. If it's understood that they we…",
-          "in_reply_to": [
-            "@MikeIppolito_: Is there a steelman to NOT burn Satoshi's coins? I understand the reluctance, but it seems like if …"
-          ],
-          "late_found": "늦게 발견 (이번 창에서 처음 수집)"
-        },
-        {
-          "at": "2026-12-04T11:49:17+09:00",
-          "url": "https://x.com/LynAldenContact/status/2128683025953145320",
-          "preview": "@kvanderhoek75 @HodlMagoo -You assume the attackers can liquidate quickly. See the Bitfinex hack as a realistic issue. If you hack too big …",
-          "in_reply_to": [
-            "@kvanderhoek75: @LynAldenContact @HodlMagoo Major fiduciary custodians including BlackRock will likely disagree. Th…",
-            "@LynAldenContact: @HodlMagoo No, imo. Satoshi's or other dead ones."
-          ]
-        },
-        {
-          "at": "2026-12-04T11:58:49+09:00",
-          "url": "https://x.com/LynAldenContact/status/2128685429025100134",
-          "preview": "@BITC_minimalist @MikeIppolito_ If those attackers are going after non-owned coins (because the word is out and they've had tons of time to…",
-          "in_reply_to": [
-            "@BITC_minimalist: @LynAldenContact @MikeIppolito_ For the first time in years I strongly disagree with you. The progr…",
-            "@LynAldenContact: @MikeIppolito_ Here's my steelman for not freezing Satoshi's coins. -Satoshi's coins are 5% of the …"
-          ]
-        },
-        {
-          "at": "2026-12-04T12:55:11+09:00",
-          "url": "https://x.com/LynAldenContact/status/2128699610390831493",
-          "preview": "@firehawkco @MikeIppolito_ They can, but it requires major consensus to do that. There is less opposition to freezing coins nobody is alive…",
-          "in_reply_to": [
-            "@firehawkco: @LynAldenContact @MikeIppolito_ Can coins be \"frozen\" or \"burned\" etc? If so, doesn't that imply th…",
-            "@LynAldenContact: @MikeIppolito_ TL;DR: Smart people often theorycraft themselves into horror scenarios and act based…"
-          ]
-        },
-        {
-          "at": "2026-12-04T12:56:07+09:00",
-          "url": "https://x.com/LynAldenContact/status/2128699845980692809",
-          "preview": "@MaalEduardo @MikeIppolito_ People can hardfork any time they want. The question is whether they can pull over the network effect or not.",
-          "in_reply_to": [
-            "@MaalEduardo: @LynAldenContact @MikeIppolito_ Why not just do a regular fork? New system - 100% or 99.99% of acti…",
-            "@LynAldenContact: @MikeIppolito_ TL;DR: Smart people often theorycraft themselves into horror scenarios and act based…"
-          ]
-        },
-        {
-          "at": "2026-12-04T13:11:32+09:00",
-          "url": "https://x.com/LynAldenContact/status/2128703724977787148",
-          "preview": "@nic_carter @art_pleb @lopp I think the gutsy decision is to not do it. The generation who could do it obviously benefits from burning coin…",
-          "in_reply_to": [
-            "@nic_carter: @art_pleb @lopp Who has the guts to make tough decisions re burning satoshi coins etc?",
-            "@art_pleb: This is a good point, I don't trust Saylor with this. @lopp would be my vote."
-          ]
-        },
-        {
-          "at": "2026-12-04T13:35:06+09:00",
-          "url": "https://x.com/LynAldenContact/status/2128709658013466831",
-          "preview": "@ParValueInvest @BitPaine Adding new signature types for individuals is great. It’s ironic you bring up boomers. They’re known for maximizi…",
-          "in_reply_to": [
-            "@ParValueInvest: @LynAldenContact @BitPaine This kind of sounds like a boomer mentality to me. Perhaps your \"Broken …",
-            "@LynAldenContact: @BitPaine Imagine a chad Bitcoin network at the 50-year mark. -Satoshi created it and left. -People…"
-          ]
-        },
-        {
-          "at": "2026-12-05T09:37:54+09:00",
-          "url": "https://x.com/LynAldenContact/status/2129012351617663476",
-          "preview": "@dailydirtnap There’s no CEO, but the Avengers just assembled.",
-          "in_reply_to": [
-            "@dailydirtnap: The CEO of bitcoin really needs to tighten up encryption. Oh, wait."
-          ]
-        },
-        {
-          "at": "2026-12-05T09:40:26+09:00",
-          "url": "https://x.com/LynAldenContact/status/2129012991064473788",
-          "preview": "@ColeMacro @TimKotzman",
-          "in_reply_to": [
-            "@ColeMacro: Strive is an asset manager, the 4th largest public company holding Bitcoin, and will not support an…"
-          ]
-        }
-      ]
-    },
-    {
-      "rid": "R059",
-      "feed": "X",
-      "person": "Marko Papic",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T06:11:20+09:00",
-      "url": "https://x.com/Geo_papic/status/2128960368588521680",
-      "kind": "quote_post",
-      "preview": "New Geopolitical Cousins out for some weekend listening!",
-      "quoted_author": "JacobShap",
-      "quoted_at": "2026-12-05"
-    },
-    {
-      "rid": "R060",
-      "feed": "X",
-      "person": "Marko Papic",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T09:37:59+09:00",
-      "url": "https://x.com/Geo_papic/status/2129012372438135115",
-      "kind": "reply",
-      "preview": "@DIYKitAponia That manifesto is just nonsense propaganda. This is what I mean that you are literally accepting something the Kremlin says a…",
-      "in_reply_to": [
-        "@DIYKitAponia: @Geo_papic Yes, this war happened mostly because of internal Russian factors - Z-war happened becau…",
-        "@Geo_papic: @DIYKitAponia So there are two parts to your assertion. First, some general sense that Russia wants…"
-      ]
-    },
-    {
-      "rid": "R061",
-      "feed": "X",
-      "person": "Marko Papic",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T12:05:54+09:00",
-      "url": "https://x.com/Geo_papic/status/2129049596026376258",
-      "kind": "quote_post",
-      "preview": "My brother-from-another-mother, colleague, part-time \"Cousin\", and yin to the Papic yang @mgertken just dropped an absolute intellectual \"b…",
-      "quoted_author": "mgertken",
-      "quoted_at": "2026-08-14",
-      "repost_of_older": "인용한 원글은 2026-08-14 게시 (이번 창 이전)"
-    },
-    {
-      "rid": "R062",
-      "feed": "X",
-      "person": "Marko Papic",
-      "role": "core",
-      "tier": 3,
-      "at": "2026-12-05T12:10:40+09:00",
-      "url": "https://x.com/Geo_papic/status/2129050797753225463",
-      "kind": "quote_post",
-      "preview": "Definitely agree with @APompliano! I generally think that the hype about how AI is going to destroy civilization is simply PR and a \"pitch …",
-      "quoted_author": "APompliano",
-      "quoted_at": "2026-12-04",
-      "video": "본인 발언 없음 · 검증 인용 0개"
-    },
-    {
-      "rid": "R063",
-      "feed": "X",
-      "person": "Joseph Wang",
-      "role": "shadow",
-      "tier": 4,
-      "at": "2026-12-04T22:36:53+09:00",
-      "url": "https://x.com/josephwang/status/2128846001268195358",
-      "kind": "post",
-      "preview": "Might be a mistake for the market to focus on headline job loss rather than the steady decline in unemployment rate to 4%."
-    },
-    {
-      "rid": "R064",
-      "feed": "X",
-      "person": "Joseph Wang",
-      "role": "shadow",
-      "tier": 4,
-      "at": "2026-12-05T01:57:50+09:00",
-      "url": "https://x.com/josephwang/status/2128896573975532030",
-      "kind": "reply",
-      "preview": "@chrismartenson We have an aging population. Many boomers retired a bit earlier than expected due to wealth gains. So prime age labor force…",
-      "in_reply_to": [
-        "@chrismartenson: @josephwang The Unemployment Rate is another BLS farce. A fudge factor that needs to be torn apart …",
-        "@josephwang: Might be a mistake for the market to focus on headline job loss rather than the steady decline in u…"
-      ]
-    },
-    {
-      "rid": "R065",
-      "feed": "web",
-      "person": "Joseph Wang",
-      "role": "shadow",
-      "tier": 4,
-      "at": "2026-12-05T10:05:29+09:00",
-      "published_at": "2026-12-04T13:40:31+00:00",
-      "url": "https://tradersunion.com/news/market-voices/show/4547034-job-loss-unemployment-rate-trend/",
-      "kind": "news_article",
-      "outlet": "Traders Union",
-      "grade": "제목·설명만 확인",
-      "preview": "Joseph Wang: Market may focus on job loss while unemployment rate declines to 4%"
+      "preview": "Buffett Legacy Will Last 'Hundreds of Years': Mike Wilson of Morgan Stanley"
     }
   ],
-  "watch_only_count": 11,
+  "watch_only_count": 4,
   "watch_only": [
     {
       "person": "Ryan Detrick",
-      "at": "2026-12-05T06:48:40+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128969762369646707",
-      "preview": "Only tech lagged the $SPY today. Of course, it was also down nearly 4%. 📉 More than 90% of $XLV green today 📈"
+      "at": "2026-12-06T04:00:00+09:00",
+      "url": "https://x.com/RyanDetrick/status/2129289703941701905",
+      "preview": "$BTC"
     },
     {
       "person": "Ryan Detrick",
-      "at": "2026-12-05T06:45:52+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128969059991486552",
-      "preview": "Bitcoin down 18.6%, but gold up more than 3% this week"
+      "at": "2026-12-05T23:59:03+09:00",
+      "url": "https://x.com/RyanDetrick/status/2129229066649649630",
+      "preview": "The final Facts vs Feelings Social Hour of the year is this Friday! 🥂 🍻 More details coming soon, but be sure to join us for a fun and time…"
     },
     {
       "person": "Ryan Detrick",
-      "at": "2026-12-05T06:45:11+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128968885869170728",
-      "preview": "286 names in the S&P 500 were higher this week"
+      "at": "2026-12-05T23:22:17+09:00",
+      "url": "https://x.com/RyanDetrick/status/2129219814698733675",
+      "preview": "The best and worst stocks in the S&P 500 last week"
     },
     {
       "person": "Ryan Detrick",
-      "at": "2026-12-05T06:44:27+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128968700879384603",
-      "preview": "Industrials were the big winner this week. $XLI"
-    },
-    {
-      "person": "Ryan Detrick",
-      "at": "2026-12-05T06:43:34+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128968481186181594",
-      "preview": "$SPY exactly flat on the week. Bitcoin and banks had very bad weeks 📉"
-    },
-    {
-      "person": "Ryan Detrick",
-      "at": "2026-12-05T06:42:04+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128968103359049923",
-      "preview": "Weekly quilt chart"
-    },
-    {
-      "person": "Ryan Detrick",
-      "at": "2026-12-05T06:41:22+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128967925474456028",
-      "preview": "Iceland top performing country today. ❄️"
-    },
-    {
-      "person": "Ryan Detrick",
-      "at": "2026-12-05T05:30:28+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128950083861250116",
-      "preview": "S&P 500 forward 12-month EPS up another 0.8% to $423. Up 36% YTD 📈"
-    },
-    {
-      "person": "Ryan Detrick",
-      "at": "2026-12-04T10:56:36+09:00",
-      "url": "https://x.com/RyanDetrick/status/2128669768882282846",
-      "preview": "52-week low for the @NAAIM_Official Exposure Index, lowest since April 2025"
-    },
-    {
-      "person": "Ryan Detrick",
-      "at": "2026-12-05T10:05:29+09:00",
-      "url": "https://tradersunion.com/news/market-voices/show/4556232-tech-sector-lags-xlv-gains/",
-      "preview": "Tech sector lags while over 90% of XLV advances, Ryan Detrick notes"
-    },
-    {
-      "person": "Ryan Detrick",
-      "at": "2026-12-04T21:05:34+09:00",
-      "url": "https://tradersunion.com/news/market-voices/show/4534446-sp500-december-history/",
-      "preview": "Ryan Detrick: S&P 500 has not declined three consecutive Decembers"
+      "at": "2026-12-06T04:47:47+09:00",
+      "url": "https://x.com/RyanDetrick/status/2129301727992033526",
+      "preview": "@davidjrussell Seasonality failed? Weren't most stocks higher in October and November? As always, feel free to ignore."
     }
   ],
-  "auto_excluded_count": 2,
+  "auto_excluded_count": 1,
   "auto_excluded": [
     {
       "person": "Andy Constan",
-      "at": "2026-12-04T22:31:40+09:00",
-      "url": "https://x.com/dampedspring/status/2128844688627323308"
-    },
-    {
-      "person": "Andy Constan",
-      "at": "2026-12-04T18:41:32+09:00",
-      "url": "https://x.com/dampedspring/status/2128786772025127078",
-      "preview": "Wordle 1,994 4/6* ⬜⬜⬜⬜⬜ ⬜⬜⬜⬜🟩 🟩⬜🟨⬜🟩 🟩🟩🟩🟩🟩"
+      "at": "2026-12-05T19:45:13+09:00",
+      "url": "https://x.com/dampedspring/status/2129165189635527017",
+      "preview": "Wordle 1,995 4/6* 🟨⬜⬜🟨🟨 ⬜🟩🟩🟩🟩 ⬜🟩🟩🟩🟩 🟩🟩🟩🟩🟩 Rhymes."
     }
   ],
   "base_lowers": [
+    {
+      "x": "2026-12-05T16:02:21+09:00",
+      "yt": "2026-12-05T16:02:10+09:00",
+      "web": "2026-12-05T16:02:01+09:00"
+    },
     {
       "x": "2026-12-04T10:15:46+09:00",
       "yt": "2026-12-04T10:10:40+09:00",
@@ -1340,11 +768,6 @@
       "x": "2026-12-03T10:15:55+09:00",
       "yt": "2026-12-03T10:10:43+09:00",
       "web": "2026-12-03T10:05:32+09:00"
-    },
-    {
-      "x": "2026-12-02T10:15:53+09:00",
-      "yt": "2026-12-02T10:10:39+09:00",
-      "web": "2026-12-02T10:05:30+09:00"
     }
   ]
 }
