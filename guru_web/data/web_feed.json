@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-07T10:05:27+09:00",
+  "generated_at": "2026-12-07T21:05:28+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -156,7 +156,7 @@
       "discovery_ok": true,
       "error": null,
       "official_source_ok": true,
-      "items_in_window": 9,
+      "items_in_window": 8,
       "scoring_items": 4,
       "pending_items": 0
     },
@@ -172,9 +172,9 @@
     }
   ],
   "stats": {
-    "discovered": 159,
-    "new_items": 7,
-    "decoded": 13,
+    "discovered": 170,
+    "new_items": 5,
+    "decoded": 11,
     "bodies": 0,
     "quotes_verified": 0,
     "video_candidates": 0,
@@ -1182,25 +1182,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "The next phase of the bull market is about to begin. Here’s what to buy, according to Morgan Stanley’s Mike Wilson.",
-      "outlet": "MarketWatch",
-      "published_at": "2026-11-30T11:51:00+00:00",
-      "discovered_at": "2026-11-30T21:05:30+09:00",
-      "article_url": "https://www.marketwatch.com/story/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson-59e032ac",
-      "canonical_url": "https://www.marketwatch.com/story/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson-59e032ac",
-      "body_fetch_status": 401,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -1226,18 +1207,9 @@
       },
       "Bob Elliott": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-04T10:05:59+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4525083-crypto-liquidity-pullback-bounce/",
-            "kind": "news_article",
-            "preview": "Bob Elliott: Liquidity pullback questions recent pro-growth crypto bounce",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-03T12:26:21+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-07T10:05:27+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4575891-credit-markets-ai-selloff/",
@@ -1274,36 +1246,11 @@
           }
         ]
       },
-      "Darius Dale": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-04T10:05:59+09:00",
-            "url": "https://www.einpresswire.com/article/960381838/42-macro-ceo-darius-dale-announces-debut-book",
-            "kind": "news_article",
-            "preview": "42 Macro CEO Darius Dale Announces Debut Book",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-03T17:49:00+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
       "Joseph Wang": {
         "role": "shadow",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-12-04T10:05:59+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4526493-ai-encryption-finance-question/",
-            "kind": "news_article",
-            "preview": "Potential for AI to break encryption could impact financial markets, Joseph Wang notes",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-03T13:35:41+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-05T10:05:29+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4547034-job-loss-unemployment-rate-trend/",
