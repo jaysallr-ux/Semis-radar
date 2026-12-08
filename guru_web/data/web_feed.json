@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-07T21:05:28+09:00",
+  "generated_at": "2026-12-08T10:05:35+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -14,7 +14,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 4,
+      "items_in_window": 3,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -34,7 +34,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 2,
+      "items_in_window": 3,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -54,7 +54,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 3,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -75,7 +75,7 @@
       "discovery_ok": true,
       "error": null,
       "official_source_ok": true,
-      "items_in_window": 7,
+      "items_in_window": 6,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -85,7 +85,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 5,
+      "items_in_window": 6,
       "scoring_items": 1,
       "pending_items": 0
     },
@@ -125,8 +125,8 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 3,
-      "scoring_items": 2,
+      "items_in_window": 0,
+      "scoring_items": 0,
       "pending_items": 0
     },
     {
@@ -135,7 +135,7 @@
       "role": "shadow",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 4,
+      "items_in_window": 5,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -156,7 +156,7 @@
       "discovery_ok": true,
       "error": null,
       "official_source_ok": true,
-      "items_in_window": 8,
+      "items_in_window": 7,
       "scoring_items": 4,
       "pending_items": 0
     },
@@ -172,9 +172,9 @@
     }
   ],
   "stats": {
-    "discovered": 170,
-    "new_items": 5,
-    "decoded": 11,
+    "discovered": 161,
+    "new_items": 10,
+    "decoded": 16,
     "bodies": 0,
     "quotes_verified": 0,
     "video_candidates": 0,
@@ -192,6 +192,82 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Ryan Detrick",
+      "tier": 2,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Majority of S&P 500 stocks are up while tech struggles, Ryan Detrick notes",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-07T22:15:29+00:00",
+      "discovered_at": "2026-12-08T10:05:35+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4603136-sp500-stocks-rise-tech-falls/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4603136-sp500-stocks-rise-tech-falls/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Mark Newton",
+      "tier": 1,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Why did Mark Newton-Jones step down from the Retail Trust? Poundland staff anger at the charity link",
+      "outlet": "Nacionale",
+      "published_at": "2026-12-07T16:28:36+00:00",
+      "discovered_at": "2026-12-08T10:05:35+09:00",
+      "article_url": "https://www.nacionale.com/en/articles/poundland-news-mark-newton-jones-steps-down-retail-trust-gordon-brothers",
+      "canonical_url": "https://www.nacionale.com/en/articles/poundland-news-mark-newton-jones-steps-down-retail-trust-gordon-brothers",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Joseph Wang",
+      "tier": 4,
+      "role": "shadow",
+      "source_kind": "news_article",
+      "title": "Joseph Wang: December FOMC likely to be incrementally more hawkish as core inflation rises",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-07T13:41:21+00:00",
+      "discovered_at": "2026-12-08T10:05:35+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4594448-fed-hawkish-december-fomc/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4594448-fed-hawkish-december-fomc/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Bob Elliott",
+      "tier": 3,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Fed to project hawkishness into 2027 as inflation peaks, Bob Elliott argues",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-07T12:30:08+00:00",
+      "discovered_at": "2026-12-08T10:05:35+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4593269-fed-hawkish-stance-peak/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4593269-fed-hawkish-stance-peak/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
     {
       "person": "Ryan Detrick",
       "tier": 2,
@@ -298,6 +374,25 @@
       "discovered_at": "2026-12-05T10:05:29+09:00",
       "article_url": "https://tradersunion.com/news/market-voices/show/4548396-karsan-warns-market-challenges/",
       "canonical_url": "https://tradersunion.com/news/market-voices/show/4548396-karsan-warns-market-challenges/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Bob Elliott",
+      "tier": 3,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Low income growth and falling unemployment signal no Fed urgency, Bob Elliott notes",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-04T14:32:51+00:00",
+      "discovered_at": "2026-12-08T10:05:35+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4548051-payrolls-fed-no-easing/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4548051-payrolls-fed-no-easing/",
       "body_fetch_status": 403,
       "direct_quotes": [],
       "direction_hint": null,
@@ -993,195 +1088,6 @@
       "gemini_status": "no_body",
       "gemini_error_count": 0,
       "yt_searched": true
-    },
-    {
-      "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "video_page",
-      "title": "Bob Elliott's Contrarian Investment Pick Is A Four-Letter Word",
-      "outlet": "Yahoo Finance",
-      "published_at": "2026-11-30T22:34:22+00:00",
-      "discovered_at": "2026-12-01T21:05:34+09:00",
-      "article_url": "https://finance.yahoo.com/video/bob-elliotts-contrarian-investment-pick-223422189.html",
-      "canonical_url": "https://finance.yahoo.com/video/bob-elliotts-contrarian-investment-pick-223422189.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Jonathan Krinsky",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "video_page",
-      "title": "BTIG's Jonathan Krinsky: Fade S&P strength above 7,300",
-      "outlet": "CNBC",
-      "published_at": "2026-11-30T22:19:27+00:00",
-      "discovered_at": "2026-12-01T10:05:29+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/11/30/btigs-jonathan-krinsky-fade-sp-strength-above-7300.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/11/30/btigs-jonathan-krinsky-fade-sp-strength-above-7300.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "tasty Crumbs with Cem Karsan",
-      "outlet": "tastylive",
-      "published_at": "2026-11-30T21:59:59+00:00",
-      "discovered_at": "2026-12-01T21:05:34+09:00",
-      "article_url": "https://www.tastylive.com/shows/tasty-crumbs-with-cem-karsan/episodes/tasty-crumbs-with-cem-karsan-11-30-2026",
-      "canonical_url": "https://www.tastylive.com/shows/tasty-crumbs-with-cem-karsan/episodes/tasty-crumbs-with-cem-karsan-11-30-2026",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "EXCLUSIVE: Ryan Detrick Picks Favorite Magnificent Seven Stock for 2027 – ‘Become More of a Defensive Play’",
-      "outlet": "Benzinga",
-      "published_at": "2026-11-30T20:31:45+00:00",
-      "discovered_at": "2026-12-01T10:05:29+09:00",
-      "article_url": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63726049/ryan-detrick-picks-favorite-magnificent-seven-stock-for-2027-become-more-of-a-defensive-play",
-      "canonical_url": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63726049/ryan-detrick-picks-favorite-magnificent-seven-stock-for-2027-become-more-of-a-defensive-play",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Jonathan Krinsky",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "AI Rally Creates a ‘Catch-22’ for Equity Markets, BTIG’s Krinsky Says",
-      "outlet": "www.tokenpost.com",
-      "published_at": "2026-11-30T18:43:40+00:00",
-      "discovered_at": "2026-12-01T10:05:29+09:00",
-      "article_url": "https://www.tokenpost.com/news/investing/65307",
-      "canonical_url": "https://www.tokenpost.com/news/investing/65307",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "When the AI trade goes up, yields go up, and thus breadth and rate-sensitive stocks come under pressure,",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Krinsky said"
-        }
-      ],
-      "direction_hint": "bearish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-01T10:05:29+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Jonathan Krinsky",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Rallying AI stocks create ‘catch-22’ for the market – BTIG’s Jonathan Krinsky",
-      "outlet": "Seeking Alpha",
-      "published_at": "2026-11-30T18:38:57+00:00",
-      "discovered_at": "2026-12-01T10:05:29+09:00",
-      "article_url": "https://seekingalpha.com/news/4677480-rallying-ai-stocks-create-catch-22-for-the-market-btigs-jonathan-krinsky",
-      "canonical_url": "https://seekingalpha.com/news/4677480-rallying-ai-stocks-create-catch-22-for-the-market-btigs-jonathan-krinsky",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "When the AI trade goes up, yields go up, and thus breadth and rate-sensitive stocks come under pressure",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Krinsky explained"
-        }
-      ],
-      "direction_hint": "bearish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-01T10:05:29+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Ryan Detrick: Scheduled to discuss recent market rally and weekly outlook on SXM Business",
-      "outlet": "Traders Union",
-      "published_at": "2026-11-30T14:55:25+00:00",
-      "discovered_at": "2026-12-01T10:05:29+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4472540-detrick-market-rally-outlook/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4472540-detrick-market-rally-outlook/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Morgan Stanley’s Mike Wilson Says Don’t Wait For The Fed To Buy Stocks",
-      "outlet": "The Wealth Advisor",
-      "published_at": "2026-11-30T14:09:19+00:00",
-      "discovered_at": "2026-12-01T10:05:29+09:00",
-      "article_url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-dont-wait-fed-buy-stocks",
-      "canonical_url": "https://www.thewealthadvisor.com/article/morgan-stanleys-mike-wilson-says-dont-wait-fed-buy-stocks",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Andy Constan",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Narrow gamma profile research is useful if used among many factors, Andy Constan notes",
-      "outlet": "Traders Union",
-      "published_at": "2026-11-30T12:25:09+00:00",
-      "discovered_at": "2026-12-01T10:05:29+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4469546-investing-strategies-no-single-solution/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4469546-investing-strategies-no-single-solution/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -1189,26 +1095,10 @@
     "lookback_hours": 72,
     "note": "Finding aid only, never evidence. Entries newer than the run's checkpoint (by the clock named here) are this run's new material. A person with at least one entry where noise_hint is false after the checkpoint must not be listed under '새 발언 없음'; read the full record before writing about it. noise_hint=true marks only obvious noise (games, bare reactions with nothing quoted); everything else still needs judging. If the checkpoint is older than lookback_hours, scan the full feed instead.",
     "people": {
-      "Andy Constan": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-04T21:05:34+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4543433-macro-economy-markets-webinar/",
-            "kind": "news_article",
-            "preview": "Andy Constan: Webinar on macro economy and markets to be held soon",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-04T10:31:16+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
       "Bob Elliott": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-07T10:05:27+09:00",
@@ -1218,23 +1108,32 @@
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-06T11:30:08+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-08T10:05:35+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4593269-fed-hawkish-stance-peak/",
+            "kind": "news_article",
+            "preview": "Fed to project hawkishness into 2027 as inflation peaks, Bob Elliott argues",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-07T12:30:08+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-08T10:05:35+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4548051-payrolls-fed-no-easing/",
+            "kind": "news_article",
+            "preview": "Low income growth and falling unemployment signal no Fed urgency, Bob Elliott notes",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-04T14:32:51+00:00",
+            "noise_hint": false
           }
         ]
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-05T10:05:29+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4548396-karsan-warns-market-challenges/",
-            "kind": "news_article",
-            "preview": "Markets could face more turbulence after midterms, Cem Karsan warns",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-04T14:45:15+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-05T16:02:01+09:00",
             "url": "https://www.tastylive.com/shows/tasty-guests/episodes/tasty-guests-cem-karsan-12-04-2026",
@@ -1252,21 +1151,21 @@
         "non_noise": 2,
         "items": [
           {
-            "at": "2026-12-05T10:05:29+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4547034-job-loss-unemployment-rate-trend/",
-            "kind": "news_article",
-            "preview": "Joseph Wang: Market may focus on job loss while unemployment rate declines to 4%",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-04T13:40:31+00:00",
-            "noise_hint": false
-          },
-          {
             "at": "2026-12-06T21:05:29+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4570586-markets-weekly-ai-fed/",
             "kind": "news_article",
             "preview": "Markets Weekly examines post-AI boom and hawkish Fed, Joseph Wang notes",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-05T21:25:13+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-08T10:05:35+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4594448-fed-hawkish-december-fomc/",
+            "kind": "news_article",
+            "preview": "Joseph Wang: December FOMC likely to be incrementally more hawkish as core inflation rises",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-07T13:41:21+00:00",
             "noise_hint": false
           }
         ]
@@ -1283,6 +1182,22 @@
             "preview": "Lyn Alden Questions the Necessity of Freezing Satoshi’s Bitcoin Amid Quantum Theft Debate",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-04T08:12:02+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Mark Newton": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-08T10:05:35+09:00",
+            "url": "https://www.nacionale.com/en/articles/poundland-news-mark-newton-jones-steps-down-retail-trust-gordon-brothers",
+            "kind": "news_article",
+            "preview": "Why did Mark Newton-Jones step down from the Retail Trust? Poundland staff anger at the charity link",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-07T16:28:36+00:00",
             "noise_hint": false
           }
         ]
@@ -1305,27 +1220,9 @@
       },
       "Ryan Detrick": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-12-04T21:05:34+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4534446-sp500-december-history/",
-            "kind": "news_article",
-            "preview": "Ryan Detrick: S&P 500 has not declined three consecutive Decembers",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-03T19:55:11+00:00",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-05T10:05:29+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4556232-tech-sector-lags-xlv-gains/",
-            "kind": "news_article",
-            "preview": "Tech sector lags while over 90% of XLV advances, Ryan Detrick notes",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-04T22:00:08+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-07T10:05:27+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4578785-berkshire-buffett-growth-comparison/",
@@ -1333,6 +1230,15 @@
             "preview": "Ryan Detrick: $10,000 in Berkshire Hathaway since Buffett takeover would be $478 million",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-06T15:15:08+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-08T10:05:35+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4603136-sp500-stocks-rise-tech-falls/",
+            "kind": "news_article",
+            "preview": "Majority of S&P 500 stocks are up while tech struggles, Ryan Detrick notes",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-07T22:15:29+00:00",
             "noise_hint": false
           }
         ]
