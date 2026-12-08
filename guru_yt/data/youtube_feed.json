@@ -1,17 +1,20 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-07T21:10:40+09:00",
+  "generated_at": "2026-12-08T10:10:41+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-07T10:10:38+09:00",
-    "merged_from_discovery": 0,
+    "last_discovery_at": "2026-12-08T07:20:36+09:00",
+    "merged_from_discovery": 6,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 1,
-      "rejected": 0
+      "accepted": 0,
+      "rejected": 1,
+      "reasons": {
+        "msSeSa8qnLs": "older than window"
+      }
     }
   },
   "quote_verify_threshold": 90,
@@ -25,7 +28,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-01T21:48:34+09:00",
+      "oldest_rss": "2026-10-02T05:00:15+09:00",
       "gap_possible": false,
       "matched": 7
     },
@@ -36,7 +39,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-22T22:18:34+09:00",
+      "oldest_rss": "2026-10-23T22:06:10+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -47,7 +50,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-16T23:00:02+09:00",
+      "oldest_rss": "2026-10-17T00:00:09+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -58,7 +61,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-21T00:00:26+09:00",
+      "oldest_rss": "2026-10-21T03:00:23+09:00",
       "gap_possible": false,
       "matched": 1
     },
@@ -69,7 +72,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-06T04:55:24+09:00",
+      "oldest_rss": "2026-10-07T23:03:44+09:00",
       "gap_possible": false,
       "matched": 2
     },
@@ -102,7 +105,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-03T03:40:48+09:00",
+      "oldest_rss": "2026-12-03T23:31:55+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -113,7 +116,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-01T00:00:09+09:00",
+      "oldest_rss": "2026-11-02T01:00:09+09:00",
       "gap_possible": false,
       "matched": 2
     },
@@ -135,9 +138,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-15T05:00:34+09:00",
+      "oldest_rss": "2026-10-17T04:04:05+09:00",
       "gap_possible": false,
-      "matched": 0
+      "matched": 2
     },
     {
       "label": "Joseph Wang",
@@ -157,9 +160,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-02T09:11:04+09:00",
+      "oldest_rss": "2026-12-03T04:00:34+09:00",
       "gap_possible": false,
-      "matched": 6
+      "matched": 8
     },
     {
       "label": "Maggie Lake Talking Markets",
@@ -179,7 +182,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-13T08:16:12+09:00",
+      "oldest_rss": "2026-10-14T07:05:34+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -190,7 +193,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-02T23:00:15+09:00",
+      "oldest_rss": "2026-11-03T22:00:01+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -201,7 +204,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-05T12:00:14+09:00",
+      "oldest_rss": "2026-12-07T20:41:03+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -212,7 +215,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-05T09:44:46+09:00",
+      "oldest_rss": "2026-12-07T00:47:46+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -223,7 +226,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-05T02:00:13+09:00",
+      "oldest_rss": "2026-12-05T22:00:12+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -234,14 +237,14 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-02T07:00:17+09:00",
+      "oldest_rss": "2026-12-03T07:00:23+09:00",
       "gap_possible": false,
       "matched": 0
     }
   ],
   "quota": {
-    "yta_used_today": 0,
-    "yta_server_remaining": null,
+    "yta_used_today": 5,
+    "yta_server_remaining": 5,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -250,27 +253,27 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 1,
-    "gemini_est_video_hours_today": 0.396,
+    "gemini_calls_today": 6,
+    "gemini_est_video_hours_today": 1.139,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 0,
-    "ready": 0,
+    "attempted": 5,
+    "ready": 5,
     "unavailable": 0,
     "errors": 0,
-    "skipped_short": 0,
+    "skipped_short": 1,
     "expired": 0,
     "left_pending": 0,
-    "waiting_for_gemini": 1
+    "waiting_for_gemini": 3
   },
   "gemini_stats": {
-    "attempted": 1,
-    "ready": 1,
+    "attempted": 6,
+    "ready": 5,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 0,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -278,6 +281,849 @@
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "Q8iuMJsmv4Q",
+      "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Cem Karsan Says This Vol Crush Is Structural and Not Real",
+      "description": "The VIX fell from 40 to sub 19 in eight trading days, a move that normally takes more than a hundred. Cem Karsan says that is structural, tied to vol supply rolling into index books ahead of December opex, and not a sign the stress has cleared. The red flag is that with all that supply the market still could not rally, and credit default swaps never eased. He walks why the center can only hold so long.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 The credit story since October\n00:42 Nvidia as the funding column\n01:14 A vol contraction this fast\n02:12 Why the compression is structural\n02:34 The red flag nobody is talking about\n03:15 Why year end marks matter\n03:27 Signals that control is slipping\n04:00 Credit default swaps getting worse\n05:24 The center cannot hold forever\n06:11 A rally that eventually fails\n\n#tastylive #tastycrumbs #cemkarsan #volatility #vix #opex #dispersion #credit #macro #options\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastyli",
+      "published_at": "2026-12-08T01:00:33Z",
+      "first_seen_at": "2026-12-08T10:10:41+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-08T10:10:41+09:00",
+      "transcript_language": null,
+      "transcript_chars": 13202,
+      "transcript_url": null,
+      "name_mentions": 2,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "[0:00] founder of Kai Wealth, Mr. Jem Carson. Jim, thanks for joining me. How are you doing? >> Good to be here. >> Yeah. >> How's it going? >> A lot going on evidently. Yeah. >> A few things. A few things. >> Quite a few things, righ",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-08T10:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Cem Karsan appears in the video as a featured guest, speaking extensively from 00:03 to the end of the clip about market structure, credit, Fed expectations, and equity market direction.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Cem Karsan expects a near-term counter-trend rally in US equities driven by a likely dovish Fed meeting through mid-to-late December, but warns that this rally will ultimately fail because core structural credit and market liquidity issues remain unresolved.",
+        "invalidation": "If the Fed fails to deliver a dovish outcome or supportive stance at the upcoming meeting, market weakness could accelerate immediately.",
+        "targets": [],
+        "timeframe": "Short term (mid-December to year-end) for a counter-trend rally, followed by renewed weakness into early next year."
+      },
+      "quotes": [
+        {
+          "t": "01:13",
+          "t_sec": 73,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "The breaking of that column and their attempt to reconstitute it is now crumbling. And I think that reality is really starting to freak markets out.",
+          "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q&t=73s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 93.2,
+          "caption_sec": 60,
+          "caption_checked": true
+        },
+        {
+          "t": "08:18",
+          "t_sec": 498,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I would expect from the Fed a very dovish outcome, either a quarter hike with very dovish outlook or no hike at all.",
+          "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q&t=498s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 82.5,
+          "caption_sec": 491,
+          "caption_checked": true
+        },
+        {
+          "t": "12:09",
+          "t_sec": 729,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "I think we need a positive outcome from the Fed. I think we're probably going to get it. I think I'm one of the few people who's saying that out there.",
+          "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q&t=729s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 705,
+          "caption_checked": true
+        },
+        {
+          "t": "12:21",
+          "t_sec": 741,
+          "speaker": "Cem Karsan",
+          "topic": "",
+          "text": "If that's the case, I think we will get a countertrend on the other parts that have been performing poorly, but I do think it'll be one of those very, very vicious countertrend rallies that will eventually fail",
+          "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q&t=741s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.6,
+          "caption_sec": 735,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-08T10:10:41+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "00:55",
+          "point": "Nvidia served as the primary remaining funding mechanism for the market, and its breakdown is unsettling market participants.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:30",
+          "point": "Coordinated weekend messaging to support markets failed to stem downside momentum, signaling that authorities are losing control.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:32",
+          "point": "Index-level volatility compression tied to December OpEx is masking severe underlying credit default swap widening and market weakness.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "06:54",
+          "point": "Authorities want to prevent market declines from extending into late Q4 to preserve bank capital ratios and reinvestment capacity for early next year.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "08:18",
+          "point": "The Federal Reserve is expected to deliver a dovish outcome (either a dovish quarter-point hike or a pause) to support market stability.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "12:21",
+          "point": "A dovish Fed decision will likely trigger a sharp counter-trend rally into mid-to-late December that eventually fails as fundamental credit pressures resume.",
+          "condition": "If the Fed delivers a dovish policy outcome",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 25965,
+      "quotes_grade_count": {
+        "1차-A": 3,
+        "1차-B": 1,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "x9VZMwlNMoM",
+      "url": "https://www.youtube.com/watch?v=x9VZMwlNMoM",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "description",
+      "title": "Tesla Stock Sinks 8% as SpaceX Merger Talks Collapse | Monday Dec 07 Live Trading",
+      "description": "tastylive — Monday, December 7\nAll times CT\n\n8:00–8:15 AM — Morning Movers — Michele, Gus\n\n8:15–8:25 AM — Morning News — Michele, Chris\n\n8:25–8:30 AM — What to Watch — Michele, Chris\n\n8:30–8:44 AM — Opening Bell — Chris, Julia\n\n8:45–8:59 AM — Live Trading on Tasty — Chris, Julia\n\n9:00–9:19 AM — Gamma Guy — Chris (R), Brent Kochuba (R)\n\n9:20–9:39 AM — Trading Charts — Chris (R), Tim Knight (R)\n\n9:40–9:59 AM — Live from CBOE — Chris (R), Errol\n\n10:00–10:15 AM — Trades of the Day — TP (R)\n\n10:15–10:30 AM — Trades of the Day — Chris (R)\n\n10:30–10:45 AM — Trades of the Day — Errol\n\n10:45–11:00 AM — Trades of the Day — Gus\n\n11:00–11:15 AM — Trades of the Day — Ilya (R)\n\n11:15–11:30 AM — Trades of the Day — TBD\n\n11:30–11:45 AM — Tasty Guest — Ilya (R), Samantha DeLuc (R)\n\n11:45 AM–12:15 PM — Risk and Reward — Gus, Errol\n\n12:15–12:45 PM — Confirm and Send — TP (R)\n\n12:45–1:00 PM — Market Measures — Kai\n\n1:00–1:30 PM — Macro Money — Ilya (R)\n\n1:30–1:59 PM — Live Trading with TP — TP (R)\n\n2:00–2:29 PM — Trading Charts — Tim Knight (R)\n\n2:30–3:01 PM — Last Call — Chris (R), Ilya (R)\n\n3:01–3:30 PM — Tasty Crumbs — Julia, Cem Karsan (R)\n\nEND OF SHOW — 3:30 PM CT\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the next level, whether you are ne",
+      "published_at": "2026-12-07T22:00:23Z",
+      "first_seen_at": "2026-12-08T07:20:36+09:00",
+      "is_short": false,
+      "transcript_status": "pending_quota",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "error",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 1,
+      "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1096567.",
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "FTpHzNFdhz4",
+      "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4",
+      "channel": "42 Macro",
+      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
+      "channel_mode": "dedicated",
+      "person": "Darius Dale",
+      "tier": 1,
+      "role": "core",
+      "match": "dedicated_channel",
+      "title": "The Macro Minute: What’s at Stake as Jensen Huang Returns to Washington?",
+      "description": "📘 How to Retire on Time and Comfortably - Out February 16\n\nIn his new book, Darius Dale shares the principles behind 42 Macro’s systematic approach to managing portfolio risk and investing for retirement.\n\nPreorder your copy here: https://retireontimebook.com/\n\n📧 42 Macro Newsletters\n\n42 Macro publishes The Weekly and The Monthly, helping investors understand the economic trends, market developments, and risks shaping financial markets.\n\nIf you're an investor who wants to know what's happening, why it matters, and what it could mean for your portfolio, subscribe here: \nhttps://42macro.com/insights?src=social\n\nTrack the trends on 42 Macro socials!\n\nTwitter: https://bit.ly/3GcrD2b\n\n LinkedIn: https://bit.ly/3m3h7lS\n\nFacebook: https://bit.ly/30TzWQn",
+      "published_at": "2026-12-07T21:00:03Z",
+      "first_seen_at": "2026-12-08T06:20:35+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-08T10:10:41+09:00",
+      "transcript_language": null,
+      "transcript_chars": 7826,
+      "transcript_url": null,
+      "name_mentions": 3,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "[0:00] Happy Monday out there, team 42. It's your skipper here, Darius Dale, to present our macro minute for Monday, December 7th, 2026. Hope everyone had a great weekend. So, as always, we'll start with the executive summary from today's lead off morning note, so",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-08T10:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Darius Dale, Founder & CEO of 42 Macro, appears on screen and delivers the entire macro update from start to finish.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Darius Dale expects a lower probability of a sustained risk-on regime, citing regulatory and internal control issues at Nvidia, cyber risks weighing on non-AI corporate earnings, and potential left-wing populist tax policy risks."
+      },
+      "quotes": [
+        {
+          "t": "00:13",
+          "t_sec": 13,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "What did we learn today that will likely have the greatest impact on your portfolio is Nvidia CEO Jensen Huang being called back to Washington D.C. for more testimony and threats of criminal prosecution from lawmakers reduced the probability of a sustained risk-on market regime.",
+          "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4&t=13s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 0,
+          "caption_checked": true
+        },
+        {
+          "t": "01:13",
+          "t_sec": 73,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "The key takeaway here is last week's hearings went about as poorly as we thought they would go considering the company lacked internal controls to comply with U.S. national security regulations prior to the scandal developing.",
+          "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4&t=73s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 61,
+          "caption_checked": true
+        },
+        {
+          "t": "02:07",
+          "t_sec": 127,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "The key takeaway here is standard standard chartered outage and cybercrime news out of Asia are confirming of our view that AI is costing non-AI companies more than AI is creating revenue growth and margin expansion for non-AI companies.",
+          "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4&t=127s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.7,
+          "caption_sec": 121,
+          "caption_checked": true
+        },
+        {
+          "t": "03:04",
+          "t_sec": 184,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "The key takeaway here is the evidence is overwhelming that the country is broadly moving in the direction of left-wing populism after Donald Trump's right-wing populism failed to quote make America great again for households and businesses on the bottom of the K.",
+          "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4&t=184s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.9,
+          "caption_sec": 182,
+          "caption_checked": true
+        },
+        {
+          "t": "05:17",
+          "t_sec": 317,
+          "speaker": "Darius Dale",
+          "topic": "",
+          "text": "when you're in a secular bear market as we very well clearly are in crypto right now, you can always make lower lows and the the delta, and this is something that I think most investors most investors are really bad at doing compound math in their head, exponential math in their head",
+          "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4&t=317s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 50.9,
+          "caption_sec": 273,
+          "caption_conflict": true,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-08T10:10:41+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "00:13",
+          "point": "Lawmaker scrutiny and criminal prosecution threats against Nvidia's CEO lower the probability of a sustained risk-on market regime.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:07",
+          "point": "Cybersecurity threats and outages demonstrate that AI adoption is currently imposing higher costs on non-AI companies than the revenue or margin expansion it provides.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:27",
+          "point": "State-level tax proposals targeting large corporations and high earners reflect a broader shift toward left-wing populism driven by affordability concerns.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "03:32",
+          "point": "High-net-worth investors are seeking physical gold bars over financial derivatives to protect portfolios against digital infrastructure and cyber risks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:17",
+          "point": "Crypto asset markets are in a secular bear market capable of printing significantly lower lows.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 13677,
+      "quotes_grade_count": {
+        "1차-A": 4,
+        "1차-B": 1,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "FP0tqMtRSJ8",
+      "url": "https://www.youtube.com/watch?v=FP0tqMtRSJ8",
+      "channel": "Fundstrat",
+      "channel_id": "UCcBzKSM4A-pIHMJWSnxmi_g",
+      "channel_mode": "filter",
+      "person": "Mark Newton",
+      "tier": 1,
+      "role": "core",
+      "match": "description",
+      "title": "What now for the tech trade",
+      "description": "Many investors found out in 2026 that they weren’t as diversified as they had thought.\n\nSo, what now for the tech trade that scores of investors have come to rely on? Mark Newton answers with the charts in his 2027 Technical Outlook.\n\nWebinar replay: https://fundstratdirect.com/event/mark-newtons-2027-technical-outlook/?utm_medium=social&utm_source=YT-short&utm_campaign=replay&utm_term=20261207&utm_content=mn-outlook",
+      "published_at": "2026-12-07T19:55:56Z",
+      "first_seen_at": "2026-12-08T05:20:33+09:00",
+      "is_short": true,
+      "transcript_status": "skipped_short",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "short (skipped)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "7jPhXlSFKCA",
+      "url": "https://www.youtube.com/watch?v=7jPhXlSFKCA",
+      "channel": "Fundstrat",
+      "channel_id": "UCcBzKSM4A-pIHMJWSnxmi_g",
+      "channel_mode": "filter",
+      "person": "Mark Newton",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Mark Newton's 2027 Technical Outlook",
+      "description": "2026 was a choppy year, and many investors learned the hard way that their portfolios weren’t as diversified as they thought. In his 2027 Technical Outlook, Mark Newton explained why this fall’s selloff was a correction in tech, not broad-based weakness, and why cycles, seasonality, and sentiment point to a more traditional year of gains in 2027.\n \nWhere he thinks the charts point for 2027 is in the full replay.\n \nWatch the replay: https://fundstratdirect.com/event/mark-newtons-2027-technical-outlook/?utm_medium=social&utm_source=youtube&utm_campaign=replay&utm_term=20261207&utm_content=mn-outlook\n \nStart your 30-day free trial for Fundstrat's full research: https://fundstratdirect.com/full-services/?utm_medium=social&utm_source=youtube&utm_campaign=replay&utm_term=20261207&utm_content=mn-outlook\n \nScan the QR code in the video to watch Mark Newton's full 2027 Technical Outlook replay with a 30-day free trial.\n\nYouTube chapters \n\n0:00 The tech trade\n1:07 Midterm seasonality\n2:24 Years ending in 7\n3:03 Sentiment\n3:51 Cycles\n4:28 Growth vs. value\n5:07 Watch the full replay\n \nFollow Fundstrat Direct on socials:\nX/Twitter → https://x.com/FundstratDirect\nLinkedIn → https://www.linkedin.com/company/fundstrat-direct/\nTikTok → https://www.tiktok.com/@fundstrat_directt\nFacebook → https://www.facebook.com/fundstratglobal\nInstagram → https://www.instagram.com/fundstratdirect/\n \n#SP500 #MarkNewton #TechnicalAnalysis #StockMarket #MarketOutlook #2027Outlook #Fundstrat",
+      "published_at": "2026-12-07T19:16:54Z",
+      "first_seen_at": "2026-12-08T04:35:29+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-08T10:10:41+09:00",
+      "transcript_language": null,
+      "transcript_chars": 4497,
+      "transcript_url": null,
+      "name_mentions": 0,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-08T10:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Mark Newton is present in the video, speaking directly to the camera about technical strategy and market outlook.",
+      "stance": {
+        "us_equities": "bullish",
+        "summary": "Mark Newton maintains a positive technical outlook for US equities heading into 2027, arguing that the recent weakness does not signal a bear market. He highlights historical post-midterm election seasonality, favorable decennial year patterns, fast-money sentiment capitulation, and technical support in the growth-versus-value ratio.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": "2026-2027"
+      },
+      "quotes": [
+        {
+          "t": "01:38",
+          "t_sec": 98,
+          "speaker": "Mark Newton",
+          "topic": "US Equities Outlook",
+          "text": "certainly no reason to think that this is starting any sort of a bear market.",
+          "url": "https://www.youtube.com/watch?v=7jPhXlSFKCA&t=98s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.4,
+          "caption_sec": 92,
+          "caption_checked": true
+        },
+        {
+          "t": "03:04",
+          "t_sec": 184,
+          "speaker": "Mark Newton",
+          "topic": "Market Sentiment",
+          "text": "Sentiment as we know it really has been on the lower side of neutral, but many sentiment gauges did not truly get to levels that we saw during bear market years",
+          "url": "https://www.youtube.com/watch?v=7jPhXlSFKCA&t=184s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 152,
+          "caption_checked": true
+        },
+        {
+          "t": "04:52",
+          "t_sec": 292,
+          "speaker": "Mark Newton",
+          "topic": "Growth vs Value",
+          "text": "I do suspect that growth will make a comeback, but yes, it is important to repair momentum, start to break downtrends",
+          "url": "https://www.youtube.com/watch?v=7jPhXlSFKCA&t=292s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.4,
+          "caption_sec": 276,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-08T10:10:41+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "01:08",
+          "point": "Every midterm election year since 1950 has historically seen higher market prices six months after Election Day, serving as a strongly positive seasonal backdrop.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "01:46",
+          "point": "Although the post-midterm initial selloff was sharp, historical comparisons like 1974, 2002, and 2018 show markets subsequently recovered strongly.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:24",
+          "point": "Years ending in seven (decennial pattern) have finished higher 5 out of 6 times since 1907, though seasonal volatility often appears between August and November.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "03:04",
+          "point": "Sentiment indicators reflect fast-money capitulation rather than extreme bear-market levels, keeping market structure constructive for bulls.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "03:52",
+          "point": "The 184-week intermediate cycle continues to track major market peaks and troughs accurately across historical business cycles.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "04:28",
+          "point": "The Growth vs. Value ratio has touched long-term trendline support, indicating growth stocks are poised to resume outperformance once momentum breaks downtrends.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 10397,
+      "quotes_grade_count": {
+        "1차-A": 3,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "blCw6-39nGk",
+      "url": "https://www.youtube.com/watch?v=blCw6-39nGk",
+      "channel": "Excess Returns",
+      "channel_id": "UCPYvx_y92dvI1PSdiho0ALw",
+      "channel_mode": "filter",
+      "person": "Andy Constan",
+      "tier": 2,
+      "role": "core",
+      "match": "description",
+      "title": "The Trump Put Is Back. More IPO Shares Are Coming. Is the Market Allowed to Fall?",
+      "description": "The AI buildout is creating two kinds of supply that investors have to reckon with. Data centers need customers for the computing power they produce, and the companies going public need buyers for their shares. On this week's Excess Returns Weekly Wrap, Jack Forehand and Matt Zeigler follow both sides of that trade and ask how a sustained drop in stock prices could reach household spending.\n\nHarris “Kuppy” Kupperman explains why even a busy data center can struggle to earn back its cost. John Pease follows the shares that early investors can sell months after an IPO and shows why a relatively small sale can move prices across a market. Andy Constan considers what it would take for the Fed to stick with its inflation fight through a selloff. Aahan Menon explains why a brief dip and a prolonged decline in the S&P 500 have different consequences for consumers, and Ben Hunt explains why he sees Nvidia's financing relationships as a weak point in the AI boom.\n\nWatch the full conversations\n\nHarris Kupperman on data centers as token factories and the case for owning a good business through a noisy stretch\nhttps://www.youtube.com/watch?v=HjNq5n1TlA8\n\nJohn Pease on IPO lockups, who buys the shares and how fund flows move prices\nhttps://www.youtube.com/watch?v=yc1ekKnsU-s\n\nDecember Last Call with Andy Constan on the Fed's inflation test, Aahan Menon on the wealth effect and Ben Hunt on the “Bank of Nvidia”\nhttps://www.youtube.com/watch?v=dYhIkJJeTwU\n\nTopics covered\n\n- Why Harris Kupper",
+      "published_at": "2026-12-07T15:43:49Z",
+      "first_seen_at": "2026-12-08T00:50:33+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-08T10:10:41+09:00",
+      "transcript_language": null,
+      "transcript_chars": 53870,
+      "transcript_url": null,
+      "name_mentions": 9,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "n our own part here, huh? And we we've got we've got Cuppy, we've got Ben Hunt, we've got  [1:33] John Peace, we've got Andy Constan, we've got Ahan Menon, we've got some awesome clips to get us away from that. >> Yeah, and to help explain some of this chaos that's going on in markets because holy roller coaster, Batma",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-08T10:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Andy Constan appears on screen and speaks during the 'Fed Watch' segment from 17:20 to 20:00, discussing Federal Reserve policy, inflation, the dot plot, and market impacts.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Andy Constan believes the Fed can bring inflation back down to target due to slowing growth and demand, provided they do not pivot dovish prematurely. However, if the Fed panics or cuts interest rate projections, it will reignite markets, creating a bullish environment for stocks, commodities, gold, and foreign equities while weakening the US dollar."
+      },
+      "quotes": [
+        {
+          "t": "17:21",
+          "t_sec": 1041,
+          "speaker": "Andy Constan",
+          "topic": "inflation",
+          "text": "Well, I'd like to see them kill inflation. Um I think they're going to actually get some help because of my the view I just espoused, which is a decline in growth and a which also drives a decline in consumption, which also drives a decline in in um demand and thus prices fall, or don't fall, stop going up.",
+          "url": "https://www.youtube.com/watch?v=blCw6-39nGk&t=1041s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.3,
+          "caption_sec": 1040,
+          "caption_checked": true
+        },
+        {
+          "t": "17:43",
+          "t_sec": 1063,
+          "speaker": "Andy Constan",
+          "topic": "inflation and Fed policy",
+          "text": "So I think that they've got the possibility of actually getting the inflation back down to target unless they pivot prematurely.",
+          "url": "https://www.youtube.com/watch?v=blCw6-39nGk&t=1063s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 92.1,
+          "caption_sec": 1040,
+          "caption_checked": true
+        },
+        {
+          "t": "18:20",
+          "t_sec": 1100,
+          "speaker": "Andy Constan",
+          "topic": "Fed policy and market reaction",
+          "text": "If they panic, and they or if they just don't if they truly continue to believe that inflation is dead, and it's just a matter of time for the numbers to show up, which has been the pre the Powell Fed playbook, if Warsh does any of those things, yeah, it's off to the races again. Economy, markets, inflation, all stays high. So all I'm looking for them to do is not pivot dovish.",
+          "url": "https://www.youtube.com/watch?v=blCw6-39nGk&t=1100s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.1,
+          "caption_sec": 1070,
+          "caption_checked": true
+        },
+        {
+          "t": "19:43",
+          "t_sec": 1183,
+          "speaker": "Andy Constan",
+          "topic": "asset allocation",
+          "text": "But if they tweak it down, yeah, I mean, you got to own gold, you got to be short the dollar, you got to be long stocks, long commodities, probably long foreign stocks, because you we've seen this playbook.",
+          "url": "https://www.youtube.com/watch?v=blCw6-39nGk&t=1183s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.5,
+          "caption_sec": 1161,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-08T10:10:41+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "17:21",
+          "point": "The Federal Reserve will receive help in lowering inflation due to an impending slowdown in economic growth, consumption, and demand.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "17:43",
+          "point": "The Fed can successfully return inflation to its 2% target if it refrains from pivoting to dovish rate cuts prematurely.",
+          "condition": "The Fed refrains from pivoting prematurely.",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "18:20",
+          "point": "If the Fed panics or prematurely declares victory over inflation, economic growth, inflation, and financial markets will rally aggressively.",
+          "condition": "The Fed panics or pivots dovish.",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "19:11",
+          "point": "The Fed is expected to implement a final 25 basis point rate hike and hold interest rates stable across the dot plot projections.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "19:43",
+          "point": "If the Fed lowers its dot plot projections, investors should go long equities, commodities, gold, and foreign stocks while shorting the US dollar.",
+          "condition": "The Fed lowers its dot plot interest rate projections.",
+          "conviction": "hypothetical",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 93350,
+      "quotes_grade_count": {
+        "1차-A": 4,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "ky2XiODI2PQ",
+      "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ",
+      "channel": "42 Macro",
+      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
+      "channel_mode": "dedicated",
+      "person": "Darius Dale",
+      "tier": 1,
+      "role": "core",
+      "match": "dedicated_channel",
+      "title": "Should Investors Chase Wall Street’s Call to Panic Buy on “Peak Fed Hawkishness”?",
+      "description": "Enjoy these clips from our December 4, 2026, weekly Around the Horn webcast in which we detail elements of the systematic process that we use to help investors all over the world answer these types of crucial questions. \n\nIf clairvoyance and confidence are currently missing from your investment process, consider partnering with 42 Macro. We can help.\n\nDownload a complimentary sample of our industry-leading research today:\nhttps://42macro.com/42-macro-sample-r...\n\n#Team42 #investing #finance #stockmarket #trading #marketupdates #macroeconomics #marketinsights #globalmarkets #economictrends #marketoutlook #stocks #federalreserve #inflation #liquidity #bitcoin #riskmanagement #assetmarkets #macroeconomics #macroinvesting #fourthturning \n\nSubscribe to the 42 Macro channel for tips about enhancing your risk management processes and preparing your portfolio for the changing market! \n\nTrack the trends on 42 Macro socials!\nTwitter: https://bit.ly/3GcrD2b \nLinkedIn: https://bit.ly/3m3h7lS\nFacebook: https://bit.ly/30TzWQn",
+      "published_at": "2026-12-07T15:13:20Z",
+      "first_seen_at": "2026-12-08T00:20:36+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-08T10:10:41+09:00",
+      "transcript_language": null,
+      "transcript_chars": 7171,
+      "transcript_url": null,
+      "name_mentions": 1,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "h is something we've been telling everybody since people are freaking out about recession in the summer of 2022. uh the 42 macro business cycle model currently signals a low probability of a developing recession in the resilient US economy as well. In fact, most component cycles are currently growing uh at sorry at an ",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-08T10:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Darius Dale speaks throughout the entire video segment, discussing macro regime models, inflation expectations, US business cycle trends, labor income data, and AI capex implications.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Darius Dale views US equities with a mixed perspective: while the underlying US economy remains cyclically resilient with low recession risk, sticky inflation, hawkish labor market data, and growing debt-financing demands for the AI capex bubble create significant market and downside risks.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": ""
+      },
+      "quotes": [
+        {
+          "t": "0:10",
+          "t_sec": 10,
+          "speaker": "Darius Dale",
+          "topic": "inflation",
+          "text": "The GRID Model thinks inflation will just be consistently and persistently more sticky than what consensus is expecting, and if that's true, then we have a tremendous amount of market risk ahead.",
+          "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ&t=10s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.9,
+          "caption_sec": 0,
+          "caption_checked": true
+        },
+        {
+          "t": "1:18",
+          "t_sec": 78,
+          "speaker": "Darius Dale",
+          "topic": "economy",
+          "text": "The 42 Macro Business Cycle Model currently signals a low probability of a developing recession in the resilient US economy.",
+          "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ&t=78s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 60,
+          "caption_checked": true
+        },
+        {
+          "t": "2:20",
+          "t_sec": 140,
+          "speaker": "Darius Dale",
+          "topic": "economy",
+          "text": "The November private sector labor income data strongly supported our resilient US economy and Paradigm C, a.k.a. 'Run It Hot', themes.",
+          "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ&t=140s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 93.8,
+          "caption_sec": 121,
+          "caption_checked": true
+        },
+        {
+          "t": "4:01",
+          "t_sec": 241,
+          "speaker": "Darius Dale",
+          "topic": "economy",
+          "text": "Accounting for roughly one-third of GDP growth in the YTD, the AI capex bubble represents a massive aggregate demand shock that is orthogonal to the structural and cyclical tailwinds supporting our resilient US economy.",
+          "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ&t=241s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 91.2,
+          "caption_sec": 213,
+          "caption_checked": true
+        },
+        {
+          "t": "4:19",
+          "t_sec": 259,
+          "speaker": "Darius Dale",
+          "topic": "inflation",
+          "text": "Deflation is the highest probability outcome from the perspective of sequence of market regime risk.",
+          "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ&t=259s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 243,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-08T10:10:41+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "0:10",
+          "point": "Sticky inflation above consensus expectations could prevent the Fed from pivoting on schedule, creating market risk.",
+          "condition": "If inflation remains persistently stickier than consensus expects",
+          "conviction": "risk_scenario",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "1:18",
+          "point": "The 42 Macro Business Cycle Model shows a low probability of recession as most cycle components grow above trend.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "2:18",
+          "point": "November private sector labor income data confirms cyclical resilience in the US labor market.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "short_term"
+        },
+        {
+          "t": "3:19",
+          "point": "Hawkish labor market and wage growth data prevent the Federal Reserve from rushing to bail out stock market dips.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "short_term"
+        },
+        {
+          "t": "4:01",
+          "point": "AI capital expenditure has generated roughly one-third of year-to-date GDP growth, but shifting to debt financing increases credit and equity valuation risks.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "4:19",
+          "point": "A material slowdown in the AI capex aggregate demand boost would lead to deflation as the primary regime risk.",
+          "condition": "If the AI capex bubble slows down materially",
+          "conviction": "risk_scenario",
+          "horizon": "long_term"
+        },
+        {
+          "t": "5:21",
+          "point": "The widening divergence between plunging labor income share and surging corporate profits highlights ongoing economic structural risks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "long_term"
+        }
+      ],
+      "gemini_prompt_tokens": 12442,
+      "quotes_grade_count": {
+        "1차-A": 5,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "CGK8na-QTCI",
       "url": "https://www.youtube.com/watch?v=CGK8na-QTCI",
@@ -1716,7 +2562,7 @@
       "role": "core",
       "match": "description",
       "title": "3 Stocks to Sell and 3 Stocks to Buy in December I December 7, 2026",
-      "description": "#TheMorningFilter #StockstoBuy #StockstoSell \n\nPlus, Berkshire Hathaway and Warren Buffett. \n\nIn this new episode of The Morning Filter podcast, co-hosts Dave Sekera and Susan Dziubinski discuss Warren Buffett’s influence on Morningstar’s stock investing framework and Berkshire Hathaway’s performance this year. They preview this week’s Fed meeting as well as the upcoming earnings report from Broadcom. Tune in to find out if Marvell Technology remains a buy after earnings, why Morningstar downgraded its fair value estimate on Dell’s stock, and what potential outcome makes Clorox CLX an even more attractive investment today. \n\nThey answer a question from the audience about Altria’s MO possible pickup of Imperial Brands IMBBY. They close the show with a few stocks to sell in December and which stocks to buy instead. \n\nEpisode Highlights  \n\nWarren Buffett’s death and Berkshire Hathaway BRK.A BRK.B in 2026 \n\nHow big will the Fed’s interest rate hike be this week? \n\nHere’s what to watch for in Broadcom’s AVGO earnings report. \n\nIs Marvell Technology MRVL still a top stock pick after its recent rally? \n\nThe market applauded Dell’s DELL results. We cut the stock’s fair value estimate.  \n\nOvervalued stocks to sell this month and undervalued stocks to buy instead. \n\nRead about topics from this episode.  \n\nBonus Episode: Why Broadcom Stock Is Worth $650 https://youtu.be/TtIVwhZf-Bw?si=0ewzZLhq8GaLY9eB \n\nRemembering Warren Buffett: Morningstar Voices Offer Tributes to the Legendary Inves",
+      "description": "#TheMorningFilter #StockstoBuy #StockstoSell \n\nPlus, Berkshire Hathaway and Warren Buffett. \n\nIn this new episode of The Morning Filter podcast, co-hosts Dave Sekera and Susan Dziubinski discuss Warren Buffett’s influence on Morningstar’s stock investing framework and Berkshire Hathaway’s performance this year. They preview this week’s Fed meeting as well as the upcoming earnings report from Broadcom. Tune in to find out if Marvell Technology remains a buy after earnings, why Morningstar downgraded its fair value estimate on Dell’s stock, and what potential outcome makes Clorox CLX an even more attractive investment today. \n\nThey answer a question from the audience about Altria’s MO possible pickup of Imperial Brands IMBBY. They close the show with a few stocks to sell in December and which stocks to buy instead. \n\nEpisode Highlights  \n\n00:00:00 Welcome\n00:02:02 Warren Buffett's death and Berkshire Hathaway BRK.A BRK.B in 2026\n00:08:24 How big will the Fed's interest rate hike be this week?\n00:10:21 Here's what to watch for in Broadcom's AVGO earnings report.\n00:13:50 Is Marvell Technology MRVL still a top stock pick after its recent rally?\n00:15:59 The market applauded Dell's DELL results. We cut the stock's fair value estimate.\n00:20:07 Overvalued stocks to sell this month and undervalued stocks to buy instead.\n\nRead about topics from this episode.  \n\nBonus Episode: Why Broadcom Stock Is Worth $650 https://youtu.be/TtIVwhZf-Bw?si=0ewzZLhq8GaLY9eB \n\nRemembering Warren Buffet",
       "published_at": "2026-12-03T20:16:07Z",
       "first_seen_at": "2026-12-05T00:50:32+09:00",
       "is_short": false,
@@ -3353,1621 +4199,6 @@
       },
       "key_points": [],
       "gemini_prompt_tokens": 86642
-    },
-    {
-      "video_id": "plzeKanDXJg",
-      "url": "https://www.youtube.com/watch?v=plzeKanDXJg",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "Cem Karsan: This Is a Topping Process, Not the Top",
-      "description": "📊 tastylive: https://www.tastylive.com/\n📰 Get Tom Preston's trade idea every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\n#options #trading #investing #finance #stocks #stockmarket #marketanalysis #tradereducation #financialeducation #tastylive\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, futures products, and digital assets involve risk and may result in a loss greater than the original amount invested. Investment information provided may not be appropriate for all investors and is provided without respect to individual investor financial sophistication, financial situation, investing time horizon or risk tolerance. Options, futures, and futures options are not sui",
-      "published_at": "2026-11-30T23:19:22Z",
-      "first_seen_at": "2026-12-01T08:20:34+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-01T10:10:39+09:00",
-      "transcript_language": null,
-      "transcript_chars": 28893,
-      "transcript_url": null,
-      "name_mentions": 0,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-01T10:10:39+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Cem Karsan appears on set as a guest and speaks extensively throughout the video regarding market volatility, option flows, credit default swaps, AI financing, and macro trends.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Near-term option flows leading into December OpEx provide strong structural support and volatility compression for equities, but fundamental credit deterioration and AI financing bottlenecks indicate a broader topping process that could roll over around January OpEx.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": "2-6 weeks"
-      },
-      "quotes": [
-        {
-          "t": "01:20",
-          "t_sec": 80,
-          "speaker": "Cem Karsan",
-          "topic": "market flows",
-          "text": "That you move forward in this Dec OpEx, which I've highlighted, has massive structural positive flows.",
-          "url": "https://www.youtube.com/watch?v=plzeKanDXJg&t=80s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.0,
-          "caption_sec": 61,
-          "caption_checked": true
-        },
-        {
-          "t": "04:53",
-          "t_sec": 293,
-          "speaker": "Cem Karsan",
-          "topic": "credit spreads",
-          "text": "That said, skew I think is going to stay high because, and now I'll take us to a couple of other charts I have, because the reality is you see it in credit default swaps.",
-          "url": "https://www.youtube.com/watch?v=plzeKanDXJg&t=293s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 94.0,
-          "caption_sec": 281,
-          "caption_checked": true
-        },
-        {
-          "t": "10:53",
-          "t_sec": 653,
-          "speaker": "Cem Karsan",
-          "topic": "market topping process",
-          "text": "This is a topping process, okay? And most likely is January OpEx to really get kind of some turnover.",
-          "url": "https://www.youtube.com/watch?v=plzeKanDXJg&t=653s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 95.9,
-          "caption_sec": 622,
-          "caption_checked": true
-        },
-        {
-          "t": "17:21",
-          "t_sec": 1041,
-          "speaker": "Cem Karsan",
-          "topic": "AI financing",
-          "text": "It's a financing story and it's a disruption of the financing engine that is driving the whole AI sector.",
-          "url": "https://www.youtube.com/watch?v=plzeKanDXJg&t=1041s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 1025,
-          "caption_checked": true
-        },
-        {
-          "t": "23:32",
-          "t_sec": 1412,
-          "speaker": "Cem Karsan",
-          "topic": "energy market",
-          "text": "If we have a reacceleration or when we do, right, energy is going to really go vertical.",
-          "url": "https://www.youtube.com/watch?v=plzeKanDXJg&t=1412s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.5,
-          "caption_sec": 1396,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-01T10:10:39+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "01:20",
-          "point": "December OpEx possesses massive structural positive flows that suppress downside risk unless negative momentum accelerates quickly.",
-          "condition": "unless downside momentum accelerates immediately",
-          "conviction": "base_case",
-          "horizon": "next 2-3 weeks"
-        },
-        {
-          "t": "03:58",
-          "point": "Low cross-asset correlation and volatility compression at the index level reflect strong supportive flows despite high realized volatility and high skew.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "short term"
-        },
-        {
-          "t": "04:58",
-          "point": "Credit default swap spreads for hyper-scalers are widening rapidly, showing macro fundamental credit risk is worsening despite equity market rallies.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium term"
-        },
-        {
-          "t": "10:53",
-          "point": "The current equity market environment represents a topping process that is likely to roll over around January OpEx.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "1-2 months"
-        },
-        {
-          "t": "17:21",
-          "point": "Disruption in circular financing mechanisms poses a greater threat to the AI sector than chip supply constraints.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium term"
-        },
-        {
-          "t": "18:15",
-          "point": "Without a clear lender of last resort for AI capital expenditure, equity upside remains capped from a macro perspective.",
-          "condition": "unless new financing mechanisms or government backing emerge",
-          "conviction": "base_case",
-          "horizon": "medium to long term"
-        },
-        {
-          "t": "23:32",
-          "point": "Crude oil supply elasticity is non-linear, creating an asymmetric opportunity where prices could move vertically if economic reacceleration occurs.",
-          "condition": "if economic reacceleration or stimulus occurs",
-          "conviction": "base_case",
-          "horizon": "6 months+"
-        }
-      ],
-      "gemini_prompt_tokens": 51609,
-      "quotes_grade_count": {
-        "1차-A": 5,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "CnOSAfNOPeU",
-      "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "x_self_link",
-      "title": "AI Stocks Roar Back as Nvidia Erases Morning Drop | Monday Nov 30 Live Trading",
-      "description": "tastylive — Monday, November 30\nAll times CT\n\n8:00–8:10 AM — Mornings with Michele — Michele, Jermal\n\n8:11–8:25 AM — Morning Movers — Michele, Jermal\n\n8:25–8:30 AM — What to Watch — Michele, Jermal\n\n8:30–8:44 AM — Opening Bell — Jermal, Julia\n\n8:45–8:59 AM — Live Trades on tastylive — Jermal, Julia\n\n9:00–9:19 AM — Gamma Guy — Jermal, Brent Kochuba (R)\n\n9:20–9:39 AM — Trading Charts — Jermal, Tim Knight (R)\n\n9:40–9:59 AM — Live from CBOE — Jermal, Errol\n\n10:00–10:15 AM — Trades of the Day — TP (R)\n\n10:15–10:30 AM — Trades of the Day — Chris (R)\n\n10:30–10:45 AM — Trades of the Day — Errol\n\n10:45–11:00 AM — Trades of the Day — Gus\n\n11:00–11:15 AM — Trades of the Day — Jermal\n\n11:15–11:30 AM — Trades of the Day — Ilya (R)\n\n11:30–11:45 AM — Trades of the Day — Danielle (R)\n\n11:45 AM–12:15 PM — Risk and Reward — Gus, Errol\n\n12:15–12:45 PM — Confirm and Send — Chris (R), TP (R)\n\n12:45–1:00 PM — Market Measures — Kai\n\n1:00–1:30 PM — Back to the Futures — Chris (R), Ilya (R)\n\n1:30–1:59 PM — Live Trading with TP — TP (R)\n\n2:00–2:29 PM — Trading Charts — Tim Knight (R)\n\n2:30–3:01 PM — Last Call — Chris (R), Ilya (R, 2:45), Danielle (R)\n\n3:01–3:30 PM — Tasty Crumbs — Jermal, Cem\n\nEND OF SHOW — 3:30 PM CT\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your t",
-      "published_at": "2026-11-30T21:48:00+00:00",
-      "first_seen_at": "2026-12-01T21:10:43+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-01T21:10:43+09:00",
-      "transcript_language": null,
-      "transcript_chars": 442773,
-      "transcript_url": null,
-      "name_mentions": 7,
-      "appearance_confirmed": true,
-      "appearance_excerpt": " Call today, Ilia. Uh myself, Daniel Shay will be there.  [5:33:15] And of course, Tasty Crumbs, Jamal Chandler, and uh Jim Carson from Kai Volatility. So, be sure to stick around. Keep watching Tasty Live, folks. I'll see you at last call. Heat.  [5:34:05] Investopedia says we're the best for options trading. Stockbro",
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-02T10:10:39+09:00",
-      "gemini_mode": "video_chunks_12",
-      "person_speaks": true,
-      "gemini_evidence": "Cem Karsan is mentioned in on-screen banners for another segment, but does not personally appear or speak in this video. / Cem Karsan does not appear or speak in this video segment. The speakers are co-hosts Jermal Chandler and Julia Spina, along with guest Brent Kochuba. / Cem Karsan does not appear or speak in this video clip; the featured guests are Brent Kochuba, Tim Knight, and Errol Coleman.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Cem Karsan expects December OpEx to provide strong upward support for US equities, driven by massive positive structural flows, volatility compression, and Vanna/Charm flows acting like a 'beach ball under water'. | Short-term equity flows and implied volatility compression remain highly supportive over the next few weeks, balancing negative macro fundamentals. However, the market is in a fragile topping process with a cap on upside, and a market turnover is expected around January OpEx."
-      },
-      "quotes": [
-        {
-          "t": "431:56",
-          "t_sec": 25916,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "Look, we're at this point of the story, I said this about a week ago when we were together, where if we didn't get going quick to the downside, right, that time was not a bearish friend. That you move forward in this Dec OpEx, which I've highlighted, has massive structural positive flows.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=25916s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 95.0,
-          "caption_sec": 25898,
-          "caption_checked": true
-        },
-        {
-          "t": "432:14",
-          "t_sec": 25934,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "And the vol had expanded, we had moved down, right? So that moved into that skew. So just a massive amount of vol compression and Vanna and Charm flows, which I've talked about before. That's that beach ball under water.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=25934s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.2,
-          "caption_sec": 25929,
-          "caption_checked": true
-        },
-        {
-          "t": "432:37",
-          "t_sec": 25957,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "Thanksgiving falls in that window of weakness. Christmas wall also fall in that kind of window of weakness. And you fast forward past that, and now, how much time do we have left for OpEx? Two and a half weeks. So, those flows are hard to avoid if there's not more and more negative news at some point.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=25957s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 91.2,
-          "caption_sec": 25929,
-          "caption_checked": true
-        },
-        {
-          "t": "434:44",
-          "t_sec": 26084,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "What that tells me is that flows is so supportive, right? At the index level. That vol compression at the index level and the supportive flows at that level are what the story is here.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26084s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 95.6,
-          "caption_sec": 26080,
-          "caption_checked": true
-        },
-        {
-          "t": "435:28",
-          "t_sec": 26128,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "I do expect it to be offered in the next two and a half weeks. I do expect implied vol to continue to be offered and reflexively drive some lower realized vol during this period.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26128s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.6,
-          "caption_sec": 26110,
-          "caption_checked": true
-        },
-        {
-          "t": "435:38",
-          "t_sec": 26138,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "That said, skew I think is going to stay high because... the reality is, you see it in credit default swaps.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26138s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 74.5,
-          "caption_sec": 26140,
-          "caption_checked": true
-        },
-        {
-          "t": "437:21",
-          "t_sec": 26241,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "the biggest carry trade in the world is alive and well and this is the most powerful time ever... for flows.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26241s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 82.7,
-          "caption_sec": 26230,
-          "caption_checked": true
-        },
-        {
-          "t": "439:46",
-          "t_sec": 26386,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "We are in a broadly fragile state, but that does not mean we have to go anywhere for a month. Particularly with these flows the way they are, it is really a balancing act again against that those fundamentals.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26386s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 97.1,
-          "caption_sec": 26381,
-          "caption_checked": true
-        },
-        {
-          "t": "441:35",
-          "t_sec": 26495,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "Listen, and if they if they start to get more negative, which they have, and the macro starts to turn over, he'll still probably get support here, but this is a topping process.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26495s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 94.7,
-          "caption_sec": 26471,
-          "caption_checked": true
-        },
-        {
-          "t": "441:41",
-          "t_sec": 26501,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "Your most likely is January OPEX to really get kind of some turnover, because could we get a rally here that then turns over? Yes.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26501s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 93.7,
-          "caption_sec": 26471,
-          "caption_checked": true
-        },
-        {
-          "t": "448:07",
-          "t_sec": 26887,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "is it's a financing story and it's a disruption of the financing engine that is driving the whole AI sector.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26887s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 26869,
-          "caption_checked": true
-        },
-        {
-          "t": "449:25",
-          "t_sec": 26965,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "until you tell me what the answer to that is, this market has a cap on it.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=26965s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 26960,
-          "caption_checked": true
-        },
-        {
-          "t": "453:32",
-          "t_sec": 27212,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "the fundamental story hasn't changed... unless demand falls off... there is an inelasticity... to supply.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=27212s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 65.3,
-          "caption_sec": 27205,
-          "caption_conflict": true,
-          "caption_checked": true
-        },
-        {
-          "t": "454:37",
-          "t_sec": 27277,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "when the stimulus begins... energy has a supply and demand issue and this is a an asymmetric opportunity.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=27277s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 95.0,
-          "caption_sec": 27267,
-          "caption_checked": true
-        },
-        {
-          "t": "456:22",
-          "t_sec": 27382,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "in Q1, I I would expect the dollar to see dollar weakness with debasement. And that's when you see gold perform. That's when you see energy take off.",
-          "url": "https://www.youtube.com/watch?v=CnOSAfNOPeU&t=27382s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 95.2,
-          "caption_sec": 27360,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-02T10:10:39+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 12,
-        "1차-B": 3,
-        "excluded_speaker_mismatch": 0
-      },
-      "key_points": [
-        {
-          "t": "431:56",
-          "point": "December OpEx features massive structural positive flows that support equities as long as downside momentum is not established quickly.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "432:14",
-          "point": "Volatility compression alongside Vanna and Charm flows creates a 'beach ball under water' effect pushing equities higher.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "432:37",
-          "point": "Passing seasonal windows of weakness leaves two and a half weeks of strong supportive flows into December OpEx.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "434:44",
-          "point": "Index-level supportive flows and volatility compression remain the dominant positive market force despite macro risks.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "434:43",
-          "point": "Index-level volatility compression and supportive flows are currently driving equity markets despite elevated realized volatility.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "435:28",
-          "point": "Implied volatility is expected to remain offered over the next two and a half weeks, driving realized volatility lower reflexively.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "435:38",
-          "point": "Surging credit default swap spreads in major companies signal deteriorating fundamental credit conditions underneath equity markets.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "437:21",
-          "point": "Unprecedented options expiration size combined with high skew makes current end-of-year market flows extraordinarily powerful.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "439:46",
-          "point": "Although the market is structurally fragile, strong supportive flows can keep index prices balanced or elevated for another month.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "441:35",
-          "point": "The market is undergoing a topping process that is likely to see a broader turnover around January OpEx.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "448:07",
-          "point": "The AI sector faces a disruption in its financing engine rather than a hardware bottleneck, imposing a cap on market upside.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "453:32",
-          "point": "Oil and energy markets present an asymmetric upside opportunity due to long-term supply inelasticity once economic stimulus begins.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "456:22",
-          "point": "Q1 is expected to bring US dollar weakness and debasement, propelling outperformance in gold and energy.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 882191
-    },
-    {
-      "video_id": "MsPur-z0dns",
-      "url": "https://www.youtube.com/watch?v=MsPur-z0dns",
-      "channel": "42 Macro",
-      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
-      "channel_mode": "dedicated",
-      "person": "Darius Dale",
-      "tier": 1,
-      "role": "core",
-      "match": "dedicated_channel",
-      "title": "The Macro Minute: Is Corporate Insider Buying an Early Signal or a False Start?",
-      "description": "📧 42 Macro Newsletters\n\n42 Macro publishes The Weekly and The Monthly, helping investors understand the economic trends, market developments, and risks shaping financial markets.\n\nIf you're an investor who wants to know what's happening, why it matters, and what it could mean for your portfolio, subscribe here: https://42macro.com/insights?src=social\n\nTrack the trends on 42 Macro socials!\n\nTwitter: https://bit.ly/3GcrD2b\n\n LinkedIn: https://bit.ly/3m3h7lS\n\nFacebook: https://bit.ly/30TzWQn",
-      "published_at": "2026-11-30T21:00:02Z",
-      "first_seen_at": "2026-12-01T06:20:37+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-01T10:10:39+09:00",
-      "transcript_language": null,
-      "transcript_chars": 9523,
-      "transcript_url": null,
-      "name_mentions": 2,
-      "appearance_confirmed": true,
-      "appearance_excerpt": "[0:00] Happy Monday out there, team 42. It's your skipper here, Darius Dell, to present our macro minute from Monday, November 30th, 2026. Hope everyone had a wonderful Thanksgiving holiday with their families. So, as always, we'll start with the executive summary",
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-01T10:10:39+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Darius Dale speaks directly to the camera throughout the entire video.",
-      "stance": {
-        "us_equities": "bullish",
-        "summary": "Darius Dale expects relief from current inflation and policy headwinds by late Q1 or early Q2, maintaining that the secular bull market will continue until at least H2 2027 or H1 2028, and plans to raise exposure to high-beta risk assets and cyclicals.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": "Late Q1/early Q2 through 2027-2028"
-      },
-      "quotes": [
-        {
-          "t": "0:14",
-          "t_sec": 14,
-          "speaker": "Darius Dale",
-          "topic": "market_regime",
-          "text": "What have we learned today that will likely have the greatest impact on your portfolio is a sharp increase in corporate insider buying challenged the durability and severity of the current risk-off inflation market regime.",
-          "url": "https://www.youtube.com/watch?v=MsPur-z0dns&t=14s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.8,
-          "caption_sec": 0,
-          "caption_checked": true
-        },
-        {
-          "t": "1:43",
-          "t_sec": 103,
-          "speaker": "Darius Dale",
-          "topic": "us_equities",
-          "text": "We've been consistent in our anticipation of said relief by no later than late Q1 or early Q2, as well as our call that this 17+ year old secular bull market is unlikely to peak until at least the second half of 2027 or in the first half of 2028.",
-          "url": "https://www.youtube.com/watch?v=MsPur-z0dns&t=103s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 95.9,
-          "caption_sec": 92,
-          "caption_checked": true
-        },
-        {
-          "t": "2:01",
-          "t_sec": 121,
-          "speaker": "Darius Dale",
-          "topic": "positioning",
-          "text": "If we're right on these fundamental research views, these bullish fundamental research views, then KISS and Dr. Mo will increase our exposure to high-beta risk assets and cyclical exposures in the coming days and weeks.",
-          "url": "https://www.youtube.com/watch?v=MsPur-z0dns&t=121s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 92,
-          "caption_checked": true
-        },
-        {
-          "t": "3:25",
-          "t_sec": 205,
-          "speaker": "Darius Dale",
-          "topic": "credit_markets",
-          "text": "The key takeaway here is a major overhang for global equity markets is the sheer quantity of debt supply, which is causing spreads to widen and sending a reflexive negative signal to other asset classes.",
-          "url": "https://www.youtube.com/watch?v=MsPur-z0dns&t=205s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 183,
-          "caption_checked": true
-        },
-        {
-          "t": "7:14",
-          "t_sec": 434,
-          "speaker": "Darius Dale",
-          "topic": "market_probabilities",
-          "text": "Yeah, I would say the probability of transitioning from here to a risk-on market regime is probably somewhere in the 33 to 40% range, whereas the probability of transitioning from this current risk-off inflation market regime to a deepening risk-off deflation market regime is probably capped at about 60%.",
-          "url": "https://www.youtube.com/watch?v=MsPur-z0dns&t=434s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 98.3,
-          "caption_sec": 430,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-01T10:10:39+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "0:14",
-          "point": "A sharp rise in corporate insider buying is challenging the durability and severity of the current risk-off inflation market regime.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "1:43",
-          "point": "Relief from inflation and monetary policy headwinds is expected by late Q1 or early Q2.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "1:51",
-          "point": "The 17-plus year secular bull market is unlikely to peak before H2 2027 or H1 2028.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "2:01",
-          "point": "Model portfolios will increase exposure to high-beta risk assets and cyclical sectors in the coming days and weeks if bullish research views hold.",
-          "condition": "If fundamental research views hold",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "2:43",
-          "point": "Money markets continue to price in 2 to 3 rate hikes from major central banks over the next 12 months.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "3:25",
-          "point": "A major overhang for global equity markets is the heavy supply of corporate debt widening credit spreads and sending negative signals.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        },
-        {
-          "t": "7:14",
-          "point": "The probability of moving to a risk-on regime is estimated at 33% to 40%, while the risk of deepening into a risk-off deflation regime is capped at 60%.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 15967,
-      "quotes_grade_count": {
-        "1차-A": 5,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "sb7GsJ1BQgI",
-      "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI",
-      "channel": "Bloomberg Podcasts",
-      "channel_id": "UChF5O40UBqAc82I7-i5ig6A",
-      "channel_mode": "filter",
-      "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
-      "match": "description",
-      "title": "Bloomberg Surveillance TV: November 30th, 2026 | Bloomberg Surveillance",
-      "description": "Featuring:\nBob Elliott, Co-Founder, CEO & CIO of Unlimited Funds\nJonathan Lieber, US Managing Director & Head of Research at Eurasia Group\nLei Qiu, Senior VP & Head: Thematic Equities at AllianceBernstein\nSee omnystudio.com/listener (https://omnystudio.com/listener) for privacy information.\n\n\nTom Keene, Paul Sweeney, Lisa Mateo and Michael Barr have the economy and the markets \"under surveillance\" as they cover the latest in finance, economics and investment, and talk with the leading voices shaping the conversation around world markets.\n\nWatch Surveillance TV LIVE each mornings: http://bit.ly/3P7nstQ \nWatch Surveillance Radio LIVE weekday mornings: http://bit.ly/3vTiACF\n\nSubscribe to Bloomberg Podcasts: https://bit.ly/BloombergPodcasts\nListen to more Bloomberg Surveillance: https://youtube.com/playlist?list=PLe4PRejZgr0OA0Pnb-62GrhgZ_ziGyxMJ\n\n#Bloomberg #Podcast #Surveillance #News #Markets\n\nVisit us: https://www.bloomberg.com/podcasts\n\nFollow Bloomberg Podcasts on Twitter: https://twitter.com/podcasts\n\nVisit our other YouTube channels:\nBloomberg Television: https://www.youtube.com/@markets \nBloomberg Originals: https://www.youtube.com/bloomberg\nQuicktake: https://www.youtube.com/@BloombergQuicktake\n\nFor coverage on news, markets and more: http://www.bloomberg.com/video",
-      "published_at": "2026-11-30T18:56:35Z",
-      "first_seen_at": "2026-12-01T04:20:34+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-01T10:10:39+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Bob Elliott speaks extensively during the first segment of the clip (from 00:51 to 09:00), discussing market earnings expectations, AI capex, consumer spending, Federal Reserve policy, bond markets, and gold.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Bob Elliott is cautious to bearish on US equities, arguing that earnings and AI capex expectations remain unrealistically high while underlying growth drivers and consumer spending are weakening. He notes that a 5-10% pullback will not spur Fed easing, and stocks will need to reach much lower lows before receiving fiscal or monetary support.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": ""
-      },
-      "quotes": [
-        {
-          "t": "01:01",
-          "t_sec": 61,
-          "speaker": "Bob Elliott",
-          "topic": "earnings",
-          "text": "Well, I think probably the most interesting thing about what's priced in for, for 2027 is continued expectations of very, very strong earnings.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=61s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "01:27",
-          "t_sec": 87,
-          "speaker": "Bob Elliott",
-          "topic": "market",
-          "text": "And so I think that's really the big gap that I see in the market right now is such high expectations that companies are going to boom when the underlying fundamentals that have driven that boom are starting to shift.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=87s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "02:02",
-          "t_sec": 122,
-          "speaker": "Bob Elliott",
-          "topic": "capex",
-          "text": "Are we going to see continued growth rates of 100% a year in AI-related capex spend? No way. It's not going to happen. If anything, we could easily see the downside surprise.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=122s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "04:06",
-          "t_sec": 246,
-          "speaker": "Bob Elliott",
-          "topic": "earnings",
-          "text": "The capex cycle is so critical to the earnings cycle. We don't have, you know, the earnings that are necessary to support the market at current levels without the capex.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=246s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "06:12",
-          "t_sec": 372,
-          "speaker": "Bob Elliott",
-          "topic": "us_equities",
-          "text": "The firepower has been exhausted. They've made the moves that they can make. The odds that there's going to be much more meaningful firepower either fiscal or monetary to support this market, we're going to have to see much lower lows than we saw a couple weeks ago before we get that.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=372s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "07:42",
-          "t_sec": 462,
-          "speaker": "Bob Elliott",
-          "topic": "rates",
-          "text": "Inflation is still too high, unemployment is still pretty low, that is a recipe for tightening, and that's not going to change anytime soon.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=462s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "08:15",
-          "t_sec": 495,
-          "speaker": "Bob Elliott",
-          "topic": "rates",
-          "text": "The long end is attractive in this environment, pricing in growth, particularly relative to stocks.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=495s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "08:31",
-          "t_sec": 511,
-          "speaker": "Bob Elliott",
-          "topic": "gold",
-          "text": "Something like gold looks meaningfully oversold in this situation and could be a good counter to any equity portfolio.",
-          "url": "https://www.youtube.com/watch?v=sb7GsJ1BQgI&t=511s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-01T10:10:39+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "01:01",
-          "point": "Market pricing reflects unrealistically high long-term corporate earnings expectations while underlying growth fundamentals are shifting.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "01:45",
-          "point": "Rising spreads for tech financing alongside falling tech stock prices will cause corporate management to hesitate on incremental capital expenditures.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "02:02",
-          "point": "Growth in AI-related capex spending at 100% annually cannot continue and is vulnerable to downside surprises.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "02:24",
-          "point": "Real consumer spending contracted in October even while equity markets were at record highs, signaling downside risk if markets decline further.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "03:28",
-          "point": "Sustaining current AI capex levels requires trillions of dollars in incremental real-economy revenue or drastic labor cuts, neither of which is realistic.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "04:06",
-          "point": "A slowdown in tech capex directly threatens broader corporate earnings needed to sustain current equity valuations.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:41",
-          "point": "The Federal Reserve will not quickly shift to a dovish stance following a modest 5% to 10% equity drawdown.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "06:12",
-          "point": "Markets will need to hit significantly lower lows before any meaningful monetary or fiscal support is provided.",
-          "condition": "for policy support to emerge",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "08:15",
-          "point": "Long-duration bonds offer an attractive risk-reward profile relative to equities given current yields and growth risks.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "08:31",
-          "point": "Gold appears meaningfully oversold and provides an effective hedge against equity market risks.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 46566,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 8,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "s3r6566ChWA",
-      "url": "https://www.youtube.com/watch?v=s3r6566ChWA",
-      "channel": "TheStreet",
-      "channel_id": "UCp6aBHRM6ZS_kLeC57HV4kg",
-      "channel_mode": "filter",
-      "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
-      "match": "x_self_link",
-      "title": "20% Market Drop? Buy This “Cheap” Asset Now",
-      "description": "Stocks are bouncing, but Unlimited Funds CIO Bob Elliott warns retail investors to “sell the rally” before a potential 15–20% market drawdown hits. With AI spending slowing and consumers running out of steam, Elliott breaks down why the S&P 500 could be vulnerable heading into 2027, and reveals the one overlooked, “cheap” asset he’s buying right now to protect his portfolio.\n\nRecorded: November 30, 2026\n\n00:00 Introduction\n\n00:06 The Market Rally: Buying Opportunity or Dead Cat Bounce?\n\n02:08 How Much Further Could the S&P 500 Fall?\n\n05:33 Earnings, the Economy and the Case for a Market Rebound\n\n07:53 Why the Market Still Needs AI Leadership\n\n09:50 Where Is Money Rotating After the AI Selloff?\n\n10:18 Finding Value in Tech and AI Stocks\n\n11:57 Where to Invest Now: Bonds Over Stocks\n\n13:20 How Bonds Could Protect Portfolios in a Downturn\n\n14:34 The Best Bonds and Investments for 2027\n\n16:13 Bitcoin, Gold and the Outlook for Risk Assets\n\n17:30 Sell the Rally or Buy the Dip?\n\n18:44 The Potential for a Santa Claus Rally\n\n19:30 What Could Turn Him Bullish on Stocks?\n\n22:12 What’s Driving the AI Selloff and Bear Market?\n\n23:23 The Consumer Slowdown and Why Bonds Beat Defensive Stocks\n\n24:21 Advice for Retail Investors in a Volatile Market\n\n25:08 Rapid-Fire: This or That\n\nSubscribe | http://t.st/TheStreetTV\nEarn. Live. Invest. | https://www.thestreet.com/\nTheStreet Pro | https://pro.thestreet.com/\nPodcast | https://open.spotify.com/show/033SQwgJ5VMYGauocteCvn\n\n#Investing #Stocks #Wal",
-      "published_at": "2026-11-30T18:50:58+00:00",
-      "first_seen_at": "2026-12-07T21:10:40+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-07T21:10:40+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Bob Elliott, Co-Founder and CIO of Unlimited Funds, appears in the video and speaks throughout the interview discussing US equities, market trends, monetary policy, and asset allocation.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Bob Elliott views the current stock market rebound as a temporary bounce within an ongoing bear market, expecting new lows and a potential 15% to 20% drawdown as AI capital expenditure decelerates, consumer spending weakens, and policy makers remain reluctant to ease.",
-        "invalidation": "The consumer maintains strong spending and economic growth remains resilient despite falling asset prices.",
-        "targets": [
-          "15% to 20% drawdown from highs",
-          "20% to 30% decline before major policy intervention"
-        ],
-        "timeframe": "Next 12 to 18 months"
-      },
-      "quotes": [
-        {
-          "t": "00:21",
-          "t_sec": 21,
-          "speaker": "Bob Elliott",
-          "topic": "",
-          "text": "Yeah, I think, you know, what we've seen here is basically governments around the world trying their darnedest to hold up what looked like a self-reinforcing downward move in the AI trade that ended whatever two weeks ago.",
-          "url": "https://www.youtube.com/watch?v=s3r6566ChWA&t=21s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "01:11",
-          "t_sec": 71,
-          "speaker": "Bob Elliott",
-          "topic": "",
-          "text": "Everything here looks like a bounce. And if anything, when you look through time and you see government sort of use rhetoric and essentially small amounts of cash or try to, you know, move the chess pieces around, that's very early in the cycle in terms of responding to weakness in the market.",
-          "url": "https://www.youtube.com/watch?v=s3r6566ChWA&t=71s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "03:46",
-          "t_sec": 226,
-          "speaker": "Bob Elliott",
-          "topic": "",
-          "text": "Well, I mean, typically policy makers don't meaningfully shift their their behavior until you see, you know, markets down 20 or 30% from highs.",
-          "url": "https://www.youtube.com/watch?v=s3r6566ChWA&t=226s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "06:24",
-          "t_sec": 384,
-          "speaker": "Bob Elliott",
-          "topic": "",
-          "text": "When you see spreads widen to highs and you see stocks fall considerably, that's typically a time in which companies start to pull back on their cap ex.",
-          "url": "https://www.youtube.com/watch?v=s3r6566ChWA&t=384s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "12:26",
-          "t_sec": 746,
-          "speaker": "Bob Elliott",
-          "topic": "",
-          "text": "I might suggest bonds.",
-          "url": "https://www.youtube.com/watch?v=s3r6566ChWA&t=746s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "13:10",
-          "t_sec": 790,
-          "speaker": "Bob Elliott",
-          "topic": "",
-          "text": "We could easily see a 50 or 100 basis point rally in bonds over the course of the next few months once a slower growth environment plus a disinflationary environment gets priced in.",
-          "url": "https://www.youtube.com/watch?v=s3r6566ChWA&t=790s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "21:14",
-          "t_sec": 1274,
-          "speaker": "Bob Elliott",
-          "topic": "",
-          "text": "What I'd want to be seeing before coming back to the overall being getting meaningfully long the overall market is I'd like to see valuations move down, you know, to get that proper bear market to get 15-20% down, as well as actually to start to see enough weakness in the real economy that you're starting to see policy makers shift their stance to start to think think about easing into that dynamic.",
-          "url": "https://www.youtube.com/watch?v=s3r6566ChWA&t=1274s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-07T21:10:40+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "00:21",
-          "point": "The recent stock market rally is a short-term bounce driven by government support rather than a persistent market bottom.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "02:36",
-          "point": "The Federal Reserve is constrained from cutting rates quickly due to above-target inflation and relatively low unemployment.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "03:46",
-          "point": "Policy makers historically do not step in with aggressive easing until stock markets decline 20% to 30% from peak levels.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "Next 12 to 18 months"
-        },
-        {
-          "t": "06:00",
-          "point": "Slowing AI capex and weakening consumer spending present major risks to earnings growth.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "09:03",
-          "point": "Apparent sector rotation into defensive stocks is driven by short-covering and deleveraging rather than genuine economic expansion.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "12:26",
-          "point": "Long-term Treasury bonds are an attractive investment class as growth slows and inflation moderates.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "Next few months"
-        },
-        {
-          "t": "16:28",
-          "point": "Weakness in Bitcoin and lower-rated credit reflects broader leverage compression and reduced risk appetite in markets.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "21:14",
-          "point": "A sustainable market bottom requires a 15% to 20% reduction in valuations alongside economic slowing that prompts policy easing.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 54134,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 7,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "iFdhdE1TPrg",
-      "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg",
-      "channel": "Excess Returns",
-      "channel_id": "UCPYvx_y92dvI1PSdiho0ALw",
-      "channel_mode": "filter",
-      "person": "Andy Constan",
-      "tier": 2,
-      "role": "core",
-      "match": "description",
-      "title": "The Fourth Turning Is Here. Buybacks Are Reversing. Who Buys Stocks Now?",
-      "description": "For years, companies bought back shares and investors bought the dip. What happens when companies spend that cash on AI infrastructure and inflation makes it harder for the Fed to cut rates? On this week's Excess Returns Weekly Wrap, Jack Forehand and Matt Zeigler look at what investors can count on in a selloff and which assumptions deserve a second look.\n\nAndy Constan follows the money from stock buybacks to capital spending. Neil Howe explains how he uses valuations to decide how much cash to hold, and Sam Klar looks at where S&P 500 companies earn their revenue to see how much of the index is actually a bet on the U.S. economy. Jacob Pozharny and Jeff deGraaf bring the discussion back to the decision to sell. What happens when many managers use the same risk model, and how do you tell whether your own conviction still holds up?\n\nWatch the full interviews\n\nAndy Constan on who buys stocks when companies scale back buybacks and why bond yields could stay high\nhttps://www.youtube.com/watch?v=PhaAlq5w1R0\n\nNeil Howe on building a portfolio to preserve purchasing power through a Fourth Turning\nhttps://www.youtube.com/watch?v=kCAmRgUza-E\n\nSam Klar on finding the businesses that stand to benefit as the U.S. rebuilds its industrial base\nhttps://www.youtube.com/watch?v=tgo_C5MElxQ\n\nJacob Pozharny on valuing intangible assets and how shared risk models can crowd investors into the same trades\nhttps://www.youtube.com/watch?v=N2WotrADOls\n\nJeff deGraaf on reading a selloff and the chang",
-      "published_at": "2026-11-30T17:09:57Z",
-      "first_seen_at": "2026-12-01T02:20:33+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-01T10:10:39+09:00",
-      "transcript_language": null,
-      "transcript_chars": 56661,
-      "transcript_url": null,
-      "name_mentions": 14,
-      "appearance_confirmed": true,
-      "appearance_excerpt": "arents house. Maybe this is my new bunker I've constructed. Um you never know. We've got we've got Neil, we  [2:03] got Andy Constant, we've got Jacob Pazardi, we've got Jeff Degraphth, we've got Sam Clar from GMO. They just launched a really interesting uh infrastructure fund that we're going to talk about. So we we'v",
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-01T10:10:39+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Andy Constan appears on screen via video conference in two separate clips, discussing how corporate buybacks have faded in favor of capex, the shift in net equity supply, and why the Federal Reserve will not quickly rescue markets with rate cuts.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Andy Constan highlights structural headwinds for US equities, notably a $1 trillion shift in net equity supply as corporate buybacks fade due to heavy capex spending and stock issuance, alongside sustained higher interest rates because the Fed will not cut rates without a clear economic slowdown.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": ""
-      },
-      "quotes": [
-        {
-          "t": "03:53",
-          "t_sec": 233,
-          "speaker": "Andy Constan",
-          "topic": "market supply/demand",
-          "text": "The net supply and demand of any particular cohort on price is important.",
-          "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg&t=233s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 214,
-          "caption_checked": true
-        },
-        {
-          "t": "05:01",
-          "t_sec": 301,
-          "speaker": "Andy Constan",
-          "topic": "buybacks vs capex",
-          "text": "the big change is that corporations have no longer been able to afford both their business, which nowadays is dominated by capex, both their capex and their share buybacks, so one had to go, and they canceled share buybacks.",
-          "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg&t=301s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 99.5,
-          "caption_sec": 277,
-          "caption_checked": true
-        },
-        {
-          "t": "05:54",
-          "t_sec": 354,
-          "speaker": "Andy Constan",
-          "topic": "equity supply and price impact",
-          "text": "when you think about dollars, it's a sort of a trillion dollar shift from net net reducing value of shares by a trillion to leaving them flat. And so that means somebody else has more shares than they might otherwise want, and so that affects price.",
-          "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg&t=354s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 99.2,
-          "caption_sec": 338,
-          "caption_checked": true
-        },
-        {
-          "t": "40:14",
-          "t_sec": 2414,
-          "speaker": "Andy Constan",
-          "topic": "government debt issuance",
-          "text": "So two reasons, and they're intertwined with some of the other things. One is that people need to borrow like crazy. The governments need to borrow, globally governments need to borrow more than they did in the past.",
-          "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg&t=2414s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 91.9,
-          "caption_sec": 2390,
-          "caption_checked": true
-        },
-        {
-          "t": "41:41",
-          "t_sec": 2501,
-          "speaker": "Andy Constan",
-          "topic": "Fed hawkishness and inflation",
-          "text": "The committee's far more hawkish. And that's because it's been, I don't know, is it been 2 years, 6 years now? It's, I keep counting the months. I think we're up to 68 months of inflation above target, and people are pissed. Elections may have swung on it.",
-          "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg&t=2501s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 98.4,
-          "caption_sec": 2484,
-          "caption_checked": true
-        },
-        {
-          "t": "42:54",
-          "t_sec": 2574,
-          "speaker": "Andy Constan",
-          "topic": "Fed policy and interest rates",
-          "text": "it's going to actually take a slowdown first for them to ease, and you layer on top of that increased supply, and that's enough to keep interest rates higher for longer.",
-          "url": "https://www.youtube.com/watch?v=iFdhdE1TPrg&t=2574s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 2549,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-01T10:10:39+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "03:53",
-          "point": "Analyzing supply and demand dynamics across specific investor cohorts is essential for understanding equity price direction.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:01",
-          "point": "Corporations are shifting capital away from share buybacks toward funding heavy capital expenditures in AI and technology.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:54",
-          "point": "The reduction in corporate buybacks along with fresh equity issuance represents a $1 trillion shift in net share supply, creating structural price pressure on equities.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "40:15",
-          "point": "Global governments face rising borrowing requirements for defense and fiscal deficits, increasing bond supply and putting upward pressure on yields.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "41:41",
-          "point": "The Federal Reserve remains structurally hawkish due to extended months of above-target inflation and political pressure from voters.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "42:54",
-          "point": "The Fed will require an explicit economic slowdown before easing monetary policy, preventing any rapid Fed rescue and keeping interest rates higher for longer.",
-          "condition": "Until an actual economic slowdown occurs",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 94334,
-      "quotes_grade_count": {
-        "1차-A": 6,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "MxztzdqFttk",
-      "url": "https://www.youtube.com/watch?v=MxztzdqFttk",
-      "channel": "Bloomberg Television",
-      "channel_id": "UCIALMKvObZNtJ6AmdCLP7Lg",
-      "channel_mode": "filter",
-      "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
-      "match": "description",
-      "title": "Bloomberg Surveillance 11/30/2026",
-      "description": "Jonathan Ferro, Lisa Abramowicz and Annmarie Hordern speak daily with leaders and decision makers from Wall Street to Washington and beyond. No other program better positions investors and executives for the trading day than \"Bloomberg Surveillance.\"\n\nChapters:\n00:00 Nvidia Hearings, AI Risks and Payrolls Ahead\n03:15 CapEx Growth Could Face a Downside Surprise — Bob Elliott, Unlimited Funds\n17:46 Capitol Hill Scrutiny Is ‘More Than Just Theater’ — Jon Lieber, Eurasia Group\n33:25 Nvidia’s Political Power Is Gone — Sarah Kunst, Cleo Capital\n41:53 AI Bubble Burst Could Trigger a 70% Decline — Ian Harnett, Absolute Strategy Research\n52:48 Market Must Move Beyond ‘AI Stocks’ — Sherry Paul, Morgan Stanley\n1:05:53 China Chip Exports Put National Security at Risk — Brad Carson, Fmr. Acting Under Secretary of Defense\n1:21:47 Goldman Sees Brent Crude Falling to $80 in 2027 — Daan Struyven, Goldman Sachs\n1:29:18 Cyber Monday Extends Record Holiday Spending — Aneesha Sherman, Bernstein\n1:51:43 AI’s Next Winners Will Come From Adoption — Lei Qiu, AllianceBernstein\n2:05:19 Fed May Stop After One More Hike in 2027 — Lindsey Piegza, Stifel\n2:17:37 Nvidia Saga Exposes Market Fragility — Lesley Marks, Mackenzie Investments\r\n--------\r\nWatch it live every week day from 6-9 ET on Bloomberg Television, YouTube, Roku, Apple TV, Samsung TV, Android TV, Rakuten TV.\r\n\r\nWatch more here: https://www.bloomberg.com/btv/series/bloomberg-surveillance\r\n\r\nSubscribe and turn on notifications so you don't miss ",
-      "published_at": "2026-11-30T16:17:48Z",
-      "first_seen_at": "2026-12-01T01:20:37+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-01T10:10:39+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Bob Elliott, CEO & CIO of Unlimited Funds, speaks on Bloomberg Surveillance from 03:28 to 11:39, discussing US equity earnings expectations, AI capex, consumer spending, Federal Reserve rate policy, and asset allocation.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Bob Elliott believes US stock market expectations for 2027 earnings remain dangerously high because the underlying growth drivers—unprecedented AI capex and consumer desaving—are beginning to weaken. Lower P/E multiples reflect genuine risk to forward sales and earnings delivery rather than a buying opportunity. Additionally, elevated inflation and tight labor conditions force the Fed to continue raising rates, and a minor equity pullback of 5–10% will not provoke dovish Fed policy or fiscal intervention.",
-        "timeframe": "Next 12 to 24 months"
-      },
-      "quotes": [
-        {
-          "t": "03:38",
-          "t_sec": 218,
-          "speaker": "Bob Elliott",
-          "topic": "earnings_expectations",
-          "text": "Well, I think probably the most interesting thing about what's priced in for 2027 is continued expectations of very, very strong earnings.",
-          "url": "https://www.youtube.com/watch?v=MxztzdqFttk&t=218s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "04:22",
-          "t_sec": 262,
-          "speaker": "Bob Elliott",
-          "topic": "ai_capex_slowdown",
-          "text": "The combination of rising spreads that we're seeing across all the financing necessary to support this AI trade plus falling stocks, you see that combination, that's a classic combination that causes companies to give some thought, some hesitancy to their incremental capex.",
-          "url": "https://www.youtube.com/watch?v=MxztzdqFttk&t=262s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "05:30",
-          "t_sec": 330,
-          "speaker": "Bob Elliott",
-          "topic": "tech_valuation_and_earnings_risk",
-          "text": "We haven't really seen a shift in the expectations of the earnings ahead. And so people see these stocks on sale, they look at lower P/Es and they say, 'Ah, it's a great deal, right? Time to buy.' When the reality is what that's showing is that there's a real concern that those actual earnings and sales are actually going to get delivered.",
-          "url": "https://www.youtube.com/watch?v=MxztzdqFttk&t=330s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "07:55",
-          "t_sec": 475,
-          "speaker": "Bob Elliott",
-          "topic": "fed_monetary_policy",
-          "text": "The Fed is handcuffed right now. If you look at inflation and you look at the unemployment rate, the path ahead is pretty clear in terms of the need to tighten.",
-          "url": "https://www.youtube.com/watch?v=MxztzdqFttk&t=475s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "08:23",
-          "t_sec": 503,
-          "speaker": "Bob Elliott",
-          "topic": "fed_pivot_threshold",
-          "text": "Stocks are down what, 5 to 10% from all-time highs? That's not the sort of thing that's going to create a big shift to more dovish policy from the Fed.",
-          "url": "https://www.youtube.com/watch?v=MxztzdqFttk&t=503s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "10:30",
-          "t_sec": 630,
-          "speaker": "Bob Elliott",
-          "topic": "asset_allocation_bonds_vs_stocks",
-          "text": "The long end is attractive in this environment, pricing in growth, particularly relative to stocks.",
-          "url": "https://www.youtube.com/watch?v=MxztzdqFttk&t=630s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-01T10:10:39+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "03:38",
-          "point": "Equity market pricing incorrectly assumes sustained double-digit earnings growth despite deteriorating fundamental drivers.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "04:22",
-          "point": "Rising credit spreads and falling tech equity valuations will force companies to reduce their annual AI capex growth.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:00",
-          "point": "Real PCE consumer spending contraction in October indicates household demand is starting to soften after depleting savings.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:30",
-          "point": "Compressed tech P/E ratios signal structural downside risk to corporate sales and margins rather than a buy-the-dip opportunity.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "07:55",
-          "point": "Elevated inflation and low unemployment force the Federal Reserve to continue tightening interest rates.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "08:23",
-          "point": "Recent modest stock drops of 5-10% will not prompt monetary or fiscal easing.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "09:45",
-          "point": "The Federal Reserve would require a major market decline toward S&P 5500 to consider a policy pivot away from tightening.",
-          "condition": "If the S&P 500 declines toward 5500",
-          "conviction": "hypothetical",
-          "horizon": ""
-        },
-        {
-          "t": "10:30",
-          "point": "Long-duration bonds and gold present superior risk-reward opportunities compared to US equities in a macroeconomic slowdown.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 272335,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 6,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "aUXCxEwvvQo",
-      "url": "https://www.youtube.com/watch?v=aUXCxEwvvQo",
-      "channel": "Bloomberg Podcasts",
-      "channel_id": "UChF5O40UBqAc82I7-i5ig6A",
-      "channel_mode": "filter",
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "match": "description",
-      "title": "Bloomberg Money Minute | Cyber Monday Spending Record",
-      "description": "Bloomberg Money Minute with Denise Pellegrini reporting on record Cyber Monday spending, Nvidia tightening compliance ahead of Jensen Huang’s appearance before Congress and Morgan Stanley’s Mike Wilson turning bullish on the next leg of the stock market.\n\n#CyberMonday #Nvidia #JensenHuang #StockMarket #MikeWilson #MorganStanley #AIStocks #USMarkets #RetailSales\r\n--------\nWatch Bloomberg Radio LIVE on YouTube\nWeekdays 7am-6pm ET\nSaturday & Sunday 7am-10am ET\nWATCH HERE: http://bit.ly/3vTiACF\n \nFollow us on X: https://twitter.com/BloombergRadio\n\nSubscribe to our Podcasts:\n\n    Bloomberg Daybreak: http://bit.ly/3DWYoAN\n    Bloomberg Surveillance: http://bit.ly/3OPtReI\n    Bloomberg Intelligence: http://bit.ly/3YrBfOi\n    Balance of Power: http://bit.ly/3OO8eLC\n    Bloomberg Businessweek: http://bit.ly/3IPl60i\n\nListen on Apple CarPlay and Android Auto with the Bloomberg Business app:\nApple CarPlay: https://apple.co/486mghI\nAndroid Auto: https://bit.ly/49benZy\n \nVisit our YouTube channels:\nBloomberg Podcasts: https://www.youtube.com/bloombergpodcasts\nBloomberg Television: https://www.youtube.com/@markets\nBloomberg Originals: https://www.youtube.com/bloomberg\nQuicktake: https://www.youtube.com/@BloombergQuicktake",
-      "published_at": "2026-11-30T16:00:10Z",
-      "first_seen_at": "2026-12-01T01:20:37+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": false,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "observer: captions are reserved for the core 11",
-      "gemini_status": "not_speaking",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-01T10:10:39+09:00",
-      "gemini_mode": "video",
-      "person_speaks": false,
-      "gemini_evidence": "Mike Wilson is reported on by the Bloomberg anchor (Denise Pellegrini) between 00:38 and 00:58, but he does not personally appear or speak in the video clip.",
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "본인 발언 없음",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [],
-      "gemini_prompt_tokens": 2256,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "uA8f4Gr8d4o",
-      "url": "https://www.youtube.com/watch?v=uA8f4Gr8d4o",
-      "channel": "42 Macro",
-      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
-      "channel_mode": "dedicated",
-      "person": "Darius Dale",
-      "tier": 1,
-      "role": "core",
-      "match": "dedicated_channel",
-      "title": "Do SPY and QQQ Have to Decline 20% and 30-40%, Respectively, Before the Fed Hits Ctrl+P?",
-      "description": "Enjoy these clips from our November 28, 2026, weekly Around the Horn webcast in which we detail elements of the systematic process that we use to help investors all over the world answer these types of crucial questions. \n\nIf clairvoyance and confidence are currently missing from your investment process, consider partnering with 42 Macro. We can help.\n\nDownload a complimentary sample of our industry-leading research today:\nhttps://42macro.com/42-macro-sample-r...\n\n#Team42 #investing #finance #stockmarket #trading #marketupdates #macroeconomics #marketinsights #globalmarkets #economictrends #marketoutlook #stocks #federalreserve #inflation #liquidity #bitcoin #riskmanagement #assetmarkets #macroeconomics #macroinvesting #fourthturning \n\nSubscribe to the 42 Macro channel for tips about enhancing your risk management processes and preparing your portfolio for the changing market! \n\nTrack the trends on 42 Macro socials!\nTwitter: https://bit.ly/3GcrD2b \nLinkedIn: https://bit.ly/3m3h7lS\nFacebook: https://bit.ly/30TzWQn",
-      "published_at": "2026-11-30T14:00:12Z",
-      "first_seen_at": "2026-11-30T23:20:33+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-01T10:10:39+09:00",
-      "transcript_language": null,
-      "transcript_chars": 11751,
-      "transcript_url": null,
-      "name_mentions": 0,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-01T10:10:39+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Darius Dale appears on video and presents his macro weather model analysis throughout the clip.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Darius Dale maintains a bearish stance on US equities, citing high probabilities of remaining in a risk-off and deflationary regime driven by macro headwinds across inflation, monetary policy, and liquidity cycles.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": "short-to-medium-term"
-      },
-      "quotes": [
-        {
-          "t": "00:00",
-          "t_sec": 0,
-          "speaker": "Darius Dale",
-          "topic": "positioning",
-          "text": "It's very easy for the market to continue going down from this level of implied crowded bullish positioning.",
-          "url": "https://www.youtube.com/watch?v=uA8f4Gr8d4o&t=0s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 95.6,
-          "caption_sec": 0,
-          "caption_checked": true
-        },
-        {
-          "t": "01:14",
-          "t_sec": 74,
-          "speaker": "Darius Dale",
-          "topic": "us_equities",
-          "text": "Moving in a negative way suggests that the probability we stay in a risk-off market regime is high, so stocks bearish, gold bearish, bitcoin bearish, commodities bearish, bonds bullish, dollar bullish.",
-          "url": "https://www.youtube.com/watch?v=uA8f4Gr8d4o&t=74s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 86.6,
-          "caption_sec": 62,
-          "caption_checked": true
-        },
-        {
-          "t": "01:37",
-          "t_sec": 97,
-          "speaker": "Darius Dale",
-          "topic": "economy",
-          "text": "Macro weather model thinks we're headed for deflation right now.",
-          "url": "https://www.youtube.com/watch?v=uA8f4Gr8d4o&t=97s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.8,
-          "caption_sec": 93,
-          "caption_checked": true
-        },
-        {
-          "t": "08:48",
-          "t_sec": 528,
-          "speaker": "Darius Dale",
-          "topic": "us_equities",
-          "text": "If we break to a headwind in the growth cycle, and if that occurs before we transition from the headwinds in the inflation, monetary policy, and liquidity cycles, then that's exactly how you get a new low in global financial market risk.",
-          "url": "https://www.youtube.com/watch?v=uA8f4Gr8d4o&t=528s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 97.8,
-          "caption_sec": 519,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-01T10:10:39+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "00:00",
-          "point": "Implied crowded bullish positioning has not reached capitulation levels, making it easy for the stock market to drop further.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "01:14",
-          "point": "The Macro Weather Model signals a high probability of staying in a risk-off regime, making equities, commodities, gold, and Bitcoin bearish while bonds and the dollar remain bullish.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "01:37",
-          "point": "The macro framework points toward an increasing risk of a deflationary regime over the short-to-medium term horizon.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "03:29",
-          "point": "Domestic economic growth ex-government and ex-exports remains robust at 7.7% annualized, providing a temporary tailwind to the growth cycle.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:29",
-          "point": "Tightening impulses in monetary policy, inflation, and liquidity continue to generate significant headwinds for financial risk assets.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "08:48",
-          "point": "If economic growth breaks down into a headwind before inflation and liquidity headwinds clear, markets face a risk scenario of making new lows in financial asset prices.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 18321,
-      "quotes_grade_count": {
-        "1차-A": 3,
-        "1차-B": 1,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -4977,8 +4208,8 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-12-06T10:10:34+09:00",
@@ -4987,14 +4218,31 @@
             "preview": "The Bank of Nvidia Is at Risk. The Wealth Effect Reverses at 7,000. What If the Dip Can't Be Bought?",
             "grade": "1차-A",
             "published_at": "2026-12-05T15:34:16Z",
+            "same_interview_as": [
+              "blCw6-39nGk"
+            ],
+            "earliest_published_at": "2026-12-05T15:34:16Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-08T10:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=blCw6-39nGk",
+            "kind": "video",
+            "preview": "The Trump Put Is Back. More IPO Shares Are Coming. Is the Market Allowed to Fall?",
+            "grade": "1차-A",
+            "published_at": "2026-12-07T15:43:49Z",
+            "same_interview_as": [
+              "dYhIkJJeTwU"
+            ],
+            "earliest_published_at": "2026-12-05T15:34:16Z",
             "noise_hint": false
           }
         ]
       },
       "Bob Elliott": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
           {
             "at": "2026-12-06T10:10:34+09:00",
@@ -5004,39 +4252,21 @@
             "grade": "1차-B",
             "published_at": "2026-12-05T11:14:23+00:00",
             "noise_hint": false
-          },
-          {
-            "at": "2026-12-07T21:10:40+09:00",
-            "url": "https://www.youtube.com/watch?v=s3r6566ChWA",
-            "kind": "video",
-            "preview": "20% Market Drop? Buy This “Cheap” Asset Now",
-            "grade": "1차-B",
-            "published_at": "2026-11-30T18:50:58+00:00",
-            "noise_hint": false
           }
         ]
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
           {
-            "at": "2026-12-05T10:10:36+09:00",
-            "url": "https://www.youtube.com/watch?v=-J1FzZAh5Uw",
+            "at": "2026-12-08T10:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q",
             "kind": "video",
-            "preview": "Nasdaq Sells Off as Payrolls Miss by 96,000 Jobs | Friday Dec 04 Live Trading",
-            "grade": "1차-B",
-            "published_at": "2026-12-04T21:18:41Z",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-05T10:10:36+09:00",
-            "url": "https://www.youtube.com/watch?v=RpVg5lSFwao",
-            "kind": "video",
-            "preview": "Cem Karsan Says Flows Prop Up Stocks Until Dec. 16. Then the Credit Problem Hits.",
+            "preview": "Cem Karsan Says This Vol Crush Is Structural and Not Real",
             "grade": "1차-A",
-            "published_at": "2026-12-04T20:43:35Z",
+            "published_at": "2026-12-08T01:00:33Z",
             "noise_hint": false
           }
         ]
@@ -5047,21 +4277,21 @@
         "non_noise": 2,
         "items": [
           {
-            "at": "2026-12-04T21:10:50+09:00",
-            "url": "https://www.youtube.com/watch?v=paYeS0Da_8A",
+            "at": "2026-12-08T10:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4",
             "kind": "video",
-            "preview": "Exert Caution Now But Get Ready For A \"Phenomenal Year\" Once The Fed Pivots | Darius Dale",
+            "preview": "The Macro Minute: What’s at Stake as Jensen Huang Returns to Washington?",
             "grade": "1차-A",
-            "published_at": "2026-12-03T02:16:01Z",
+            "published_at": "2026-12-07T21:00:03Z",
             "noise_hint": false
           },
           {
-            "at": "2026-12-05T10:10:36+09:00",
-            "url": "https://www.youtube.com/watch?v=4QVhzm-Waps",
+            "at": "2026-12-08T10:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ",
             "kind": "video",
-            "preview": "The Macro Minute: Does OpenAI’s Revenue Miss Signal a Bigger Risk for Markets?",
+            "preview": "Should Investors Chase Wall Street’s Call to Panic Buy on “Peak Fed Hawkishness”?",
             "grade": "1차-A",
-            "published_at": "2026-12-04T21:00:02Z",
+            "published_at": "2026-12-07T15:13:20Z",
             "noise_hint": false
           }
         ]
@@ -5094,6 +4324,22 @@
             "preview": "Markets Weekly December 5, 2026",
             "grade": "1차-B",
             "published_at": "2026-12-05T21:19:07Z",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Mark Newton": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-08T10:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=7jPhXlSFKCA",
+            "kind": "video",
+            "preview": "Mark Newton's 2027 Technical Outlook",
+            "grade": "1차-A",
+            "published_at": "2026-12-07T19:16:54Z",
             "noise_hint": false
           }
         ]
