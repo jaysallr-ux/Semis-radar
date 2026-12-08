@@ -1,19 +1,20 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-08T10:10:41+09:00",
+  "generated_at": "2026-12-08T21:10:39+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-08T07:20:36+09:00",
-    "merged_from_discovery": 6,
+    "last_discovery_at": "2026-12-08T10:50:41+09:00",
+    "merged_from_discovery": 1,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "reasons": {
-        "msSeSa8qnLs": "older than window"
+        "FpIN6tYC5XM": "older than window",
+        "MxztzdqFttk": "older than window"
       }
     }
   },
@@ -105,7 +106,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-03T23:31:55+09:00",
+      "oldest_rss": "2026-12-04T02:51:17+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -160,9 +161,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-03T04:00:34+09:00",
+      "oldest_rss": "2026-12-03T08:10:47+09:00",
       "gap_possible": false,
-      "matched": 8
+      "matched": 9
     },
     {
       "label": "Maggie Lake Talking Markets",
@@ -204,7 +205,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-07T20:41:03+09:00",
+      "oldest_rss": "2026-12-07T23:20:29+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -215,7 +216,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-07T00:47:46+09:00",
+      "oldest_rss": "2026-12-07T18:31:55+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -226,7 +227,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-05T22:00:12+09:00",
+      "oldest_rss": "2026-12-06T10:00:12+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -237,7 +238,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-03T07:00:23+09:00",
+      "oldest_rss": "2026-12-03T09:00:00+09:00",
       "gap_possible": false,
       "matched": 0
     }
@@ -253,24 +254,24 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 6,
+    "gemini_calls_today": 7,
     "gemini_est_video_hours_today": 1.139,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 5,
-    "ready": 5,
+    "attempted": 0,
+    "ready": 0,
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 1,
     "expired": 0,
     "left_pending": 0,
-    "waiting_for_gemini": 3
+    "waiting_for_gemini": 2
   },
   "gemini_stats": {
-    "attempted": 6,
-    "ready": 5,
+    "attempted": 1,
+    "ready": 0,
     "not_speaking": 0,
     "busy": 0,
     "errors": 1,
@@ -281,6 +282,52 @@
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "BHkhkimULlM",
+      "url": "https://www.youtube.com/watch?v=BHkhkimULlM",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Cem Karsan Expects a Dovish Fed and Says It Won't Be Enough",
+      "description": "Cem Karsan expects a dovish outcome from the Fed — either a quarter-point hike, a quarter-point hike with a dovish outlook, or no hike at all in a wait-and-see posture. Any of those would be a positive support for the market in the short term. His point is what comes after: set against a much bigger structural problem that isn't being addressed, a dovish Fed is just a sugar high.\n\nCem Karsan is a guest of tastylive and his views are his own.\n\n#tastylive #cemkarsan #federalreserve #fomc #ratehike #dovish #macro #markets #volatility #trading\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, futures products, and digital assets involve risk and may result in a loss greater than the original amount invested. Investment information provided may not be appropriate for all investors and is p",
+      "published_at": "2026-12-08T01:34:48Z",
+      "first_seen_at": "2026-12-08T10:50:41+09:00",
+      "is_short": true,
+      "transcript_status": "skipped_short",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "short (skipped)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "Q8iuMJsmv4Q",
       "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q",
@@ -465,7 +512,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1096567.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -824,7 +871,7 @@
       "tier": 2,
       "role": "core",
       "match": "description",
-      "title": "The Trump Put Is Back. More IPO Shares Are Coming. Is the Market Allowed to Fall?",
+      "title": "The Wealth Effect Trap | What Tech IPO Selling Means for 2027",
       "description": "The AI buildout is creating two kinds of supply that investors have to reckon with. Data centers need customers for the computing power they produce, and the companies going public need buyers for their shares. On this week's Excess Returns Weekly Wrap, Jack Forehand and Matt Zeigler follow both sides of that trade and ask how a sustained drop in stock prices could reach household spending.\n\nHarris “Kuppy” Kupperman explains why even a busy data center can struggle to earn back its cost. John Pease follows the shares that early investors can sell months after an IPO and shows why a relatively small sale can move prices across a market. Andy Constan considers what it would take for the Fed to stick with its inflation fight through a selloff. Aahan Menon explains why a brief dip and a prolonged decline in the S&P 500 have different consequences for consumers, and Ben Hunt explains why he sees Nvidia's financing relationships as a weak point in the AI boom.\n\nWatch the full conversations\n\nHarris Kupperman on data centers as token factories and the case for owning a good business through a noisy stretch\nhttps://www.youtube.com/watch?v=HjNq5n1TlA8\n\nJohn Pease on IPO lockups, who buys the shares and how fund flows move prices\nhttps://www.youtube.com/watch?v=yc1ekKnsU-s\n\nDecember Last Call with Andy Constan on the Fed's inflation test, Aahan Menon on the wealth effect and Ben Hunt on the “Bank of Nvidia”\nhttps://www.youtube.com/watch?v=dYhIkJJeTwU\n\nTopics covered\n\n- Why Harris Kupper",
       "published_at": "2026-12-07T15:43:49Z",
       "first_seen_at": "2026-12-08T00:50:33+09:00",
@@ -4151,54 +4198,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "LTbMdkTLPJI",
-      "url": "https://www.youtube.com/watch?v=LTbMdkTLPJI",
-      "channel": "Bloomberg Television",
-      "channel_id": "UCIALMKvObZNtJ6AmdCLP7Lg",
-      "channel_mode": "filter",
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "match": "description",
-      "title": "Dangote Refinery’s Record IPO Offers Blueprint for African Listings",
-      "description": "Anthropic and OpenAI’s CEOs call for tighter controls on advanced AI systems as debate grows over how quickly frontier models should be developed. Anthropic gains after delaying pretraining of a new model by six weeks and says recent cryptography findings do not threaten its systems, while OpenAI is reported to be restricting research into breaking encryption.\nNvidia strengthens its national-security and export-control compliance as it considers major changes to its board. US officials also warn that new Chinese rules could increase risks across global supply chains, while China steps up its crackdown on cross-border betting to curb capital flight.\nGlobal stocks rise as the AI trade regains momentum. Treasuries fall ahead of US jobs data and the Fed meeting, while the dollar strengthens. Morgan Stanley’s Mike Wilson says investors should keep buying stocks as risks from the Fed ease.\nBlackstone-backed Crux AI is looking to expand a chip-financing facility to $29 billion, while Samsung prepares to unveil its first humanoid robot at CES in January.\nIran’s currency falls to a fresh record low as the US blockade increases pressure on the economy. Trump also reportedly urges Israel to hold off on fresh strikes against Iran, while oil rises amid renewed regional attacks.\nDangote Refinery’s record IPO offers a potential blueprint for future African listings and is set to make the company Africa’s biggest listed company.\nThe UAE is moving to blur the boundaries between mainland busin",
-      "published_at": "2026-12-01T07:48:09Z",
-      "first_seen_at": "2026-12-01T16:50:34+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": false,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "observer: captions are reserved for the core 11",
-      "gemini_status": "not_speaking",
-      "gemini_model": "models/gemini-3.6-flash",
-      "gemini_at": "2026-12-03T10:10:43+09:00",
-      "gemini_mode": "video",
-      "person_speaks": false,
-      "gemini_evidence": "Mike Wilson does not appear or speak in the video.",
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 1,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "본인 발언 없음",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      },
-      "key_points": [],
-      "gemini_prompt_tokens": 86642
     }
   ],
   "person_index": {
@@ -4228,7 +4227,7 @@
             "at": "2026-12-08T10:10:41+09:00",
             "url": "https://www.youtube.com/watch?v=blCw6-39nGk",
             "kind": "video",
-            "preview": "The Trump Put Is Back. More IPO Shares Are Coming. Is the Market Allowed to Fall?",
+            "preview": "The Wealth Effect Trap | What Tech IPO Selling Means for 2027",
             "grade": "1차-A",
             "published_at": "2026-12-07T15:43:49Z",
             "same_interview_as": [
