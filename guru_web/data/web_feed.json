@@ -1,10 +1,8 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-09T10:05:32+09:00",
-  "data_ok": false,
-  "errors": {
-    "Carson Group feed": "carson /feed:403 /feed/:403 /insights/blog/feed/:403 /author/ryan-detrick/feed/:403 /feed/:403"
-  },
+  "generated_at": "2026-12-09T21:05:28+09:00",
+  "data_ok": true,
+  "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
   "new_statement_clock": "evidence_ready_at",
   "discovery_complete": true,
@@ -56,7 +54,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 2,
+      "items_in_window": 3,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -76,9 +74,9 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "official_source_ok": false,
-      "items_in_window": 5,
-      "scoring_items": 0,
+      "official_source_ok": true,
+      "items_in_window": 6,
+      "scoring_items": 1,
       "pending_items": 0
     },
     {
@@ -158,8 +156,8 @@
       "discovery_ok": true,
       "error": null,
       "official_source_ok": true,
-      "items_in_window": 5,
-      "scoring_items": 2,
+      "items_in_window": 6,
+      "scoring_items": 1,
       "pending_items": 0
     },
     {
@@ -174,17 +172,17 @@
     }
   ],
   "stats": {
-    "discovered": 161,
-    "new_items": 11,
-    "decoded": 16,
-    "bodies": 5,
+    "discovered": 158,
+    "new_items": 7,
+    "decoded": 12,
+    "bodies": 3,
     "quotes_verified": 5,
-    "video_candidates": 0,
-    "gemini_calls": 2,
+    "video_candidates": 2,
+    "gemini_calls": 1,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 2,
+    "calls_today": 3,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -194,6 +192,25 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Andy Constan",
+      "tier": 2,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Question asked on progress of financial literacy and education committee, Andy Constan notes",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-09T01:30:27+00:00",
+      "discovered_at": "2026-12-09T21:05:28+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4621541-financial-literacy-committee-question/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4621541-financial-literacy-committee-question/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
     {
       "person": "Katie Stockton",
       "tier": 4,
@@ -231,6 +248,76 @@
       "evidence_grade": "제목·설명만 확인",
       "evidence_ready_at": null,
       "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Ryan Detrick",
+      "tier": 2,
+      "role": "core",
+      "source_kind": "official_blog",
+      "title": "9 Things to Remember About Warren Buffett",
+      "outlet": "Carson Group",
+      "published_at": "2026-12-08T17:54:43+00:00",
+      "discovered_at": "2026-12-09T21:05:28+09:00",
+      "article_url": "https://www.carsongroup.com/insights/blog/9-things-to-remember-about-warren-buffett/",
+      "canonical_url": "https://www.carsongroup.com/insights/blog/9-things-to-remember-about-warren-buffett/",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "I’ll be honest, this one hit me harder than I expected.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Ryan Detrick"
+        },
+        {
+          "text": "So rather than write a sad post, I wanted to celebrate him the way I know best, with charts.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Ryan Detrick"
+        },
+        {
+          "text": "This might be my favorite stat of all.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Ryan Detrick"
+        },
+        {
+          "text": "I love this chart because it shows that even the GOAT didn’t win every year.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Ryan Detrick"
+        },
+        {
+          "text": "As someone who spends his days looking at historical charts, I’ll admit this one stings a little.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Ryan Detrick"
+        }
+      ],
+      "direction_hint": "not_stated",
+      "evidence_grade": "1차",
+      "evidence_ready_at": "2026-12-09T21:05:28+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
+    {
+      "person": "Mike Wilson",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Morgan Stanley's Mike Wilson Says New Stock Bull Market Began, Flags Fed Risk",
+      "outlet": "TradingView",
+      "published_at": "2026-12-08T16:20:43+00:00",
+      "discovered_at": "2026-12-09T21:05:28+09:00",
+      "article_url": "https://www.tradingview.com/news/binance_news:0f9beceb5094b:0-morgan-stanley-s-mike-wilson-says-new-stock-bull-market-began-flags-fed-risk/",
+      "canonical_url": "https://www.tradingview.com/news/binance_news:0f9beceb5094b:0-morgan-stanley-s-mike-wilson-says-new-stock-bull-market-began-flags-fed-risk/",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
       "gemini_error_count": 0
     },
     {
@@ -290,6 +377,26 @@
       "gemini_status": "ready",
       "gemini_error_count": 0,
       "gemini_model": "models/gemini-3.5-flash-lite"
+    },
+    {
+      "person": "Mike Wilson",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "video_page",
+      "title": "A new cyclical bull market just started in November, says Morgan Stanley's Mike Wilson",
+      "outlet": "CNBC",
+      "published_at": "2026-12-08T12:46:00+00:00",
+      "discovered_at": "2026-12-09T21:05:28+09:00",
+      "article_url": "https://www.cnbc.com/video/2026/12/08/a-new-cyclical-bull-market-just-started-in-november-says-morgan-stanleys-mike-wilson.html",
+      "canonical_url": "https://www.cnbc.com/video/2026/12/08/a-new-cyclical-bull-market-just-started-in-november-says-morgan-stanleys-mike-wilson.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0,
+      "yt_searched": true
     },
     {
       "person": "Ryan Detrick",
@@ -926,45 +1033,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Mike Wilson Says “the Market Has Done Much of the Fed’s Work for It”",
-      "outlet": "Yahoo Finance",
-      "published_at": "2026-12-02T11:47:25+00:00",
-      "discovered_at": "2026-12-03T10:05:32+09:00",
-      "article_url": "https://finance.yahoo.com/markets/stocks/articles/mike-wilson-says-market-done-114725295.html",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/mike-wilson-says-market-done-114725295.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "The market has done much of the Fed's work for it.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Mike Wilson says"
-        },
-        {
-          "text": "The market has done much of the Fed's work for it. Waiting for every Fed official to sound reassuring before adding risk is a good way to miss the best prices.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson said:"
-        },
-        {
-          "text": "to be more balanced than many investors are fearing.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "According to Wilson, he expects the December meeting"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-03T10:05:32+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
     }
   ],
   "person_index": {
@@ -972,6 +1040,22 @@
     "lookback_hours": 72,
     "note": "Finding aid only, never evidence. Entries newer than the run's checkpoint (by the clock named here) are this run's new material. A person with at least one entry where noise_hint is false after the checkpoint must not be listed under '새 발언 없음'; read the full record before writing about it. noise_hint=true marks only obvious noise (games, bare reactions with nothing quoted); everything else still needs judging. If the checkpoint is older than lookback_hours, scan the full feed instead.",
     "people": {
+      "Andy Constan": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-09T21:05:28+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4621541-financial-literacy-committee-question/",
+            "kind": "news_article",
+            "preview": "Question asked on progress of financial literacy and education committee, Andy Constan notes",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-09T01:30:27+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
       "Bob Elliott": {
         "role": "core",
         "count": 4,
@@ -1115,8 +1199,8 @@
       },
       "Mike Wilson": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-09T10:05:32+09:00",
@@ -1135,13 +1219,31 @@
             "grade": "1차-인용",
             "published_at": "2026-12-07T03:13:00+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-09T21:05:28+09:00",
+            "url": "https://www.tradingview.com/news/binance_news:0f9beceb5094b:0-morgan-stanley-s-mike-wilson-says-new-stock-bull-market-began-flags-fed-risk/",
+            "kind": "news_article",
+            "preview": "Morgan Stanley's Mike Wilson Says New Stock Bull Market Began, Flags Fed Risk",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T16:20:43+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-09T21:05:28+09:00",
+            "url": "https://www.cnbc.com/video/2026/12/08/a-new-cyclical-bull-market-just-started-in-november-says-morgan-stanleys-mike-wilson.html",
+            "kind": "video_page",
+            "preview": "A new cyclical bull market just started in November, says Morgan Stanley's Mike Wilson",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T12:46:00+00:00",
+            "noise_hint": false
           }
         ]
       },
       "Ryan Detrick": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-07T10:05:27+09:00",
@@ -1159,6 +1261,15 @@
             "preview": "Majority of S&P 500 stocks are up while tech struggles, Ryan Detrick notes",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-07T22:15:29+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-09T21:05:28+09:00",
+            "url": "https://www.carsongroup.com/insights/blog/9-things-to-remember-about-warren-buffett/",
+            "kind": "official_blog",
+            "preview": "9 Things to Remember About Warren Buffett",
+            "grade": "1차",
+            "published_at": "2026-12-08T17:54:43+00:00",
             "noise_hint": false
           }
         ]
