@@ -1,17 +1,20 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-09T10:10:34+09:00",
+  "generated_at": "2026-12-09T21:10:41+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-09T06:20:32+09:00",
-    "merged_from_discovery": 2,
+    "last_discovery_at": "2026-12-09T10:10:34+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 0,
-      "rejected": 0
+      "accepted": 2,
+      "rejected": 1,
+      "reasons": {
+        "oahwMfdixDs": "older than window"
+      }
     }
   },
   "quote_verify_threshold": 90,
@@ -102,7 +105,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-04T06:22:10+09:00",
+      "oldest_rss": "2026-12-04T06:41:20+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -157,7 +160,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-04T04:30:24+09:00",
+      "oldest_rss": "2026-12-04T04:38:57+09:00",
       "gap_possible": false,
       "matched": 8
     },
@@ -179,7 +182,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-15T07:13:47+09:00",
+      "oldest_rss": "2026-10-16T06:50:56+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -201,7 +204,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-08T16:54:04+09:00",
+      "oldest_rss": "2026-12-08T22:33:00+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -212,7 +215,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-08T08:43:33+09:00",
+      "oldest_rss": "2026-12-08T20:30:44+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -223,7 +226,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-08T02:00:21+09:00",
+      "oldest_rss": "2026-12-08T06:00:21+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -234,14 +237,14 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-04T04:00:30+09:00",
+      "oldest_rss": "2026-12-04T06:30:58+09:00",
       "gap_possible": false,
       "matched": 0
     }
   ],
   "quota": {
-    "yta_used_today": 2,
-    "yta_server_remaining": 8,
+    "yta_used_today": 4,
+    "yta_server_remaining": 6,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -250,24 +253,24 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 3,
-    "gemini_est_video_hours_today": 0.328,
+    "gemini_calls_today": 5,
+    "gemini_est_video_hours_today": 0.442,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
     "attempted": 2,
-    "ready": 2,
+    "ready": 0,
     "unavailable": 0,
-    "errors": 0,
+    "errors": 2,
     "skipped_short": 0,
     "expired": 0,
     "left_pending": 0,
     "waiting_for_gemini": 2
   },
   "gemini_stats": {
-    "attempted": 3,
-    "ready": 2,
+    "attempted": 2,
+    "ready": 1,
     "not_speaking": 0,
     "busy": 0,
     "errors": 1,
@@ -668,6 +671,240 @@
       "quotes_grade_count": {
         "1차-A": 9,
         "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "mndfVGL9n1E",
+      "url": "https://www.youtube.com/watch?v=mndfVGL9n1E",
+      "channel": "Carson Group",
+      "channel_id": "UCF03D8V34q2_Otj1OefLrUA",
+      "channel_mode": "filter",
+      "person": "Ryan Detrick",
+      "tier": 2,
+      "role": "core",
+      "match": "x_self_link",
+      "title": "Facts vs Feelings Social Hour with  Sam Ro and Dennis Dick (Ep. 8)",
+      "description": "",
+      "published_at": "2026-12-08T14:48:29+00:00",
+      "first_seen_at": "2026-12-09T21:10:41+09:00",
+      "is_short": false,
+      "transcript_status": "error",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 2,
+      "last_error": "error:502",
+      "gemini_status": "error",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 1,
+      "gemini_last_error": "error 403 video not accessible to Gemini",
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "_beAgbuBwFQ",
+      "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ",
+      "channel": "CNBC Television",
+      "channel_id": "UCvJJ_dzjViJCoLf5uKUTwoA",
+      "channel_mode": "filter",
+      "person": "Mike Wilson",
+      "tier": 4,
+      "role": "observer",
+      "match": "web_discovery",
+      "title": "A new cyclical bull market just started in November, says Morgan Stanley's Mike Wilson",
+      "description": "Mike Wilson, Morgan Stanley CIO and chief U.S. equity strategist, joins 'Squawk Box' to discuss the latest market trends, the Fed's inflation fight, interest rate outlook, state of the economy, and more.",
+      "published_at": "2026-12-08T13:01:21+00:00",
+      "first_seen_at": "2026-12-09T21:10:41+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core 11",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-09T21:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Mike Wilson appears on CNBC's Market Alert and discusses his US equity market outlook, Fed policy, AI CapEx expectations, and S&P 500 price targets.",
+      "stance": {
+        "us_equities": "bullish",
+        "summary": "Mike Wilson believes US equities are positioned for a powerful rally into year-end or early next year as hawkish Fed rhetoric peaks, inflation breakevens fall, and corporate earnings growth broadens beyond AI.",
+        "invalidation": "AI CapEx completely collapsing and pushing the economy into a recession, which could drive the S&P 500 down to the bear case target of 6200.",
+        "targets": [
+          "8500",
+          "8700"
+        ],
+        "timeframe": "Year-end through mid-to-next year"
+      },
+      "quotes": [
+        {
+          "t": "0:19",
+          "t_sec": 19,
+          "speaker": "Mike Wilson",
+          "topic": "Market Setup",
+          "text": "The setup now is played through. We've had the events. We had the midterms, which was a negative event for the market. We had all the capital raising, that's now behind us for seasonal period, and now we have the Fed.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=19s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "0:46",
+          "t_sec": 46,
+          "speaker": "Mike Wilson",
+          "topic": "Fed Policy / US Equities",
+          "text": "This is peak rate of change. It doesn't mean they're going to cut rates by the way, it just means they don't have to keep coming out with all this hawkish rhetoric. And so, yeah, we're set up for I think a powerful move either into year-end or the beginning of 2027.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=46s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "1:44",
+          "t_sec": 104,
+          "speaker": "Mike Wilson",
+          "topic": "Inflation",
+          "text": "When you look at forward data, and if I look at the forward data on inflation, inflation breakevens, it's coming crashing down.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=104s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "2:30",
+          "t_sec": 150,
+          "speaker": "Mike Wilson",
+          "topic": "AI CapEx",
+          "text": "The expectations for AI CapEx were out of control in the summer, which is one of the reasons we got a little more cautious, okay? So now this event, the election and a lot of other events have cooled those expectations.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=150s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "3:38",
+          "t_sec": 218,
+          "speaker": "Mike Wilson",
+          "topic": "Earnings Broadening",
+          "text": "I think this is probably the biggest underappreciated part of the economy... is that we were going to see a broadening because you were coming off of a rolling recession in '25.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=218s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "5:04",
+          "t_sec": 304,
+          "speaker": "Mike Wilson",
+          "topic": "Bull Market",
+          "text": "A new cyclical bull just started I think in November. Now the recession that we had in '25, which we called as a rolling recession, we're still in that bull market. This was a correction in that particular bull market, in my view.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=304s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "5:34",
+          "t_sec": 334,
+          "speaker": "Mike Wilson",
+          "topic": "Price Target",
+          "text": "So if we trade 8500-8700, which is our price target early, I mean, who's to say that we don't... I think we're going to get there. I don't know if it's December or if it's... it could be earlier, it could be in June.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=334s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "5:54",
+          "t_sec": 354,
+          "speaker": "Mike Wilson",
+          "topic": "Bear Case / Downside Target",
+          "text": "6200 is not... that's a real bear case for us. That would be AI completely falls apart, you have a recession. That starts to get into the marketplace next year, which is possible, but it's a tail risk. That's not our base case.",
+          "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ&t=354s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-09T21:10:41+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "0:46",
+          "point": "The market is set up for a powerful rally into year-end or early next year as Fed hawkishness reaches a peak rate of change.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "1:44",
+          "point": "Forward-looking inflation breakeven indicators are falling rapidly, showing that the Fed does not need to continue aggressively hawkish rhetoric.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "2:30",
+          "point": "Excessive AI CapEx expectations from the summer have cooled to healthier levels rather than completely collapsing.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "3:38",
+          "point": "Corporate earnings growth is broadening to the equal-weighted S&P 500 and non-AI sectors coming out of the previous rolling recession.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "5:04",
+          "point": "A new cyclical bull market began in November following a temporary correction within the broader bull market.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "5:34",
+          "point": "The S&P 500 can reach the target level of 8500 to 8700 earlier than expected if optimism builds around a Fed pivot.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "5:54",
+          "point": "A drop in the S&P 500 to 6200 would require an AI collapse and a full recession, which remains a low-probability tail risk.",
+          "condition": "if AI completely falls apart and a recession occurs",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 15586,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 8,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -4393,22 +4630,9 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-06T10:10:34+09:00",
-            "url": "https://www.youtube.com/watch?v=dYhIkJJeTwU",
-            "kind": "video",
-            "preview": "The Bank of Nvidia Is at Risk. The Wealth Effect Reverses at 7,000. What If the Dip Can't Be Bought?",
-            "grade": "1차-A",
-            "published_at": "2026-12-05T15:34:16Z",
-            "same_interview_as": [
-              "blCw6-39nGk"
-            ],
-            "earliest_published_at": "2026-12-05T15:34:16Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-08T10:10:41+09:00",
             "url": "https://www.youtube.com/watch?v=blCw6-39nGk",
@@ -4420,22 +4644,6 @@
               "dYhIkJJeTwU"
             ],
             "earliest_published_at": "2026-12-05T15:34:16Z",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Bob Elliott": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-06T10:10:34+09:00",
-            "url": "https://www.youtube.com/watch?v=8ow3SoLktRE",
-            "kind": "video",
-            "preview": "Macro Talk: 2026.12.04",
-            "grade": "1차-B",
-            "published_at": "2026-12-05T11:14:23+00:00",
             "noise_hint": false
           }
         ]
@@ -4499,38 +4707,6 @@
           }
         ]
       },
-      "Jim Bianco": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-06T10:10:34+09:00",
-            "url": "https://www.youtube.com/watch?v=39l6XBXI1Yo",
-            "kind": "video",
-            "preview": "Rational Dissent Episode 020. What Comes After What's Next",
-            "grade": "1차-B",
-            "published_at": "2026-12-04T19:33:48+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Joseph Wang": {
-        "role": "shadow",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-06T10:10:34+09:00",
-            "url": "https://www.youtube.com/watch?v=CGK8na-QTCI",
-            "kind": "video",
-            "preview": "Markets Weekly December 5, 2026",
-            "grade": "1차-B",
-            "published_at": "2026-12-05T21:19:07Z",
-            "noise_hint": false
-          }
-        ]
-      },
       "Mark Newton": {
         "role": "core",
         "count": 1,
@@ -4543,6 +4719,22 @@
             "preview": "Mark Newton's 2027 Technical Outlook",
             "grade": "1차-A",
             "published_at": "2026-12-07T19:16:54Z",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Mike Wilson": {
+        "role": "observer",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-09T21:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=_beAgbuBwFQ",
+            "kind": "video",
+            "preview": "A new cyclical bull market just started in November, says Morgan Stanley's Mike Wilson",
+            "grade": "1차-B",
+            "published_at": "2026-12-08T13:01:21+00:00",
             "noise_hint": false
           }
         ]
