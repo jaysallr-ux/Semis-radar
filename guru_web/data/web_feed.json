@@ -1,8 +1,10 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-08T21:05:29+09:00",
-  "data_ok": true,
-  "errors": {},
+  "generated_at": "2026-12-09T10:05:32+09:00",
+  "data_ok": false,
+  "errors": {
+    "Carson Group feed": "carson /feed:403 /feed/:403 /insights/blog/feed/:403 /author/ryan-detrick/feed/:403 /feed/:403"
+  },
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
   "new_statement_clock": "evidence_ready_at",
   "discovery_complete": true,
@@ -34,7 +36,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 3,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -74,8 +76,8 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "official_source_ok": true,
-      "items_in_window": 6,
+      "official_source_ok": false,
+      "items_in_window": 5,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -85,7 +87,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 6,
+      "items_in_window": 7,
       "scoring_items": 1,
       "pending_items": 0
     },
@@ -105,7 +107,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 3,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -135,7 +137,7 @@
       "role": "shadow",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 5,
+      "items_in_window": 4,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -145,7 +147,7 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 1,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -156,8 +158,8 @@
       "discovery_ok": true,
       "error": null,
       "official_source_ok": true,
-      "items_in_window": 7,
-      "scoring_items": 4,
+      "items_in_window": 5,
+      "scoring_items": 2,
       "pending_items": 0
     },
     {
@@ -166,23 +168,23 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 2,
+      "items_in_window": 3,
       "scoring_items": 0,
       "pending_items": 0
     }
   ],
   "stats": {
-    "discovered": 156,
-    "new_items": 8,
-    "decoded": 13,
-    "bodies": 3,
-    "quotes_verified": 0,
+    "discovered": 161,
+    "new_items": 11,
+    "decoded": 16,
+    "bodies": 5,
+    "quotes_verified": 5,
     "video_candidates": 0,
-    "gemini_calls": 0,
+    "gemini_calls": 2,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 0,
+    "calls_today": 2,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -192,6 +194,103 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "video_page",
+      "title": "Off the Charts: Katie Stockton on if crypto is due for a bounce",
+      "outlet": "CNBC",
+      "published_at": "2026-12-08T22:50:55+00:00",
+      "discovered_at": "2026-12-09T10:05:32+09:00",
+      "article_url": "https://www.cnbc.com/video/2026/12/08/off-the-charts-katie-stockton-on-if-crypto-is-due-for-a-bounce.html",
+      "canonical_url": "https://www.cnbc.com/video/2026/12/08/off-the-charts-katie-stockton-on-if-crypto-is-due-for-a-bounce.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0,
+      "yt_searched": true
+    },
+    {
+      "person": "Bob Elliott",
+      "tier": 3,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Bob Elliott (@bobeunlimited): \"Heading into the Fed meeting with 2yrs near post-covid peak levels.\"",
+      "outlet": "Substack",
+      "published_at": "2026-12-08T22:22:48+00:00",
+      "discovered_at": "2026-12-09T10:05:32+09:00",
+      "article_url": "https://substack.com/@bobeunlimited/note/c-407756988",
+      "canonical_url": "https://substack.com/@bobeunlimited/note/c-407756988",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Mike Wilson",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "S&P 500 could reach $8,700 by June as new cyclical bull market begins – Mike Wilson (SP500:)",
+      "outlet": "Seeking Alpha",
+      "published_at": "2026-12-08T14:56:03+00:00",
+      "discovered_at": "2026-12-09T10:05:32+09:00",
+      "article_url": "https://seekingalpha.com/news/4680379-s-and-p-500-could-reach-8700-by-june-as-new-cyclical-bull-market-begins-mike-wilson",
+      "canonical_url": "https://seekingalpha.com/news/4680379-s-and-p-500-could-reach-8700-by-june-as-new-cyclical-bull-market-begins-mike-wilson",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Bitcoin could be poised for a year-end rebound after a brutal sell-off, says Katie Stockton",
+      "outlet": "CNBC",
+      "published_at": "2026-12-08T13:28:19+00:00",
+      "discovered_at": "2026-12-09T10:05:32+09:00",
+      "article_url": "https://www.cnbc.com/2026/12/08/bitcoin-could-be-poised-for-a-year-end-rebound-after-a-brutal-sell-off-says-katie-stockton.html",
+      "canonical_url": "https://www.cnbc.com/2026/12/08/bitcoin-could-be-poised-for-a-year-end-rebound-after-a-brutal-sell-off-says-katie-stockton.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Scott Rubner",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Citadel Securities strategist drops bearish AI call, moves to neutral",
+      "outlet": "Crypto Briefing",
+      "published_at": "2026-12-08T12:46:57+00:00",
+      "discovered_at": "2026-12-09T10:05:32+09:00",
+      "article_url": "https://cryptobriefing.com/citadel-securities-neutral-ai-trade/",
+      "canonical_url": "https://cryptobriefing.com/citadel-securities-neutral-ai-trade/",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
     {
       "person": "Ryan Detrick",
       "tier": 2,
@@ -286,6 +385,57 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
+    },
+    {
+      "person": "Mike Wilson",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "'It's Going to Be Too Late,' Morgan Stanley's Mike Wilson Just Warned Investors Waiting on the Fed. Here's What Waiting Would Have Cost a 64-Year-Old With $800,000 After the 2022 Low",
+      "outlet": "24/7 Wall St.",
+      "published_at": "2026-12-07T03:13:00+00:00",
+      "discovered_at": "2026-12-09T10:05:32+09:00",
+      "article_url": "https://247wallst.com/investing/2026/12/06/its-going-to-be-too-late-morgan-stanleys-mike-wilson-just-warned-investors-waiting-on-the-fed-heres-what-waiting-would-have-cost-a-64-year-old-with-800000-after-the-2022-low/?tpid=",
+      "canonical_url": "https://247wallst.com/investing/2026/12/06/its-going-to-be-too-late-morgan-stanleys-mike-wilson-just-warned-investors-waiting-on-the-fed-heres-what-waiting-would-have-cost-a-64-year-old-with-800000-after-the-2022-low/?tpid=",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "You can be aggressive again",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "told CNBC on Dec. 2"
+        },
+        {
+          "text": "if you wait around for them to tell you what they're going to do, it's going to be too late.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "said of the Federal Reserve"
+        },
+        {
+          "text": "You can be aggressive again.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "said"
+        },
+        {
+          "text": "And if you wait around for them to tell you what they're going to do, it's going to be too late.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "he said"
+        },
+        {
+          "text": "The market does not ring a bell at the low, but sometimes it gets pretty close,",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "he said"
+        }
+      ],
+      "direction_hint": "bullish",
+      "evidence_grade": "1차-인용",
+      "evidence_ready_at": "2026-12-09T10:05:32+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
     },
     {
       "person": "Ryan Detrick",
@@ -815,259 +965,6 @@
       "gemini_status": "ready",
       "gemini_error_count": 0,
       "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "video_page",
-      "title": "Watch Buffett Legacy Will Last 'Hundreds of Years': Mike Wilson of Morgan Stanley",
-      "outlet": "Bloomberg.com",
-      "published_at": "2026-12-02T00:00:00+00:00",
-      "discovered_at": "2026-12-03T10:05:32+09:00",
-      "article_url": "https://www.bloomberg.com/news/videos/2026-12-02/buffett-legacy-will-last-hundreds-of-years-mike-wilson-video",
-      "canonical_url": "https://www.bloomberg.com/news/videos/2026-12-02/buffett-legacy-will-last-hundreds-of-years-mike-wilson-video",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Morgan Stanley’s Mike Wilson: “The Next Leg of the Bull Market Is Beginning.” Broadcom, Not Nvidia, Leads It",
-      "outlet": "TIKR.com",
-      "published_at": "2026-12-01T23:55:28+00:00",
-      "discovered_at": "2026-12-02T10:05:30+09:00",
-      "article_url": "https://www.tikr.com/blog/morgan-stanleys-mike-wilson-the-next-leg-of-the-bull-market-is-beginning-broadcom-not-nvidia-leads-it?ref=",
-      "canonical_url": "https://www.tikr.com/blog/morgan-stanleys-mike-wilson-the-next-leg-of-the-bull-market-is-beginning-broadcom-not-nvidia-leads-it?ref=",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "We believe the next leg of the bull market is beginning,",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson's team wrote"
-        },
-        {
-          "text": "Now is one of those times to trust the process and step in.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson's team wrote"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-02T10:05:30+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Mike Wilson: Slower Earnings Growth \"Is Not a Contraction\"",
-      "outlet": "24/7 Wall St.",
-      "published_at": "2026-12-01T22:07:00+00:00",
-      "discovered_at": "2026-12-02T10:05:30+09:00",
-      "article_url": "https://247wallst.com/investing/2026/12/01/mike-wilson-slower-earnings-growth-is-not-a-contraction/",
-      "canonical_url": "https://247wallst.com/investing/2026/12/01/mike-wilson-slower-earnings-growth-is-not-a-contraction/",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "Earnings growth will probably decelerate in 2027, but deceleration is not a contraction. The market has already priced something far worse",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson said"
-        },
-        {
-          "text": "discounting roughly a -6% earnings growth for 2027 versus our own forecast of +14%",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "He said"
-        },
-        {
-          "text": "the market has already paid the price for the mid-cycle transition via lower valuations",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson said"
-        },
-        {
-          "text": "the equal-weighted S&P 500 to the lower-quality Russell 2000",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson said"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-02T10:05:30+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Lyn Alden",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Social Security trust fund is expected to deplete rapidly, Lyn Alden notes",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-01T21:26:30+00:00",
-      "discovered_at": "2026-12-02T10:05:30+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4497487-social-security-trust-depletion/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4497487-social-security-trust-depletion/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Morgan Stanley’s Mike Wilson Says the Stock Market Correction Is Over",
-      "outlet": "24/7 Wall St.",
-      "published_at": "2026-12-01T20:02:00+00:00",
-      "discovered_at": "2026-12-02T10:05:30+09:00",
-      "article_url": "https://247wallst.com/investing/2026/12/01/morgan-stanleys-mike-wilson-says-the-stock-market-correction-is-over/",
-      "canonical_url": "https://247wallst.com/investing/2026/12/01/morgan-stanleys-mike-wilson-says-the-stock-market-correction-is-over/",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "reinforces our view that the correction that began in June is complete.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "In his view"
-        },
-        {
-          "text": "The retest was close to ideal",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson said on his podcast"
-        },
-        {
-          "text": "materially increases my conviction that the lows are in.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "adding that it"
-        },
-        {
-          "text": "we now believe the Semiconductor correction is complete",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Monday's note said"
-        },
-        {
-          "text": "rotate back toward more cyclical and higher beta equities.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson expects the market to"
-        },
-        {
-          "text": "risks missing the best prices.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "He said"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-02T10:05:30+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Katie Stockton",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "video_page",
-      "title": "Katie Stockton sees SpaceX merger hopes giving Tesla shares a boost",
-      "outlet": "CNBC",
-      "published_at": "2026-12-01T17:24:00+00:00",
-      "discovered_at": "2026-12-02T10:05:30+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/12/01/katie-stockton-sees-spacex-merger-hopes-giving-tesla-shares-a-boost.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/12/01/katie-stockton-sees-spacex-merger-hopes-giving-tesla-shares-a-boost.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Mark Newton",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "video_page",
-      "title": "Fundstrat's Mark Newton Explains What's Fueled Dow's Five-Day Win Streak",
-      "outlet": "Yahoo Finance",
-      "published_at": "2026-12-01T17:07:05+00:00",
-      "discovered_at": "2026-12-02T10:05:30+09:00",
-      "article_url": "https://finance.yahoo.com/video/fundstrats-mark-newton-explains-whats-170705983.html",
-      "canonical_url": "https://finance.yahoo.com/video/fundstrats-mark-newton-explains-whats-170705983.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Joseph Wang",
-      "tier": 4,
-      "role": "shadow",
-      "source_kind": "news_article",
-      "title": "Joseph Wang: Market interprets Fed as likely to continue rate hikes until a disruption occurs",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-01T15:21:24+00:00",
-      "discovered_at": "2026-12-02T10:05:30+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4490986-fed-hikes-stocks-opinion/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4490986-fed-hikes-stocks-opinion/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "official_blog",
-      "title": "What a Difference a Week Makes (FvF Ep. 217)",
-      "outlet": "Carson Group",
-      "published_at": "2026-12-01T14:56:29+00:00",
-      "discovered_at": "2026-12-03T10:05:32+09:00",
-      "article_url": "https://www.carsongroup.com/insights/blog/what-a-difference-a-week-makes-fvf-ep-217/",
-      "canonical_url": "https://www.carsongroup.com/insights/blog/what-a-difference-a-week-makes-fvf-ep-217/",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
     }
   ],
   "person_index": {
@@ -1077,8 +974,8 @@
     "people": {
       "Bob Elliott": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-07T10:05:27+09:00",
@@ -1105,6 +1002,15 @@
             "preview": "Low income growth and falling unemployment signal no Fed urgency, Bob Elliott notes",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-04T14:32:51+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-09T10:05:32+09:00",
+            "url": "https://substack.com/@bobeunlimited/note/c-407756988",
+            "kind": "news_article",
+            "preview": "Bob Elliott (@bobeunlimited): \"Heading into the Fed meeting with 2yrs near post-covid peak levels.\"",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T22:22:48+00:00",
             "noise_hint": false
           }
         ]
@@ -1150,6 +1056,31 @@
           }
         ]
       },
+      "Katie Stockton": {
+        "role": "observer",
+        "count": 2,
+        "non_noise": 2,
+        "items": [
+          {
+            "at": "2026-12-09T10:05:32+09:00",
+            "url": "https://www.cnbc.com/video/2026/12/08/off-the-charts-katie-stockton-on-if-crypto-is-due-for-a-bounce.html",
+            "kind": "video_page",
+            "preview": "Off the Charts: Katie Stockton on if crypto is due for a bounce",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T22:50:55+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-09T10:05:32+09:00",
+            "url": "https://www.cnbc.com/2026/12/08/bitcoin-could-be-poised-for-a-year-end-rebound-after-a-brutal-sell-off-says-katie-stockton.html",
+            "kind": "news_article",
+            "preview": "Bitcoin could be poised for a year-end rebound after a brutal sell-off, says Katie Stockton",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T13:28:19+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
       "Lyn Alden": {
         "role": "core",
         "count": 1,
@@ -1182,6 +1113,31 @@
           }
         ]
       },
+      "Mike Wilson": {
+        "role": "observer",
+        "count": 2,
+        "non_noise": 2,
+        "items": [
+          {
+            "at": "2026-12-09T10:05:32+09:00",
+            "url": "https://seekingalpha.com/news/4680379-s-and-p-500-could-reach-8700-by-june-as-new-cyclical-bull-market-begins-mike-wilson",
+            "kind": "news_article",
+            "preview": "S&P 500 could reach $8,700 by June as new cyclical bull market begins – Mike Wilson (SP500:)",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T14:56:03+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-09T10:05:32+09:00",
+            "url": "https://247wallst.com/investing/2026/12/06/its-going-to-be-too-late-morgan-stanleys-mike-wilson-just-warned-investors-waiting-on-the-fed-heres-what-waiting-would-have-cost-a-64-year-old-with-800000-after-the-2022-low/?tpid=",
+            "kind": "news_article",
+            "preview": "'It's Going to Be Too Late,' Morgan Stanley's Mike Wilson Just Warned Investors Waiting on the Fed.…",
+            "grade": "1차-인용",
+            "published_at": "2026-12-07T03:13:00+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
       "Ryan Detrick": {
         "role": "core",
         "count": 2,
@@ -1203,6 +1159,22 @@
             "preview": "Majority of S&P 500 stocks are up while tech struggles, Ryan Detrick notes",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-07T22:15:29+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Scott Rubner": {
+        "role": "observer",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-09T10:05:32+09:00",
+            "url": "https://cryptobriefing.com/citadel-securities-neutral-ai-trade/",
+            "kind": "news_article",
+            "preview": "Citadel Securities strategist drops bearish AI call, moves to neutral",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T12:46:57+00:00",
             "noise_hint": false
           }
         ]
