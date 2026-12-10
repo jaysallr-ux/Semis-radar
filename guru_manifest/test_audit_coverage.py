@@ -27,19 +27,20 @@ def repo(tmp_path):
     return tmp_path
 
 
-def log(daily_status, cov_status, cited="R001 R002", noise="R003"):
+def log(daily_status, cov_status, cited="R001 R002", noise="R003", hold=""):
     daily = [""] * 21
     daily[0], daily[1], daily[3], daily[9], daily[20] = f"{TODAY}T18:20:30+09:00", "DAILY", "DAILY", "🟢0 ⚪1 🔴1 ❓2", daily_status
     cov = [""] * 21
     cov[0], cov[1], cov[3], cov[20] = f"{TODAY}T18:20:30+09:00", "COVERAGE", "COVERAGE", cov_status
-    cov[18] = f"expected=3 | set=C2 | cited={cited} | noise={noise}"
+    cov[18] = f"expected=3 | set=C2 | cited={cited} | noise={noise}" + (f" | hold={hold}" if hold else "")
     return [["header"] * 21, daily, cov]
 
 
-def snap(points=UP):
+def snap(points=UP, counts=("0", "1", "1", "2")):
     r = [""] * 46
     r[0], r[1] = f"{TODAY}T18:20:30+09:00", "11AM"
-    r[17], r[18], r[19], r[20] = "0", "1", "1", "2"
+    r[4], r[7], r[11], r[14] = "❓", "⚪", "❓", "🔴"
+    r[17], r[18], r[19], r[20] = counts
     r[40], r[42], r[44] = points["x"], points["yt"], points["web"]
     return [["h"] * 46, r]
 
@@ -84,3 +85,36 @@ def test_bad_status_fails(repo, st):
     r = run(repo, log("OK", st), snap())
     assert r["verdict"] == "FAIL"
     assert any(i.startswith("상태: COVERAGE") for i in r["items"])
+
+
+def test_hold_does_not_excuse_checkpoints_when_recovered(repo):
+    r = run(repo, log("RECOVERED_PARTIAL", "RECOVERED_PARTIAL", hold="x,yt,web"), snap(OLD))
+    assert r["verdict"] == "FAIL"
+    assert sum("체크포인트" in i for i in r["items"]) == 3
+
+
+def test_hold_still_works_for_normal_runs(repo):
+    # existing rule for OK runs is unchanged: a held feed may keep its old checkpoint
+    r = run(repo, log("OK", "OK", hold="x,yt,web"), snap(OLD), mode="1120")
+    assert r["verdict"] == "PASS"
+
+
+@pytest.mark.parametrize("d,c", [("RECOVERED_PARTIAL", "RECOVERED_OK"), ("OK", "RECOVERED_PARTIAL"), ("RECOVERED_OK", "")])
+def test_daily_coverage_status_must_match(repo, d, c):
+    r = run(repo, log(d, c), snap())
+    assert r["verdict"] == "FAIL"
+    assert any(i.startswith("상태 불일치") for i in r["items"])
+
+
+def test_blank_and_ok_count_as_same_status(repo):
+    r = run(repo, log("", "OK"), snap(), mode="1120")
+    assert r["verdict"] == "PASS"
+
+
+def test_t1_counts_must_match_stances(repo):
+    # DAILY says 0/1/1/2 and so do the counts, but the four stance cells give 0/1/1/2 only if counts are right
+    lg = log("RECOVERED_PARTIAL", "RECOVERED_PARTIAL")
+    lg[1][9] = "🟢1 ⚪1 🔴1 ❓1"
+    r = run(repo, lg, snap(counts=("1", "1", "1", "1")))
+    assert r["verdict"] == "FAIL"
+    assert any(i.startswith("스냅샷 T1 집계") for i in r["items"])

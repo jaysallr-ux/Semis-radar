@@ -13,6 +13,8 @@
 # A RECOVERED_* status is only accepted when every code check below also passes (full ledger, checkpoints at the
 # ledger set's upper, DAILY = snapshot, snapshot saved today); this script reads the sheet back, so a pass also
 # means the save was re-read. The status never overrides a failed check.
+# Also: the last DAILY and COVERAGE must carry the same status; under RECOVERED_* a hold= in COVERAGE does not
+# excuse a checkpoint; the snapshot's T1 counts (R..U) must match its four stance cells.
 import argparse, json, re, sys
 from datetime import datetime
 from pathlib import Path
@@ -97,6 +99,9 @@ def audit(repo, log, snap, meta, recs, mode, today):
             items.append(f"상태: {kind} {st} ({LS_FAIL_KO[st]})")
         elif st not in LS_PASS + LS_RECOVERED:
             items.append(f"상태: {kind} 알 수 없는 logging_status '{st}'")
+    if len(ls) == 2 and (ls["DAILY"] or "OK") != (ls["COVERAGE"] or "OK"):
+        items.append(f"상태 불일치: DAILY {ls['DAILY'] or 'OK'} ≠ COVERAGE {ls['COVERAGE'] or 'OK'}")
+    recovered_status = any(v in LS_RECOVERED for v in ls.values())
     last = parse_summary(cell(cov[-1], COL["summary"])) if cov else None
     earlier_bad = any(parse_summary(cell(r, COL["summary"]))["status"] != "OK" for r in cov[:-1])
     head = []
@@ -153,7 +158,8 @@ def audit(repo, log, snap, meta, recs, mode, today):
                 for f in ("x", "yt", "web"):
                     up = L["window"][f]["upper"]
                     got = cell(s2, SNAP[f])
-                    if got != up and f not in last["hold"]:
+                    # RECOVERED_*: hold= does not excuse a checkpoint; all three must equal the ledger upper
+                    if got != up and (recovered_status or f not in last["hold"]):
                         items.append(f"미완료: 체크포인트 {f} 미전진 (스냅샷 {got or '빈칸'}, 장부 {up})")
     # snapshot must reflect today's logged stance events
     s2 = (snap[1] if snap and len(snap) > 1 else [])
@@ -166,6 +172,14 @@ def audit(repo, log, snap, meta, recs, mode, today):
                     items.append(f"스냅샷 상태 ≠ 오늘 이벤트: {name} 기록 {after}, 스냅샷 {cur or '빈칸'}")
                 elif src and cell(s2, cf)[:10] < src:
                     items.append(f"스냅샷 확인일 미반영: {name} 기록 {src}, 스냅샷 {cell(s2, cf) or '빈칸'}")
+    # snapshot T1 counts must match the four stance cells
+    if s2 and cell(s2, SNAP["run_time"]).startswith(today) and cell(s2, 17):
+        stances = [cell(s2, ci) for ci, _, _ in T1.values()]
+        cnt = [sum(1 for v in stances if v.startswith(e)) for e in ("🟢", "⚪", "🔴", "❓")]
+        got_c = [cell(s2, i) for i in (17, 18, 19, 20)]
+        if got_c != [str(c) for c in cnt]:
+            items.append("스냅샷 T1 집계 ≠ 4인 스탠스: 집계 🟢{} ⚪{} 🔴{} ❓{}".format(*got_c)
+                         + ", 스탠스 " + " ".join(stances) + " → 🟢{} ⚪{} 🔴{} ❓{}".format(*cnt))
     # sheet mirror (only once the collector writes it)
     if meta and len(meta) > 1:
         sys.path.insert(0, str(repo / "guru_manifest"))
