@@ -118,3 +118,12 @@ def test_t1_counts_must_match_stances(repo):
     r = run(repo, lg, snap(counts=("1", "1", "1", "1")))
     assert r["verdict"] == "FAIL"
     assert any(i.startswith("스냅샷 T1 집계") for i in r["items"])
+
+
+@pytest.mark.parametrize("blank", [0, 1, 2, 3])
+def test_t1_count_blank_fails(repo, blank):
+    counts = ["0", "1", "1", "2"]
+    counts[blank] = ""
+    r = run(repo, log("OK", "OK"), snap(counts=tuple(counts)), mode="1120")
+    assert r["verdict"] == "FAIL"
+    assert any(i.startswith("스냅샷 T1 집계 빈칸") for i in r["items"])

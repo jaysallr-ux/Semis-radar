@@ -173,11 +173,13 @@ def audit(repo, log, snap, meta, recs, mode, today):
                 elif src and cell(s2, cf)[:10] < src:
                     items.append(f"스냅샷 확인일 미반영: {name} 기록 {src}, 스냅샷 {cell(s2, cf) or '빈칸'}")
     # snapshot T1 counts must match the four stance cells
-    if s2 and cell(s2, SNAP["run_time"]).startswith(today) and cell(s2, 17):
+    if s2 and cell(s2, SNAP["run_time"]).startswith(today):
         stances = [cell(s2, ci) for ci, _, _ in T1.values()]
         cnt = [sum(1 for v in stances if v.startswith(e)) for e in ("🟢", "⚪", "🔴", "❓")]
         got_c = [cell(s2, i) for i in (17, 18, 19, 20)]
-        if got_c != [str(c) for c in cnt]:
+        if any(c == "" for c in got_c):
+            items.append("스냅샷 T1 집계 빈칸: R2:U2 = " + " / ".join(c or "빈칸" for c in got_c))
+        elif got_c != [str(c) for c in cnt]:
             items.append("스냅샷 T1 집계 ≠ 4인 스탠스: 집계 🟢{} ⚪{} 🔴{} ❓{}".format(*got_c)
                          + ", 스탠스 " + " ".join(stances) + " → 🟢{} ⚪{} 🔴{} ❓{}".format(*cnt))
     # sheet mirror (only once the collector writes it)
