@@ -1,0 +1,26 @@
+name: sdex-vix-checks
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/sdex_vix.yml"
+      - ".github/workflows/sdex_vix_checks.yml"
+      - "sdex_vix/*.py"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas pandas_market_calendars yfinance
+      - working-directory: sdex_vix
+        run: python test_sdex_vix.py

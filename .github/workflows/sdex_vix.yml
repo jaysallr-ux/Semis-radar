@@ -1,11 +1,9 @@
 name: sdex-vix
 
 on:
-  schedule:
-    - cron: "40 7 * * 1-5"  # KST 16:40
-    - cron: "5 8 * * 1-5"   # KST 17:05 (재시도, 같은 날 결과 덮어씀·알람 중복 없음)
   workflow_dispatch: {}
   push:
+    branches: [main]
     paths:
       - ".github/workflows/sdex_vix.yml"
       - "sdex_vix/*.py"
@@ -13,16 +11,18 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: sdex-vix
-  cancel-in-progress: false
-
 jobs:
   run:
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: sdex-vix
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:

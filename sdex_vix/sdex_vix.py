@@ -12,7 +12,7 @@ import pandas as pd
 import pandas_market_calendars as mcal
 import requests
 
-from report import build_alert_view, render_lines, KST, report_slot
+from report import build_alert_view, render_lines, KST, report_slot, publish_report
 
 THR, LB = 2.0, 20
 TOL = {"VIX": 0.02, "SDEX": 0.01}
@@ -264,13 +264,12 @@ def load_json(p, default):
 
 
 def write_out(out, ledger_doc=None):
-    os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
-    with open(OUT_JSON, "w") as f:
-        json.dump(out, f, indent=1, ensure_ascii=False, default=str)
+    published = publish_report(OUT_JSON, out, out.get("history_stats") or {})
     if ledger_doc is not None:
         os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
         with open(LEDGER, "w") as f:
             json.dump(ledger_doc, f, indent=1, ensure_ascii=False)
+    return published
 
 
 def assemble(now, res, ledger_doc, stats, src):
@@ -313,7 +312,7 @@ def main():
     if not sdex:
         res["data_status"] = "STALE"
     out = assemble(now, res, ledger_doc, load_json(STATS, {}), src)
-    write_out(out, ledger_doc)
+    published = write_out(out, ledger_doc)
     new = not os.path.exists(FETCH_LOG)
     with open(FETCH_LOG, "a", newline="") as f:
         w = csv.writer(f)
@@ -321,7 +320,7 @@ def main():
             w.writerow(["run_kst", "source", "latest_obs", "last_updated_or_modified", "error"])
         for k, v in src.items():
             w.writerow([out["generated_at_kst"], k, v.get("latest_obs"), v.get("last_updated") or v.get("last_modified") or v.get("source"), v.get("error") or v.get("meta_error")])
-    print("\n".join(out["report_lines"]))
+    print("\n".join(published["report_lines"]))
 
 
 if __name__ == "__main__":
