@@ -1,20 +1,17 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-10T21:10:37+09:00",
+  "generated_at": "2026-12-11T10:10:35+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-10T11:50:39+09:00",
-    "merged_from_discovery": 2,
+    "last_discovery_at": "2026-12-11T06:50:35+09:00",
+    "merged_from_discovery": 5,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
-      "rejected": 1,
-      "reasons": {
-        "LH0WCHRcjMo": "older than window"
-      }
+      "rejected": 0
     }
   },
   "quote_verify_threshold": 90,
@@ -30,7 +27,7 @@
       "list_source": "data_api",
       "oldest_rss": "2026-10-05T22:32:42+09:00",
       "gap_possible": false,
-      "matched": 7
+      "matched": 6
     },
     {
       "label": "Schwab Network",
@@ -50,7 +47,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-18T23:00:37+09:00",
+      "oldest_rss": "2026-10-21T23:00:26+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -61,7 +58,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-23T04:00:35+09:00",
+      "oldest_rss": "2026-10-23T18:00:04+09:00",
       "gap_possible": false,
       "matched": 2
     },
@@ -72,7 +69,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-10T01:22:13+09:00",
+      "oldest_rss": "2026-10-11T21:01:57+09:00",
       "gap_possible": false,
       "matched": 2
     },
@@ -83,7 +80,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-08-03T07:35:51+09:00",
+      "oldest_rss": "2026-08-05T03:58:32+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -105,7 +102,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-05T04:00:22+09:00",
+      "oldest_rss": "2026-12-08T05:33:57+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -116,9 +113,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-05T02:22:11+09:00",
+      "oldest_rss": "2026-11-06T01:00:10+09:00",
       "gap_possible": false,
-      "matched": 2
+      "matched": 1
     },
     {
       "label": "MacroVoices",
@@ -127,9 +124,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-08-14T05:40:05+09:00",
+      "oldest_rss": "2026-08-21T05:48:46+09:00",
       "gap_possible": false,
-      "matched": 0
+      "matched": 2
     },
     {
       "label": "Fundstrat",
@@ -160,7 +157,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-05T05:43:35+09:00",
+      "oldest_rss": "2026-12-06T04:00:36+09:00",
       "gap_possible": false,
       "matched": 10
     },
@@ -182,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-16T23:41:49+09:00",
+      "oldest_rss": "2026-10-17T06:51:04+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -204,9 +201,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-09T23:49:21+09:00",
-      "gap_possible": false,
-      "matched": 0
+      "oldest_rss": "2026-12-10T22:28:06+09:00",
+      "gap_possible": true,
+      "matched": 1
     },
     {
       "label": "Bloomberg Podcasts",
@@ -215,8 +212,8 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-10T05:04:30+09:00",
-      "gap_possible": false,
+      "oldest_rss": "2026-12-11T00:06:23+09:00",
+      "gap_possible": true,
       "matched": 0
     },
     {
@@ -226,7 +223,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-09T08:00:09+09:00",
+      "oldest_rss": "2026-12-10T02:00:05+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -237,14 +234,14 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-05T08:15:02+09:00",
+      "oldest_rss": "2026-12-06T11:30:03+09:00",
       "gap_possible": false,
       "matched": 0
     }
   ],
   "quota": {
-    "yta_used_today": 3,
-    "yta_server_remaining": 7,
+    "yta_used_today": 1,
+    "yta_server_remaining": 9,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -253,8 +250,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 9,
-    "gemini_est_video_hours_today": 0.354,
+    "gemini_calls_today": 7,
+    "gemini_est_video_hours_today": 3.872,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -263,14 +260,14 @@
     "ready": 1,
     "unavailable": 0,
     "errors": 0,
-    "skipped_short": 1,
-    "expired": 0,
+    "skipped_short": 0,
+    "expired": 1,
     "left_pending": 0,
     "waiting_for_gemini": 4
   },
   "gemini_stats": {
-    "attempted": 4,
-    "ready": 1,
+    "attempted": 7,
+    "ready": 4,
     "not_speaking": 0,
     "busy": 0,
     "errors": 3,
@@ -281,6 +278,799 @@
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "PClqBqaIFsM",
+      "url": "https://www.youtube.com/watch?v=PClqBqaIFsM",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "description",
+      "title": "Dow Sinks Nearly 1,000 Points as the Market Selloff Continues | Thursday Dec 10 Live Trading",
+      "description": "tastylive — Thursday, December 10th 2026\nAll times CT\n\n8:00–8:14 AM — tastylive Pre-Market — Gus (R)\n\n8:15–8:30 AM — Morning News — Chris (R), Gus (R)\n\n8:30–8:44 AM — Opening Bell — Chris (R), Julia (R)\n\n8:45–8:59 AM — Live Trading on Tasty — Chris (R), Julia (R)\n\n9:00–9:19 AM — Tasty Guest — Chris (R), Henry Schwartz (R)\n\n9:20–9:39 AM — Trading Charts — Chris (R), Tim Knight\n\n9:40–9:59 AM — Tasty Guest — Chris (R), Cem Karsan (R)\n\n10:00–10:15 AM — Trades of the Day — Julia (R)\n\n10:15–10:30 AM — Trades of the Day — Chris (R)\n\n10:30–10:45 AM — Trades of the Day — Errol (R)\n\n10:45–11:00 AM — Trades of the Day — Gus (R)\n\n11:00–11:15 AM — Trades of the Day — Jermal (R)\n\n11:15–11:30 AM — Trades of the Day — Ilya (R)\n\n11:30–11:45 AM — Technical Trading — Danielle Shay\n\n11:45 AM–12:15 PM — Risk and Reward — Gus (R), Errol (R)\n\n12:15–12:45 PM — Know Your Options — Dr. Jim Schultz (R)\n\n12:45–1:00 PM — Market Measures — Gad\n\n1:00–1:30 PM — Forex Focus — Ilya (R), Glen\n\n1:30–1:59 PM — Live Trading with TP — TP (R)\n\n2:00–2:29 PM — Trading Charts — Tim Knight\n\n2:30–3:01 PM — Last Call — Chris (R), Ilya (R)\n\nEND OF SHOW — 3:01 PM CT\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the next level, whether you are new to trading or a seasoned vete",
+      "published_at": "2026-12-10T21:46:28Z",
+      "first_seen_at": "2026-12-11T06:50:35+09:00",
+      "is_short": false,
+      "transcript_status": "pending_quota",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "error",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 1,
+      "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1109330.",
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "A1UNjTp32Xc",
+      "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc",
+      "channel": "MacroVoices",
+      "channel_id": "UCICRehoZjq3ZtAWgRJX118A",
+      "channel_mode": "filter",
+      "person": "Jim Bianco",
+      "tier": 3,
+      "role": "core",
+      "match": "title",
+      "title": "MacroVoices #562 Jim Bianco: Where The Risks Are: FOMC, Encryption, Gold and France",
+      "description": "MacroVoices Erik Townsend & Patrick Ceresna welcome Jim Bianco. They discuss the Fed’s rate outlook, whether AI demand can justify the capex boom, and how cybersecurity risks and France’s debt crisis could affect markets. https://bit.ly/3XxVa3y \n\n✅Sign up for a FREE 14-day trial at Big Picture Trading: https://secure.bigpicturetrading.com/membership/signup/fOY4YJYX \n\n🔴 Subscribe to Patrick’s Youtube Channel: https://www.youtube.com/@Patrick_Ceresna\n \n🔴 Subscribe to Erik's Substack: https://eriktownsend.substack.com/",
+      "published_at": "2026-12-10T18:43:08Z",
+      "first_seen_at": "2026-12-11T03:50:37+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-11T10:10:35+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Jim Bianco appears in the video starting from 01:24 in a featured interview with host Erik Townsend, speaking extensively on macroeconomics, the Fed, AI, crypto, gold, and European fiscal issues.",
+      "stance": {
+        "us_equities": "not_stated",
+        "summary": "Jim Bianco did not provide a specific directional forecast for US equities, focusing instead on macro dynamics including Fed policy, US dollar strength, AI CapEx profitability, gold bottoms, and European fiscal risks."
+      },
+      "quotes": [
+        {
+          "t": "01:24",
+          "t_sec": 84,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "I think it was as expected. The market was pricing a 100% chance that the Fed was going to hike rates and that's exactly what they did.",
+          "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc&t=84s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "05:49",
+          "t_sec": 349,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "I think it's an unknowable because really the CapEx boom is really another way of saying, can they pay back all this debt? Can all the money that they spent be profitable?",
+          "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc&t=349s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "27:48",
+          "t_sec": 1668,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "Gold to me also was sitting on important support lines, 50% retracement being one of them, and was looking like it was trying to find a bottom.",
+          "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc&t=1668s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "30:27",
+          "t_sec": 1827,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "I think that the two things that really make it go are one interest rates, and we hiked again today and our rates are up, so we are a positive carry currency... And two, we are the safe haven.",
+          "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc&t=1827s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "37:05",
+          "t_sec": 2225,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "The way out is to leave the Euro, reinstitute the French Franc or the French Euro, which is effectively the French Franc, and then devalue their currency. That would give them a way to get out of it. But if they did that, they've effectively ended the EU.",
+          "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc&t=2225s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "45:00",
+          "t_sec": 2700,
+          "speaker": "Jim Bianco",
+          "topic": "",
+          "text": "I'm not bullish on their stock market. I'm just saying that now's not the time to be outrageously bearish on the European stock market because a lot of that bad news is already in it.",
+          "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc&t=2700s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-11T10:10:35+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "01:24",
+          "point": "The Fed's interest rate decision met 100% market expectations, though the unanimous vote was slightly surprising given pre-meeting expectations of dissents.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "03:00",
+          "point": "Calls for zero interest rates ignore the fact that sovereign yields are determined by growth outlooks, inflation expectations, and debt supply rather than credit ratings.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:49",
+          "point": "The ultimate sustainability of the AI CapEx boom remains uncertain because real corporate AI end-user demand metrics are not yet established.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "08:51",
+          "point": "Cheaper open-source AI models could invoke Jevons' paradox, leading to significantly higher total usage and revenue that justifies massive infrastructure spending.",
+          "condition": "",
+          "conviction": "hypothetical",
+          "horizon": ""
+        },
+        {
+          "t": "11:32",
+          "point": "Local political pushback against AI data centers will diminish once tech firms offer proper financial incentives, such as local infrastructure funding and tax support.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "13:35",
+          "point": "Jensen Huang will remain Nvidia's CEO despite governance concerns by accepting financial penalties and salary foreforfeitures due to his critical role as an innovator.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "17:09",
+          "point": "Bitcoin's sharp selloff was primarily a continuation of a 14-month downtrend rather than an immediate reaction to AI encryption hacking fears.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "27:48",
+          "point": "Gold has found a technical bottom around the 50% retracement level, driven by organic buying rather than a temporary rotation out of Bitcoin.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "30:27",
+          "point": "The US Dollar Index is supported by attractive interest rate yield differentials providing positive carry alongside global safe-haven capital inflows.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "37:05",
+          "point": "France's high public debt and interest rates above nominal growth represent a major threat to the Eurozone, as exiting the Euro to devalue a French Franc would dismantle the EU.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 110860,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 6,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "xs-DL9Mre3Q",
+      "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q",
+      "channel": "MacroVoices",
+      "channel_id": "UCICRehoZjq3ZtAWgRJX118A",
+      "channel_mode": "filter",
+      "person": "Jim Bianco",
+      "tier": 3,
+      "role": "core",
+      "match": "title",
+      "title": "MacroVoices #562 Jim Bianco: Where The Risk Are: FOMC, Encryption, Gold and France",
+      "description": "MacroVoices Erik Townsend & Patrick Ceresna welcome Jim Bianco. They discuss the Fed’s rate outlook, whether AI demand can justify the capex boom, and how cybersecurity risks and France’s debt crisis could affect markets. https://bit.ly/3XxVa3y \n\n\n\n \n\n\n\n✅Sign up for a FREE 14-day trial at Big Picture Trading: https://secure.bigpicturetrading.com/membership/signup/fOY4YJYX\n\n\n\n \n\n\n\n🔴 Subscribe to Patrick’s Youtube Channel: https://www.youtube.com/@Patrick_Ceresna\n\n\n\n \n\n\n\n🔴 Subscribe to Erik's Substack: https://eriktownsend.substack.com/",
+      "published_at": "2026-12-10T18:30:36Z",
+      "first_seen_at": "2026-12-11T03:50:37+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-11T10:10:35+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Jim Bianco appears on MacroVoices hosted by Erik Townsend starting at 01:24, discussing the FOMC meeting, Trump's interest rate stance, AI capex sustainability, Nvidia, Bitcoin encryption fears, Gold bottoming, US Dollar strength, and the French debt crisis.",
+      "stance": {
+        "us_equities": "not_stated",
+        "summary": "Jim Bianco discusses macroeconomic conditions, noting that the Fed's rate projections are appropriate for US growth, while highlighting the AI capex uncertainty, gold finding a bottom, US dollar strength, and France's sovereign debt crisis posing an existential threat to the Eurozone.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": ""
+      },
+      "quotes": [
+        {
+          "t": "01:24",
+          "t_sec": 84,
+          "speaker": "Jim Bianco",
+          "topic": "FOMC Meeting and Rate Hikes",
+          "text": "I think it was as expected. The market was pricing a 100% chance that the Fed was going to hike rates, and that's exactly what they did.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=84s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "02:11",
+          "t_sec": 131,
+          "speaker": "Jim Bianco",
+          "topic": "Fed Funds Rate Outlook",
+          "text": "2 to 3 rate hikes next year, that would put the funds rate at about 5%. That's a little more than Wall Street expected",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=131s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "03:00",
+          "t_sec": 180,
+          "speaker": "Jim Bianco",
+          "topic": "Trump and Interest Rates",
+          "text": "Never take your investment, interest rate investment advice from somebody in the real estate business. They always think that the appropriate interest rate is 0 to 1% in all environments all the time, and Trump is no different.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=180s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "05:49",
+          "t_sec": 349,
+          "speaker": "Jim Bianco",
+          "topic": "AI Capex Sustainability",
+          "text": "The capex boom is really another way of saying: Can they pay back all this debt? Can all the money that they spent be profitable?",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=349s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "07:25",
+          "t_sec": 445,
+          "speaker": "Jim Bianco",
+          "topic": "AI Demand Growth",
+          "text": "I can see a double or triple, I can't see a 10x in demand because of agentic AI.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=445s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "13:34",
+          "t_sec": 814,
+          "speaker": "Jim Bianco",
+          "topic": "Nvidia Leadership and CEO Compensation",
+          "text": "Jensen will stay as the CEO... but he's going to take a $1 salary, he and so is everybody on the board, and he's going to forgo hundreds of millions of dollars of stock options.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=814s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "17:12",
+          "t_sec": 1032,
+          "speaker": "Jim Bianco",
+          "topic": "Bitcoin and Encryption Scare",
+          "text": "Bitcoin has been declining for 14 months. It was already down more than 50% from its peak. It, I think, was in a downtrend. It was looking for a reason to go lower, and this story about the encryption gave it a reason to go lower.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=1032s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "28:21",
+          "t_sec": 1701,
+          "speaker": "Jim Bianco",
+          "topic": "Gold and Precious Metals Bottoming",
+          "text": "maybe what we've done is we've kind of washed out all the weak hands from that massive rally that we had last year in the precious metals. We're left with only strong hands, so that means no more sellers at this point, and now we've found a bottom, and we could start building on that bottom.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=1701s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "30:31",
+          "t_sec": 1831,
+          "speaker": "Jim Bianco",
+          "topic": "US Dollar Index Strength",
+          "text": "the two things that really make it go are one, interest rates, and we hiked again today, and our rates are up, so we are a positive carry currency... and two, we are the safe haven",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=1831s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "34:50",
+          "t_sec": 2090,
+          "speaker": "Jim Bianco",
+          "topic": "French Economic Growth vs Interest Rates",
+          "text": "5.5% growth, 5.5% interest rate seems to be appropriate. Now, in France, their nominal growth rate is around 2 to 2.5, and their interest rates are around 4 to 4.5. Their interest rates are way above their average investment.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=2090s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "37:05",
+          "t_sec": 2225,
+          "speaker": "Jim Bianco",
+          "topic": "French Debt Crisis and Eurozone Existence",
+          "text": "Their way out is to leave the euro, reinstitute the French franc or they called it the French euro... and then devalue their currency. That would give them a way to get out of it, but if they did that, they've effectively ended the EU. They've effectively ended the euro.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=2225s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "45:25",
+          "t_sec": 2725,
+          "speaker": "Jim Bianco",
+          "topic": "European Stock Market Outlook",
+          "text": "Now's not the time to be outrageously bearish on the European stock market because a lot of that bad news is already in it.",
+          "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q&t=2725s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-11T10:10:35+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "01:24",
+          "point": "The Fed's rate hike and dot-plot projections pointing to a ~5% funds rate align with expectations, though slightly above Wall Street estimates.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "03:00",
+          "point": "Donald Trump's insistence on lower interest rates reflects a real estate perspective rather than macroeconomic reality, as sovereign yields depend on inflation, growth, and debt issuance rather than credit ratings alone.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:49",
+          "point": "The long-term profitability of the AI capex boom remains uncertain because actual enterprise and end-user demand metrics for AI are currently unreliable.",
+          "condition": "",
+          "conviction": "unclear",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "07:25",
+          "point": "AI demand is more likely to double or triple rather than expand tenfold, determining whether infrastructure investment becomes overbuilt.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "13:34",
+          "point": "Jensen Huang staying as CEO of Nvidia despite significant financial concessions provides leadership stability that markets view positively.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "17:12",
+          "point": "Bitcoin's price drop was driven primarily by an existing 14-month downtrend rather than an immediate operational threat from AI-driven encryption cracking.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "28:21",
+          "point": "Gold has cleared out speculative weak hands and formed a durable bottom around $3,400-$3,500, setting up a renewed rally.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "30:31",
+          "point": "The US Dollar Index is supported by positive carry due to higher US interest rates and its status as the primary global safe haven.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "34:50",
+          "point": "France faces an unsustainable financial squeeze as borrowing costs significantly exceed its nominal GDP growth rate.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "37:05",
+          "point": "If France exits the Eurozone and devalues a reintroduced national currency to resolve its debt, it would trigger the collapse of both the Euro and the EU.",
+          "condition": "If France exits the Eurozone to devalue its currency",
+          "conviction": "risk_scenario",
+          "horizon": "long_term"
+        },
+        {
+          "t": "45:25",
+          "point": "European stock valuations already discount much of the negative debt and economic news, making extreme bearishness on European equities unwarranted.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 110158,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 12,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "kA84PnZrzRQ",
+      "url": "https://www.youtube.com/watch?v=kA84PnZrzRQ",
+      "channel": "Bloomberg Television",
+      "channel_id": "UCIALMKvObZNtJ6AmdCLP7Lg",
+      "channel_mode": "filter",
+      "person": "Jim Bianco",
+      "tier": 3,
+      "role": "core",
+      "match": "description",
+      "title": "Bloomberg Surveillance 12/10/2026",
+      "description": "Jonathan Ferro, Lisa Abramowicz and Annmarie Hordern speak daily with leaders and decision makers from Wall Street to Washington and beyond. No other program better positions investors and executives for the trading day than \"Bloomberg Surveillance.\"\r\n\r\nChapters:\r\n00:00:00 - Bloomberg Surveillance Begins\r\n00:04:10 - Peter Tchir, Academy Securities, Head of Macro Strategy\r\n00:15:08 - Bloomberg’s Michael Shepard on Jensen Huang Returning to Capitol Hill\r\n00:25:46 - Morning Movers with Vonnie Quinn\r\n00:30:30 - Daniel Newman, Futurim Group CEO\r\n00:41:11 - Jason Thomas, Carlyle Global Research & Investment Strategy Head\r\n00:54:10 - Jim Bianco, Bianco Research President & Macro Strategist\r\n01:04:12 - Gary Cohn, IBM Vice Chairman\r\n01:22:20 - Bloomberg’s Mandeep Singh on Nvidia Warning of ‘Material’ Fines Tied to Taiwan Chip Flows\r\n01:33:38 - Esther George, Former Kansas City Fed President\r\n01:44:05 - Rick Rieder, BlackRock CIO of Global Fixed Income\r\n02:04:43 - Michael McKee Reports on Latest CPI Data\r\n02:10:28 - Tiffany Wilding, PIMCO Economist\r\n02:22:12 - David Kelly, JPMorgan Asset Management Chief Global Strategist\r\n--------\r\nMore on Bloomberg Television and Markets\r\n \r\nLike this video? Subscribe and turn on notifications so you don't miss any videos from Bloomberg Markets & Finance: https://tinyurl.com/ysu5b8a9\r\nVisit http://www.bloomberg.com for business news & analysis, up-to-the-minute market data, features, profiles and more.\r\n \r\nConnect with Bloomberg Television on:\r\nX: ht",
+      "published_at": "2026-12-10T17:03:50Z",
+      "first_seen_at": "2026-12-11T02:20:40+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-11T10:10:35+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Jim Bianco appears via video conference from 54:25 to 1:00:21 and discusses economic slowing, Federal Reserve policy, inflation, and interest rates.",
+      "stance": {
+        "us_equities": "not_stated",
+        "summary": "Jim Bianco observes signs of economic moderation, particularly in data center buildouts, but believes US nominal GDP growth of around 5.5% justifies additional Federal Reserve rate hikes into 2027.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": ""
+      },
+      "quotes": [
+        {
+          "t": "54:26",
+          "t_sec": 3266,
+          "speaker": "Jim Bianco",
+          "topic": "economic slowing and AI data center buildout",
+          "text": "I don't know if we're starting to see cracks emerge, but we are definitely seeing signs of a slowing, and you could argue that a slowing might not be the worst thing in the world, when it comes especially to data center buildout because it's so critical to the economy, because we've been so worried about that it's been going too fast, and where are they going to get the revenue for it. So a slowing is not necessarily a bad thing.",
+          "url": "https://www.youtube.com/watch?v=kA84PnZrzRQ&t=3266s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "55:31",
+          "t_sec": 3331,
+          "speaker": "Jim Bianco",
+          "topic": "Fed interest rate hikes",
+          "text": "I'm in the camp of rate hike. I think that the economy, if you look at our economy, our nominal growth in our economy is around 5.5%, and it has been for the last couple of years, and it is projected to be that.",
+          "url": "https://www.youtube.com/watch?v=kA84PnZrzRQ&t=3331s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "58:00",
+          "t_sec": 3480,
+          "speaker": "Jim Bianco",
+          "topic": "FOMC consensus and communication",
+          "text": "I think that the problem is the whole structure of the press conference itself. It's designed with a chairman who's supposed to go up there and say, let me tell you what the consensus view is in the committee, but what he doesn't tell you is, there is no consensus view in the committee.",
+          "url": "https://www.youtube.com/watch?v=kA84PnZrzRQ&t=3480s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-11T10:10:35+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "54:26",
+          "point": "Signs of economic moderation are emerging, including in AI data center investments, which may be healthy given previous concerns over excessive expansion speed.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "54:52",
+          "point": "The general US economy remains solid, driven largely by a positive wealth effect from financial markets.",
+          "condition": "as long as financial markets hold together",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "55:31",
+          "point": "The Federal Reserve was correct to raise interest rates and should continue hiking rates into 2027, as nominal GDP growth remains near 5.5%.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "2027"
+        },
+        {
+          "t": "56:35",
+          "point": "The yield curve is not sending a recession signal because the critical 3-month to 10-year curve segment remains positively sloped by approximately 100 basis points.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "58:00",
+          "point": "The FOMC currently lacks a unified consensus, which creates a messaging disconnect when the Fed chairman attempts to present a single policy path.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "59:10",
+          "point": "Explicit forward guidance acts as a trap for the Federal Reserve by tying their hands to past commitments when economic conditions change.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 281051,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 3,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "e5FF_CbG_7A",
+      "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Cem Karsan Says This Bounce Is Countertrend and One More Drop Is Coming",
+      "description": "Cem Karsan reads the move off the session low as flows rather than news. Post Fed vol compression, the largest December expiration on record and dealers who were short stock against long calls, and a market that simply could not crash. He expects the positive flows to peak early next week, then thin volumes into Christmas. Then a look at bonds, gold and silver, and the case that this was not a hawkish reaction to a hawkish Fed.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 What was behind the short covering into the close\n00:29 Why this is classic structural flows and not macro\n02:17 How hawkish the Fed actually was\n03:22 What bonds gold and silver are saying\n04:17 The path into the biggest OpEx in history\n05:04 When the positive flows peak next week\n06:01 Why the credit story has not gone away\n07:51 Why the Fed needs legitimacy before QE\n09:11 A world where COVID never happened\n10:09 Sports betting versus investing\n11:24 A bull market in dopamine\n\n#tastylive #overtime #cemkarsan #fomc #opex #volatility #marketstructure #optionsflow #macro #markets\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original s",
+      "published_at": "2026-12-10T15:00:34Z",
+      "first_seen_at": "2026-12-11T00:25:37+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-11T10:10:35+09:00",
+      "transcript_language": null,
+      "transcript_chars": 13371,
+      "transcript_url": null,
+      "name_mentions": 2,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "be worth getting his opinion on because it  [7:46] pertains to some things in the stock market. But while we have them, Jem, there's there's you've been very open and we've all been talking about the Kabuki Theater and the song and dance that uh Fed chair Walsh, a friend of Stanley Draen Miller, of course, married to t",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-11T10:10:35+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Cem Karsan appears on screen and speaks throughout the video about equity market flows, volatility compression, Fed policy, and market structure.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Cem Karsan expects a short-term counter-trend rally in US equities over the next 2-3 weeks driven by structural flows, short positioning, and volatility compression peaking around mid-next week, followed by the next leg down in equities early next year.",
+        "targets": [],
+        "timeframe": "Next 2 to 3 weeks short-term upside; next leg down expected early next year."
+      },
+      "quotes": [
+        {
+          "t": "00:20",
+          "t_sec": 20,
+          "speaker": "Cem Karsan",
+          "topic": "market_flows",
+          "text": "this is classic structural flows. there really is no other way to talk about it.",
+          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=20s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 55.1,
+          "caption_sec": 280,
+          "caption_conflict": true,
+          "caption_checked": true
+        },
+        {
+          "t": "01:21",
+          "t_sec": 81,
+          "speaker": "Cem Karsan",
+          "topic": "us_equities",
+          "text": "if anything positioning is made people get a little bit shorter, a little more bearish in the context of very structurally positive flows and in the short-term that's very supportive.",
+          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=81s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 87.8,
+          "caption_sec": 64,
+          "caption_checked": true
+        },
+        {
+          "t": "05:04",
+          "t_sec": 304,
+          "speaker": "Cem Karsan",
+          "topic": "market_flows",
+          "text": "The path forward is structural positive flows peaking at the Monday into Wednesday of next week.",
+          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=304s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.8,
+          "caption_sec": 280,
+          "caption_checked": true
+        },
+        {
+          "t": "06:41",
+          "t_sec": 401,
+          "speaker": "Cem Karsan",
+          "topic": "us_equities",
+          "text": "my view is that those flows are in the short term given how bearishly positioned people are and what sentiment is is ripe for counter-trend, but I want to be clear it's counter-trend.",
+          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=401s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 92.8,
+          "caption_sec": 373,
+          "caption_checked": true
+        },
+        {
+          "t": "07:01",
+          "t_sec": 421,
+          "speaker": "Cem Karsan",
+          "topic": "volatility",
+          "text": "If there's one thing that's going to be dominant for the next three weeks, two to three weeks, it's vol compression.",
+          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=421s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.3,
+          "caption_sec": 404,
+          "caption_checked": true
+        },
+        {
+          "t": "07:11",
+          "t_sec": 431,
+          "speaker": "Cem Karsan",
+          "topic": "us_equities",
+          "text": "probably early next year after this period of almost head-scratching from a macro perspective vol compression support we'll get the next leg down.",
+          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=431s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 73.1,
+          "caption_sec": 436,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-11T10:10:35+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "00:20",
+          "point": "Post-Fed market action is driven by structural flows, vol compression, and OpEx vanna/charm flows rather than macro news.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "01:21",
+          "point": "Short positioning and bearish sentiment in the context of positive structural flows provide short-term support for equities.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:04",
+          "point": "Structural positive flows will peak around Monday to Wednesday of next week ahead of December OpEx.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "next week"
+        },
+        {
+          "t": "06:41",
+          "point": "The near-term upside in equities is a counter-trend rally within a broader deteriorating macro environment.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "07:01",
+          "point": "Volatility compression will be the dominant market factor over the next two to three weeks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "next 2-3 weeks"
+        },
+        {
+          "t": "07:11",
+          "point": "Equities are expected to experience their next major leg down early next year once volatility compression fades.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "early next year"
+        },
+        {
+          "t": "10:43",
+          "point": "The Fed will likely be forced to reverse course and ease policy within the next six to nine months as credit conditions tighten.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "6-9 months"
+        }
+      ],
+      "gemini_prompt_tokens": 27788,
+      "quotes_grade_count": {
+        "1차-A": 3,
+        "1차-B": 3,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "nkcPFxtb778",
       "url": "https://www.youtube.com/watch?v=nkcPFxtb778",
@@ -631,7 +1421,7 @@
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": null,
-      "gemini_status": "error",
+      "gemini_status": "unavailable",
       "gemini_model": null,
       "gemini_at": null,
       "gemini_mode": null,
@@ -639,7 +1429,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 2,
+      "gemini_error_count": 3,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1091150.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -819,7 +1609,7 @@
       "role": "core",
       "match": "description",
       "title": "Morningstar’s 2027 Outlook: The Year AI Makes It or Breaks It I December 10, 2026",
-      "description": "#TheMorningFilter #StockMarketOutlook #EconomicOutlook \n\nPlus, our expectations for stocks, bonds, economic growth, inflation and interest rates in the year ahead \n\nIn this bonus episode of The Morning Filter podcast, co-hosts Dave Sekera and Susan Dziubinski are joined by Morningstar chief economist Preston Caldwell to discuss Morningstar’s 2027 outlook for the markets and the economy. They discuss why 2027 should be a pivotal year for artificial intelligence and cover the impact AI will have on the economy. Tune in for Morningstar’s current forecasts for economic growth, inflation, and interest rates in 2027 and beyond. \n\nThey suggest how investors should position their portfolios in the new year based on valuations and headwinds in the market today. They close the episode with a discussion of some key (and under-discussed) risks to watch out for in the year ahead. \n\n Episode Highlights  \n\nWhy 2027 could be a defining year for artificial intelligence  \n\nThe impact AI will have on economic growth in 2027 and beyond  \n\n2027 will bring peak monetary policy tightness in the post-pandemic era. And then what?  \n\nHow to position an investment portfolio for 2027 based on valuations today  \n\nWhat to expect from bonds next year \n\nThe biggest risks for investors to monitor in 2027 \n\n\nRead about topics from this episode.  \n\n2027 Stock Market Outlook: The Year AI Makes It or Breaks It https://www.morningstar.com/markets/2027-stock-market-outlook-how-position-your-portfolio-stock-selecti",
+      "description": "#TheMorningFilter #StockMarketOutlook #EconomicOutlook \n\nPlus, our expectations for stocks, bonds, economic growth, inflation and interest rates in the year ahead \n\nIn this bonus episode of The Morning Filter podcast, co-hosts Dave Sekera and Susan Dziubinski are joined by Morningstar chief economist Preston Caldwell to discuss Morningstar’s 2027 outlook for the markets and the economy. They discuss why 2027 should be a pivotal year for artificial intelligence and cover the impact AI will have on the economy. Tune in for Morningstar’s current forecasts for economic growth, inflation, and interest rates in 2027 and beyond. \n\nThey suggest how investors should position their portfolios in the new year based on valuations and headwinds in the market today. They close the episode with a discussion of some key (and under-discussed) risks to watch out for in the year ahead. \n\n Episode Highlights  \n\nWhy 2027 could be a defining year for artificial intelligence  \n\nThe impact AI will have on economic growth in 2027 and beyond  \n\n2027 will bring peak monetary policy tightness in the post-pandemic era. And then what?  \n\nHow to position an investment portfolio for 2027 based on valuations today  \n\nWhat to expect from bonds next year \n\nThe biggest risks for investors to monitor in 2027 \n\n\nRead about topics from this episode.  \n\n2027 Stock Market Outlook\nhttps://www.morningstar.com/business/insights/research/stock-market-outlook\n \nMorningstar's Economic Outlook \nhttps://www.morningstar.com/",
       "published_at": "2026-12-09T20:21:19Z",
       "first_seen_at": "2026-12-10T05:50:34+09:00",
       "is_short": false,
@@ -834,7 +1624,7 @@
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": null,
-      "gemini_status": "error",
+      "gemini_status": "unavailable",
       "gemini_model": null,
       "gemini_at": null,
       "gemini_mode": null,
@@ -842,8 +1632,8 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 2,
-      "gemini_last_error": "error 403 video not accessible to Gemini",
+      "gemini_error_count": 3,
+      "gemini_last_error": "error 400 The YouTube video cannot be processed: no supported video format is available for it.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
       "appearance_source": null,
@@ -2070,7 +2860,7 @@
       "tier": 2,
       "role": "core",
       "match": "description",
-      "title": "The Wealth Effect Trap | What Tech IPO Selling Means for 2027",
+      "title": "The Trump Put Is Back. More IPO Shares Are Coming. Is the Market Allowed to Fall?",
       "description": "The AI buildout is creating two kinds of supply that investors have to reckon with. Data centers need customers for the computing power they produce, and the companies going public need buyers for their shares. On this week's Excess Returns Weekly Wrap, Jack Forehand and Matt Zeigler follow both sides of that trade and ask how a sustained drop in stock prices could reach household spending.\n\nHarris “Kuppy” Kupperman explains why even a busy data center can struggle to earn back its cost. John Pease follows the shares that early investors can sell months after an IPO and shows why a relatively small sale can move prices across a market. Andy Constan considers what it would take for the Fed to stick with its inflation fight through a selloff. Aahan Menon explains why a brief dip and a prolonged decline in the S&P 500 have different consequences for consumers, and Ben Hunt explains why he sees Nvidia's financing relationships as a weak point in the AI boom.\n\nWatch the full conversations\n\nHarris Kupperman on data centers as token factories and the case for owning a good business through a noisy stretch\nhttps://www.youtube.com/watch?v=HjNq5n1TlA8\n\nJohn Pease on IPO lockups, who buys the shares and how fund flows move prices\nhttps://www.youtube.com/watch?v=yc1ekKnsU-s\n\nDecember Last Call with Andy Constan on the Fed's inflation test, Aahan Menon on the wealth effect and Ben Hunt on the “Bank of Nvidia”\nhttps://www.youtube.com/watch?v=dYhIkJJeTwU\n\nTopics covered\n\n- Why Harris Kupper",
       "published_at": "2026-12-07T15:43:49Z",
       "first_seen_at": "2026-12-08T00:50:33+09:00",
@@ -3646,202 +4436,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "ennEPGx2aNg",
-      "url": "https://www.youtube.com/watch?v=ennEPGx2aNg",
-      "channel": "42 Macro",
-      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
-      "channel_mode": "dedicated",
-      "person": "Darius Dale",
-      "tier": 1,
-      "role": "core",
-      "match": "dedicated_channel",
-      "title": "The Macro Minute: What Does the NSA and CISA Warning Mean for the AI Trade?",
-      "description": "📘 How to Retire on Time and Comfortably - Out February 16\n\nIn his new book, Darius Dale shares the principles behind 42 Macro’s systematic approach to managing portfolio risk and investing for retirement.\n\nPreorder your copy here: https://retireontimebook.com/\n\n📧 42 Macro Newsletters\n\n42 Macro publishes The Weekly and The Monthly, helping investors understand the economic trends, market developments, and risks shaping financial markets.\n\nIf you're an investor who wants to know what's happening, why it matters, and what it could mean for your portfolio, subscribe here: \nhttps://42macro.com/insights?src=social\n\nTrack the trends on 42 Macro socials!\n\nTwitter: https://bit.ly/3GcrD2b\n\n LinkedIn: https://bit.ly/3m3h7lS\n\nFacebook: https://bit.ly/30TzWQn",
-      "published_at": "2026-12-03T21:00:03Z",
-      "first_seen_at": "2026-12-04T06:20:38+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-04T10:10:40+09:00",
-      "transcript_language": null,
-      "transcript_chars": 12733,
-      "transcript_url": null,
-      "name_mentions": 3,
-      "appearance_confirmed": true,
-      "appearance_excerpt": "[0:00] Happy Thursday out there team42. It's your skipper here Darius Dale to present our macro minute for Thursday December 3rd 2026. As always we'll start with the executive summary from today's lead off morning note. So let's dive right in. What do we learn to",
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.6-flash",
-      "gemini_at": "2026-12-04T10:10:40+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Darius Dale appears on screen and speaks throughout the entire video segment.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Darius Dale warns of an increased probability of a sustained risk-off market regime driven by cybersecurity vulnerabilities and AI-related costs rising faster than revenues across non-AI companies.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": "near term"
-      },
-      "quotes": [
-        {
-          "t": "00:14",
-          "t_sec": 14,
-          "speaker": "Darius Dale",
-          "topic": "cybersecurity warning and market regime",
-          "text": "the joint warning from the NSA and CISA regarding broad cybersecurity vulnerabilities increased the probability of a sustained risk-off market regime.",
-          "url": "https://www.youtube.com/watch?v=ennEPGx2aNg&t=14s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 98.7,
-          "caption_sec": 0,
-          "caption_checked": true
-        },
-        {
-          "t": "01:17",
-          "t_sec": 77,
-          "speaker": "Darius Dale",
-          "topic": "AI costs versus revenues",
-          "text": "All told, we continue to flag the fact that AI-related costs are likely rising much faster than AI-generated revenues for non-AI firms and the economy at large.",
-          "url": "https://www.youtube.com/watch?v=ennEPGx2aNg&t=77s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 99.4,
-          "caption_sec": 62,
-          "caption_checked": true
-        },
-        {
-          "t": "01:29",
-          "t_sec": 89,
-          "speaker": "Darius Dale",
-          "topic": "productivity boom theme inflection",
-          "text": "Consistent with our productivity boom theme, we believe this bearish dynamic positively inflects to a bullish tailwind in the coming quarters.",
-          "url": "https://www.youtube.com/watch?v=ennEPGx2aNg&t=89s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 99.3,
-          "caption_sec": 62,
-          "caption_checked": true
-        },
-        {
-          "t": "04:58",
-          "t_sec": 298,
-          "speaker": "Darius Dale",
-          "topic": "Nvidia regulatory risks and guidance",
-          "text": "federal and congressional investigations may reveal that back-door sales to China represented a meaningful enough portion of Nvidia sales that this afternoon's guidance may be negatively impacted.",
-          "url": "https://www.youtube.com/watch?v=ennEPGx2aNg&t=298s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 99.5,
-          "caption_sec": 278,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-04T10:10:40+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "00:14",
-          "point": "A joint warning from the NSA and CISA regarding broad cybersecurity vulnerabilities has heightened the likelihood of a sustained risk-off market regime.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        },
-        {
-          "t": "00:44",
-          "point": "Most non-AI businesses are spending more resources on implementing and defending against AI than they are generating revenue from it.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "short_term"
-        },
-        {
-          "t": "01:17",
-          "point": "AI-related expenditure is scaling faster than AI-driven revenue for non-AI firms, posing a temporary bearish dynamic for corporate earnings.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "short_term"
-        },
-        {
-          "t": "01:29",
-          "point": "The short-term bearish cost dynamic around AI is expected to eventually inflect into a bullish productivity tailwind in coming quarters.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "02:01",
-          "point": "Recent US economic data supports a resilient economic growth picture alongside sticky inflation trends.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "04:58",
-          "point": "Federal investigations into Nvidia regarding compliance and potential China export violations create downside risk for Nvidia's guidance.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": "short_term"
-        }
-      ],
-      "gemini_prompt_tokens": 22211,
-      "quotes_grade_count": {
-        "1차-A": 4,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "OfHbGWu9dc0",
-      "url": "https://www.youtube.com/watch?v=OfHbGWu9dc0",
-      "channel": "Morningstar",
-      "channel_id": "UChub1tZZuWn9YYHJZZYTbMg",
-      "channel_mode": "filter",
-      "person": "David Sekera",
-      "tier": 2,
-      "role": "core",
-      "match": "description",
-      "title": "3 Stocks to Sell and 3 Stocks to Buy in December I December 7, 2026",
-      "description": "#TheMorningFilter #StockstoBuy #StockstoSell \n\nPlus, Berkshire Hathaway and Warren Buffett. \n\nIn this new episode of The Morning Filter podcast, co-hosts Dave Sekera and Susan Dziubinski discuss Warren Buffett’s influence on Morningstar’s stock investing framework and Berkshire Hathaway’s performance this year. They preview this week’s Fed meeting as well as the upcoming earnings report from Broadcom. Tune in to find out if Marvell Technology remains a buy after earnings, why Morningstar downgraded its fair value estimate on Dell’s stock, and what potential outcome makes Clorox CLX an even more attractive investment today. \n\nThey answer a question from the audience about Altria’s MO possible pickup of Imperial Brands IMBBY. They close the show with a few stocks to sell in December and which stocks to buy instead. \n\nEpisode Highlights  \n\n00:00:00 Welcome\n00:02:02 Warren Buffett's death and Berkshire Hathaway BRK.A BRK.B in 2026\n00:08:24 How big will the Fed's interest rate hike be this week?\n00:10:21 Here's what to watch for in Broadcom's AVGO earnings report.\n00:13:50 Is Marvell Technology MRVL still a top stock pick after its recent rally?\n00:15:59 The market applauded Dell's DELL results. We cut the stock's fair value estimate.\n00:20:07 Overvalued stocks to sell this month and undervalued stocks to buy instead.\n\nRead about topics from this episode.  \n\nBonus Episode: Why Broadcom Stock Is Worth $650 https://youtu.be/TtIVwhZf-Bw?si=0ewzZLhq8GaLY9eB \n\nRemembering Warren Buffet",
-      "published_at": "2026-12-03T20:16:07Z",
-      "first_seen_at": "2026-12-05T00:50:32+09:00",
-      "is_short": false,
-      "transcript_status": "pending_quota",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": null,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "unavailable",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 3,
-      "gemini_last_error": "error 403 video not accessible to Gemini",
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -3858,7 +4452,7 @@
             "at": "2026-12-08T10:10:41+09:00",
             "url": "https://www.youtube.com/watch?v=blCw6-39nGk",
             "kind": "video",
-            "preview": "The Wealth Effect Trap | What Tech IPO Selling Means for 2027",
+            "preview": "The Trump Put Is Back. More IPO Shares Are Coming. Is the Market Allowed to Fall?",
             "grade": "1차-A",
             "published_at": "2026-12-07T15:43:49Z",
             "same_interview_as": [
@@ -3871,8 +4465,8 @@
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-08T10:10:41+09:00",
@@ -3899,6 +4493,15 @@
             "preview": "Cem Karsan Says the Fed Only Needs Credibility to Print Again",
             "grade": "1차-A",
             "published_at": "2026-12-10T02:00:07Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-11T10:10:35+09:00",
+            "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A",
+            "kind": "video",
+            "preview": "Cem Karsan Says This Bounce Is Countertrend and One More Drop Is Coming",
+            "grade": "1차-A",
+            "published_at": "2026-12-10T15:00:34Z",
             "noise_hint": false
           }
         ]
@@ -3942,6 +4545,48 @@
             "preview": "The Macro Minute: What Does China’s November Inflation Data Mean for the AI Race?",
             "grade": "1차-A",
             "published_at": "2026-12-09T21:00:03Z",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Jim Bianco": {
+        "role": "core",
+        "count": 3,
+        "non_noise": 3,
+        "items": [
+          {
+            "at": "2026-12-11T10:10:35+09:00",
+            "url": "https://www.youtube.com/watch?v=A1UNjTp32Xc",
+            "kind": "video",
+            "preview": "MacroVoices #562 Jim Bianco: Where The Risks Are: FOMC, Encryption, Gold and France",
+            "grade": "1차-B",
+            "published_at": "2026-12-10T18:43:08Z",
+            "same_interview_as": [
+              "xs-DL9Mre3Q"
+            ],
+            "earliest_published_at": "2026-12-10T18:30:36Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-11T10:10:35+09:00",
+            "url": "https://www.youtube.com/watch?v=xs-DL9Mre3Q",
+            "kind": "video",
+            "preview": "MacroVoices #562 Jim Bianco: Where The Risk Are: FOMC, Encryption, Gold and France",
+            "grade": "1차-B",
+            "published_at": "2026-12-10T18:30:36Z",
+            "same_interview_as": [
+              "A1UNjTp32Xc"
+            ],
+            "earliest_published_at": "2026-12-10T18:30:36Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-11T10:10:35+09:00",
+            "url": "https://www.youtube.com/watch?v=kA84PnZrzRQ",
+            "kind": "video",
+            "preview": "Bloomberg Surveillance 12/10/2026",
+            "grade": "1차-B",
+            "published_at": "2026-12-10T17:03:50Z",
             "noise_hint": false
           }
         ]
