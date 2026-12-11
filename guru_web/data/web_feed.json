@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-11T10:05:29+09:00",
+  "generated_at": "2026-12-11T21:05:28+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -54,7 +54,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 3,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -105,7 +105,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 1,
+      "items_in_window": 0,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -172,9 +172,9 @@
     }
   ],
   "stats": {
-    "discovered": 155,
-    "new_items": 9,
-    "decoded": 12,
+    "discovered": 160,
+    "new_items": 6,
+    "decoded": 9,
     "bodies": 1,
     "quotes_verified": 0,
     "video_candidates": 0,
@@ -991,44 +991,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Andy Constan",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Andy Constan: Webinar on macro economy and markets to be held soon",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-04T10:31:16+00:00",
-      "discovered_at": "2026-12-04T21:05:34+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4543433-macro-economy-markets-webinar/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4543433-macro-economy-markets-webinar/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Lyn Alden",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Lyn Alden Questions the Necessity of Freezing Satoshi’s Bitcoin Amid Quantum Theft Debate",
-      "outlet": "KuCoin",
-      "published_at": "2026-12-04T08:12:02+00:00",
-      "discovered_at": "2026-12-06T21:05:29+09:00",
-      "article_url": "https://www.kucoin.com/news/flash/lyn-alden-questions-necessity-of-freezing-satoshi-s-bitcoin-amid-quantum-theft-debate",
-      "canonical_url": "https://www.kucoin.com/news/flash/lyn-alden-questions-necessity-of-freezing-satoshi-s-bitcoin-amid-quantum-theft-debate",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -1063,27 +1025,9 @@
       },
       "Bob Elliott": {
         "role": "core",
-        "count": 5,
-        "non_noise": 5,
+        "count": 3,
+        "non_noise": 3,
         "items": [
-          {
-            "at": "2026-12-08T10:05:35+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4593269-fed-hawkish-stance-peak/",
-            "kind": "news_article",
-            "preview": "Fed to project hawkishness into 2027 as inflation peaks, Bob Elliott argues",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-07T12:30:08+00:00",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-08T10:05:35+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4548051-payrolls-fed-no-easing/",
-            "kind": "news_article",
-            "preview": "Low income growth and falling unemployment signal no Fed urgency, Bob Elliott notes",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-04T14:32:51+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-09T10:05:32+09:00",
             "url": "https://substack.com/@bobeunlimited/note/c-407756988",
@@ -1140,18 +1084,9 @@
       },
       "Joseph Wang": {
         "role": "shadow",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-12-08T10:05:35+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4594448-fed-hawkish-december-fomc/",
-            "kind": "news_article",
-            "preview": "Joseph Wang: December FOMC likely to be incrementally more hawkish as core inflation rises",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-07T13:41:21+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-10T10:05:39+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4629375-warsh-volcker-inflation-view/",
@@ -1193,22 +1128,6 @@
             "preview": "Bitcoin could be poised for a year-end rebound after a brutal sell-off, says Katie Stockton",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-08T13:28:19+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Mark Newton": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-08T10:05:35+09:00",
-            "url": "https://www.nacionale.com/en/articles/poundland-news-mark-newton-jones-steps-down-retail-trust-gordon-brothers",
-            "kind": "news_article",
-            "preview": "Why did Mark Newton-Jones step down from the Retail Trust? Poundland staff anger at the charity link",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-07T16:28:36+00:00",
             "noise_hint": false
           }
         ]
@@ -1301,18 +1220,9 @@
       },
       "Ryan Detrick": {
         "role": "core",
-        "count": 5,
-        "non_noise": 5,
+        "count": 4,
+        "non_noise": 4,
         "items": [
-          {
-            "at": "2026-12-08T10:05:35+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4603136-sp500-stocks-rise-tech-falls/",
-            "kind": "news_article",
-            "preview": "Majority of S&P 500 stocks are up while tech struggles, Ryan Detrick notes",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-07T22:15:29+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-09T21:05:28+09:00",
             "url": "https://www.carsongroup.com/insights/blog/9-things-to-remember-about-warren-buffett/",
