@@ -231,6 +231,121 @@ def t_freshness_slot():
     assert out["valid_for_report_date"] == "2026-12-04"
 
 
+
+def _publication_cases():
+    ss, s, v = flat()
+    good, ledger = full(NOW, s, v, init())
+    retry = kst(2026, 12, 4, 17, 5)
+    stale, _ = full(retry, {d: x for d, x in s.items() if d != ss[-1]}, v, ledger)
+    error = F.build(retry, ledger, STATS)
+    assert good["data_status"] == "OK"
+    assert stale["data_status"] == "STALE"
+    assert error["data_status"] == "ERROR"
+    return good, stale, error, ledger
+
+
+def t_publication_same_session_stale_preserves_good():
+    good, stale, _, _ = _publication_cases()
+    out = R.select_report_output(good, stale, STATS)
+    for key in ("data_status", "latest", "generated_at_kst", "valid_for_report_date", "run_id", "sources"):
+        assert out[key] == good[key], key
+    assert out["latest_attempt"]["data_status"] == "STALE"
+    assert out["latest_attempt"]["generated_at_kst"] == stale["generated_at_kst"]
+    assert "재수집 STALE" in out["report_lines"][-1]
+    assert "latest_attempt" not in good
+
+
+def t_publication_failsafe_and_consecutive_retry():
+    good, stale, error, _ = _publication_cases()
+    out = R.select_report_output(R.select_report_output(good, stale, STATS), error, STATS)
+    assert out["data_status"] == "OK" and out["latest"] == good["latest"]
+    assert out["latest_attempt"]["data_status"] == "ERROR"
+    assert sum("재수집" in line for line in out["report_lines"]) == 1
+    assert out["generated_at_kst"] == good["generated_at_kst"]
+
+
+def t_publication_fresh_ok_replaces():
+    good, stale, _, ledger = _publication_cases()
+    preserved = R.select_report_output(good, stale, STATS)
+    fresh, _ = full(kst(2026, 12, 4, 17, 15), *flat()[1:], ledger)
+    assert fresh["data_status"] == "OK"
+    out = R.select_report_output(preserved, fresh, STATS)
+    assert out == fresh and "latest_attempt" not in out
+
+
+def t_publication_other_day_or_session_does_not_carry_ok():
+    good, stale, _, ledger = _publication_cases()
+    next_day = F.build(kst(2026, 12, 7), ledger, STATS)
+    assert R.select_report_output(good, next_day, STATS) == next_day
+    different = dict(stale, expected_latest_session="2026-12-02")
+    assert R.select_report_output(good, different, STATS) == different
+    assert R.select_report_output({}, stale, STATS) == stale
+
+
+def t_publication_conflict_and_indeterminate_not_masked():
+    good, stale, _, _ = _publication_cases()
+    for status in ("CONFLICT", "INDETERMINATE"):
+        candidate = dict(stale, data_status=status)
+        assert R.select_report_output(good, candidate, STATS) == candidate
+
+
+def t_publication_off_window_cannot_replace_today():
+    good, _, _, ledger = _publication_cases()
+    late, _ = full(kst(2026, 12, 4, 18, 0), *flat()[1:], ledger)
+    assert late["valid_for_report_date"] is None
+    out = R.select_report_output(good, late, STATS)
+    assert out["valid_for_report_date"] == good["valid_for_report_date"]
+    assert out["generated_at_kst"] == good["generated_at_kst"]
+    assert out["latest_attempt"]["publication_reason"] == "OFF_WINDOW"
+    assert out["latest_attempt"]["run_slot"] == "OFF_WINDOW"
+
+
+def t_publication_never_promotes_bad_previous():
+    good, stale, _, _ = _publication_cases()
+    for previous in (
+        dict(good, data_status="STALE"),
+        dict(good, valid_for_report_date=None),
+        dict(good, latest={"ratio": None}),
+        dict(good, latest_session="2026-12-02"),
+    ):
+        assert R.select_report_output(previous, stale, STATS) == stale
+
+
+def t_publication_preserves_ledger_alert_view():
+    good, stale, _, ledger = _publication_cases()
+    _, s, v = with_signal()
+    signal_out, signal_ledger = full(NOW, s, v, init())
+    assert len(signal_out["active_alerts"]) == 1
+    # A degraded attempt can still produce valid historical ledger observations.
+    candidate = dict(stale, active_alerts=signal_out["active_alerts"],
+                     last_signal=signal_out["last_signal"])
+    out = R.select_report_output(good, candidate, STATS)
+    assert out["active_alerts"] == signal_out["active_alerts"]
+    assert out["last_signal"] == signal_out["last_signal"]
+    assert any("🔔" in line for line in out["report_lines"])
+
+
+def t_publication_real_file_normal_and_failsafe():
+    import json
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+    good, stale, error, ledger = _publication_cases()
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "report.json"
+        ledger_path = Path(tmp) / "ledger.json"
+        with patch.object(M, "OUT_JSON", str(path)), patch.object(M, "LEDGER", str(ledger_path)):
+            assert M.write_out(good, ledger) == good
+            out = M.write_out(stale, ledger)
+            assert out["data_status"] == "OK"
+            assert json.loads(ledger_path.read_text()) == ledger
+        # Failsafe uses the same writer, with a real F.build ERROR candidate.
+        out = R.publish_report(path, error, STATS)
+        assert out["latest_attempt"]["data_status"] == "ERROR"
+        assert json.loads(path.read_text()) == out
+        assert not path.with_name(path.name + ".tmp").exists()
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("t_"):
