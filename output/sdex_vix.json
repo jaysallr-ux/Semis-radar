@@ -2,11 +2,11 @@
  "schema": "sdex-vix/v2",
  "mode": "OBSERVATION_ONLY",
  "action": "NO_ACTION_SIGNAL",
- "generated_at_kst": "2026-12-10T17:55:50+09:00",
- "run_date_kst": "2026-12-10",
+ "generated_at_kst": "2026-12-11T09:36:51+09:00",
+ "run_date_kst": "2026-12-11",
  "run_slot": "OFF_WINDOW",
  "valid_for_report_date": null,
- "run_id": "48509270468",
+ "run_id": "48683066250",
  "rule": {
   "threshold": 2.0,
   "lookback_sessions": 20,
@@ -28,29 +28,31 @@
    "latest_obs": "2026-12-09"
   },
   "VIX_FRED": {
-   "last_updated": "2026-12-09 08:37:27-06",
-   "observation_end": "2026-12-08",
-   "latest_obs": "2026-12-08"
+   "last_updated": "2026-12-10 08:38:36-06",
+   "observation_end": "2026-12-09",
+   "latest_obs": "2026-12-09"
   },
   "SPX": {
    "source": "yfinance ^GSPC",
-   "latest_obs": "2026-12-09"
+   "latest_obs": "2026-12-10"
   }
  },
- "data_status": "OK",
- "expected_latest_session": "2026-12-09",
- "latest_session": "2026-12-09",
+ "data_status": "STALE",
+ "expected_latest_session": "2026-12-10",
+ "latest_session": "2026-12-10",
  "latest": {
-  "sdex": 61.8,
-  "vix": 20.73,
-  "vix_src": "CBOE",
-  "ratio": 2.9812,
-  "note": null
+  "sdex": null,
+  "vix": null,
+  "vix_src": null,
+  "ratio": null,
+  "note": "SDEX 없음"
  },
  "window_status": {
   "sessions": 21,
-  "valid": 21,
-  "missing": [],
+  "valid": 20,
+  "missing": [
+   "2026-12-10"
+  ],
   "conflict": []
  },
  "indeterminate_recent": [],
@@ -115,6 +117,6 @@
   "frozen": true
  },
  "report_lines": [
-  "🟢 SDEX/VIX 2.98 | 신규 투매 신호 없음 | 최근 신호 2026-11-20"
+  "⚠️ SDEX/VIX 판정 보류 — 데이터 갱신 지연 (2026-12-10 SDEX 없음) | Nasdaq 공식 SDEX 수동 확인: https://indexes.nasdaq.com/Index/Overview/SDEX (수동 확인값은 자동 판정에 반영 안 함) | 최근 신호 2026-11-20"
  ]
 }
