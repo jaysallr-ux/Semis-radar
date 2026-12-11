@@ -1,17 +1,20 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-11T10:10:35+09:00",
+  "generated_at": "2026-12-11T21:10:34+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-11T06:50:35+09:00",
-    "merged_from_discovery": 5,
+    "last_discovery_at": "2026-12-11T11:20:36+09:00",
+    "merged_from_discovery": 1,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 0,
-      "rejected": 0
+      "accepted": 1,
+      "rejected": 1,
+      "reasons": {
+        "IY5FHaBWhv4": "older than window"
+      }
     }
   },
   "quote_verify_threshold": 90,
@@ -58,7 +61,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-23T18:00:04+09:00",
+      "oldest_rss": "2026-10-25T00:00:20+09:00",
       "gap_possible": false,
       "matched": 2
     },
@@ -102,7 +105,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-08T05:33:57+09:00",
+      "oldest_rss": "2026-12-08T23:32:19+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -157,7 +160,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-06T04:00:36+09:00",
+      "oldest_rss": "2026-12-06T13:09:48+09:00",
       "gap_possible": false,
       "matched": 10
     },
@@ -201,9 +204,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-10T22:28:06+09:00",
-      "gap_possible": true,
-      "matched": 1
+      "oldest_rss": "2026-12-11T05:42:52+09:00",
+      "gap_possible": false,
+      "matched": 0
     },
     {
       "label": "Bloomberg Podcasts",
@@ -212,8 +215,8 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-11T00:06:23+09:00",
-      "gap_possible": true,
+      "oldest_rss": "2026-12-11T01:37:10+09:00",
+      "gap_possible": false,
       "matched": 0
     },
     {
@@ -223,7 +226,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-10T02:00:05+09:00",
+      "oldest_rss": "2026-12-10T06:07:13+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -234,14 +237,14 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-06T11:30:03+09:00",
+      "oldest_rss": "2026-12-07T05:30:12+09:00",
       "gap_possible": false,
       "matched": 0
     }
   ],
   "quota": {
-    "yta_used_today": 1,
-    "yta_server_remaining": 9,
+    "yta_used_today": 2,
+    "yta_server_remaining": 8,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -250,8 +253,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 7,
-    "gemini_est_video_hours_today": 3.872,
+    "gemini_calls_today": 14,
+    "gemini_est_video_hours_today": 6.543,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -263,21 +266,69 @@
     "skipped_short": 0,
     "expired": 1,
     "left_pending": 0,
-    "waiting_for_gemini": 4
+    "waiting_for_gemini": 5
   },
   "gemini_stats": {
     "attempted": 7,
-    "ready": 4,
-    "not_speaking": 0,
+    "ready": 1,
+    "not_speaking": 1,
     "busy": 0,
-    "errors": 3,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 0,
-    "chunked": 0,
+    "chunked": 1,
     "text_mode": 0,
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "UR3OZ3udkp0",
+      "url": "https://www.youtube.com/watch?v=UR3OZ3udkp0",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "description",
+      "title": "Traders Just Spent Millions Betting Against the Rally",
+      "description": "Signal vs Noise flags roughly $24 million of bearish SPY option premium concentrated in February and March, placed just before the Federal Reserve raised rates. The buyer is not paying for an immediate plunge. The structure survives December expiration, the holidays and the January Fed meeting, which makes it look less like a day trade and more like a position. Chris Vecchio lays out the macro backdrop and where this lines up with Cem Karsan's countertrend call.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Why traders were right about February\n01:20 The trade that crossed before the Fed\n02:24 How hawkish the Fed really was\n04:19 Why they can afford to be early\n06:16 The case for year end support\n07:49 The signal or the noise\n\n#tastylive #signalvsnoise #spy #optionsflow #unusualoptionsactivity #sp500 #bearishbets #volatility #fomc #stockmarket\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tas",
+      "published_at": "2026-12-11T02:05:28Z",
+      "first_seen_at": "2026-12-11T11:20:36+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": false,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "Gemini: person does not speak",
+      "gemini_status": "not_speaking",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-11T21:10:34+09:00",
+      "gemini_mode": "video",
+      "person_speaks": false,
+      "gemini_evidence": "Cem Karsan is mentioned by host Chris Vecchio, but does not personally appear or speak in the video.",
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "본인 발언 없음",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [],
+      "gemini_prompt_tokens": 16477,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "PClqBqaIFsM",
       "url": "https://www.youtube.com/watch?v=PClqBqaIFsM",
@@ -312,7 +363,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1109330.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -321,6 +372,261 @@
       "quotes_grade_count": {
         "1차-A": 0,
         "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "KQEep4YluEA",
+      "url": "https://www.youtube.com/watch?v=KQEep4YluEA",
+      "channel": "PreMarket Prep",
+      "channel_id": "UCBv33AsU80MB87Whtnx_9Fw",
+      "channel_mode": "filter",
+      "person": "Ryan Detrick",
+      "tier": 2,
+      "role": "core",
+      "match": "x_self_link",
+      "title": "Into Week End... | Stock Market Today | Ryan Detrick | David Prince | Dec 10, 2026",
+      "description": "The guys will recap the Fed's interest rate decision, Kevin Warsh's press briefing and probably most importantly, Broadcom's (AVGO) Q4 earnings report. \n\nAt 8:30 a.m. EST, the Street will get an important inflation reading with the Consumer Price Index (CPI) for the month of November. \n\nEarnings expected for Thursday morning are pretty limited to Ciena (CIEN); after hours on Thursday, traders and investors will get Costco (COST) and Planet Labs (PL)\n\nAs with most Thursdays, the PMP community will get two fabulous guests:\n- David Prince, of T3 Trading, for the regularly-scheduled T3 Thursday segment and\n- at 8:35 a.m., Ryan \"Statman\" Detrick, from Carson Group.\n\nJoin Joel, Dennis and Brent for the 3,684th episode of PreMarket Prep, live every trading day since 2013!\n\nGet prepped and ready for each trading day with the industry originators of pre-market prep. Find all the real news traders need to know about - and none of the news the mainstream media is pretending is moving the markets today. The PMP guys don't just highlight the important news, they dive in, analyze and give the real takes on what matters around Wall Street. \n\nCheck out our new live STN Newsfeed (beta) here: https://stocktradernetwork.com/newsfeed\n\nJoin the Stock Trader Network (STN) https://stocktradernetwork.com and trade with Dennis, Joel and others!\n\nListen on Spotify: https://open.spotify.com/show/0lAwCUr...\nListen on Apple Podcasts: https://podcasts.apple.com/ca/podcast...\n\nDisclaimer: the views, though",
+      "published_at": "2026-12-10T18:48:40+00:00",
+      "first_seen_at": "2026-12-11T21:10:34+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-11T21:10:34+09:00",
+      "transcript_language": null,
+      "transcript_chars": 192401,
+      "transcript_url": null,
+      "name_mentions": 28,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "[0:01] [music] the Fed CPI, Nvidia's 10 Q, Broadcom earnings, David Prince at 8:15,  [0:31] Ryan Dietrich at 8:35. We got a jam-packed show today. Heat. [music] Heat. [music] >> [music]  [1:07] [music] >> Okay. volatile after hour and pre-market session down 40 handles at 7223. Buck showing ",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-11T21:10:34+09:00",
+      "gemini_mode": "video_chunks_5",
+      "person_speaks": true,
+      "gemini_evidence": "Ryan Detrick joins the broadcast at 36:44 and speaks about Warren Buffett's historical investment performance and stats. / Ryan Detrick presents Carson Group research slides on screen and discusses his market outlook, credit spreads, Fed rate policy, labor market data, and portfolio positioning. / Ryan Detrick is mentioned by Dennis Dick at 79:43, but he does not appear or speak in the video. The ",
+      "stance": {
+        "us_equities": "bullish",
+        "summary": "Ryan Detrick maintains a bullish outlook on US equities, pointing out that broader high-yield credit spreads remain contained, corporate earnings estimates continue to move higher, and labor market metrics remain healthy. He recommends staying overweight equities with a diversified sector approach (such as healthcare, financials, and energy) rather than being overly concentrated in mega-cap technology."
+      },
+      "quotes": [
+        {
+          "t": "37:38",
+          "t_sec": 2258,
+          "speaker": "Ryan Detrick",
+          "topic": "",
+          "text": "All right, well again, thank you guys for having me back and morning everyone, and happy December out there.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=2258s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 52.9,
+          "caption_sec": 3942,
+          "caption_conflict": true,
+          "caption_checked": true
+        },
+        {
+          "t": "38:54",
+          "t_sec": 2334,
+          "speaker": "Ryan Detrick",
+          "topic": "",
+          "text": "So he created 99.9% of all of his wealth after he turned 50.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=2334s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 2327,
+          "caption_checked": true
+        },
+        {
+          "t": "39:40",
+          "t_sec": 2380,
+          "speaker": "Ryan Detrick",
+          "topic": "",
+          "text": "Put 10,000 bucks in in Berkshire Hathaway when he took over on May 10th, 1965, you'd have, what is that, $478 million as of the time of his passing. Take that same 10,000 and put it in the S&P 500, you'd have less than $5 million.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=2380s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 93.7,
+          "caption_sec": 2357,
+          "caption_checked": true
+        },
+        {
+          "t": "42:30",
+          "t_sec": 2550,
+          "speaker": "Ryan Detrick",
+          "topic": "credit markets and high yield spreads",
+          "text": "yes, the first domino to fall is the triple C and higher stuff, that's clearly showing the stress in the credit markets, but the good news is it's not really, it would go to credit, high credit next in my opinion, high yield I should say, and it's not in terms of spreads blowing out, so that's something we watch every single day.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=2550s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 2538,
+          "caption_checked": true
+        },
+        {
+          "t": "43:32",
+          "t_sec": 2612,
+          "speaker": "Ryan Detrick",
+          "topic": "S&P 500 returns after Fed rate hikes",
+          "text": "Future returns after a hike are actually much better for the S&P 500, at least going out one year.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=2612s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 2599,
+          "caption_checked": true
+        },
+        {
+          "t": "45:34",
+          "t_sec": 2734,
+          "speaker": "Ryan Detrick",
+          "topic": "equity positioning",
+          "text": "We're unconstrained tactical models, we're running about 65 to 66% equity, so overweight equities. If 60/40 is kind of the benchmark, which it is, we're still overweight equities, yes.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=2734s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.7,
+          "caption_sec": 2719,
+          "caption_checked": true
+        },
+        {
+          "t": "47:53",
+          "t_sec": 2873,
+          "speaker": "Ryan Detrick",
+          "topic": "Treasury yields",
+          "text": "We've been in the camp all year and remain there, that yields are probably continue to trickle higher.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=2873s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 95.0,
+          "caption_sec": 2873,
+          "caption_checked": true
+        },
+        {
+          "t": "58:28",
+          "t_sec": 3508,
+          "speaker": "Ryan Detrick",
+          "topic": "market outlook and bear market odds",
+          "text": "I think that the odds of a bear market, in our opinion, are still pretty slim here.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=3508s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 95.0,
+          "caption_sec": 3487,
+          "caption_checked": true
+        },
+        {
+          "t": "1:01:43",
+          "t_sec": 3703,
+          "speaker": "Ryan Detrick",
+          "topic": "recession indicators and thesis invalidation",
+          "text": "If initial jobless claims start to spike up, once they get going, they keep going, the unemployment rate once it starts to spike up, it keeps going, I mean, that's a sign that the economy is in trouble.",
+          "url": "https://www.youtube.com/watch?v=KQEep4YluEA&t=3703s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 99.0,
+          "caption_sec": 3699,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-11T21:10:34+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "37:59",
+          "point": "Berkshire Hathaway outperformed the S&P 500 across multiple decades, including the 1960s, 1970s, 1980s, and 1990s.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "38:54",
+          "point": "Nearly 99.9% of Warren Buffett's total wealth was accumulated after he turned 50 years old.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "39:40",
+          "point": "A $10,000 investment in Berkshire Hathaway starting in May 1965 grew to $478 million compared to less than $5 million if invested in the S&P 500.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "41:55",
+          "point": "Broader high-yield credit spreads remain well-contained, signaling that the broader economy and credit markets are healthy despite stress in lower-rated CCC credit.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "43:32",
+          "point": "S&P 500 one-year forward returns after Fed rate hikes have historically outperformed returns following rate cuts.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "1 year"
+        },
+        {
+          "t": "45:34",
+          "point": "Carson Group portfolios remain overweight equities at roughly 65-66% allocation while moderating exposure to tech to maintain broad diversification.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "47:53",
+          "point": "US Treasury yields are likely to continue trickling higher due to ongoing solid nominal GDP growth.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "49:07",
+          "point": "Non-tech sectors such as healthcare, financials, and energy could outperform technology stocks over the next two to three years.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "2-3 years"
+        },
+        {
+          "t": "52:10",
+          "point": "The US labor market remains solid with historically low initial and continuing jobless claims, counteracting recession and job loss fears.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "53:59",
+          "point": "The Fed is likely to enact two to three additional rate hikes in the first half of the year as inflation remains persistent.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "first half of next year"
+        },
+        {
+          "t": "58:28",
+          "point": "The probability of entering a full bear market remains slim, as rapid stock market corrections historically rarely evolve into bear markets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "1:01:43",
+          "point": "A sharp rise in initial jobless claims or a breakdown in credit spreads above major prior peaks would indicate economic trouble and invalidate the bullish view.",
+          "condition": "If initial jobless claims spike or credit spreads break prior peaks",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 349017,
+      "quotes_grade_count": {
+        "1차-A": 8,
+        "1차-B": 1,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -3161,6 +3467,52 @@
       }
     },
     {
+      "video_id": "OfHbGWu9dc0",
+      "url": "https://www.youtube.com/watch?v=OfHbGWu9dc0",
+      "channel": "Morningstar",
+      "channel_id": "UChub1tZZuWn9YYHJZZYTbMg",
+      "channel_mode": "filter",
+      "person": "David Sekera",
+      "tier": 2,
+      "role": "core",
+      "match": "description",
+      "title": "3 Stocks to Sell and 3 Stocks to Buy in December I December 7, 2026",
+      "description": "#TheMorningFilter #StockstoBuy #StockstoSell \n\nPlus, Berkshire Hathaway and Warren Buffett. \n\nIn this new episode of The Morning Filter podcast, co-hosts Dave Sekera and Susan Dziubinski discuss Warren Buffett’s influence on Morningstar’s stock investing framework and Berkshire Hathaway’s performance this year. They preview this week’s Fed meeting as well as the upcoming earnings report from Broadcom. Tune in to find out if Marvell Technology remains a buy after earnings, why Morningstar downgraded its fair value estimate on Dell’s stock, and what potential outcome makes Clorox CLX an even more attractive investment today. \n\nThey answer a question from the audience about Altria’s MO possible pickup of Imperial Brands IMBBY. They close the show with a few stocks to sell in December and which stocks to buy instead. \n\nEpisode Highlights  \n\n00:00:00 Welcome\n00:02:02 Warren Buffett's death and Berkshire Hathaway BRK.A BRK.B in 2026\n00:08:24 How big will the Fed's interest rate hike be this week?\n00:10:21 Here's what to watch for in Broadcom's AVGO earnings report.\n00:13:50 Is Marvell Technology MRVL still a top stock pick after its recent rally?\n00:15:59 The market applauded Dell's DELL results. We cut the stock's fair value estimate.\n00:20:07 Overvalued stocks to sell this month and undervalued stocks to buy instead.\n\nRead about topics from this episode.  \n\nBonus Episode: Why Broadcom Stock Is Worth $650 https://youtu.be/TtIVwhZf-Bw?si=0ewzZLhq8GaLY9eB \n\nRemembering Warren Buffet",
+      "published_at": "2026-12-07T14:40:48Z",
+      "first_seen_at": "2026-12-11T21:10:34+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
       "video_id": "CGK8na-QTCI",
       "url": "https://www.youtube.com/watch?v=CGK8na-QTCI",
       "channel": "Joseph Wang",
@@ -4443,40 +4795,11 @@
     "lookback_hours": 72,
     "note": "Finding aid only, never evidence. Entries newer than the run's checkpoint (by the clock named here) are this run's new material. A person with at least one entry where noise_hint is false after the checkpoint must not be listed under '새 발언 없음'; read the full record before writing about it. noise_hint=true marks only obvious noise (games, bare reactions with nothing quoted); everything else still needs judging. If the checkpoint is older than lookback_hours, scan the full feed instead.",
     "people": {
-      "Andy Constan": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-08T10:10:41+09:00",
-            "url": "https://www.youtube.com/watch?v=blCw6-39nGk",
-            "kind": "video",
-            "preview": "The Trump Put Is Back. More IPO Shares Are Coming. Is the Market Allowed to Fall?",
-            "grade": "1차-A",
-            "published_at": "2026-12-07T15:43:49Z",
-            "same_interview_as": [
-              "dYhIkJJeTwU"
-            ],
-            "earliest_published_at": "2026-12-05T15:34:16Z",
-            "noise_hint": false
-          }
-        ]
-      },
       "Cem Karsan": {
         "role": "core",
-        "count": 4,
-        "non_noise": 4,
+        "count": 3,
+        "non_noise": 3,
         "items": [
-          {
-            "at": "2026-12-08T10:10:41+09:00",
-            "url": "https://www.youtube.com/watch?v=Q8iuMJsmv4Q",
-            "kind": "video",
-            "preview": "Cem Karsan Says This Vol Crush Is Structural and Not Real",
-            "grade": "1차-A",
-            "published_at": "2026-12-08T01:00:33Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-09T10:10:34+09:00",
             "url": "https://www.youtube.com/watch?v=mTb_i4KJm-0",
@@ -4508,27 +4831,9 @@
       },
       "Darius Dale": {
         "role": "core",
-        "count": 4,
-        "non_noise": 4,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-12-08T10:10:41+09:00",
-            "url": "https://www.youtube.com/watch?v=FTpHzNFdhz4",
-            "kind": "video",
-            "preview": "The Macro Minute: What’s at Stake as Jensen Huang Returns to Washington?",
-            "grade": "1차-A",
-            "published_at": "2026-12-07T21:00:03Z",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-08T10:10:41+09:00",
-            "url": "https://www.youtube.com/watch?v=ky2XiODI2PQ",
-            "kind": "video",
-            "preview": "Should Investors Chase Wall Street’s Call to Panic Buy on “Peak Fed Hawkishness”?",
-            "grade": "1차-A",
-            "published_at": "2026-12-07T15:13:20Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-09T10:10:34+09:00",
             "url": "https://www.youtube.com/watch?v=q_-pcociqZ4",
@@ -4607,22 +4912,6 @@
           }
         ]
       },
-      "Mark Newton": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-08T10:10:41+09:00",
-            "url": "https://www.youtube.com/watch?v=7jPhXlSFKCA",
-            "kind": "video",
-            "preview": "Mark Newton's 2027 Technical Outlook",
-            "grade": "1차-A",
-            "published_at": "2026-12-07T19:16:54Z",
-            "noise_hint": false
-          }
-        ]
-      },
       "Mike Wilson": {
         "role": "observer",
         "count": 1,
@@ -4635,6 +4924,22 @@
             "preview": "A new cyclical bull market just started in November, says Morgan Stanley's Mike Wilson",
             "grade": "1차-B",
             "published_at": "2026-12-08T13:01:21+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Ryan Detrick": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-11T21:10:34+09:00",
+            "url": "https://www.youtube.com/watch?v=KQEep4YluEA",
+            "kind": "video",
+            "preview": "Into Week End... | Stock Market Today | Ryan Detrick | David Prince | Dec 10, 2026",
+            "grade": "1차-A",
+            "published_at": "2026-12-10T18:48:40+00:00",
             "noise_hint": false
           }
         ]
