@@ -1300,7 +1300,10 @@ def run(yta_key: str | None, supadata_key: str | None, http: Http | None = None,
             v["appearance_confirmed"], v["appearance_source"] = True, "dedicated_channel"
         else:
             v["appearance_confirmed"], v["appearance_source"] = None, None  # unconfirmed until Gemini answers
+        team = by_person[v["person"]].get("team_account") and v["channel_mode"] == "dedicated"
         for q in v["quotes"]:
+            if team:  # a research team's own channel: every speaker is the team (observers only)
+                q["speaker_verified"] = True
             q.setdefault("speaker_verified", speaker_ok(by_person[v["person"]], q.get("speaker", "")))
             if not q.get("grade"):
                 q["grade"] = "1차-B"  # no caption check (yet): Gemini direct video check only

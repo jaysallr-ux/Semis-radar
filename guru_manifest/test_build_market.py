@@ -45,7 +45,19 @@ def test_spx_block_math():
 
 def test_build_runs():
     out = bm.build(now=k(2026, 12, 13, 8, 30), rows=[], source=None, errs=["x"])
-    assert out["runs"]["next_1100"]["at_kst"].startswith("2026-12-13T11:00")
-    assert out["runs"]["next_1100"]["last_closed_session"] == "2026-12-11"
+    assert out["runs"]["report_1100"]["at_kst"].startswith("2026-12-13T11:00")
+    assert out["runs"]["next_report_1100"]["at_kst"].startswith("2026-12-14T11:00")
+    assert out["runs"]["next_report_1100"]["last_closed_session"] == "2026-12-11"
     assert out["sessions"]["upcoming"][0] == {"n": 1, "date": "2026-12-14"}
     assert out["spx"]["close"] is None and out["errors"] == ["x"]
+
+
+def test_build_at_1040_weekday():
+    # Tue 12/15 10:40 KST build: today's report is 11:00 Tue; the next report is Wed 11:00, by when Tue 12/15 has closed
+    out = bm.build(now=k(2026, 12, 15, 10, 40), rows=[], source=None, errs=[])
+    assert out["runs"]["report_1100"]["last_closed_session"] == "2026-12-14"
+    assert out["runs"]["next_report_1100"]["at_kst"].startswith("2026-12-16T11:00")
+    assert out["runs"]["next_report_1100"]["last_closed_session"] == "2026-12-15"
+    # Fri 12/18 10:40 KST: next report is Sat 11:00, by when Fri 12/18 US has closed
+    out = bm.build(now=k(2026, 12, 18, 10, 40), rows=[], source=None, errs=[])
+    assert out["runs"]["next_report_1100"]["last_closed_session"] == "2026-12-18"

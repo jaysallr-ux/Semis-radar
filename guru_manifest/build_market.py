@@ -6,9 +6,11 @@ Fields
        20 sessions incl. today), dd_from_20d_high_pct, source. null values mean the fetch failed.
   sessions: last_completed (US date of the newest finished session at generated_at), recent (last 25 finished
        sessions, newest last) and upcoming (next 40 sessions, index 1 = the next session to trade).
-  runs: for the next 11:00 and 22:00 KST runs, the newest US session that has closed by then.
-An expiry written as "N US sessions after date D" is the session at position N after D in recent+upcoming;
-"expires before the next run" means that session date <= runs.next_1100.last_closed_session.
+  runs: report_1100 = the 11:00 KST report this file is built for (the first 11:00 after generated_at; the file is
+       built at 10:40), next_report_1100 = the 11:00 report after that. Each has last_closed_session, the newest US
+       session closed by then.
+An expiry is the session N sessions after the source date in recent+upcoming; a stance is expired once
+sessions.last_completed >= expiry. "Expires before the next report" means expiry <= runs.next_report_1100.last_closed_session.
 
 Usage: python guru_manifest/build_market.py
 """
@@ -122,9 +124,9 @@ def build(now: datetime | None = None, rows=None, source=None, errs=None) -> dic
     closed = last_closed(now)
     if rows is None:
         rows, source, errs = fetch_spx()
+    report = next_run(now, 11)
     runs = {}
-    for key, hour in (("next_1100", 11), ("next_2200", 22)):
-        t = next_run(now, hour)
+    for key, t in (("report_1100", report), ("next_report_1100", report + timedelta(days=1))):
         runs[key] = {"at_kst": t.isoformat(timespec="minutes"), "last_closed_session": last_closed(t).isoformat()}
     return {
         "generated_at": now.isoformat(timespec="seconds"),
