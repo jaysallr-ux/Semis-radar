@@ -4,8 +4,7 @@ name: guru-flow-shadow
 # not read by the report, audits, T1/T2 stances or alerts. Once a day, KST 08:47.
 on:
   workflow_dispatch: {}
-  schedule:
-    - cron: "47 23 * * *"
+  # schedule removed 2026-12 (v2.8): McElligott dropped; manual dispatch only.
 
 permissions:
   contents: write
