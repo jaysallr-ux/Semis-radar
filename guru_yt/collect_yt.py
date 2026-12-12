@@ -1081,7 +1081,7 @@ def run(yta_key: str | None, supadata_key: str | None, http: Http | None = None,
                 continue
             if v.get("role", "core") != "core":
                 v["transcript_status"] = "not_needed"
-                v["last_error"] = f"{v['role']}: captions are reserved for the core 11"
+                v["last_error"] = f"{v['role']}: captions are reserved for the core (T1)"
                 continue
             if int(v.get("tier") or 9) not in cfg.get("caption_tiers", [1, 2, 3]):
                 v["transcript_status"] = "not_needed"
