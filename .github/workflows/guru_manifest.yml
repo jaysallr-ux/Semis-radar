@@ -33,6 +33,13 @@ jobs:
       - name: Build manifest
         run: |
           if [ "${{ github.event.inputs.force }}" = "true" ]; then python guru_manifest/build_manifest.py --force; else python guru_manifest/build_manifest.py; fi
+      - name: Build market data
+        # SPX close/1d/5d/20d-high drawdown and the US session calendar for the report (market.json).
+        # A failed fetch writes null figures; it never blocks the manifest.
+        continue-on-error: true
+        run: |
+          pip install -q yfinance requests
+          python guru_manifest/build_market.py
       - name: Build report pack
         # The feed entries behind each ledger set, copied verbatim with a body hash (one JSON per set), so the
         # 11:00 report reads one file instead of ~1.1 MB of raw feeds.
