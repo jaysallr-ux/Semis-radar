@@ -1,16 +1,16 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-13T08:31:40+09:00",
+  "generated_at": "2026-12-13T08:38:29+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-13T03:20:42+09:00",
-    "merged_from_discovery": 1,
+    "last_discovery_at": "2026-12-13T08:31:40+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 1,
+      "accepted": 0,
       "rejected": 0
     }
   },
@@ -71,7 +71,7 @@
       "list_source": "data_api",
       "oldest_rss": "2026-10-13T22:11:12+09:00",
       "gap_possible": false,
-      "matched": 1
+      "matched": 2
     },
     {
       "label": "Monetary Matters",
@@ -159,7 +159,7 @@
       "list_source": "data_api",
       "oldest_rss": "2026-12-08T09:00:11+09:00",
       "gap_possible": false,
-      "matched": 12
+      "matched": 17
     },
     {
       "label": "Maggie Lake Talking Markets",
@@ -237,6 +237,17 @@
       "oldest_rss": "2026-12-09T01:07:09+09:00",
       "gap_possible": false,
       "matched": 0
+    },
+    {
+      "label": "MenthorQ",
+      "channel_id": "UC7fQs5Toc9ODEQG0ih54W2w",
+      "resolved_by": "@menthorq",
+      "rss_ok": true,
+      "rss_count": 50,
+      "list_source": "data_api",
+      "oldest_rss": "2026-12-01T10:36:03+09:00",
+      "gap_possible": false,
+      "matched": 5
     }
   ],
   "quota": {
@@ -250,8 +261,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 15,
-    "gemini_est_video_hours_today": 9.14,
+    "gemini_calls_today": 18,
+    "gemini_est_video_hours_today": 10.381,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -261,16 +272,16 @@
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
-    "expired": 0,
+    "expired": 8,
     "left_pending": 0,
     "waiting_for_gemini": 5
   },
   "gemini_stats": {
     "attempted": 3,
-    "ready": 2,
+    "ready": 3,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 1,
+    "errors": 0,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -423,6 +434,173 @@
       "quotes_grade_count": {
         "1차-A": 0,
         "1차-B": 5,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "h-uDR9AcuGo",
+      "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo",
+      "channel": "Excess Returns",
+      "channel_id": "UCPYvx_y92dvI1PSdiho0ALw",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "description",
+      "title": "Big Sell-Off. Big Santa Rally? What the Options Market Says Comes Next",
+      "description": "Brent Kochuba of SpotGamma explains why December options expiration could change the direction of the S&P 500 even if the news stays bad. In this month’s OPEX Effect, Brent and Jack Forehand look at what happens to stocks when investors buy protection ahead of a selloff and what changes when those hedges expire.\n\nBrent lays out two paths to year-end. If stocks fall sharply into December 18, expiring puts could ease selling pressure and set up a Christmas rally. If the S&P 500 reaches 7,250 before expiration, he sees a stronger case for stocks to trade sideways. He explains why so many puts sit at that level, how the JPMorgan collar figures in, and how far the index can move before that strike loses its pull.\n\nJack and Brent also look at two clues investors can follow outside the options market. One is the gap between what stocks do overnight and what investors see during trading hours. The other is CoreWeave, where weakness in the AI trade has been more pronounced than in the Nasdaq.\n\nTopics covered:\n- Why peak fear is easier to recognize in hindsight\n- How dealer hedging can accelerate both a selloff and a rebound\n- What weak call demand says about investors’ appetite for upside\n- What the Thanksgiving rebound can teach investors about December expiration\n- How a holiday-shortened week changes the cost of holding puts\n- Why Brent Kochuba is watching the S&P 500’s 7,250 strike into December 31\n- What closing prices reveal about volatility that the trading day can miss\n- Why C",
+      "published_at": "2026-12-12T15:00:03Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core 11",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-13T08:38:29+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Brent Kochuba appears on screen and speaks extensively throughout the video analyzing options market positioning, gamma curves, and price expectations for US equities.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Brent Kochuba expects short-term downside and elevated volatility for US equities toward 6,800–6,900 ahead of the December 18 OPEX, followed by a strong year-end rally targeting 7,250 by December 31.",
+        "targets": [
+          "6800",
+          "7250"
+        ],
+        "timeframe": "Through end of December"
+      },
+      "quotes": [
+        {
+          "t": "05:08",
+          "t_sec": 308,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "I think the market could rally to in this case 7250, or we go down to 6800, that's kind of like what I see over the next 1 to 2 weeks.",
+          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=308s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "05:54",
+          "t_sec": 354,
+          "speaker": "Brent Kochuba",
+          "topic": "volatility",
+          "text": "I feel like VIX should be 30, and I think there's a good chance to see VIX 30 before we get into OPEX next week.",
+          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=354s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "27:13",
+          "t_sec": 1633,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "I think that we could still have a pretty good drawdown in markets. Markets disagreeing with me this morning so far as we're at 7120, but I don't see support in the market from an options perspective until really 69 to 6800.",
+          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=1633s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "27:36",
+          "t_sec": 1656,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "I think that you want to buy December options expiration and I think we could get a huge move to 7250 by year end and kind of pin there at year end.",
+          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=1656s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "44:33",
+          "t_sec": 2673,
+          "speaker": "Brent Kochuba",
+          "topic": "volatility",
+          "text": "I argue that vol could very well be too cheap, and if that is too cheap then vol's got to catch up to where realized vol is and then spike over that to get some vol premium, which is a big risk for the market between now and I think Wednesday, Thursday.",
+          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=2673s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "59:20",
+          "t_sec": 3560,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "I think we could puke down to 6800 by next week, and then that could stage just a really, really big rally, with 7250 the number you've really got to watch.",
+          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=3560s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-13T08:38:29+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "01:42",
+          "point": "The market is facing a confluence of multiple macro and geopolitical risks including interest rates, war, and AI credit concerns.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:54",
+          "point": "The VIX could spike to around 30 before next week's options expiration as volatility expands.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "27:13",
+          "point": "Options positioning shows minimal key support for the S&P 500 until the 6,800 to 6,900 area.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "27:36",
+          "point": "After the December OPEX clears, equities are positioned for a strong year-end rally targeting 7,250.",
+          "condition": "after December 18 OPEX",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "39:00",
+          "point": "Dealer gamma remains strongly negative below 7,500 on the S&P 500, which accelerates market moves in either direction.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "44:33",
+          "point": "Implied volatility is currently underpriced relative to realized volatility, creating near-term risk of a volatility spike.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "47:11",
+          "point": "A large concentration of put positions at 7,250 expiring December 31 could act as a price magnet for the market into year-end.",
+          "condition": "if volatility contracts post-OPEX",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 119108,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 6,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -1784,6 +1962,160 @@
       }
     },
     {
+      "video_id": "ZR7wNAAIqSs",
+      "url": "https://www.youtube.com/watch?v=ZR7wNAAIqSs",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "title",
+      "title": "Brent Kochuba Cannot Find a Single Marginal Buyer",
+      "description": "Brent Kochuba of SpotGamma tells Jermal Chandler he cannot work out who is left to buy. The S&P has fallen 5 percent in a week, which annualizes to far more volatility than the VIX is pricing, and he sees no real support until the 6,800s. He walks through the AI credit problem, the outages rattling financial firms, and why the biggest expiration on record next week could still force a short term rally.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Why this is not down more\n01:48 Power problems and the data centers\n03:30 The volatility the VIX is not pricing\n04:17 The biggest expiration ever is next week\n07:36 Was the Fed a policy error\n10:05 Where the new risks are lurking\n14:41 Caterpillar down fifty percent\n15:18 When everything becomes one trade\n16:43 Why capitulation has not come\n\n#tastylive #brentkochuba #spotgamma #volatility #vix #optionsflow #marketselloff #opex #aibubble #stockmarket\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive conten",
+      "published_at": "2026-12-11T18:30:35Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core 11",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-13T08:38:29+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Brent Kochuba is featured as a video guest on tastytrade ('Gamma Guy with Brent Kochuba') and discusses market volatility, SPX levels, OPEX expectations, and equity risks.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Brent Kochuba expects near-term market downside toward 6800 in the SPX into next week's options expiration, followed by a potential short-term rally toward 7250 into year-end as massive put open interest clears out and volatility contracts.",
+        "targets": [
+          "6800",
+          "7250"
+        ],
+        "timeframe": "Next week to year-end"
+      },
+      "quotes": [
+        {
+          "t": "04:17",
+          "t_sec": 257,
+          "speaker": "Brent Kochuba",
+          "topic": "OPEX & SPX Rally Setup",
+          "text": "I do think, as as bad as I think things are, when you get to OPEX next week, it's going to look a lot like Thanksgiving period to me where we're going to have the probably the largest options expiration ever.",
+          "url": "https://www.youtube.com/watch?v=ZR7wNAAIqSs&t=257s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "05:07",
+          "t_sec": 307,
+          "speaker": "Brent Kochuba",
+          "topic": "SPX Target & Year-End Rally",
+          "text": "I think that you have the potential from OPEX, 12/18, to rip into that 7250 level for the end of the year because why? Because you clear out put options, you allow vol to contract, and that could shoot the market quite a bit higher.",
+          "url": "https://www.youtube.com/watch?v=ZR7wNAAIqSs&t=307s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "05:46",
+          "t_sec": 346,
+          "speaker": "Brent Kochuba",
+          "topic": "Near-term SPX Target",
+          "text": "what I kind of think is going to happen is we're going to go 6800s, I think we're going to tag that into next week is what I've been thinking.",
+          "url": "https://www.youtube.com/watch?v=ZR7wNAAIqSs&t=346s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "17:41",
+          "t_sec": 1061,
+          "speaker": "Brent Kochuba",
+          "topic": "Risk-on Stance & Capitulation",
+          "text": "We haven't seen that capitulation yet. I don't see a reason to go risk-on here to put trades on because the news just keeps being at or worse than it's been",
+          "url": "https://www.youtube.com/watch?v=ZR7wNAAIqSs&t=1061s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-13T08:38:29+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "00:03",
+          "point": "Market non-reactivity to negative catalyst feeds concern that volatility is underpricing risks such as Fed hawkishness and financial outages.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:08",
+          "point": "Weakness in AI cloud and data center names suggests AI demand momentum is faltering.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "03:40",
+          "point": "VIX trading near 25 seems low given the S&P 500's recent realized annualized volatility of 33%.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "04:17",
+          "point": "SPX is expected to test down toward the 6800 level into next week prior to options expiration.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:07",
+          "point": "Post-December 18 OPEX, clearing put open interest and volatility contraction could fuel a rally toward 7250 into year-end.",
+          "condition": "After December OPEX clears put options",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "11:12",
+          "point": "Persistent cyber and operational outage risks require elevated put skews and defensive positioning.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "16:25",
+          "point": "Broad market correlation could spike high in a true risk-off event, sending investors out of equities entirely.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "17:41",
+          "point": "Without true market capitulation or clear marginal buyers, taking aggressive risk-on equity positions remains uncompelling prior to OPEX.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 34811,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 4,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
       "video_id": "s3EIW22VKOg",
       "url": "https://www.youtube.com/watch?v=s3EIW22VKOg",
       "channel": "42 Macro",
@@ -2143,6 +2475,188 @@
       }
     },
     {
+      "video_id": "7QZR4PKq2C8",
+      "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8",
+      "channel": "MenthorQ",
+      "channel_id": "UC7fQs5Toc9ODEQG0ih54W2w",
+      "channel_mode": "dedicated",
+      "person": "MenthorQ",
+      "tier": 4,
+      "role": "observer",
+      "match": "dedicated_channel",
+      "title": "AI Sell-Off: S&P 500 Hits $1.24B in Negative Gamma | MenthorQ Daily - Dec 11th 2026",
+      "description": "AI financing concerns are shaking global markets, with both the S&P 500 and Nasdaq sitting in deep negative gamma. Could dealer hedging amplify the sell-off?\n\nIn today's MenthorQ Daily:\n\n🔹 AI Financing Risk: Why concerns over data center funding are spreading across the market.\n\n🔹 S&P 500 & Volatility: How MenthorQ's Gamma Levels and Expected Move help map three potential trading scenarios ahead of today's Fed speakers.\n\n🔹 Nasdaq & Chip Stocks: QQQ Net GEX drops to -$1.08B as semiconductor selling spreads across global markets.\n\n🎯 Key Levels to Watch:\n\nSPX: 7,100 | 7,000 | 6,953\n\nQQQ: $640 | $630 | $621\n\nVIX: 27.35\n\n⏱️ Chapters:\n\n00:00 Cold Open\n00:19 Intro\n00:51 AI Financing on Trial\n02:55 The Fed and the Expected Move\n05:07 Chips Cross the Pacific\n07:04 Recap\n07:51 Closing\n\n🎁 Check our Promo: https://menthorq.com/pricing/\n\n💎 Discover All Our Exclusive Offers: https://mq.link/live\n\n\n📲 Explore & Connect with MenthorQ\n\n🌐 Website – https://www.menthorq.com/\n🎓 Academy – https://www.menthorq.com/academy/\n🆓 Free Membership – https://menthorq.com/start-free/\n💳 Plans & Pricing – https://www.menthorq.com/pricing/\n🤖 Our Trading Models & Products – https://menthorq.com/products/\n🐦 Follow us on X (Twitter) – https://x.com/menthorqpro\n\n\n⚠️ Risk Disclosure: Trading futures, forex, options, and other financial instruments carries significant risk and may not be suitable for all investors. You could lose more than your initial investment. Only risk capital—money you can afford to lose—shoul",
+      "published_at": "2026-12-11T13:30:06Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core 11",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-13T08:38:29+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "The presenter for MenthorQ Daily narrates the morning market analysis, outlining S&P 500 and QQQ gamma levels, Fed rate expectations, and AI financing impacts.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "The market is in a negative gamma regime with elevated volatility following AI financing concerns and Fed rate pressure. Key levels dictate direction: a half-hour close above 7,100 targets 7,140 for S&P 500, while a break below 7,000 risks accelerating downside to 6,950-6,975.",
+        "invalidation": "",
+        "targets": [
+          "7,140",
+          "7,000",
+          "6,950-6,975",
+          "640",
+          "644",
+          "630"
+        ],
+        "timeframe": "Intraday / Short-term"
+      },
+      "quotes": [
+        {
+          "t": "0:36",
+          "t_sec": 36,
+          "speaker": "MenthorQ",
+          "topic": "us_equities",
+          "text": "First, how one financing pause turned into a broad sell-off, and what the gamma map says about it.",
+          "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8&t=36s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "2:05",
+          "t_sec": 125,
+          "speaker": "MenthorQ",
+          "topic": "volatility",
+          "text": "Negative gamma means dealers chase the move, so swings get bigger.",
+          "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8&t=125s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "2:20",
+          "t_sec": 140,
+          "speaker": "MenthorQ",
+          "topic": "us_equities",
+          "text": "Market makers are short there, so a half-hour close through it tends to speed up towards 7,140, the edge of today's expected range.",
+          "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8&t=140s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "3:18",
+          "t_sec": 198,
+          "speaker": "MenthorQ",
+          "topic": "rates",
+          "text": "Every rate rise makes borrowed money more expensive, and the projects that aren't funded yet are the first to feel it.",
+          "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8&t=198s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "4:08",
+          "t_sec": 248,
+          "speaker": "MenthorQ",
+          "topic": "us_equities",
+          "text": "The long way, a speaker questions a January hike, and the S&P gets a half-hour close above 7,100.",
+          "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8&t=248s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "4:28",
+          "t_sec": 268,
+          "speaker": "MenthorQ",
+          "topic": "us_equities",
+          "text": "The short way, a speaker sounds firmer than the two hikes projected for 2027, and the S&P closes a half-hour under 7,000.",
+          "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8&t=268s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "6:43",
+          "t_sec": 403,
+          "speaker": "MenthorQ",
+          "topic": "us_equities",
+          "text": "Reclaiming it is what QQQ needs for the long way to hold.",
+          "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8&t=403s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-13T08:38:29+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "0:52",
+          "point": "An AI data center financing pause triggered a broad sell-off across AI supply chain stocks due to concerns over funding guarantees.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "1:50",
+          "point": "The S&P 500 is in a negative gamma environment with -$1.24B Net GEX, causing market swings to amplify as dealers chase market moves.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "2:20",
+          "point": "If the S&P 500 closes a half-hour above 7,100, momentum could accelerate toward today's expected range ceiling at 7,140.",
+          "condition": "S&P 500 closes a half-hour above 7,100",
+          "conviction": "hypothetical",
+          "horizon": "intraday"
+        },
+        {
+          "t": "2:30",
+          "point": "Breaking below 7,000 put support on the S&P 500 is expected to accelerate selling pressure toward 6,950-6,975.",
+          "condition": "S&P 500 breaks below 7,000",
+          "conviction": "risk_scenario",
+          "horizon": "intraday"
+        },
+        {
+          "t": "3:18",
+          "point": "Rising Fed interest rates increase borrowing costs, putting direct pressure on unfunded AI infrastructure projects.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "4:49",
+          "point": "A half-hour close on VIX above 27.35 after an S&P 500 break below 7,000 would confirm the short-side market scenario.",
+          "condition": "VIX closes a half-hour above 27.35 after S&P 500 breaks below 7,000",
+          "conviction": "risk_scenario",
+          "horizon": "intraday"
+        },
+        {
+          "t": "6:12",
+          "point": "QQQ closed below put support at 640 with -$1.08B Net GEX, requiring a reclaim of 640 to unlock upside toward 644.",
+          "condition": "QQQ reclaims 640",
+          "conviction": "base_case",
+          "horizon": "intraday"
+        }
+      ],
+      "gemini_prompt_tokens": 15802,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 7,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
       "video_id": "UR3OZ3udkp0",
       "url": "https://www.youtube.com/watch?v=UR3OZ3udkp0",
       "channel": "tastylive",
@@ -2272,6 +2786,52 @@
       "quotes": [],
       "gemini_error_count": 3,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1109330.",
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "1YJ4o0Thbpg",
+      "url": "https://www.youtube.com/watch?v=1YJ4o0Thbpg",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "description",
+      "title": "Why Volatility Looks Too Cheap Right Before December Expiration",
+      "description": "Brent Kochuba, founder of SpotGamma @SpotGamma, tells Chris Vecchio that something keeps rescuing the S&P 500 every time it breaks 7,200, and he is not sure what. Kochuba walks through the record share of same day options volume, why realized vol and the VIX disagree depending on the window, and the year end gamma that makes one level a magnet into December 31. He also lays out the path he thinks makes the most sense. Opinions are his own.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Has the bear thesis changed\n00:44 The rip back after CPI\n01:31 Something bids it at 7,200\n02:13 Why everybody is watching 7,250\n02:47 A gigaton of gamma into year end\n03:18 Why vol is arguably too cheap\n04:00 A window of weakness before opex\n04:49 Realized vol against the VIX\n05:32 Why both sides keep losing\n06:34 A record day for same day options\n07:07 The phantom bid explained\n07:41 What happened after November opex\n08:16 The Fed made things cloudier\n08:59 The 401k outage still unresolved\n10:14 Why are we not down three percent\n11:21 Would a 5% drop help Santa\n11:55 His clean path into year end\n\n#tastylive #brentkochuba #spotgamma #0dte #gammaexposure #optionsflow #volatility #spx #marketstructure #stockmarket\n\ntastylive is a real financial network, producing hours of live programming eve",
+      "published_at": "2026-12-10T19:00:41Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
       "appearance_source": null,
@@ -3285,6 +3845,52 @@
       }
     },
     {
+      "video_id": "7_3js7b5ADo",
+      "url": "https://www.youtube.com/watch?v=7_3js7b5ADo",
+      "channel": "MenthorQ",
+      "channel_id": "UC7fQs5Toc9ODEQG0ih54W2w",
+      "channel_mode": "dedicated",
+      "person": "MenthorQ",
+      "tier": 4,
+      "role": "observer",
+      "match": "dedicated_channel",
+      "title": "CPI Day: Three Scenarios for the S&P 500 | MenthorQ Daily - Dec 10th 2026",
+      "description": "The Fed has raised rates, but today's CPI could reshape expectations for 2027. With SPX Net GEX at -$774M, dealer hedging could amplify the market's reaction.\n\nIn today's MenthorQ Daily:\n\n🔹 CPI & Fed: Three inflation scenarios and their potential market impact.\n\n🔹 S&P 500 Gamma Exposure: How MenthorQ's Gamma Levels help identify potential acceleration and stabilization zones.\n\n🔹 Nasdaq & AI Trade: Chipmakers and software stocks diverge as QQQ remains in negative gamma.\n\n🎯 Key Levels to Watch:\n\nSPX: 7,300 | 7,250 | 7,200\n\nQQQ: $655 | $650\n\nVIX: 20.50 | 22.00\n\n00:00 Cold open\n00:17 Intro\n00:46 CPI and the Fed's new path\n02:36 S&P gamma map: three ways the day can go\n04:34 AI trade: chips vs software, QQQ levels\n06:31 Recap and levels\n07:14 Close\n\n🎁 Check our Promo: https://menthorq.com/pricing/\n\n💎 Discover All Our Exclusive Offers: https://mq.link/live\n\n\n📲 Explore & Connect with MenthorQ\n\n🌐 Website – https://www.menthorq.com/\n🎓 Academy – https://www.menthorq.com/academy/\n🆓 Free Membership – https://menthorq.com/start-free/\n💳 Plans & Pricing – https://www.menthorq.com/pricing/\n🤖 Our Trading Models & Products – https://menthorq.com/products/\n🐦 Follow us on X (Twitter) – https://x.com/menthorqpro\n\n\n⚠️ Risk Disclosure: Trading futures, forex, options, and other financial instruments carries significant risk and may not be suitable for all investors. You could lose more than your initial investment. Only risk capital—money you can afford to lose—should be used for trading. Always as",
+      "published_at": "2026-12-10T13:00:16Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": "dedicated_channel",
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
       "video_id": "nkcPFxtb778",
       "url": "https://www.youtube.com/watch?v=nkcPFxtb778",
       "channel": "tastylive",
@@ -3858,6 +4464,144 @@
       }
     },
     {
+      "video_id": "g7XtPoi2Wdc",
+      "url": "https://www.youtube.com/watch?v=g7XtPoi2Wdc",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "title",
+      "title": "Brent Kochuba Says Every Rally Here Is One to Fade",
+      "description": "Brent Kochuba's rule for this market in one clip: if implied vol won't come down and stay down, every rally is one to fade. Falling vol is what drives sustained stock market rallies — without it, all you get are episodic bounces off a headline that never clear the underlying risk, so the market gives it right back the next day. A quiet Fed might buy a little relief rally. But it doesn't solve the Nvidia problem, and that's why getting a sustained rally here is so difficult.\n\nBrent Kochuba is a guest of tastylive and his views are his own.\n\n#tastylive #gammaguy #brentkochuba #spotgamma #volatility #impliedvolatility #vix #options #optionstrading #markets\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, futures products, and digital assets involve risk and may result in a loss greater ",
+      "published_at": "2026-12-09T16:01:57Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "z5nmY1u8lJY",
+      "url": "https://www.youtube.com/watch?v=z5nmY1u8lJY",
+      "channel": "MenthorQ",
+      "channel_id": "UC7fQs5Toc9ODEQG0ih54W2w",
+      "channel_mode": "dedicated",
+      "person": "MenthorQ",
+      "tier": 4,
+      "role": "observer",
+      "match": "dedicated_channel",
+      "title": "Fed Day: The Market's Negative Gamma Warning | MenthorQ Daily - Dec 9th 2026",
+      "description": "It's Fed Day, and the S&P 500 is sitting in deep negative gamma. The expected rate hike may be priced in, but the path for 2027 remains uncertain.\n\nIn today's MenthorQ Daily:\n\n🔹 Fed Decision: How -$828M in SPX Net GEX could amplify the market's reaction, particularly to the downside.\n\n🔹 Nasdaq & AI Trade: Negative gamma, Nvidia uncertainty, and Broadcom earnings put QQQ's key support levels in focus.\n\n🔹 Volatility & Fund Positioning: Why institutional funds may need calmer markets before buying back equities.\n\n🎯 Key Levels to Watch:\n\nSPX: 7,300 | 7,250 | 7,200\n\nQQQ: $650 | $645\n\nVIX: 21.50 | 23.00\n\n00:00 Cold open\n00:18 Intro\n00:50 Fed day: the 2027 path\n02:50 Nvidia and the AI trade\n04:36 Volatility and the waiting funds\n06:19 Recap\n07:04 Close\n\n🎁 Check our Promo: https://menthorq.com/pricing/\n\n💎 Discover All Our Exclusive Offers: https://mq.link/live\n\n\n📲 Explore & Connect with MenthorQ\n\n🌐 Website – https://www.menthorq.com/\n🎓 Academy – https://www.menthorq.com/academy/\n🆓 Free Membership – https://menthorq.com/start-free/\n💳 Plans & Pricing – https://www.menthorq.com/pricing/\n🤖 Our Trading Models & Products – https://menthorq.com/products/\n🐦 Follow us on X (Twitter) – https://x.com/menthorqpro\n\n\n⚠️ Risk Disclosure: Trading futures, forex, options, and other financial instruments carries significant risk and may not be suitable for all investors. You could lose more than your initial investment. Only risk capital—money you can afford to lose—should be used for trading. Always ",
+      "published_at": "2026-12-09T13:00:23Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": "dedicated_channel",
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "UaesazKIBCE",
+      "url": "https://www.youtube.com/watch?v=UaesazKIBCE",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "description",
+      "title": "Fed Hike Looms as Wall Street Faces a $39B Bond Test | Tuesday Dec 08 Live Trading",
+      "description": "tastylive Schedule — Tuesday, December 8\nAll times Central (CT)\n\nMorning Programming\n- 8:00 AM – Morning Movers | Michele Steele & Gus\n- 8:15 AM – Morning News | Michele Steele & Chris\n- 8:27 AM – What to Watch | Chris\n- 8:30 AM – Opening Bell | Jermal & Julia\n- 8:45 AM – Live Trading on Tasty | Jermal & Julia\n- 9:00 AM – Tasty Guest | Jermal & Helene Meisler\n- 9:20 AM – Trading Charts | Jermal & Tim Knight\n- 9:40 AM – Live from Cboe | Jermal & Errol\n- 10:00 AM – Gamma Guy | Brent Kochuba\nTrades of the Day\n- 10:30 AM – Errol\n- 10:45 AM – Gus\n- 11:00 AM – Jermal\n- 11:15 AM – Ilya\nMidday Programming\n- 11:30 AM – Tasty Guest | Chris & Mike McGlone\n- 11:45 AM – Risk and Reward | Gus & Errol\n- 12:00 PM – Tasty Guest | Gus & Mark Benzaquen\n- 12:15 PM – Confirm and Send | Chris & Jermal\n- 12:45 PM – Live from the TD | Marty & Q\nAfternoon Programming\n- 1:00 PM – Back to the Futures | Chris & Ilya\n- 1:30 PM – Live Trading with Tom Preston\n- 2:00 PM – Trading Charts | Tim Knight\n- 2:30 PM – Last Call | Chris & Errol\n- 3:01 PM – Overtime | Chris & Ilya\n- 3:30 PM – End of Show\nFeatured guests & contributors\n- 9:00 AM CT: Helene Meisler\n- 9:20 AM CT: Tim Knight\n- 9:40 AM CT: Errol Coleman, live from Cboe\n- 10:00 AM CT: Brent Kochuba\n- 11:30 AM CT: Mike McGlone\n- 12:00 PM CT: Mark Benzaquen\n- 2:00 PM CT: Tim Knight\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and",
+      "published_at": "2026-12-08T21:48:10Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
       "video_id": "q_-pcociqZ4",
       "url": "https://www.youtube.com/watch?v=q_-pcociqZ4",
       "channel": "42 Macro",
@@ -4003,6 +4747,52 @@
       "gemini_prompt_tokens": 19753,
       "quotes_grade_count": {
         "1차-A": 4,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "PwsA5QZSE_o",
+      "url": "https://www.youtube.com/watch?v=PwsA5QZSE_o",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "title",
+      "title": "Brent Kochuba Says Every Rally Here Is One to Fade",
+      "description": "Implied vol is bid and the put skew in single stocks will not relieve, which Brent Kochuba says almost never happens outside of earnings season, least of all right after a crash. His conclusion is that rallies here are transient, because sustained rallies need vol to come down and there is no premium left to sell. He maps 7,400 to 7,500 as the upside into expiration against a slide toward 6,800, then walks Nvidia's backwardation.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 One month implied vol and the put skew\n01:54 Why no single event clears the risk\n02:34 The dashboard of high vol and put skew\n04:45 Why rallies here are transient\n05:40 Why vol sellers are not coming back\n09:04 Two paths out of this expiration\n11:15 Why opex opens a bullish window\n14:57 What forward implied vol is saying\n16:19 Nvidia's backwardation\n18:52 The gamma map\n\n#tastylive #gammaguy #brentkochuba #spotgamma #volatility #putskew #gamma #opex #nvidia #options\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trad",
+      "published_at": "2026-12-08T20:01:43Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
@@ -4481,6 +5271,52 @@
       "quotes_grade_count": {
         "1차-A": 0,
         "1차-B": 8,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "7kMTR9E1MyQ",
+      "url": "https://www.youtube.com/watch?v=7kMTR9E1MyQ",
+      "channel": "MenthorQ",
+      "channel_id": "UC7fQs5Toc9ODEQG0ih54W2w",
+      "channel_mode": "dedicated",
+      "person": "MenthorQ",
+      "tier": 4,
+      "role": "observer",
+      "match": "dedicated_channel",
+      "title": "S&P 500 Under Pressure: Negative Gamma Meets the Fed | MenthorQ Daily - Dec 8th 2026",
+      "description": "Selling pressure is spreading across the market, with SPX Net GEX approaching -$1 billion ahead of three major catalysts: the Fed, Nvidia, and CPI.\n\nIn today's MenthorQ Daily:\n\n🔹 Three Major Catalysts: What options markets are pricing ahead of the Fed decision, Nvidia's filing deadline, and CPI.\n\n🔹 S&P 500 Gamma Exposure: Three potential market scenarios as negative gamma could amplify price movements.\n\n🔹 Nasdaq & Chip Stocks: QQQ Net GEX drops to -$780M, putting key support levels under pressure.\n\n🎯 Key Levels to Watch:\n\nSPX: 7,300 | 7,250 | 7,200\n\nQQQ: $670 | $650 | $640\n\nVIX: 21.00 | 24.43\n\n00:00 Cold open\n00:15 Intro\n00:46 Three tests in one day\n02:49 The S&P map for today\n04:51 The Nasdaq and the chip stocks\n06:16 Recap\n07:02 Close\n\n🎁 Check our Promo: https://menthorq.com/pricing/\n\n💎 Discover All Our Exclusive Offers: https://mq.link/live\n\n\n📲 Explore & Connect with MenthorQ\n\n🌐 Website – https://www.menthorq.com/\n🎓 Academy – https://www.menthorq.com/academy/\n🆓 Free Membership – https://menthorq.com/start-free/\n💳 Plans & Pricing – https://www.menthorq.com/pricing/\n🤖 Our Trading Models & Products – https://menthorq.com/products/\n🐦 Follow us on X (Twitter) – https://x.com/menthorqpro\n\n\n⚠️ Risk Disclosure: Trading futures, forex, options, and other financial instruments carries significant risk and may not be suitable for all investors. You could lose more than your initial investment. Only risk capital—money you can afford to lose—should be used for trading. Always assess yo",
+      "published_at": "2026-12-08T13:00:13Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": "dedicated_channel",
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -5418,6 +6254,52 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
+    },
+    {
+      "video_id": "8CJmY8MVqvw",
+      "url": "https://www.youtube.com/watch?v=8CJmY8MVqvw",
+      "channel": "MenthorQ",
+      "channel_id": "UC7fQs5Toc9ODEQG0ih54W2w",
+      "channel_mode": "dedicated",
+      "person": "MenthorQ",
+      "tier": 4,
+      "role": "observer",
+      "match": "dedicated_channel",
+      "title": "Nasdaq's Negative Gamma: Is a Bigger Sell-Off Coming? | MenthorQ Daily - Dec 7th 2026",
+      "description": "The AI sell-off has pushed Nasdaq into negative gamma, with QQQ Net GEX dropping to -$616M. Could dealer hedging amplify the next move?\n\nIn today's MenthorQ Daily:\n\n🔹 Nasdaq & AI Sell-Off: How uncertainty across the AI supply chain is impacting tech stocks and QQQ positioning.\n\n🔹 Negative Gamma: Why dealer hedging could amplify market swings across Nasdaq and the S&P 500.\n\n🔹 A Critical Week: Nvidia, the Fed, Broadcom earnings, and CPI put market volatility in focus.\n\n🎯 Key Levels to Watch:\n\nQQQ: $670 | $660 | $650\n\nSPX: 7,325 | 7,300 | 7,250\n\nVIX: 21.50 | 22.77\n\n⏱️ Chapters:\n\n00:00 Cold Open\n00:16 Intro\n00:47 The AI Chain\n02:41 A Narrow Fall, Dealers Short Gamma\n04:36 Wednesday Decides\n05:54 Recap\n06:30 Closing\n\n🎁 Check our Promo: https://menthorq.com/pricing/\n\n💎 Discover All Our Exclusive Offers: https://mq.link/live\n\n\n📲 Explore & Connect with MenthorQ\n\n🌐 Website – https://www.menthorq.com/\n🎓 Academy – https://www.menthorq.com/academy/\n🆓 Free Membership – https://menthorq.com/start-free/\n💳 Plans & Pricing – https://www.menthorq.com/pricing/\n🤖 Our Trading Models & Products – https://menthorq.com/products/\n🐦 Follow us on X (Twitter) – https://x.com/menthorqpro\n\n\n⚠️ Risk Disclosure: Trading futures, forex, options, and other financial instruments carries significant risk and may not be suitable for all investors. You could lose more than your initial investment. Only risk capital—money you can afford to lose—should be used for trading. Always assess your financial situation and",
+      "published_at": "2026-12-07T13:00:02Z",
+      "first_seen_at": "2026-12-13T08:38:29+09:00",
+      "is_short": null,
+      "transcript_status": "skipped_old",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": "dedicated_channel",
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
     }
   ],
   "person_index": {
@@ -5437,6 +6319,31 @@
             "preview": "Macro Talk: 2026.12.11",
             "grade": "1차-B",
             "published_at": "2026-12-12T11:15:29+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Brent Kochuba": {
+        "role": "observer",
+        "count": 2,
+        "non_noise": 2,
+        "items": [
+          {
+            "at": "2026-12-13T08:38:29+09:00",
+            "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo",
+            "kind": "video",
+            "preview": "Big Sell-Off. Big Santa Rally? What the Options Market Says Comes Next",
+            "grade": "1차-B",
+            "published_at": "2026-12-12T15:00:03Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-13T08:38:29+09:00",
+            "url": "https://www.youtube.com/watch?v=ZR7wNAAIqSs",
+            "kind": "video",
+            "preview": "Brent Kochuba Cannot Find a Single Marginal Buyer",
+            "grade": "1차-B",
+            "published_at": "2026-12-11T18:30:35Z",
             "noise_hint": false
           }
         ]
@@ -5615,6 +6522,58 @@
             "preview": "Fairlead Strategies Katie Stockton on the potential for Nvidia stock rebound before year end",
             "grade": "1차-B",
             "published_at": "2026-12-11T18:35:04+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "MenthorQ": {
+        "role": "observer",
+        "count": 5,
+        "non_noise": 5,
+        "items": [
+          {
+            "at": "2026-12-13T08:38:29+09:00",
+            "url": "https://www.youtube.com/watch?v=7QZR4PKq2C8",
+            "kind": "video",
+            "preview": "AI Sell-Off: S&P 500 Hits $1.24B in Negative Gamma | MenthorQ Daily - Dec 11th 2026",
+            "grade": "1차-B",
+            "published_at": "2026-12-11T13:30:06Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-13T08:38:29+09:00",
+            "url": "https://www.youtube.com/watch?v=7_3js7b5ADo",
+            "kind": "video",
+            "preview": "CPI Day: Three Scenarios for the S&P 500 | MenthorQ Daily - Dec 10th 2026",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-10T13:00:16Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-13T08:38:29+09:00",
+            "url": "https://www.youtube.com/watch?v=z5nmY1u8lJY",
+            "kind": "video",
+            "preview": "Fed Day: The Market's Negative Gamma Warning | MenthorQ Daily - Dec 9th 2026",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-09T13:00:23Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-13T08:38:29+09:00",
+            "url": "https://www.youtube.com/watch?v=7kMTR9E1MyQ",
+            "kind": "video",
+            "preview": "S&P 500 Under Pressure: Negative Gamma Meets the Fed | MenthorQ Daily - Dec 8th 2026",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-08T13:00:13Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-13T08:38:29+09:00",
+            "url": "https://www.youtube.com/watch?v=8CJmY8MVqvw",
+            "kind": "video",
+            "preview": "Nasdaq's Negative Gamma: Is a Bigger Sell-Off Coming? | MenthorQ Daily - Dec 7th 2026",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-07T13:00:02Z",
             "noise_hint": false
           }
         ]
