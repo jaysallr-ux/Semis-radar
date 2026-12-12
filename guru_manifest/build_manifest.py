@@ -45,6 +45,7 @@ FIELDS_NOTE = ("A repost_bundle record holds one person's quote posts of materia
                "as noise by rid. auto_excluded records are games and bare reactions removed by code; they have no "
                "rid and need no handling. watch_only records (people flagged watch_only, e.g. Ryan Detrick) have no rid either: "
                "they are not shown in the reading section and are checked only for their T2 trigger. "
+               "staged people (collected for a coming rules version) have no rid and are not part of this report; ignore staged_count. "
                "expected_records is the count to print; never recount.")
 CATCHUP_NOTE = ("Use only when manifest.json's window lower_exclusive values differ from the stored 11:00 checkpoints "
                 "(an earlier 11:00 run was missed or not saved). Pick the one set whose window.x/yt/web.lower_exclusive "
@@ -207,7 +208,7 @@ def link_web_to_yt(records: list[dict], yt_videos: list[dict]) -> None:
                 y.setdefault("_same_rec", []).append(w)
 
 
-def build_one(feeds: dict, lower: dict, now: datetime, watch: set) -> dict:  # noqa: C901
+def build_one(feeds: dict, lower: dict, now: datetime, watch: set, staged: frozenset = frozenset()) -> dict:  # noqa: C901
     window, records, auto = {}, [], []
     for k, f in feeds.items():
         lo_s = lower.get(k) or SEED_LOWER[k]
@@ -231,6 +232,8 @@ def build_one(feeds: dict, lower: dict, now: datetime, watch: set) -> dict:  # n
     link_web_to_yt(records, feeds["yt"].get("videos", []))
     watch_only = [r for r in records if r["person"] in watch]
     records = [r for r in records if r["person"] not in watch]
+    staged_out = [r for r in records if r["person"] in staged]   # collected, not yet in the report rules: no rid
+    records = [r for r in records if r["person"] not in staged]
     order = {"core": 0, "shadow": 1, "observer": 2}
     records.sort(key=lambda r: (order.get(r["role"], 3), str(r.get("tier") or 9), r["person"] or "", r["feed"], r["at"]))
     vid_rid = {}
@@ -263,6 +266,7 @@ def build_one(feeds: dict, lower: dict, now: datetime, watch: set) -> dict:  # n
         "rids": [r["rid"] for r in records],
         "by_person": by_person,
         "records": [{"rid": r["rid"], **{k: v for k, v in r.items() if k != "rid"}} for r in records],
+        "staged_count": len(staged_out),
         "watch_only_count": len(watch_only),
         "watch_only": [{k: w[k] for k in ("person", "at", "url", "preview") if w.get(k)} for w in watch_only],
         "auto_excluded_count": len(auto),
@@ -274,12 +278,13 @@ def build(now: datetime) -> tuple[dict, dict]:
     prev = load(OUT) if OUT.exists() else {}
     feeds = {k: load(p) for k, p in FEEDS.items()}
     watch = {p["person"] for p in load(PEOPLE).get("people", []) if p.get("watch_only")}
+    staged = frozenset(p["person"] for p in load(PEOPLE).get("people", []) if p.get("staged"))
     lowers = base_lowers(prev, now)
     main = {"schema": "guru-manifest/v1", "built_at": kst(now), "note": FIELDS_NOTE,
-            **build_one(feeds, lowers[0], now, watch), "base_lowers": lowers}
+            **build_one(feeds, lowers[0], now, watch, staged), "base_lowers": lowers}
     sets = []
     for i, lo in enumerate(lowers[1:], 2):
-        sets.append({"set": f"C{i}", **build_one(feeds, lo, now, watch)})
+        sets.append({"set": f"C{i}", **build_one(feeds, lo, now, watch, staged)})
     catchup = {"schema": "guru-manifest-catchup/v1", "built_at": main["built_at"], "note": CATCHUP_NOTE, "sets": sets}
     return main, catchup
 
