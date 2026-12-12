@@ -1,17 +1,20 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-12T10:10:35+09:00",
+  "generated_at": "2026-12-12T21:10:34+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-12T08:20:40+09:00",
-    "merged_from_discovery": 8,
+    "last_discovery_at": "2026-12-12T10:10:35+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 1,
-      "rejected": 0
+      "rejected": 1,
+      "reasons": {
+        "c9eRKCK7-C8": "older than window"
+      }
     }
   },
   "quote_verify_threshold": 90,
@@ -157,7 +160,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-07T12:00:36+09:00",
+      "oldest_rss": "2026-12-07T20:34:29+09:00",
       "gap_possible": false,
       "matched": 13
     },
@@ -201,7 +204,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-11T16:48:59+09:00",
+      "oldest_rss": "2026-12-11T23:49:49+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -212,8 +215,8 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-12T01:16:13+09:00",
-      "gap_possible": true,
+      "oldest_rss": "2026-12-12T01:34:38+09:00",
+      "gap_possible": false,
       "matched": 0
     },
     {
@@ -223,7 +226,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-11T00:15:21+09:00",
+      "oldest_rss": "2026-12-11T04:00:38+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -234,7 +237,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-08T07:30:31+09:00",
+      "oldest_rss": "2026-12-08T08:00:38+09:00",
       "gap_possible": false,
       "matched": 0
     }
@@ -250,27 +253,27 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 10,
-    "gemini_est_video_hours_today": 7.433,
+    "gemini_calls_today": 12,
+    "gemini_est_video_hours_today": 7.89,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 6,
-    "ready": 6,
+    "attempted": 0,
+    "ready": 0,
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
     "expired": 0,
     "left_pending": 0,
-    "waiting_for_gemini": 8
+    "waiting_for_gemini": 5
   },
   "gemini_stats": {
-    "attempted": 10,
-    "ready": 7,
-    "not_speaking": 1,
+    "attempted": 2,
+    "ready": 1,
+    "not_speaking": 0,
     "busy": 0,
-    "errors": 2,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -1128,6 +1131,155 @@
       }
     },
     {
+      "video_id": "7Qx4h078nsU",
+      "url": "https://www.youtube.com/watch?v=7Qx4h078nsU",
+      "channel": "Bianco Research",
+      "channel_id": "UCsHvbh9xvK12_1-A6GeY3qQ",
+      "channel_mode": "filter",
+      "person": "Jim Bianco",
+      "tier": 3,
+      "role": "core",
+      "match": "x_self_link",
+      "title": "Rational Dissent Episode 021. The Monetary Policy Dilemma",
+      "description": "Following the Fed’s latest rate hike under Chair Kevin Warsh, we debate whether one blunt interest rate tool can tame broadening inflation in a K-shaped economy—and why the FOMC’s internal \"family fight\" demands a radical rethink of how the central bank communicates.\n\nChapters\n00:00 Cold Open & Sponsor\n01:37 Introduction: Cheap Money vs. Stable Money\n03:39 Inflation Under the Hood\n08:12 The K-Shaped Economy, Sentiment & Political Backlash\n10:11 Top 10% vs. Bottom 80% Spending\n14:18 Why One Fed Funds Rate Can’t Fix a Bifurcated Economy\n19:16 Tariffs, Deglobalization & The 5% Interest Rate Regime\n22:38 Why Cutting Mortgage Rates Won’t Fix Housing Affordability\n24:30 Inside the FOMC’s \"Family Fight\" & Reforming the Fed\n29:46 Ending Forward Guidance & Letting FOMC Dissents Speak\n32:34 Closing Thoughts & Outro\n\nLearn more about Bianco Research: https://www.biancoresearch.com/\nSign up for a free trial of Bianco Research here: https://www.biancoresearch.com/free-trial/?source=YT121126\n\n+++++++\nForeside Fund Services, LLC is not affiliated with, or endorsed by WisdomTree, Jim Bianco, or Bianco Research, or any of their respective affiliates.",
+      "published_at": "2026-12-11T19:37:40+00:00",
+      "first_seen_at": "2026-12-12T21:10:34+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-12T21:10:34+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Jim Bianco appears in video conference format on the screen and speaks directly about macroeconomics, interest rates, inflation, housing, and the Fed.",
+      "stance": {
+        "us_equities": "neutral",
+        "summary": "Jim Bianco observes that U.S. equities have entered a ~10% correction driven primarily by AI-related uncertainty rather than Federal Reserve rate hikes, within a broader environment defined by a K-shaped economy, persistent inflation, and higher structurally baseline interest rates."
+      },
+      "quotes": [
+        {
+          "t": "08:21",
+          "t_sec": 501,
+          "speaker": "Jim Bianco",
+          "topic": "S&P 500 vs Consumer Sentiment",
+          "text": "The blue line is the S&P 500, it has been rising for the last several years, and the orange line is the University of Michigan consumer sentiment survey.",
+          "url": "https://www.youtube.com/watch?v=7Qx4h078nsU&t=501s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "12:40",
+          "t_sec": 760,
+          "speaker": "Jim Bianco",
+          "topic": "US Equities Correction",
+          "text": "We're at about a 10% correction in the stock market. We have seen seven of these in the last four years.",
+          "url": "https://www.youtube.com/watch?v=7Qx4h078nsU&t=760s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "20:14",
+          "t_sec": 1214,
+          "speaker": "Jim Bianco",
+          "topic": "Interest Rates and Inflation",
+          "text": "So that's why I've been arguing that we are in a higher inflation world and that we are in a higher interest rate world, and 5% on interest rates is normal, and it should be, and it's appropriate, and it shouldn't be viewed as being problematic like a lot of Wall Street thinks it is.",
+          "url": "https://www.youtube.com/watch?v=7Qx4h078nsU&t=1214s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "22:48",
+          "t_sec": 1368,
+          "speaker": "Jim Bianco",
+          "topic": "Housing Market and Mortgage Rates",
+          "text": "Cutting mortgage rates is not going to fix the housing market. It is not going to fix the housing market.",
+          "url": "https://www.youtube.com/watch?v=7Qx4h078nsU&t=1368s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-12T21:10:34+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "08:13",
+          "point": "The U.S. economy has taken a K-shaped trajectory post-COVID, with consumer sentiment diverging sharply from rising stock index levels.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "09:07",
+          "point": "Inflation and affordability remain the primary issue for the American public, causing widespread dissatisfaction despite aggregate economic expansion.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "10:19",
+          "point": "Aggregate economic data and consumer spending are being elevated by the top 10% of earners enjoying stock and asset wealth effects, while the lower 80% struggle.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "12:25",
+          "point": "The recent 10% pullback in the S&P 500 is routine and largely attributable to AI sector uncertainty rather than Federal Reserve policy tightening.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "17:49",
+          "point": "The practical resolution for inflation frustration is not broad price deflation but slowing price growth long enough for real wages to catch up.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "20:14",
+          "point": "The economy has shifted into a structural regime of higher inflation and interest rates, where a 5% interest rate is normal and appropriate.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "22:48",
+          "point": "Lowering mortgage rates will not solve housing unaffordability because sellers will simply increase home prices in response to lower financing costs.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "29:05",
+          "point": "The Federal Reserve needs to overhaul its communication policy to reflect actual dissent among FOMC members rather than presenting a false front of unanimity.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 62575,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 4,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
       "video_id": "MWyqjKVea_A",
       "url": "https://www.youtube.com/watch?v=MWyqjKVea_A",
       "channel": "CNBC Television",
@@ -1755,7 +1907,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 403 video not accessible to Gemini",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -5366,155 +5518,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "8ow3SoLktRE",
-      "url": "https://www.youtube.com/watch?v=8ow3SoLktRE",
-      "channel": "Bob Elliott",
-      "channel_id": "UClkYGk572o1kZp9juGxSSHg",
-      "channel_mode": "filter",
-      "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
-      "match": "x_self_link",
-      "title": "Macro Talk: 2026.12.04",
-      "description": "A recording from Bob Elliott and Prometheus Research's live video\n\nhttps://bobeunlimited.substack.com/p/macro-talk-1242026?utm_source=youtube",
-      "published_at": "2026-12-05T11:14:23+00:00",
-      "first_seen_at": "2026-12-06T10:10:34+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "tier 3: captions are kept for the tiers that drive judgments",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-06T10:10:34+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Bob Elliott appears on video and speaks throughout the podcast episode, discussing global macro trends, credit stress, labor market data, TIPS yields, and portfolio leverage.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Bob Elliott views US equities with caution, noting that stock valuations are currently pricing in an aggressive economic boom despite mediocre labor income growth and persistent credit stress in tech and AI-related names."
-      },
-      "quotes": [
-        {
-          "t": "07:33",
-          "t_sec": 453,
-          "speaker": "Bob Elliott",
-          "topic": "market liquidity",
-          "text": "you start to see liquidity in the edges drying up and kind of move to the center and so the center moves slower than the outer",
-          "url": "https://www.youtube.com/watch?v=8ow3SoLktRE&t=453s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "15:48",
-          "t_sec": 948,
-          "speaker": "Bob Elliott",
-          "topic": "macro regime uncertainty",
-          "text": "it feels a little bit like there's confusion about where we go, right? It's not obvious. There's a lot of uncertainty about exactly the path ahead.",
-          "url": "https://www.youtube.com/watch?v=8ow3SoLktRE&t=948s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "30:05",
-          "t_sec": 1805,
-          "speaker": "Bob Elliott",
-          "topic": "credit spreads and AI trade",
-          "text": "I thought it was very interesting how the credit markets basically were like calling the bluff on the AI mania rebound. If I was just looking at the credit markets, they would tell me that things are not in great shape.",
-          "url": "https://www.youtube.com/watch?v=8ow3SoLktRE&t=1805s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "54:50",
-          "t_sec": 3290,
-          "speaker": "Bob Elliott",
-          "topic": "TIPS and economic growth expectations",
-          "text": "the thing that I think is really priced in is an economic boom ahead. If you have a view that growth is not going to be nearly as strong as what's priced into assets in general, TIPS are a good buy at this level.",
-          "url": "https://www.youtube.com/watch?v=8ow3SoLktRE&t=3290s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-06T10:10:34+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "07:05",
-          "point": "Liquidity is drying up at the speculative edges of financial markets before impacting core asset classes.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "15:17",
-          "point": "Macro regime probabilities indicate mixed economic signals and high uncertainty regarding the forward path for growth.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "16:47",
-          "point": "US labor data reflects mediocre wage and job growth, yet low unemployment prevents the Fed from easing policy.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "30:05",
-          "point": "Widening credit spreads across AI and tech firms contradict the equity market's aggressive rally in those sectors.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "32:46",
-          "point": "Rising credit spreads and falling stock prices in tech threaten to force a eventual re-rating and slowing of corporate AI capex.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        },
-        {
-          "t": "54:50",
-          "point": "30-year TIPS yields price in strong economic growth, making TIPS an attractive hedge if macro growth underperforms.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "60:43",
-          "point": "Using portfolio leverage across diversified asset classes allows investors to maximize returns for a given risk budget.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "65:20",
-          "point": "Intermarket analysis across bonds, equities, and commodities offers disciplined alpha by uncovering pricing inconsistencies.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 133685,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 4,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -5610,8 +5613,8 @@
       },
       "Jim Bianco": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-11T10:10:35+09:00",
@@ -5646,6 +5649,15 @@
             "preview": "Bloomberg Surveillance 12/10/2026",
             "grade": "1차-B",
             "published_at": "2026-12-10T17:03:50Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-12T21:10:34+09:00",
+            "url": "https://www.youtube.com/watch?v=7Qx4h078nsU",
+            "kind": "video",
+            "preview": "Rational Dissent Episode 021. The Monetary Policy Dilemma",
+            "grade": "1차-B",
+            "published_at": "2026-12-11T19:37:40+00:00",
             "noise_hint": false
           }
         ]
