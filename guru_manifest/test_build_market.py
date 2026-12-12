@@ -1,0 +1,51 @@
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import build_market as bm
+
+KST = ZoneInfo("Asia/Seoul")
+
+
+def k(y, m, d, h, mi=0):
+    return datetime(y, m, d, h, mi, tzinfo=KST)
+
+
+def test_last_closed_weekend_and_morning():
+    # Sun 12/13 11:00 KST -> Fri 12/11 is the newest closed US session
+    assert bm.last_closed(k(2026, 12, 13, 11)) == date(2026, 12, 11)
+    # Mon 12/14 11:00 KST = Sun 21:00 NY -> still Fri 12/11 (the timezone bug the old rule had)
+    assert bm.last_closed(k(2026, 12, 14, 11)) == date(2026, 12, 11)
+    # Tue 12/15 06:30 KST = Mon 16:30 NY -> Mon 12/14 closed
+    assert bm.last_closed(k(2026, 12, 15, 6, 30)) == date(2026, 12, 14)
+    # Tue 12/15 05:30 KST = Mon 15:30 NY -> Mon not closed yet
+    assert bm.last_closed(k(2026, 12, 15, 5, 30)) == date(2026, 12, 11)
+
+
+def test_holidays_skipped():
+    # Sat 12/26 KST morning: 12/25 is a holiday, newest close is Thu 12/24
+    assert bm.last_closed(k(2026, 12, 26, 11)) == date(2026, 12, 24)
+    fwd = bm.sessions_forward(date(2026, 12, 24), 3)
+    assert fwd == [date(2026, 12, 28), date(2026, 12, 29), date(2026, 12, 30)]
+    assert date(2027, 1, 18) not in bm.sessions_forward(date(2027, 1, 14), 5)
+
+
+def test_spx_block_math():
+    start = date(2026, 11, 1)
+    days = [d for d in (start + timedelta(i) for i in range(60)) if bm.is_session(d)]
+    rows = [(d, 100.0 + i) for i, d in enumerate(days)]
+    closed = days[-1]
+    rows[-5] = (rows[-5][0], 1000.0)  # 20-day high
+    b = bm.spx_block(rows, closed, "test")
+    assert b["market_date"] == closed.isoformat()
+    assert b["high_20d"] == 1000.0
+    assert b["dd_from_20d_high_pct"] < 0
+    assert b["stale"] is False
+    assert bm.spx_block(rows[:10], closed, "test")["close"] is None
+
+
+def test_build_runs():
+    out = bm.build(now=k(2026, 12, 13, 8, 30), rows=[], source=None, errs=["x"])
+    assert out["runs"]["next_1100"]["at_kst"].startswith("2026-12-13T11:00")
+    assert out["runs"]["next_1100"]["last_closed_session"] == "2026-12-11"
+    assert out["sessions"]["upcoming"][0] == {"n": 1, "date": "2026-12-14"}
+    assert out["spx"]["close"] is None and out["errors"] == ["x"]

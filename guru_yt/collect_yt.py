@@ -804,8 +804,11 @@ def discover(http: Http, cfg: dict, state: dict, people: list, by_person: dict, 
             info["oldest_rss"] = iso_kst(oldest)
             info["gap_possible"] = bool(prev_gen) and oldest > parse_ts(prev_gen) and len(entries) >= (50 if source == "data_api" else 15)
         matched = 0
+        need = [k.lower() for k in ch.get("title_require", [])]
         for e in entries:
             if not e["published_at"] or now - parse_ts(e["published_at"]) > window:
+                continue
+            if need and not any(k in (e["title"] or "").lower() for k in need):
                 continue
             if ch["mode"] == "dedicated":
                 p, field = by_person.get(ch["person"]), "dedicated_channel"

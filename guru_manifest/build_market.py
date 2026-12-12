@@ -1,0 +1,148 @@
+"""Build guru_manifest/data/market.json: SPX figures and the US trading-session calendar, computed in code so the
+report writer never counts sessions or searches the web for closes.
+
+Fields
+  spx: market_date (last US session close), close, chg_1d_pct, chg_5d_pct, high_20d (highest close of the last
+       20 sessions incl. today), dd_from_20d_high_pct, source. null values mean the fetch failed.
+  sessions: last_completed (US date of the newest finished session at generated_at), recent (last 25 finished
+       sessions, newest last) and upcoming (next 40 sessions, index 1 = the next session to trade).
+  runs: for the next 11:00 and 22:00 KST runs, the newest US session that has closed by then.
+An expiry written as "N US sessions after date D" is the session at position N after D in recent+upcoming;
+"expires before the next run" means that session date <= runs.next_1100.last_closed_session.
+
+Usage: python guru_manifest/build_market.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import date, datetime, time, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+REPO = Path(__file__).resolve().parents[1]
+OUT = REPO / "guru_manifest" / "data" / "market.json"
+KST = ZoneInfo("Asia/Seoul")
+NY = ZoneInfo("America/New_York")
+CLOSE = time(16, 0)
+
+# NYSE full-day holidays. Extend each December.
+HOLIDAYS = {
+    date(2026, 1, 1), date(2026, 1, 19), date(2026, 2, 16), date(2026, 4, 3), date(2026, 5, 25), date(2026, 6, 19),
+    date(2026, 7, 3), date(2026, 9, 7), date(2026, 11, 26), date(2026, 12, 25),
+    date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26), date(2027, 5, 31), date(2027, 6, 18),
+    date(2027, 7, 5), date(2027, 9, 6), date(2027, 11, 25), date(2027, 12, 24),
+}
+
+
+def is_session(d: date) -> bool:
+    return d.weekday() < 5 and d not in HOLIDAYS
+
+
+def last_closed(at: datetime) -> date:
+    """Newest US session whose 16:00 New York close is at or before `at`."""
+    ny = at.astimezone(NY)
+    d = ny.date() if ny.time() >= CLOSE else ny.date() - timedelta(days=1)
+    while not is_session(d):
+        d -= timedelta(days=1)
+    return d
+
+
+def sessions_back(end: date, n: int) -> list[date]:
+    out, d = [], end
+    while len(out) < n:
+        if is_session(d):
+            out.append(d)
+        d -= timedelta(days=1)
+    return out[::-1]
+
+
+def sessions_forward(after: date, n: int) -> list[date]:
+    out, d = [], after + timedelta(days=1)
+    while len(out) < n:
+        if is_session(d):
+            out.append(d)
+        d += timedelta(days=1)
+    return out
+
+
+def next_run(now_kst: datetime, hour: int) -> datetime:
+    t = now_kst.replace(hour=hour, minute=0, second=0, microsecond=0)
+    return t if t > now_kst else t + timedelta(days=1)
+
+
+def fetch_spx() -> tuple[list[tuple[date, float]], str | None, list[str]]:
+    errs: list[str] = []
+    try:
+        import yfinance as yf
+        df = yf.download("^GSPC", period="3mo", auto_adjust=False, progress=False, threads=False)
+        if df is not None and not df.empty:
+            col = df["Close"]
+            if hasattr(col, "columns"):
+                col = col.iloc[:, 0]
+            rows = [(i.date(), float(v)) for i, v in col.dropna().items()]
+            if rows:
+                return rows, "yfinance ^GSPC", errs
+        errs.append("yfinance: empty")
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"yfinance: {str(e)[:150]}")
+    try:
+        import csv
+        import io
+        import requests
+        r = requests.get("https://stooq.com/q/d/l/", params={"s": "^spx", "i": "d"}, timeout=20)
+        rows = [(date.fromisoformat(x["Date"]), float(x["Close"])) for x in csv.DictReader(io.StringIO(r.text))
+                if x.get("Close") not in (None, "", "null")]
+        if rows:
+            return rows[-80:], "stooq ^spx", errs
+        errs.append("stooq: empty")
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"stooq: {str(e)[:150]}")
+    return [], None, errs
+
+
+def spx_block(rows: list[tuple[date, float]], closed: date, source: str | None) -> dict:
+    rows = sorted(r for r in rows if r[0] <= closed)
+    blank = {"market_date": None, "close": None, "chg_1d_pct": None, "chg_5d_pct": None, "high_20d": None,
+             "dd_from_20d_high_pct": None, "source": source, "stale": None}
+    if len(rows) < 21:
+        return blank
+    closes = [c for _, c in rows]
+    last = closes[-1]
+    hi = max(closes[-20:])
+    return {"market_date": rows[-1][0].isoformat(), "close": round(last, 2),
+            "chg_1d_pct": round((last / closes[-2] - 1) * 100, 2),
+            "chg_5d_pct": round((last / closes[-6] - 1) * 100, 2),
+            "high_20d": round(hi, 2), "dd_from_20d_high_pct": round((last / hi - 1) * 100, 2),
+            "source": source, "stale": rows[-1][0] != closed}
+
+
+def build(now: datetime | None = None, rows=None, source=None, errs=None) -> dict:
+    now = (now or datetime.now(KST)).astimezone(KST)
+    closed = last_closed(now)
+    if rows is None:
+        rows, source, errs = fetch_spx()
+    runs = {}
+    for key, hour in (("next_1100", 11), ("next_2200", 22)):
+        t = next_run(now, hour)
+        runs[key] = {"at_kst": t.isoformat(timespec="minutes"), "last_closed_session": last_closed(t).isoformat()}
+    return {
+        "generated_at": now.isoformat(timespec="seconds"),
+        "spx": spx_block(rows, closed, source),
+        "errors": errs or [],
+        "sessions": {"last_completed": closed.isoformat(),
+                     "recent": [d.isoformat() for d in sessions_back(closed, 25)],
+                     "upcoming": [{"n": i + 1, "date": d.isoformat()} for i, d in enumerate(sessions_forward(closed, 40))]},
+        "runs": runs,
+    }
+
+
+def main() -> int:
+    out = build()
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("generated_at", "spx", "errors")}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
