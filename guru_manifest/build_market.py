@@ -73,8 +73,7 @@ def next_run(now_kst: datetime, hour: int) -> datetime:
     return t if t > now_kst else t + timedelta(days=1)
 
 
-def fetch_spx() -> tuple[list[tuple[date, float]], str | None, list[str]]:
-    errs: list[str] = []
+def _yfinance(errs: list[str]) -> list[tuple[date, float]]:
     try:
         import yfinance as yf
         df = yf.download("^GSPC", period="3mo", auto_adjust=False, progress=False, threads=False)
@@ -82,12 +81,14 @@ def fetch_spx() -> tuple[list[tuple[date, float]], str | None, list[str]]:
             col = df["Close"]
             if hasattr(col, "columns"):
                 col = col.iloc[:, 0]
-            rows = [(i.date(), float(v)) for i, v in col.dropna().items()]
-            if rows:
-                return rows, "yfinance ^GSPC", errs
+            return [(i.date(), float(v)) for i, v in col.dropna().items()]
         errs.append("yfinance: empty")
     except Exception as e:  # noqa: BLE001
         errs.append(f"yfinance: {str(e)[:150]}")
+    return []
+
+
+def _stooq(errs: list[str]) -> list[tuple[date, float]]:
     try:
         import csv
         import io
@@ -96,11 +97,40 @@ def fetch_spx() -> tuple[list[tuple[date, float]], str | None, list[str]]:
         rows = [(date.fromisoformat(x["Date"]), float(x["Close"])) for x in csv.DictReader(io.StringIO(r.text))
                 if x.get("Close") not in (None, "", "null")]
         if rows:
-            return rows[-80:], "stooq ^spx", errs
+            return rows[-80:]
         errs.append("stooq: empty")
     except Exception as e:  # noqa: BLE001
         errs.append(f"stooq: {str(e)[:150]}")
-    return [], None, errs
+    return []
+
+
+def good(rows: list[tuple[date, float]], closed: date) -> bool:
+    """At least 21 sessions up to `closed` and the newest one is `closed` itself."""
+    upto = [r for r in rows if r[0] <= closed]
+    return len(upto) >= 21 and max(r[0] for r in upto) == closed
+
+
+def pick(sources: list[tuple[str, list[tuple[date, float]]]], closed: date):
+    """First source that is complete and current; otherwise the one with the newest usable date."""
+    for name, rows in sources:
+        if good(rows, closed):
+            return rows, name
+    usable = [(max((r[0] for r in rows if r[0] <= closed), default=date.min), name, rows) for name, rows in sources if rows]
+    if not usable:
+        return [], None
+    _, name, rows = max(usable, key=lambda u: u[0])
+    return rows, name
+
+
+def fetch_spx(closed: date) -> tuple[list[tuple[date, float]], str | None, list[str]]:
+    errs: list[str] = []
+    yf_rows = _yfinance(errs)
+    if good(yf_rows, closed):
+        return yf_rows, "yfinance ^GSPC", errs
+    if yf_rows:
+        errs.append("yfinance: incomplete or not current, trying stooq")
+    rows, name = pick([("yfinance ^GSPC", yf_rows), ("stooq ^spx", _stooq(errs))], closed)
+    return rows, name, errs
 
 
 def spx_block(rows: list[tuple[date, float]], closed: date, source: str | None) -> dict:
@@ -123,7 +153,7 @@ def build(now: datetime | None = None, rows=None, source=None, errs=None) -> dic
     now = (now or datetime.now(KST)).astimezone(KST)
     closed = last_closed(now)
     if rows is None:
-        rows, source, errs = fetch_spx()
+        rows, source, errs = fetch_spx(closed)
     report = next_run(now, 11)
     runs = {}
     for key, t in (("report_1100", report), ("next_report_1100", report + timedelta(days=1))):

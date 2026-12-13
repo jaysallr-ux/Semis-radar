@@ -61,3 +61,16 @@ def test_build_at_1040_weekday():
     # Fri 12/18 10:40 KST: next report is Sat 11:00, by when Fri 12/18 US has closed
     out = bm.build(now=k(2026, 12, 18, 10, 40), rows=[], source=None, errs=[])
     assert out["runs"]["next_report_1100"]["last_closed_session"] == "2026-12-18"
+
+
+def test_pick_prefers_current_complete_source():
+    closed = date(2026, 12, 11)
+    days = bm.sessions_back(closed, 30)
+    full = [(d, 100.0) for d in days]
+    stale = full[:-1]
+    assert bm.good(full, closed) and not bm.good(stale, closed) and not bm.good(full[-10:], closed)
+    rows, name = bm.pick([("yf", stale), ("stooq", full)], closed)
+    assert name == "stooq"
+    rows, name = bm.pick([("yf", stale), ("stooq", [])], closed)
+    assert name == "yf"   # best available, spx_block marks it stale
+    assert bm.pick([("yf", []), ("stooq", [])], closed) == ([], None)
