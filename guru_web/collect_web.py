@@ -412,6 +412,9 @@ def run(gemini_key: str | None, http: Http | None = None, now: datetime | None =
     old = load_json(FEED_PATH, {})
     for i in old.get("items", []):
         i["canonical_url"] = clean_url(i["canonical_url"])
+    old["items"] = [i for i in old.get("items", []) if i.get("person") in by_name]  # removed people drop out
+    for i in old["items"]:
+        i["tier"], i["role"] = by_name[i["person"]]["tier"], by_name[i["person"]].get("role", "core")
     items = {i["canonical_url"]: i for i in old.get("items", [])
              # drop news items whose headline no longer passes the full-name filter (e.g. 'Karsan Otomotiv')
              if i.get("source_kind") not in ("news_article", "video_page")

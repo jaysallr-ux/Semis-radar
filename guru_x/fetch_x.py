@@ -278,7 +278,11 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
     recheck = timedelta(hours=cfg.get("thread_recheck_hours", 12))
     state = load_json(STATE_PATH, {"user_ids": {}, "since_id": {}})
     old_feed = load_json(FULL_PATH, None) or load_json(FEED_PATH, {})
-    posts = {p["id"]: p for p in old_feed.get("posts", [])}
+    # people removed from the roster drop out; everyone else takes the current tier and role (roster changes)
+    by_person = {a["person"]: a for a in accounts}
+    posts = {p["id"]: p for p in old_feed.get("posts", []) if p.get("person") in by_person}
+    for p in posts.values():
+        p["tier"], p["role"] = by_person[p["person"]]["tier"], by_person[p["person"]].get("role", "core")
 
     errors: dict[str, str] = {}
     acc_status: dict[str, dict] = {a["handle"]: {"last_fetch_ok": False, "new_originals": 0} for a in accounts}
