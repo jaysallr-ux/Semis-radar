@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-13T21:05:25+09:00",
+  "generated_at": "2026-12-13T21:21:49+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -8,6 +8,16 @@
   "discovery_complete": true,
   "processing_complete": true,
   "people": [
+    {
+      "person": "Andy Constan",
+      "tier": 1,
+      "role": "core",
+      "discovery_ok": true,
+      "error": null,
+      "items_in_window": 4,
+      "scoring_items": 0,
+      "pending_items": 0
+    },
     {
       "person": "Cem Karsan",
       "tier": 1,
@@ -29,16 +39,6 @@
       "pending_items": 0
     },
     {
-      "person": "Mark Newton",
-      "tier": 1,
-      "role": "core",
-      "discovery_ok": true,
-      "error": null,
-      "items_in_window": 1,
-      "scoring_items": 0,
-      "pending_items": 0
-    },
-    {
       "person": "Warren Pies",
       "tier": 1,
       "role": "core",
@@ -49,73 +49,12 @@
       "pending_items": 0
     },
     {
-      "person": "Andy Constan",
-      "tier": 2,
-      "role": "core",
-      "discovery_ok": true,
-      "error": null,
-      "items_in_window": 4,
-      "scoring_items": 0,
-      "pending_items": 0
-    },
-    {
-      "person": "David Sekera",
-      "tier": 2,
-      "role": "core",
-      "discovery_ok": true,
-      "error": null,
-      "items_in_window": 0,
-      "scoring_items": 0,
-      "pending_items": 0
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "discovery_ok": true,
-      "error": null,
-      "official_source_ok": true,
-      "items_in_window": 7,
-      "scoring_items": 1,
-      "pending_items": 0
-    },
-    {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "discovery_ok": true,
       "error": null,
       "items_in_window": 7,
-      "scoring_items": 0,
-      "pending_items": 0
-    },
-    {
-      "person": "Jim Bianco",
-      "tier": 3,
-      "role": "core",
-      "discovery_ok": true,
-      "error": null,
-      "items_in_window": 0,
-      "scoring_items": 0,
-      "pending_items": 0
-    },
-    {
-      "person": "Lyn Alden",
-      "tier": 3,
-      "role": "core",
-      "discovery_ok": true,
-      "error": null,
-      "items_in_window": 2,
-      "scoring_items": 0,
-      "pending_items": 0
-    },
-    {
-      "person": "Marko Papic",
-      "tier": 3,
-      "role": "core",
-      "discovery_ok": true,
-      "error": null,
-      "items_in_window": 1,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -142,7 +81,7 @@
     {
       "person": "Joseph Wang",
       "tier": 4,
-      "role": "shadow",
+      "role": "observer",
       "discovery_ok": true,
       "error": null,
       "items_in_window": 3,
@@ -168,34 +107,13 @@
       "items_in_window": 0,
       "scoring_items": 0,
       "pending_items": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "discovery_ok": true,
-      "error": null,
-      "official_source_ok": true,
-      "items_in_window": 7,
-      "scoring_items": 3,
-      "pending_items": 0
-    },
-    {
-      "person": "Scott Rubner",
-      "tier": 4,
-      "role": "observer",
-      "discovery_ok": true,
-      "error": null,
-      "items_in_window": 1,
-      "scoring_items": 0,
-      "pending_items": 0
     }
   ],
   "stats": {
-    "discovered": 158,
-    "new_items": 7,
-    "decoded": 10,
-    "bodies": 1,
+    "discovered": 39,
+    "new_items": 0,
+    "decoded": 1,
+    "bodies": 0,
     "quotes_verified": 0,
     "video_candidates": 0,
     "gemini_calls": 0,
@@ -214,8 +132,8 @@
   "items": [
     {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Gold may serve as a more valuable diversifier than expected, Bob Elliott suggests",
       "outlet": "Traders Union",
@@ -232,28 +150,8 @@
       "gemini_error_count": 0
     },
     {
-      "person": "Lyn Alden",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Lyn Alden: The Fed’s $10 Billion Purchase Signals a Shift in Liquidity",
-      "outlet": "Bitcoin Sistemi",
-      "published_at": "2026-12-12T18:20:07+00:00",
-      "discovered_at": "2026-12-13T10:05:26+09:00",
-      "article_url": "https://en.bitcoinsistemi.com/lyn-alden-the-fed-s-10-billion-purchase-signals-a-shift-in-liquidity/",
-      "canonical_url": "https://en.bitcoinsistemi.com/lyn-alden-the-fed-s-10-billion-purchase-signals-a-shift-in-liquidity/",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-flash-lite-latest"
-    },
-    {
       "person": "Andy Constan",
-      "tier": 2,
+      "tier": 1,
       "role": "core",
       "source_kind": "news_article",
       "title": "Andy Constan: Weekly service provides sober market and portfolio assessment",
@@ -289,25 +187,6 @@
       "gemini_status": "no_direct_quotes",
       "gemini_error_count": 0,
       "yt_searched": true
-    },
-    {
-      "person": "Lyn Alden",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Keeping oil prices and crack spreads down matters more for CPI than quarter-point Fed rate changes in coming quarters, Lyn Alden says",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-11T20:11:21+00:00",
-      "discovered_at": "2026-12-12T10:05:30+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4674826-oil-crack-spreads-cpi/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4674826-oil-crack-spreads-cpi/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     },
     {
       "person": "Cem Karsan",
@@ -350,7 +229,7 @@
     },
     {
       "person": "Andy Constan",
-      "tier": 2,
+      "tier": 1,
       "role": "core",
       "source_kind": "news_article",
       "title": "Short sellers may take profits and keep a runner, Andy Constan advises",
@@ -368,28 +247,9 @@
       "gemini_error_count": 0
     },
     {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Ryan Detrick: South Korea export growth may have topped",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-11T15:17:14+00:00",
-      "discovered_at": "2026-12-12T10:05:30+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4670391-south-korea-export-growth/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4670391-south-korea-export-growth/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Bob Elliott: What happens when many AI-investing companies slip below investment grade?",
       "outlet": "Traders Union",
@@ -406,29 +266,9 @@
       "gemini_error_count": 0
     },
     {
-      "person": "Marko Papic",
-      "tier": 3,
-      "role": "core",
-      "source_kind": "video_page",
-      "title": "The Fed is making a policy error, says BCA Research's Marko Papic",
-      "outlet": "CNBC",
-      "published_at": "2026-12-10T22:09:54+00:00",
-      "discovered_at": "2026-12-11T10:05:29+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/12/10/the-fed-is-making-a-policy-error-says-bca-researchs-marko-papic.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/12/10/the-fed-is-making-a-policy-error-says-bca-researchs-marko-papic.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Bob Elliott (@bobeunlimited): \"vibe check on the bears rn.\"",
       "outlet": "Substack",
@@ -447,7 +287,7 @@
     {
       "person": "Joseph Wang",
       "tier": 4,
-      "role": "shadow",
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Joseph Wang: Fed put nears when curve inverts, but inversion remains some ways away",
       "outlet": "Traders Union",
@@ -465,8 +305,8 @@
     },
     {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Credit costs rise and impair cash flow needed to pay off existing credit, Bob Elliott notes",
       "outlet": "Traders Union",
@@ -483,27 +323,8 @@
       "gemini_error_count": 0
     },
     {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Fed members increased their expectations for rates, unemployment, growth and inflation next year, Ryan Detrick notes",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-10T12:52:27+00:00",
-      "discovered_at": "2026-12-11T10:05:29+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4647189-fed-outlook-expectations/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4647189-fed-outlook-expectations/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
       "person": "Andy Constan",
-      "tier": 2,
+      "tier": 1,
       "role": "core",
       "source_kind": "news_article",
       "title": "Andy Constan: Could knowing CPI help with positioning?",
@@ -519,90 +340,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Mike Wilson Is “Constructive on Semiconductors for the First Time Since June.” Finally",
-      "outlet": "TIKR.com",
-      "published_at": "2026-12-10T10:32:38+00:00",
-      "discovered_at": "2026-12-10T21:05:32+09:00",
-      "article_url": "https://www.tikr.com/blog/mike-wilson-is-constructive-on-semiconductors-for-the-first-time-since-june-finally",
-      "canonical_url": "https://www.tikr.com/blog/mike-wilson-is-constructive-on-semiconductors-for-the-first-time-since-june-finally",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "was pricing almost no forward earnings growth.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson says"
-        },
-        {
-          "text": "This improving setup is also why I'm constructive on semiconductors for the first time since June.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson argued"
-        },
-        {
-          "text": "I will take the over on that.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson said"
-        },
-        {
-          "text": "remain much stronger than prices implied at the lows.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Wilson also says"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-10T21:05:32+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "'A New Cyclical Bull Just Started,' Morgan Stanley's Mike Wilson Just Said. Here's How the Last 35 Bounces Like This One Ended for a 67-Year-Old's $1 Million in an Index Fund",
-      "outlet": "24/7 Wall St.",
-      "published_at": "2026-12-10T03:13:00+00:00",
-      "discovered_at": "2026-12-10T21:05:32+09:00",
-      "article_url": "https://247wallst.com/investing/2026/12/09/a-new-cyclical-bull-just-started-morgan-stanleys-mike-wilson-just-said-heres-how-the-last-35-bounces-like-this-one-ended-for-a-67-year-olds-1-million-in-an-index-fund/",
-      "canonical_url": "https://247wallst.com/investing/2026/12/09/a-new-cyclical-bull-just-started-morgan-stanleys-mike-wilson-just-said-heres-how-the-last-35-bounces-like-this-one-ended-for-a-67-year-olds-1-million-in-an-index-fund/",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "A new cyclical bull just started, I think, in November,",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "said on CNBC on Dec. 8"
-        },
-        {
-          "text": "A new cyclical bull just started, I think, in November,",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "said on CNBC on Tuesday morning, the day before the Federal Reserve's December decision"
-        },
-        {
-          "text": "Two weeks ago, we became more bullish than at any point since April,",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "he said"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-10T21:05:32+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
     },
     {
       "person": "Cem Karsan",
@@ -625,67 +362,9 @@
       "yt_searched": true
     },
     {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "official_blog",
-      "title": "Invest Like Buffett (FvF Ep. 218)",
-      "outlet": "Carson Group",
-      "published_at": "2026-12-09T14:00:12+00:00",
-      "discovered_at": "2026-12-10T10:05:39+09:00",
-      "article_url": "https://www.carsongroup.com/insights/blog/invest-like-buffett-fvf-ep-218/",
-      "canonical_url": "https://www.carsongroup.com/insights/blog/invest-like-buffett-fvf-ep-218/",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Morgan Stanley’s Mike Wilson Says New ‘Cyclical Bull’ Began in November, Sees S&P 500 Hitting 8,700 as Ea",
-      "outlet": "Benzinga",
-      "published_at": "2026-12-09T12:53:38+00:00",
-      "discovered_at": "2026-12-10T10:05:39+09:00",
-      "article_url": "https://www.benzinga.com/markets/equities/26/12/63987457/morgan-stanleys-mike-wilson-says-new-cyclical-bull-began-in-november-sees-sp-500-hitting-8700-as-early-as-june-2027",
-      "canonical_url": "https://www.benzinga.com/markets/equities/26/12/63987457/morgan-stanleys-mike-wilson-says-new-cyclical-bull-began-in-november-sees-sp-500-hitting-8700-as-early-as-june-2027",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Ryan Detrick: Average S&P 500 Stock Leads SPY by 8 Points",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-09T12:51:34+00:00",
-      "discovered_at": "2026-12-10T10:05:39+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4629561-sp500-average-stock-lead/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4629561-sp500-average-stock-lead/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
       "person": "Joseph Wang",
       "tier": 4,
-      "role": "shadow",
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Warsh may try to tame inflation like Volcker, Joseph Wang says",
       "outlet": "Traders Union",
@@ -703,8 +382,8 @@
     },
     {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Bob Elliott: Recent weakness appears to embolden extraordinary growth and equity-return claims",
       "outlet": "Traders Union",
@@ -722,7 +401,7 @@
     },
     {
       "person": "Andy Constan",
-      "tier": 2,
+      "tier": 1,
       "role": "core",
       "source_kind": "news_article",
       "title": "Question asked on progress of financial literacy and education committee, Andy Constan notes",
@@ -761,8 +440,8 @@
     },
     {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Bob Elliott (@bobeunlimited): \"Heading into the Fed meeting with 2yrs near post-covid peak levels.\"",
       "outlet": "Substack",
@@ -770,95 +449,6 @@
       "discovered_at": "2026-12-09T10:05:32+09:00",
       "article_url": "https://substack.com/@bobeunlimited/note/c-407756988",
       "canonical_url": "https://substack.com/@bobeunlimited/note/c-407756988",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "official_blog",
-      "title": "9 Things to Remember About Warren Buffett",
-      "outlet": "Carson Group",
-      "published_at": "2026-12-08T17:54:43+00:00",
-      "discovered_at": "2026-12-09T21:05:28+09:00",
-      "article_url": "https://www.carsongroup.com/insights/blog/9-things-to-remember-about-warren-buffett/",
-      "canonical_url": "https://www.carsongroup.com/insights/blog/9-things-to-remember-about-warren-buffett/",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "I’ll be honest, this one hit me harder than I expected.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Ryan Detrick"
-        },
-        {
-          "text": "So rather than write a sad post, I wanted to celebrate him the way I know best, with charts.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Ryan Detrick"
-        },
-        {
-          "text": "This might be my favorite stat of all.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Ryan Detrick"
-        },
-        {
-          "text": "I love this chart because it shows that even the GOAT didn’t win every year.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Ryan Detrick"
-        },
-        {
-          "text": "As someone who spends his days looking at historical charts, I’ll admit this one stings a little.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "Ryan Detrick"
-        }
-      ],
-      "direction_hint": "not_stated",
-      "evidence_grade": "1차",
-      "evidence_ready_at": "2026-12-09T21:05:28+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Morgan Stanley's Mike Wilson Says New Stock Bull Market Began, Flags Fed Risk",
-      "outlet": "TradingView",
-      "published_at": "2026-12-08T16:20:43+00:00",
-      "discovered_at": "2026-12-09T21:05:28+09:00",
-      "article_url": "https://www.tradingview.com/news/binance_news:0f9beceb5094b:0-morgan-stanley-s-mike-wilson-says-new-stock-bull-market-began-flags-fed-risk/",
-      "canonical_url": "https://www.tradingview.com/news/binance_news:0f9beceb5094b:0-morgan-stanley-s-mike-wilson-says-new-stock-bull-market-began-flags-fed-risk/",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "S&P 500 could reach $8,700 by June as new cyclical bull market begins – Mike Wilson (SP500:)",
-      "outlet": "Seeking Alpha",
-      "published_at": "2026-12-08T14:56:03+00:00",
-      "discovered_at": "2026-12-09T10:05:32+09:00",
-      "article_url": "https://seekingalpha.com/news/4680379-s-and-p-500-could-reach-8700-by-june-as-new-cyclical-bull-market-begins-mike-wilson",
-      "canonical_url": "https://seekingalpha.com/news/4680379-s-and-p-500-could-reach-8700-by-june-as-new-cyclical-bull-market-begins-mike-wilson",
       "body_fetch_status": 403,
       "direct_quotes": [],
       "direction_hint": null,
@@ -887,65 +477,6 @@
       "gemini_error_count": 0
     },
     {
-      "person": "Scott Rubner",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Citadel Securities strategist drops bearish AI call, moves to neutral",
-      "outlet": "Crypto Briefing",
-      "published_at": "2026-12-08T12:46:57+00:00",
-      "discovered_at": "2026-12-09T10:05:32+09:00",
-      "article_url": "https://cryptobriefing.com/citadel-securities-neutral-ai-trade/",
-      "canonical_url": "https://cryptobriefing.com/citadel-securities-neutral-ai-trade/",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "video_page",
-      "title": "A new cyclical bull market just started in November, says Morgan Stanley's Mike Wilson",
-      "outlet": "CNBC",
-      "published_at": "2026-12-08T12:46:00+00:00",
-      "discovered_at": "2026-12-09T21:05:28+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/12/08/a-new-cyclical-bull-market-just-started-in-november-says-morgan-stanleys-mike-wilson.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/12/08/a-new-cyclical-bull-market-just-started-in-november-says-morgan-stanleys-mike-wilson.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Majority of S&P 500 stocks are up while tech struggles, Ryan Detrick notes",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-07T22:15:29+00:00",
-      "discovered_at": "2026-12-08T10:05:35+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4603136-sp500-stocks-rise-tech-falls/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4603136-sp500-stocks-rise-tech-falls/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
       "person": "Cem Karsan",
       "tier": 1,
       "role": "core",
@@ -965,28 +496,9 @@
       "gemini_error_count": 0
     },
     {
-      "person": "Mark Newton",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Why did Mark Newton-Jones step down from the Retail Trust? Poundland staff anger at the charity link",
-      "outlet": "Nacionale",
-      "published_at": "2026-12-07T16:28:36+00:00",
-      "discovered_at": "2026-12-08T10:05:35+09:00",
-      "article_url": "https://www.nacionale.com/en/articles/poundland-news-mark-newton-jones-steps-down-retail-trust-gordon-brothers",
-      "canonical_url": "https://www.nacionale.com/en/articles/poundland-news-mark-newton-jones-steps-down-retail-trust-gordon-brothers",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
       "person": "Joseph Wang",
       "tier": 4,
-      "role": "shadow",
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Joseph Wang: December FOMC likely to be incrementally more hawkish as core inflation rises",
       "outlet": "Traders Union",
@@ -1004,8 +516,8 @@
     },
     {
       "person": "Bob Elliott",
-      "tier": 3,
-      "role": "core",
+      "tier": 4,
+      "role": "observer",
       "source_kind": "news_article",
       "title": "Fed to project hawkishness into 2027 as inflation peaks, Bob Elliott argues",
       "outlet": "Traders Union",
@@ -1013,76 +525,6 @@
       "discovered_at": "2026-12-08T10:05:35+09:00",
       "article_url": "https://tradersunion.com/news/market-voices/show/4593269-fed-hawkish-stance-peak/",
       "canonical_url": "https://tradersunion.com/news/market-voices/show/4593269-fed-hawkish-stance-peak/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Mike Wilson",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "'It's Going to Be Too Late,' Morgan Stanley's Mike Wilson Just Warned Investors Waiting on the Fed. Here's What Waiting Would Have Cost a 64-Year-Old With $800,000 After the 2022 Low",
-      "outlet": "24/7 Wall St.",
-      "published_at": "2026-12-07T03:13:00+00:00",
-      "discovered_at": "2026-12-09T10:05:32+09:00",
-      "article_url": "https://247wallst.com/investing/2026/12/06/its-going-to-be-too-late-morgan-stanleys-mike-wilson-just-warned-investors-waiting-on-the-fed-heres-what-waiting-would-have-cost-a-64-year-old-with-800000-after-the-2022-low/?tpid=",
-      "canonical_url": "https://247wallst.com/investing/2026/12/06/its-going-to-be-too-late-morgan-stanleys-mike-wilson-just-warned-investors-waiting-on-the-fed-heres-what-waiting-would-have-cost-a-64-year-old-with-800000-after-the-2022-low/?tpid=",
-      "body_fetch_status": 200,
-      "direct_quotes": [
-        {
-          "text": "You can be aggressive again",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "told CNBC on Dec. 2"
-        },
-        {
-          "text": "if you wait around for them to tell you what they're going to do, it's going to be too late.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "said of the Federal Reserve"
-        },
-        {
-          "text": "You can be aggressive again.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "said"
-        },
-        {
-          "text": "And if you wait around for them to tell you what they're going to do, it's going to be too late.",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "he said"
-        },
-        {
-          "text": "The market does not ring a bell at the low, but sometimes it gets pretty close,",
-          "quote_match": 100.0,
-          "speaker_verified": true,
-          "attribution": "he said"
-        }
-      ],
-      "direction_hint": "bullish",
-      "evidence_grade": "1차-인용",
-      "evidence_ready_at": "2026-12-09T10:05:32+09:00",
-      "gemini_status": "ready",
-      "gemini_error_count": 0,
-      "gemini_model": "models/gemini-3.5-flash-lite"
-    },
-    {
-      "person": "Ryan Detrick",
-      "tier": 2,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Ryan Detrick: $10,000 in Berkshire Hathaway since Buffett takeover would be $478 million",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-06T15:15:08+00:00",
-      "discovered_at": "2026-12-07T10:05:27+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4578785-berkshire-buffett-growth-comparison/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4578785-berkshire-buffett-growth-comparison/",
       "body_fetch_status": 403,
       "direct_quotes": [],
       "direction_hint": null,
@@ -1099,18 +541,9 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-12-10T21:05:32+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4645902-cpi-knowledge-ai-game/",
-            "kind": "news_article",
-            "preview": "Andy Constan: Could knowing CPI help with positioning?",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-10T11:21:36+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-12T10:05:30+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4670727-crwv-deal-price-decline/",
@@ -1132,7 +565,7 @@
         ]
       },
       "Bob Elliott": {
-        "role": "core",
+        "role": "observer",
         "count": 4,
         "non_noise": 4,
         "items": [
@@ -1191,7 +624,7 @@
         ]
       },
       "Joseph Wang": {
-        "role": "shadow",
+        "role": "observer",
         "count": 1,
         "non_noise": 1,
         "items": [
@@ -1218,97 +651,6 @@
             "preview": "Fairlead Strategies Katie Stockton on the potential for Nvidia stock rebound before year end",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-11T18:21:00+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Lyn Alden": {
-        "role": "core",
-        "count": 2,
-        "non_noise": 2,
-        "items": [
-          {
-            "at": "2026-12-12T10:05:30+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4674826-oil-crack-spreads-cpi/",
-            "kind": "news_article",
-            "preview": "Keeping oil prices and crack spreads down matters more for CPI than quarter-point Fed rate changes …",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-11T20:11:21+00:00",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-13T10:05:26+09:00",
-            "url": "https://en.bitcoinsistemi.com/lyn-alden-the-fed-s-10-billion-purchase-signals-a-shift-in-liquidity/",
-            "kind": "news_article",
-            "preview": "Lyn Alden: The Fed’s $10 Billion Purchase Signals a Shift in Liquidity",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-12T18:20:07+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Marko Papic": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-11T10:05:29+09:00",
-            "url": "https://www.cnbc.com/video/2026/12/10/the-fed-is-making-a-policy-error-says-bca-researchs-marko-papic.html",
-            "kind": "video_page",
-            "preview": "The Fed is making a policy error, says BCA Research's Marko Papic",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-10T22:09:54+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Mike Wilson": {
-        "role": "observer",
-        "count": 2,
-        "non_noise": 2,
-        "items": [
-          {
-            "at": "2026-12-10T21:05:32+09:00",
-            "url": "https://www.tikr.com/blog/mike-wilson-is-constructive-on-semiconductors-for-the-first-time-since-june-finally",
-            "kind": "news_article",
-            "preview": "Mike Wilson Is “Constructive on Semiconductors for the First Time Since June.” Finally",
-            "grade": "1차-인용",
-            "published_at": "2026-12-10T10:32:38+00:00",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-10T21:05:32+09:00",
-            "url": "https://247wallst.com/investing/2026/12/09/a-new-cyclical-bull-just-started-morgan-stanleys-mike-wilson-just-said-heres-how-the-last-35-bounces-like-this-one-ended-for-a-67-year-olds-1-million-in-an-index-fund/",
-            "kind": "news_article",
-            "preview": "'A New Cyclical Bull Just Started,' Morgan Stanley's Mike Wilson Just Said. Here's How the Last 35 …",
-            "grade": "1차-인용",
-            "published_at": "2026-12-10T03:13:00+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Ryan Detrick": {
-        "role": "core",
-        "count": 2,
-        "non_noise": 2,
-        "items": [
-          {
-            "at": "2026-12-11T10:05:29+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4647189-fed-outlook-expectations/",
-            "kind": "news_article",
-            "preview": "Fed members increased their expectations for rates, unemployment, growth and inflation next year, R…",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-10T12:52:27+00:00",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-12T10:05:30+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4670391-south-korea-export-growth/",
-            "kind": "news_article",
-            "preview": "Ryan Detrick: South Korea export growth may have topped",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-11T15:17:14+00:00",
             "noise_hint": false
           }
         ]
