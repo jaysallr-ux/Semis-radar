@@ -48,11 +48,11 @@ def cell(r, i):
 
 
 def parse_summary(s):
+    # key=value fields separated by " | "; tolerant of a missing "|" before a known key (e.g. "set=C2 cited=...")
+    keys = r"(?:expected|set|cited|noise|hold|status|src|run|reason|stage|detail)"
     kv = {}
-    for part in re.split(r"\s*\|\s*", s or ""):
-        if "=" in part:
-            k, v = part.split("=", 1)
-            kv[k.strip().lower()] = v.strip()
+    for m in re.finditer(r"\b(" + keys + r")=(.*?)(?=\s*\|?\s*\b" + keys + r"=|$)", (s or "").strip(), re.I | re.S):
+        kv[m.group(1).lower()] = m.group(2).strip().strip("|").strip()
     exp = kv.get("expected", "")
     st = kv.get("set", "main") or "main"
     status = kv.get("status", "").upper()
