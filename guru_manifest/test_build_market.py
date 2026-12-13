@@ -74,3 +74,10 @@ def test_pick_prefers_current_complete_source():
     rows, name = bm.pick([("yf", stale), ("stooq", [])], closed)
     assert name == "yf"   # best available, spx_block marks it stale
     assert bm.pick([("yf", []), ("stooq", [])], closed) == ([], None)
+
+
+def test_good_needs_every_recent_session():
+    closed = date(2026, 12, 11)
+    days = bm.sessions_back(closed, 30)
+    gap = [(d, 1.0) for d in days if d != days[-5]]   # one session missing in the middle
+    assert not bm.good(gap, closed)

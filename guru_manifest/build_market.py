@@ -106,8 +106,8 @@ def _stooq(errs: list[str]) -> list[tuple[date, float]]:
 
 def good(rows: list[tuple[date, float]], closed: date) -> bool:
     """At least 21 sessions up to `closed` and the newest one is `closed` itself."""
-    upto = [r for r in rows if r[0] <= closed]
-    return len(upto) >= 21 and max(r[0] for r in upto) == closed
+    have = {r[0] for r in rows if r[0] <= closed}
+    return all(d in have for d in sessions_back(closed, 21))   # the last 21 sessions, each present
 
 
 def pick(sources: list[tuple[str, list[tuple[date, float]]]], closed: date):
