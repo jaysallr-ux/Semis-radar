@@ -134,19 +134,24 @@ def fetch_spx(closed: date) -> tuple[list[tuple[date, float]], str | None, list[
 
 
 def spx_block(rows: list[tuple[date, float]], closed: date, source: str | None) -> dict:
-    rows = sorted(r for r in rows if r[0] <= closed)
+    """Each figure only when every session it needs is present (calendar from sessions_back); otherwise null."""
+    px = {d: c for d, c in rows if d <= closed}
     blank = {"market_date": None, "close": None, "chg_1d_pct": None, "chg_5d_pct": None, "high_20d": None,
              "dd_from_20d_high_pct": None, "source": source, "stale": None}
-    if len(rows) < 21:
+    if not px:
         return blank
-    closes = [c for _, c in rows]
-    last = closes[-1]
-    hi = max(closes[-20:])
-    return {"market_date": rows[-1][0].isoformat(), "close": round(last, 2),
-            "chg_1d_pct": round((last / closes[-2] - 1) * 100, 2),
-            "chg_5d_pct": round((last / closes[-6] - 1) * 100, 2),
-            "high_20d": round(hi, 2), "dd_from_20d_high_pct": round((last / hi - 1) * 100, 2),
-            "source": source, "stale": rows[-1][0] != closed}
+    md = max(px)
+    s = sessions_back(md, 21)            # s[-1] == md
+    last = px[md]
+    out = {**blank, "market_date": md.isoformat(), "close": round(last, 2), "stale": md != closed}
+    if s[-2] in px:
+        out["chg_1d_pct"] = round((last / px[s[-2]] - 1) * 100, 2)
+    if s[-6] in px:
+        out["chg_5d_pct"] = round((last / px[s[-6]] - 1) * 100, 2)
+    if all(d in px for d in s[-20:]):
+        hi = max(px[d] for d in s[-20:])
+        out["high_20d"], out["dd_from_20d_high_pct"] = round(hi, 2), round((last / hi - 1) * 100, 2)
+    return out
 
 
 def build(now: datetime | None = None, rows=None, source=None, errs=None) -> dict:
