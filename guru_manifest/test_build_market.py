@@ -40,7 +40,8 @@ def test_spx_block_math():
     assert b["high_20d"] == 1000.0
     assert b["dd_from_20d_high_pct"] < 0
     assert b["stale"] is False
-    assert bm.spx_block(rows[:10], closed, "test")["close"] is None
+    short = bm.spx_block(rows[-10:], closed, "test")
+    assert short["close"] is not None and short["chg_5d_pct"] is not None and short["high_20d"] is None
 
 
 def test_build_runs():
@@ -81,3 +82,11 @@ def test_good_needs_every_recent_session():
     days = bm.sessions_back(closed, 30)
     gap = [(d, 1.0) for d in days if d != days[-5]]   # one session missing in the middle
     assert not bm.good(gap, closed)
+
+
+def test_spx_block_gap_nulls_only_affected_figures():
+    closed = date(2026, 12, 11)
+    days = bm.sessions_back(closed, 25)
+    rows = [(d, 100.0 + i) for i, d in enumerate(days) if d != days[-6]]   # the 5-sessions-ago close is missing
+    b = bm.spx_block(rows, closed, "t")
+    assert b["chg_1d_pct"] is not None and b["chg_5d_pct"] is None and b["high_20d"] is None
