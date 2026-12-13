@@ -876,9 +876,11 @@ def run(yta_key: str | None, supadata_key: str | None, http: Http | None = None,
     max_age = timedelta(hours=cfg.get("transcript_max_age_hours", 48))
     state = load_json(STATE_PATH, {"channel_ids": {}, "yta": {}, "supadata": {"used_total": 0}})
     old = load_json(FEED_PATH, {})
-    videos = {v["video_id"]: v for v in old.get("videos", [])}
+    # people removed from the roster drop out; everyone else takes the current tier and role (roster changes)
+    videos = {v["video_id"]: v for v in old.get("videos", []) if v.get("person") in by_person}
     for v in videos.values():  # migrate older records
-        v.setdefault("role", by_person.get(v.get("person"), {}).get("role", "core"))
+        v["tier"] = by_person[v["person"]]["tier"]
+        v["role"] = by_person[v["person"]].get("role", "core")
         for k, d in GEMINI_DEFAULTS.items():
             v.setdefault(k, list(d) if isinstance(d, list) else d)
         if v["gemini_status"] == "pending" and v.get("transcript_status") in ("skipped_old", "skipped_short"):
@@ -906,8 +908,9 @@ def run(yta_key: str | None, supadata_key: str | None, http: Http | None = None,
     queue = load_json(QUEUE_PATH, {"videos": []})
     merged = 0
     for q in queue.get("videos", []):
-        if q["video_id"] not in videos:
-            videos[q["video_id"]] = new_record(q, q["first_seen_at"])
+        if q["video_id"] not in videos and q.get("person") in by_person:  # parked before a roster change: skip removed people
+            videos[q["video_id"]] = new_record({**q, "tier": by_person[q["person"]]["tier"],
+                                                "role": by_person[q["person"]].get("role", "core")}, q["first_seen_at"])
             merged += 1
     discovery_info = {"last_discovery_at": queue.get("last_checked_at"), "merged_from_discovery": merged,
                       "discovery_errors": queue.get("errors", {})}
@@ -1300,7 +1303,7 @@ def run(yta_key: str | None, supadata_key: str | None, http: Http | None = None,
             v["appearance_confirmed"], v["appearance_source"] = True, "dedicated_channel"
         else:
             v["appearance_confirmed"], v["appearance_source"] = None, None  # unconfirmed until Gemini answers
-        team = by_person[v["person"]].get("team_account") and v["channel_mode"] == "dedicated"
+        team = by_person[v["person"]].get("team_account") and v.get("channel_mode") == "dedicated"
         for q in v["quotes"]:
             if team:  # a research team's own channel: every speaker is the team (observers only)
                 q["speaker_verified"] = True
