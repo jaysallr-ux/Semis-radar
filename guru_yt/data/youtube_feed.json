@@ -1,16 +1,16 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-15T10:10:38+09:00",
+  "generated_at": "2026-12-15T21:10:33+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-15T09:50:46+09:00",
-    "merged_from_discovery": 5,
+    "last_discovery_at": "2026-12-15T10:20:54+09:00",
+    "merged_from_discovery": 1,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0
     }
   },
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-10T01:23:18+09:00",
+      "oldest_rss": "2026-12-10T03:33:49+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -135,9 +135,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-09T08:12:43+09:00",
+      "oldest_rss": "2026-12-10T00:38:22+09:00",
       "gap_possible": false,
-      "matched": 15
+      "matched": 16
     },
     {
       "label": "Market Misbehavior with Dave Keller",
@@ -168,8 +168,8 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-14T23:05:39+09:00",
-      "gap_possible": true,
+      "oldest_rss": "2026-12-15T00:23:52+09:00",
+      "gap_possible": false,
       "matched": 0
     },
     {
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-14T14:00:29+09:00",
+      "oldest_rss": "2026-12-14T20:53:35+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -228,24 +228,24 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 5,
-    "gemini_est_video_hours_today": 0.68,
+    "gemini_calls_today": 7,
+    "gemini_est_video_hours_today": 0.77,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 2,
-    "ready": 2,
+    "attempted": 0,
+    "ready": 0,
     "unavailable": 0,
     "errors": 0,
-    "skipped_short": 0,
-    "expired": 1,
+    "skipped_short": 1,
+    "expired": 0,
     "left_pending": 0,
     "waiting_for_gemini": 3
   },
   "gemini_stats": {
-    "attempted": 5,
-    "ready": 4,
+    "attempted": 2,
+    "ready": 1,
     "not_speaking": 0,
     "busy": 0,
     "errors": 1,
@@ -256,6 +256,52 @@
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "9XDArbzVw8M",
+      "url": "https://www.youtube.com/watch?v=9XDArbzVw8M",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Cem Karsan Says It Is Always Liquidity, Not Earnings",
+      "description": "Cem Karsan explains the trap in a market where everyone already owns protection: the stock falls, volatility gets crushed instead of rising, and the hedge that was supposed to pay does nothing. At that point holders have to sell the actual stock, usually at the worst possible moment, which makes the decline worse than it should be. His conclusion is that these episodes are about financing, not profits. \n\n#tastylive #cemkarsan #volatility #hedging #liquidity #creditspreads #macro #optionstrading #marketselloff #tastytrade\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, futures products, and digital assets involve risk and may result in a loss greater than the original amount invested. Investment information provided may not be appropriate for all investors and is provided without res",
+      "published_at": "2026-12-15T01:15:28Z",
+      "first_seen_at": "2026-12-15T10:20:54+09:00",
+      "is_short": true,
+      "transcript_status": "skipped_short",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "short (skipped)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "CkYwgIuJe_U",
       "url": "https://www.youtube.com/watch?v=CkYwgIuJe_U",
@@ -499,7 +545,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1100893.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -879,6 +925,151 @@
       "quotes_grade_count": {
         "1차-A": 3,
         "1차-B": 2,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "47vy0uny-b4",
+      "url": "https://www.youtube.com/watch?v=47vy0uny-b4",
+      "channel": "CNBC Television",
+      "channel_id": "UCvJJ_dzjViJCoLf5uKUTwoA",
+      "channel_mode": "filter",
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "match": "web_discovery",
+      "title": "We're at a 'critical juncture' for both the S&P 500 and Nasdaq-100, says Fairlead's Katie Stockton",
+      "description": "Katie Stockton, Fairlead Strategies founder and managing partner, joins 'Squawk Box' to discuss the latest market trends, what to make of the recent volatility, 2027 outlook, and more.",
+      "published_at": "2026-12-14T13:31:27+00:00",
+      "first_seen_at": "2026-12-15T21:10:33+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core (T1)",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-15T21:10:33+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Katie Stockton appears on CNBC and speaks extensively starting around 0:37, discussing market technicals, S&P 500 support levels, Treasury yields, copper prices, and bank stocks.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Katie Stockton expects an immediate short-term oversold bounce in US equities driven by downside exhaustion, but cautions that a broader technical breakdown and corrective environment are likely to follow into early next year, making rallies an opportunity to trim exposure.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": "Short term to early next year"
+      },
+      "quotes": [
+        {
+          "t": "0:37",
+          "t_sec": 37,
+          "speaker": "Katie Stockton",
+          "topic": "S&P 500 and Nasdaq key support",
+          "text": "Yes, so I mean, I would call it a critical juncture for both the S&P 500 and Nasdaq 100 indices in that they're right down on key support from our weekly cloud model.",
+          "url": "https://www.youtube.com/watch?v=47vy0uny-b4&t=37s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "1:13",
+          "t_sec": 73,
+          "speaker": "Katie Stockton",
+          "topic": "Market technical warnings",
+          "text": "Yeah, and there's probably three points that I'd make behind that. One would be the loss of momentum is much greater than it was during previous corrections. Two would be the breakout in credit spreads, which has been a very reliable long-term indication of either corrective environments or bear cycles. And three would just simply be the maturity of the uptrend at this point, based on the cycle from the 2022 low.",
+          "url": "https://www.youtube.com/watch?v=47vy0uny-b4&t=73s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "2:25",
+          "t_sec": 145,
+          "speaker": "Katie Stockton",
+          "topic": "Near-term bounce expectation",
+          "text": "First, yeah, and I think that the strength that we're expecting is likely to come, again, immediately based on the short-term signs of downside exhaustion that we have.",
+          "url": "https://www.youtube.com/watch?v=47vy0uny-b4&t=145s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "5:35",
+          "t_sec": 335,
+          "speaker": "Katie Stockton",
+          "topic": "Overbought/Oversold market breadth",
+          "text": "That would be the takeaway. Yeah, yeah, and it's simply based on the overbought oversold metrics. Only I'd say 6% or so of the S&P 500 right now is overbought from a short-term perspective and about a third of the S&P 500 is is now oversold.",
+          "url": "https://www.youtube.com/watch?v=47vy0uny-b4&t=335s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-15T21:10:33+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "0:37",
+          "point": "The S&P 500 and Nasdaq 100 are at a critical technical juncture sitting right on key support from weekly cloud models.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "1:13",
+          "point": "Market risks remain elevated due to greater loss of momentum than past corrections, breaking credit spreads, and a maturing uptrend from the 2022 lows.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "2:25",
+          "point": "Short-term signs of downside exhaustion point to an immediate snapback rally across risk assets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "2:51",
+          "point": "Copper's 24% correction from its August peak signals risk-off sentiment that could eventually transfer to equity markets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "3:38",
+          "point": "10-year Treasury yields appear bounded between 4.75% and 5.25%, showing stabilization in fixed income relative to equities.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "4:54",
+          "point": "Bank stocks have broken technical cloud support anticipating fundamental weakness, but are likely to see a short-term bounce before further decline.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "5:35",
+          "point": "Market internals show only 6% of S&P 500 stocks overbought and roughly a third oversold, supporting a temporary relief rally.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 12266,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 4,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -4779,52 +4970,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "BHkhkimULlM",
-      "url": "https://www.youtube.com/watch?v=BHkhkimULlM",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "Cem Karsan Expects a Dovish Fed and Says It Won't Be Enough",
-      "description": "Cem Karsan expects a dovish outcome from the Fed — either a quarter-point hike, a quarter-point hike with a dovish outlook, or no hike at all in a wait-and-see posture. Any of those would be a positive support for the market in the short term. His point is what comes after: set against a much bigger structural problem that isn't being addressed, a dovish Fed is just a sugar high.\n\nCem Karsan is a guest of tastylive and his views are his own.\n\n#tastylive #cemkarsan #federalreserve #fomc #ratehike #dovish #macro #markets #volatility #trading\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, futures products, and digital assets involve risk and may result in a loss greater than the original amount invested. Investment information provided may not be appropriate for all investors and is p",
-      "published_at": "2026-12-08T01:34:48Z",
-      "first_seen_at": "2026-12-08T10:50:41+09:00",
-      "is_short": true,
-      "transcript_status": "skipped_short",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": null,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "short (skipped)",
-      "gemini_status": "skipped",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -4962,6 +5107,22 @@
             "preview": "Markets Weekly December 12, 2026",
             "grade": "1차-B",
             "published_at": "2026-12-12T18:00:37Z",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Katie Stockton": {
+        "role": "observer",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-15T21:10:33+09:00",
+            "url": "https://www.youtube.com/watch?v=47vy0uny-b4",
+            "kind": "video",
+            "preview": "We're at a 'critical juncture' for both the S&P 500 and Nasdaq-100, says Fairlead's Katie Stockton",
+            "grade": "1차-B",
+            "published_at": "2026-12-14T13:31:27+00:00",
             "noise_hint": false
           }
         ]
