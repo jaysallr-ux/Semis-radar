@@ -2,11 +2,11 @@
  "schema": "sdex-vix/v2",
  "mode": "OBSERVATION_ONLY",
  "action": "NO_ACTION_SIGNAL",
- "generated_at_kst": "2026-12-14T17:05:49+09:00",
- "run_date_kst": "2026-12-14",
+ "generated_at_kst": "2026-12-15T16:40:52+09:00",
+ "run_date_kst": "2026-12-15",
  "run_slot": "SCHEDULED_WINDOW",
- "valid_for_report_date": "2026-12-14",
- "run_id": "49240846673",
+ "valid_for_report_date": "2026-12-15",
+ "run_id": "49490084192",
  "rule": {
   "threshold": 2.0,
   "lookback_sessions": 20,
@@ -19,32 +19,32 @@
  },
  "sources": {
   "SDEX_FRED": {
-   "last_updated": "2026-12-11 22:45:33-06",
+   "last_updated": "2026-12-14 22:46:11-06",
+   "observation_end": "2026-12-14",
+   "latest_obs": "2026-12-14"
+  },
+  "VIX_CBOE": {
+   "last_modified": "Tue, 15 Dec 2026 02:20:43 GMT",
+   "latest_obs": "2026-12-14"
+  },
+  "VIX_FRED": {
+   "last_updated": "2026-12-14 08:38:35-06",
    "observation_end": "2026-12-11",
    "latest_obs": "2026-12-11"
   },
-  "VIX_CBOE": {
-   "last_modified": "Sat, 12 Dec 2026 02:31:04 GMT",
-   "latest_obs": "2026-12-11"
-  },
-  "VIX_FRED": {
-   "last_updated": "2026-12-11 08:37:31-06",
-   "observation_end": "2026-12-10",
-   "latest_obs": "2026-12-10"
-  },
   "SPX": {
    "source": "yfinance ^GSPC",
-   "latest_obs": "2026-12-11"
+   "latest_obs": "2026-12-14"
   }
  },
  "data_status": "OK",
- "expected_latest_session": "2026-12-11",
- "latest_session": "2026-12-11",
+ "expected_latest_session": "2026-12-14",
+ "latest_session": "2026-12-14",
  "latest": {
-  "sdex": 60.88,
-  "vix": 23.25,
+  "sdex": 62.44,
+  "vix": 24.61,
   "vix_src": "CBOE",
-  "ratio": 2.6185,
+  "ratio": 2.5372,
   "note": null
  },
  "window_status": {
@@ -115,6 +115,6 @@
   "frozen": true
  },
  "report_lines": [
-  "🟢 SDEX/VIX 2.62 | 신규 투매 신호 없음 | 최근 신호 2026-11-20"
+  "🟢 SDEX/VIX 2.54 | 신규 투매 신호 없음 | 최근 신호 2026-11-20"
  ]
 }
