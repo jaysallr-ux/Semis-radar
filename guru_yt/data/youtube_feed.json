@@ -1,13 +1,13 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-16T10:10:28+09:00",
+  "generated_at": "2026-12-16T21:10:54+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-16T07:20:30+09:00",
-    "merged_from_discovery": 4,
+    "last_discovery_at": "2026-12-16T10:10:28+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-10T06:54:27+09:00",
+      "oldest_rss": "2026-12-10T23:31:17+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -102,7 +102,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-11T01:00:07+09:00",
+      "oldest_rss": "2026-11-11T05:15:08+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -135,9 +135,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-10T12:45:36+09:00",
+      "oldest_rss": "2026-12-11T02:52:24+09:00",
       "gap_possible": false,
-      "matched": 15
+      "matched": 14
     },
     {
       "label": "Market Misbehavior with Dave Keller",
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-15T20:57:53+09:00",
+      "oldest_rss": "2026-12-16T02:47:49+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-15T17:17:24+09:00",
+      "oldest_rss": "2026-12-15T23:29:49+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -228,14 +228,14 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 5,
+    "gemini_calls_today": 10,
     "gemini_est_video_hours_today": 0.34,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 2,
-    "ready": 2,
+    "attempted": 0,
+    "ready": 0,
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
@@ -245,10 +245,10 @@
   },
   "gemini_stats": {
     "attempted": 5,
-    "ready": 2,
+    "ready": 0,
     "not_speaking": 0,
-    "busy": 0,
-    "errors": 3,
+    "busy": 1,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -290,8 +290,8 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
-      "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1096982.",
+      "gemini_error_count": 2,
+      "gemini_last_error": "busy 503 (gemini-3.8-flash)",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
       "appearance_source": null,
@@ -479,7 +479,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 403 video not accessible to Gemini",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
