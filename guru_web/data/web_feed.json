@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-15T21:05:40+09:00",
+  "generated_at": "2026-12-16T10:05:32+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -94,7 +94,7 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 6,
+      "items_in_window": 5,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -110,17 +110,17 @@
     }
   ],
   "stats": {
-    "discovered": 52,
-    "new_items": 4,
+    "discovered": 50,
+    "new_items": 3,
     "decoded": 4,
-    "bodies": 4,
-    "quotes_verified": 1,
-    "video_candidates": 1,
-    "gemini_calls": 1,
+    "bodies": 2,
+    "quotes_verified": 0,
+    "video_candidates": 0,
+    "gemini_calls": 0,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 1,
+    "calls_today": 0,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -130,6 +130,45 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Bob Elliott",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Call center automation is among most promising uses for voice-enabled AI, Bob Elliott says",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-15T21:36:08+00:00",
+      "discovered_at": "2026-12-16T10:05:32+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4720486-call-center-voice-ai/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4720486-call-center-voice-ai/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "video_page",
+      "title": "Katie Stockton sees potential upside for this e-commerce brand",
+      "outlet": "CNBC",
+      "published_at": "2026-12-15T18:23:35+00:00",
+      "discovered_at": "2026-12-16T10:05:32+09:00",
+      "article_url": "https://www.cnbc.com/video/2026/12/15/katie-stockton-sees-potential-upside-for-this-e-commerce-brand.html",
+      "canonical_url": "https://www.cnbc.com/video/2026/12/15/katie-stockton-sees-potential-upside-for-this-e-commerce-brand.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0,
+      "yt_searched": true
+    },
     {
       "person": "Jonathan Krinsky",
       "tier": 4,
@@ -617,64 +656,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Katie Stockton",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "video_page",
-      "title": "Off the Charts: Katie Stockton on if crypto is due for a bounce",
-      "outlet": "CNBC",
-      "published_at": "2026-12-08T22:50:55+00:00",
-      "discovered_at": "2026-12-09T10:05:32+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/12/08/off-the-charts-katie-stockton-on-if-crypto-is-due-for-a-bounce.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/12/08/off-the-charts-katie-stockton-on-if-crypto-is-due-for-a-bounce.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Bob Elliott",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Bob Elliott (@bobeunlimited): \"Heading into the Fed meeting with 2yrs near post-covid peak levels.\"",
-      "outlet": "Substack",
-      "published_at": "2026-12-08T22:22:48+00:00",
-      "discovered_at": "2026-12-09T10:05:32+09:00",
-      "article_url": "https://substack.com/@bobeunlimited/note/c-407756988",
-      "canonical_url": "https://substack.com/@bobeunlimited/note/c-407756988",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Katie Stockton",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Bitcoin could be poised for a year-end rebound after a brutal sell-off, says Katie Stockton",
-      "outlet": "CNBC",
-      "published_at": "2026-12-08T13:28:19+00:00",
-      "discovered_at": "2026-12-09T10:05:32+09:00",
-      "article_url": "https://www.cnbc.com/2026/12/08/bitcoin-could-be-poised-for-a-year-end-rebound-after-a-brutal-sell-off-says-katie-stockton.html",
-      "canonical_url": "https://www.cnbc.com/2026/12/08/bitcoin-could-be-poised-for-a-year-end-rebound-after-a-brutal-sell-off-says-katie-stockton.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -684,18 +665,9 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-13T10:05:26+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4680522-weekly-market-assessment/",
-            "kind": "news_article",
-            "preview": "Andy Constan: Weekly service provides sober market and portfolio assessment",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-12T16:10:28+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-14T21:05:29+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4692934-corporate-profits-share-gdp/",
@@ -709,27 +681,9 @@
       },
       "Bob Elliott": {
         "role": "observer",
-        "count": 5,
-        "non_noise": 5,
+        "count": 4,
+        "non_noise": 4,
         "items": [
-          {
-            "at": "2026-12-13T10:05:26+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4681642-gold-risk-asset-diversifier/",
-            "kind": "news_article",
-            "preview": "Gold may serve as a more valuable diversifier than expected, Bob Elliott suggests",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-12T20:26:01+00:00",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-13T10:05:26+09:00",
-            "url": "https://substack.com/@bobeunlimited/note/c-409374819",
-            "kind": "news_article",
-            "preview": "Bob Elliott (@bobeunlimited): \"vibe check on the bears rn.\"",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-10T19:17:13+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-14T10:05:27+09:00",
             "url": "https://substack.com/@bobeunlimited/note/c-411664698",
@@ -755,6 +709,15 @@
             "preview": "Bob Elliott: U.S. households kept spending for much of summer as gas prices surged",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-14T12:26:03+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-16T10:05:32+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4720486-call-center-voice-ai/",
+            "kind": "news_article",
+            "preview": "Call center automation is among most promising uses for voice-enabled AI, Bob Elliott says",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-15T21:36:08+00:00",
             "noise_hint": false
           }
         ]
@@ -802,8 +765,8 @@
       },
       "Katie Stockton": {
         "role": "observer",
-        "count": 3,
-        "non_noise": 3,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-15T10:05:29+09:00",
@@ -830,6 +793,15 @@
             "preview": "We're at a 'critical juncture' for both the S&P 500 and Nasdaq-100, says Fairlead's Katie Stockton",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-14T13:18:00+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-16T10:05:32+09:00",
+            "url": "https://www.cnbc.com/video/2026/12/15/katie-stockton-sees-potential-upside-for-this-e-commerce-brand.html",
+            "kind": "video_page",
+            "preview": "Katie Stockton sees potential upside for this e-commerce brand",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-15T18:23:35+00:00",
             "noise_hint": false
           }
         ]
