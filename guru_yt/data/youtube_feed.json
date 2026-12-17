@@ -1,13 +1,13 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-17T10:10:33+09:00",
+  "generated_at": "2026-12-17T21:10:29+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-17T08:50:28+09:00",
-    "merged_from_discovery": 3,
+    "last_discovery_at": "2026-12-17T13:50:28+09:00",
+    "merged_from_discovery": 2,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
@@ -47,7 +47,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-26T23:00:08+09:00",
+      "oldest_rss": "2026-10-27T23:00:22+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-11T08:28:10+09:00",
+      "oldest_rss": "2026-12-12T02:47:18+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -135,9 +135,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-12T03:30:35+09:00",
+      "oldest_rss": "2026-12-12T10:30:18+09:00",
       "gap_possible": false,
-      "matched": 14
+      "matched": 12
     },
     {
       "label": "Market Misbehavior with Dave Keller",
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-16T17:26:31+09:00",
+      "oldest_rss": "2026-12-16T23:28:04+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-16T14:05:54+09:00",
+      "oldest_rss": "2026-12-16T23:48:33+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -190,7 +190,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-01T16:15:36+09:00",
+      "oldest_rss": "2026-12-01T10:36:03+09:00",
       "gap_possible": false,
       "matched": 3
     },
@@ -228,27 +228,27 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 6,
-    "gemini_est_video_hours_today": 0.31,
+    "gemini_calls_today": 8,
+    "gemini_est_video_hours_today": 0.405,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 2,
-    "ready": 2,
+    "attempted": 0,
+    "ready": 0,
     "unavailable": 0,
     "errors": 0,
-    "skipped_short": 0,
-    "expired": 2,
+    "skipped_short": 1,
+    "expired": 0,
     "left_pending": 0,
     "waiting_for_gemini": 4
   },
   "gemini_stats": {
-    "attempted": 6,
-    "ready": 2,
+    "attempted": 2,
+    "ready": 1,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 3,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -256,6 +256,183 @@
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "bkY6fzFbU-4",
+      "url": "https://www.youtube.com/watch?v=bkY6fzFbU-4",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Cem Karsan Names the Biggest Threat to Markets Right Now",
+      "description": "Cem Karsan says the biggest threat to markets right now is simply that there are not enough buyers for debt, and he calls it a supply and demand imbalance that keeps getting worse until the Fed or Treasury steps in. Everything else, in his view, is a satellite of that one story, because markets trade on supply and demand rather than the long term. And it is not only hyperscaler debt, he says, it is debt across the board. His views are his own. \n\n#tastylive #cemkarsan #bondmarket #creditmarkets #macro #stockmarket #liquidity #fed #debt #tastytrade\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, futures products, and digital assets involve risk and may result in a loss greater than the original amount invested. Investment information provided may not be appropriate for all investors a",
+      "published_at": "2026-12-17T04:34:39Z",
+      "first_seen_at": "2026-12-17T13:50:28+09:00",
+      "is_short": true,
+      "transcript_status": "skipped_short",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "short (skipped)",
+      "gemini_status": "skipped",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "_ihXwmFTAVo",
+      "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "description",
+      "title": "The Case for a Santa Claus Rally Nobody Is Expecting",
+      "description": "Could a Santa Claus rally be brewing while Wall Street is positioned for more downside?\n\nSpotGamma founder Brent Kochuba and Head of Education Mat Cashman join Jermal Chandler to break down the historical trends, options positioning and dealer hedging dynamics that could fuel an unexpected year-end rally.\n\nFrom holiday volatility contraction and reduced liquidity to the JPMorgan collar trade, discover why this December could be different — and what traders should be watching heading into the final trading days of 2026.\n\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n\n📊 Watch tastylive: https://www.tastylive.com/\n📰 Get Tom Preston’s morning trade idea: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\n#options #trading #investing #finance #stocks #stockmarket #marketanalysis #tradereducation #financialeducation #tastylive\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informat",
+      "published_at": "2026-12-17T03:12:57Z",
+      "first_seen_at": "2026-12-17T12:34:12+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core (T1)",
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-17T21:10:29+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Brent Kochuba appears on screen (labeled as Gamma Guy with Brent Kochuba) and presents data on holiday volatility, gamma positioning, and historical SPY holiday performance from 00:00 to 04:47.",
+      "stance": {
+        "us_equities": "bullish",
+        "summary": "Brent Kochuba expects a potential rally of roughly 2% in US equities during the holiday-shortened week, driven by implied volatility contraction, rapid put decay, positive historical Christmas week seasonality, and a potential feedback loop from negative gamma positioning.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": "Christmas week"
+      },
+      "quotes": [
+        {
+          "t": "01:58",
+          "t_sec": 118,
+          "speaker": "Brent Kochuba",
+          "topic": "Volatility and market flows",
+          "text": "When vol contracts and vol comes in, that should generally in my view bring buying flows into the market, right? Supportive flows that come into the market.",
+          "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo&t=118s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "02:29",
+          "t_sec": 149,
+          "speaker": "Brent Kochuba",
+          "topic": "Market rally potential and gamma dynamics",
+          "text": "this is one core reason I think the market has a chance of rallying, and what this is about is like can we kickstart the market up into this negative gamma where it becomes a feedback loop",
+          "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo&t=149s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "04:02",
+          "t_sec": 242,
+          "speaker": "Brent Kochuba",
+          "topic": "US equity rally expectation",
+          "text": "what we're looking at and what we're thinking is roughly a 2% you know potential rally this week",
+          "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo&t=242s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "04:33",
+          "t_sec": 273,
+          "speaker": "Brent Kochuba",
+          "topic": "Bullish holiday seasonality and options flows",
+          "text": "it tends to be very bullish this week and this and the dynamics that we're discussing should or could amplify those upside flows, which is another reason that we think it's possible that we could get this big rally to this very heavily watched strike.",
+          "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo&t=273s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-17T21:10:29+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "00:38",
+          "point": "Traders generally avoid holding short-dated options over holiday weekends due to time decay costs, leading to options selling and reduced volatility exposure.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Short-term / Holiday week"
+        },
+        {
+          "t": "01:58",
+          "point": "As implied volatility contracts over the holiday period, faster put decay tends to generate supportive buying flows into the stock market.",
+          "condition": "If implied volatility contracts",
+          "conviction": "base_case",
+          "horizon": "Short-term / Holiday week"
+        },
+        {
+          "t": "02:30",
+          "point": "An initial upward market push into a negative gamma regime can spark a feedback loop as losing delta forces put holders and market makers to buy back underlying stock.",
+          "condition": "If the market moves higher into negative gamma territory",
+          "conviction": "hypothetical",
+          "horizon": "Short-term"
+        },
+        {
+          "t": "03:38",
+          "point": "Christmas week has historically been positive for the SPX 25 out of the last 33 years, averaging a 77 basis point gain compared to 15 basis points in an average week.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Christmas week"
+        },
+        {
+          "t": "04:02",
+          "point": "Current market conditions and positioning provide enough fuel for a potential 2% rally in US equities during the week.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Christmas week"
+        }
+      ],
+      "gemini_prompt_tokens": 13031,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 4,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "-RMOAwJZhuo",
       "url": "https://www.youtube.com/watch?v=-RMOAwJZhuo",
@@ -551,7 +728,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1097614.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -4692,212 +4869,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "nkcPFxtb778",
-      "url": "https://www.youtube.com/watch?v=nkcPFxtb778",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "Cem Karsan Says the Fed Will Be Doing the Exact Opposite in Six Months",
-      "description": "Cem Karsan leaves you with a thought experiment: imagine a world where COVID never happened, where interest rates didn't sit at zero for two years, where there was no $10 trillion of quantitative easing. Where would the AI trade be? Where would the American tech industry be? Where would this stock market be? He lets you draw your own conclusions then commits to a call. Within the next six to nine months he expects the Fed to be doing the exact opposite of what it's doing now, and for everyone to be talking about a Fed error. And he says plainly he'll stand on it if he's wrong.\n\nCem Karsan is a guest of tastylive and his views are his own.\n\n#tastylive #overtime #cemkarsan #federalreserve #qe #fomc #macro #ratehikes #aitrade #markets\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, fut",
-      "published_at": "2026-12-10T02:20:48Z",
-      "first_seen_at": "2026-12-10T11:50:39+09:00",
-      "is_short": true,
-      "transcript_status": "skipped_short",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": null,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "short (skipped)",
-      "gemini_status": "skipped",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "2CgqZiid0o4",
-      "url": "https://www.youtube.com/watch?v=2CgqZiid0o4",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "Cem Karsan Says the Fed Only Needs Credibility to Print Again",
-      "description": "Cem Karsan reads the Fed's hawkish turn as groundwork rather than conviction. His case is that the institution needs to look evidence driven now so that a large round of easing in the next six to nine months is not dismissed as printing on demand, and he puts his own timeline on it. Then a harder conversation about where speculative money is actually going, and why he calls this a bull market in dopamine.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Is the Fed's hawkishness theater\n00:23 Why the Fed needs legitimacy now\n01:08 The lender of last resort\n01:41 A world where COVID never happened\n02:14 He expects the opposite in six to nine months\n02:41 Sports betting versus investing\n03:02 What the data shows\n03:56 A bull market in dopamine\n05:00 No different than tobacco\n05:35 Almost by design\n\n#tastylive #overtime #cemkarsan #federalreserve #qe #macro #marketstructure #speculation #behavioralfinance #markets\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\nt",
-      "published_at": "2026-12-10T02:00:07Z",
-      "first_seen_at": "2026-12-10T11:20:43+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-10T21:10:37+09:00",
-      "transcript_language": null,
-      "transcript_chars": 5387,
-      "transcript_url": null,
-      "name_mentions": 1,
-      "appearance_confirmed": true,
-      "appearance_excerpt": "certain point  [2:37] it's like oh >> and bonds >> oh policy mistakes coming up. >> Okay so while we have while we have Jem here let's talk a little bit about market structure and with respect to a maybe a thorny cultural issue and I say this as someone who has loving arguments with my brother about sports gambling and",
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-10T21:10:37+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Cem Karsan appears as a video guest (on the right box) and speaks extensively from 0:06 to 2:30 and from 3:55 to 5:57.",
-      "stance": {
-        "us_equities": "not_stated",
-        "summary": "Cem Karsan discusses the Federal Reserve's need to maintain anti-inflation credibility so it has legitimacy when it inevitably performs quantitative easing within 6 to 9 months. He also highlights a structural bull market in dopamine, gambling, and retail market speculation."
-      },
-      "quotes": [
-        {
-          "t": "0:23",
-          "t_sec": 23,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "the whole thing here is they the Fed needs legitimacy because if they're going to do a massive amount of QE sometime in the next 6 to 9 months and they didn't do this, what would be the narrative?",
-          "url": "https://www.youtube.com/watch?v=2CgqZiid0o4&t=23s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 90.2,
-          "caption_sec": 0,
-          "caption_checked": true
-        },
-        {
-          "t": "1:08",
-          "t_sec": 68,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "It's important to understand the Fed's primary role, which is to be the lender of last resort for America and for American industry and for to compete and lead to the greater strength and success of one nation.",
-          "url": "https://www.youtube.com/watch?v=2CgqZiid0o4&t=68s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 61,
-          "caption_checked": true
-        },
-        {
-          "t": "2:15",
-          "t_sec": 135,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "in the next 6 to 9 months, the Fed will be doing the exact opposite and we'll be talking about a Fed error, some will, but at least there'll be arguments about credibility and how they were doing things right and now they're playing the other side.",
-          "url": "https://www.youtube.com/watch?v=2CgqZiid0o4&t=135s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 99.6,
-          "caption_sec": 126,
-          "caption_checked": true
-        },
-        {
-          "t": "5:12",
-          "t_sec": 312,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "We have created a gambler nation by passing out the tendies and telling people to buy the dip, our president telling people to buy the dip and getting those, you know, the more people get that positive woo!",
-          "url": "https://www.youtube.com/watch?v=2CgqZiid0o4&t=312s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 97.5,
-          "caption_sec": 283,
-          "caption_checked": true
-        },
-        {
-          "t": "5:47",
-          "t_sec": 347,
-          "speaker": "Cem Karsan",
-          "topic": "",
-          "text": "This is a bull market in dopamine and and kind of gambling and market speculation and and that's not dying and I think it's almost by design.",
-          "url": "https://www.youtube.com/watch?v=2CgqZiid0o4&t=347s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 97.9,
-          "caption_sec": 344,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-10T21:10:37+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "0:23",
-          "point": "The Federal Reserve is projecting toughness on inflation to establish legitimacy so it can perform massive quantitative easing in the future without appearing broken.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "1:08",
-          "point": "The Fed's primary role is to serve as a lender of last resort for the United States economy and industry, rather than managing global central banking.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "2:15",
-          "point": "Within the next 6 to 9 months, the Federal Reserve will do the exact opposite of tightening, leading to market debates over a potential policy error.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "6 to 9 months"
-        },
-        {
-          "t": "3:55",
-          "point": "The rise of 0DTE options and sports gambling is rooted in human nature and dopamine-seeking tendencies rather than structural market shifts alone.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "5:12",
-          "point": "Government stimulus and public encouragement to buy market dips have engineered a nation of persistent market and sports gamblers.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "5:47",
-          "point": "There is a structural bull market in dopamine, gambling, and retail market speculation that will continue unless stricter legal restrictions are implemented.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 11781,
-      "quotes_grade_count": {
-        "1차-A": 5,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -4907,8 +4878,8 @@
     "people": {
       "Brent Kochuba": {
         "role": "observer",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-12-15T10:10:38+09:00",
@@ -4917,6 +4888,15 @@
             "preview": "Brent Kochuba Is Backing Off His Bearish Call",
             "grade": "1차-B",
             "published_at": "2026-12-14T17:56:55Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-17T21:10:29+09:00",
+            "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo",
+            "kind": "video",
+            "preview": "The Case for a Santa Claus Rally Nobody Is Expecting",
+            "grade": "1차-B",
+            "published_at": "2026-12-17T03:12:57Z",
             "noise_hint": false
           }
         ]
