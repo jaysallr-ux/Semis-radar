@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-16T21:05:28+09:00",
+  "generated_at": "2026-12-17T10:05:26+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -14,7 +14,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 4,
+      "items_in_window": 6,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -24,7 +24,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 3,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -44,7 +44,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 1,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -54,7 +54,7 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 9,
+      "items_in_window": 8,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -74,8 +74,8 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 2,
-      "scoring_items": 1,
+      "items_in_window": 4,
+      "scoring_items": 2,
       "pending_items": 0
     },
     {
@@ -110,17 +110,17 @@
     }
   ],
   "stats": {
-    "discovered": 56,
-    "new_items": 0,
-    "decoded": 2,
-    "bodies": 0,
-    "quotes_verified": 0,
+    "discovered": 62,
+    "new_items": 7,
+    "decoded": 8,
+    "bodies": 4,
+    "quotes_verified": 3,
     "video_candidates": 0,
-    "gemini_calls": 0,
+    "gemini_calls": 1,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 0,
+    "calls_today": 1,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -130,6 +130,122 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Andy Constan",
+      "tier": 1,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "If you like systematic trading strategies, you will love DSMMA, Andy Constan says",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-16T20:47:37+00:00",
+      "discovered_at": "2026-12-17T10:05:26+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4739500-systematic-trading-dsmma/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4739500-systematic-trading-dsmma/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Warren Pies",
+      "tier": 1,
+      "role": "core",
+      "source_kind": "video_page",
+      "title": "Watch CNBC's full interview with Steve Liesman, Chris Harvey, Warren Pies, and Malcolm Ethridge",
+      "outlet": "CNBC",
+      "published_at": "2026-12-16T20:27:42+00:00",
+      "discovered_at": "2026-12-17T10:05:26+09:00",
+      "article_url": "https://www.cnbc.com/video/2026/12/16/watch-cnbcs-full-interview-with-steve-liesman-chris-harvey-warren-pies-and-malcolm-ethridge.html",
+      "canonical_url": "https://www.cnbc.com/video/2026/12/16/watch-cnbcs-full-interview-with-steve-liesman-chris-harvey-warren-pies-and-malcolm-ethridge.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0,
+      "yt_searched": true
+    },
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "The ice is getting ‘thinner and thinner’ for the S&P 500 – BTIG’s Jonathan Krinsky (SP500)",
+      "outlet": "Seeking Alpha",
+      "published_at": "2026-12-16T19:28:09+00:00",
+      "discovered_at": "2026-12-17T10:05:26+09:00",
+      "article_url": "https://seekingalpha.com/news/4683502-the-ice-is-getting-thinner-and-thinner-for-the-s-and-p-500-btig-s-jonathan-krinsky",
+      "canonical_url": "https://seekingalpha.com/news/4683502-the-ice-is-getting-thinner-and-thinner-for-the-s-and-p-500-btig-s-jonathan-krinsky",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "BTIG's Krinsky Sees Tactical Upside for Gold and Silver ETFs Even as the Bear Trend Holds",
+      "outlet": "BigGo Finance",
+      "published_at": "2026-12-16T17:05:00+00:00",
+      "discovered_at": "2026-12-17T10:05:26+09:00",
+      "article_url": "https://finance.biggo.com/news/15154b9c-1da5-462d-b5b4-ce2fd21cb042",
+      "canonical_url": "https://finance.biggo.com/news/15154b9c-1da5-462d-b5b4-ce2fd21cb042",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "Our sense is we at least consolidate here, if not turn lower,",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "he wrote"
+        },
+        {
+          "text": "would likely be a big tailwind for the metals trade.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Krinsky said"
+        },
+        {
+          "text": "While we don't have a strong view on if they will ultimately hike in Jan, fading those odds seems to be a decent risk/reward here,",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "he wrote"
+        }
+      ],
+      "direction_hint": "bullish",
+      "evidence_grade": "1차-인용",
+      "evidence_ready_at": "2026-12-17T10:05:26+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
+    {
+      "person": "Joseph Wang",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "TIC data show $20 billion in monthly net selling as 12-month sum declines, Joseph Wang notes",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-16T13:08:26+00:00",
+      "discovered_at": "2026-12-17T10:05:26+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4730285-foreign-tic-net-selling/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4730285-foreign-tic-net-selling/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
     {
       "person": "Bob Elliott",
       "tier": 4,
@@ -168,6 +284,25 @@
       "gemini_status": "no_direct_quotes",
       "gemini_error_count": 0,
       "yt_searched": true
+    },
+    {
+      "person": "Andy Constan",
+      "tier": 1,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Andy Constan: Nvidia should be at least overweight",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-15T17:03:53+00:00",
+      "discovered_at": "2026-12-17T10:05:26+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4717169-andy-constan-nvidia-overweight/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4717169-andy-constan-nvidia-overweight/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
     },
     {
       "person": "Jonathan Krinsky",
@@ -579,64 +714,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "video_page",
-      "title": "Fed 25 bps hike is a policy mistake, says Kai Wealth's Cem Karsan",
-      "outlet": "CNBC",
-      "published_at": "2026-12-09T18:44:48+00:00",
-      "discovered_at": "2026-12-10T10:05:39+09:00",
-      "article_url": "https://www.cnbc.com/video/2026/12/09/fed-25-bps-hike-is-a-policy-mistake-says-kai-wealths-cem-karsan.html",
-      "canonical_url": "https://www.cnbc.com/video/2026/12/09/fed-25-bps-hike-is-a-policy-mistake-says-kai-wealths-cem-karsan.html",
-      "body_fetch_status": 200,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_direct_quotes",
-      "gemini_error_count": 0,
-      "yt_searched": true
-    },
-    {
-      "person": "Joseph Wang",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Warsh may try to tame inflation like Volcker, Joseph Wang says",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-09T12:46:31+00:00",
-      "discovered_at": "2026-12-10T10:05:39+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4629375-warsh-volcker-inflation-view/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4629375-warsh-volcker-inflation-view/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
-    },
-    {
-      "person": "Bob Elliott",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "Bob Elliott: Recent weakness appears to embolden extraordinary growth and equity-return claims",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-09T12:22:20+00:00",
-      "discovered_at": "2026-12-10T10:05:39+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4629020-recent-weakness-growth-claims/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4629020-recent-weakness-growth-claims/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -646,8 +723,8 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-14T21:05:29+09:00",
@@ -656,6 +733,24 @@
             "preview": "Weekend capital-labor focus included badly labeled charts and poorly defined household income versu…",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-14T11:40:53+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-17T10:05:26+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4739500-systematic-trading-dsmma/",
+            "kind": "news_article",
+            "preview": "If you like systematic trading strategies, you will love DSMMA, Andy Constan says",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-16T20:47:37+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-17T10:05:26+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4717169-andy-constan-nvidia-overweight/",
+            "kind": "news_article",
+            "preview": "Andy Constan: Nvidia should be at least overweight",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-15T17:03:53+00:00",
             "noise_hint": false
           }
         ]
@@ -721,8 +816,8 @@
       },
       "Jonathan Krinsky": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-15T10:05:29+09:00",
@@ -740,6 +835,40 @@
             "preview": "Tom Lee Expects Stocks To Rebound Strongly In December, While BTIG's Jonathan Krinsky Sees More Dow…",
             "grade": "1차-인용",
             "published_at": "2026-12-15T06:47:00+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-17T10:05:26+09:00",
+            "url": "https://seekingalpha.com/news/4683502-the-ice-is-getting-thinner-and-thinner-for-the-s-and-p-500-btig-s-jonathan-krinsky",
+            "kind": "news_article",
+            "preview": "The ice is getting ‘thinner and thinner’ for the S&P 500 – BTIG’s Jonathan Krinsky (SP500)",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-16T19:28:09+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-17T10:05:26+09:00",
+            "url": "https://finance.biggo.com/news/15154b9c-1da5-462d-b5b4-ce2fd21cb042",
+            "kind": "news_article",
+            "preview": "BTIG's Krinsky Sees Tactical Upside for Gold and Silver ETFs Even as the Bear Trend Holds",
+            "grade": "1차-인용",
+            "published_at": "2026-12-16T17:05:00+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Joseph Wang": {
+        "role": "observer",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-17T10:05:26+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4730285-foreign-tic-net-selling/",
+            "kind": "news_article",
+            "preview": "TIC data show $20 billion in monthly net selling as 12-month sum declines, Joseph Wang notes",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-16T13:08:26+00:00",
             "noise_hint": false
           }
         ]
@@ -783,6 +912,22 @@
             "preview": "Katie Stockton sees potential upside for this e-commerce brand",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-15T18:23:35+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Warren Pies": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-17T10:05:26+09:00",
+            "url": "https://www.cnbc.com/video/2026/12/16/watch-cnbcs-full-interview-with-steve-liesman-chris-harvey-warren-pies-and-malcolm-ethridge.html",
+            "kind": "video_page",
+            "preview": "Watch CNBC's full interview with Steve Liesman, Chris Harvey, Warren Pies, and Malcolm Ethridge",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-16T20:27:42+00:00",
             "noise_hint": false
           }
         ]
