@@ -1,12 +1,12 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-17T21:10:29+09:00",
+  "generated_at": "2026-12-18T10:11:25+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-17T13:50:28+09:00",
+    "last_discovery_at": "2026-12-18T07:51:20+09:00",
     "merged_from_discovery": 2,
     "discovery_errors": {},
     "extra_videos": {
@@ -25,9 +25,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-21T05:00:17+09:00",
+      "oldest_rss": "2026-10-22T05:00:20+09:00",
       "gap_possible": false,
-      "matched": 6
+      "matched": 7
     },
     {
       "label": "Schwab Network",
@@ -36,7 +36,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-29T05:56:23+09:00",
+      "oldest_rss": "2026-10-30T01:54:44+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -58,7 +58,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-18T22:32:43+09:00",
+      "oldest_rss": "2026-10-19T23:39:48+09:00",
       "gap_possible": false,
       "matched": 1
     },
@@ -69,7 +69,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-08-13T04:52:26+09:00",
+      "oldest_rss": "2026-08-14T05:00:12+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-12T02:47:18+09:00",
+      "oldest_rss": "2026-12-15T08:30:15+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -102,7 +102,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-12T01:00:10+09:00",
+      "oldest_rss": "2026-11-13T03:38:24+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -113,7 +113,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-08-21T05:48:46+09:00",
+      "oldest_rss": "2026-08-28T02:49:26+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -135,9 +135,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-12T10:30:18+09:00",
+      "oldest_rss": "2026-12-14T03:30:15+09:00",
       "gap_possible": false,
-      "matched": 12
+      "matched": 13
     },
     {
       "label": "Market Misbehavior with Dave Keller",
@@ -146,7 +146,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-22T06:46:23+09:00",
+      "oldest_rss": "2026-10-23T03:25:46+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-16T23:28:04+09:00",
+      "oldest_rss": "2026-12-17T20:52:18+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,8 +179,8 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-16T23:48:33+09:00",
-      "gap_possible": false,
+      "oldest_rss": "2026-12-17T23:36:05+09:00",
+      "gap_possible": true,
       "matched": 0
     },
     {
@@ -192,7 +192,7 @@
       "list_source": "data_api",
       "oldest_rss": "2026-12-01T10:36:03+09:00",
       "gap_possible": false,
-      "matched": 3
+      "matched": 2
     },
     {
       "label": "Bob Elliott",
@@ -218,8 +218,8 @@
     }
   ],
   "quota": {
-    "yta_used_today": 2,
-    "yta_server_remaining": 8,
+    "yta_used_today": 1,
+    "yta_server_remaining": 9,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -228,34 +228,237 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 8,
-    "gemini_est_video_hours_today": 0.405,
+    "gemini_calls_today": 4,
+    "gemini_est_video_hours_today": 0.14,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 0,
-    "ready": 0,
+    "attempted": 1,
+    "ready": 1,
     "unavailable": 0,
     "errors": 0,
-    "skipped_short": 1,
-    "expired": 0,
+    "skipped_short": 0,
+    "expired": 1,
     "left_pending": 0,
-    "waiting_for_gemini": 4
+    "waiting_for_gemini": 3
   },
   "gemini_stats": {
-    "attempted": 2,
+    "attempted": 4,
     "ready": 1,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 1,
+    "errors": 0,
     "left_pending": 0,
-    "budget_out": 0,
-    "chunked": 0,
+    "budget_out": 2,
+    "chunked": 1,
     "text_mode": 0,
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "mtsOkdc32aA",
+      "url": "https://www.youtube.com/watch?v=mtsOkdc32aA",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "title",
+      "title": "Brent Kochuba Called This Rally and Explains What Triggered It",
+      "description": "Brent Kochuba of SpotGamma has been arguing a rally was coming, and explains what actually set it off: almost nobody was positioned for upside, call skew in Micron sat near its lowest in a year, and vol got crushed the day after VIX expiration. He walks the short covering, the stock that sparked the turn, where the move could run into year end, and what tomorrow's enormous expiration changes. His views are his own.\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 The move caught people out\n00:34 Why Micron calls were ignored\n01:25 Where this rally could run\n02:04 Even the ugliest AI names bounced\n04:32 The stock that sparked it\n06:14 Vol would not bid at the lows\n09:11 Anthropic into the Nasdaq\n13:10 The largest expiration ever\n14:02 Micron could chase higher\n15:26 Vol contraction into New Year\n\n#tastylive #spotgamma #brentkochuba #gammaexposure #optionsflow #opex #micron #nvidia #volatility #tastytrade\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 ",
+      "published_at": "2026-12-17T22:33:55Z",
+      "first_seen_at": "2026-12-18T07:51:20+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core (T1)",
+      "gemini_status": "pending",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "ou7S_56c3SI",
+      "url": "https://www.youtube.com/watch?v=ou7S_56c3SI",
+      "channel": "42 Macro",
+      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
+      "channel_mode": "dedicated",
+      "person": "Darius Dale",
+      "tier": 1,
+      "role": "core",
+      "match": "dedicated_channel",
+      "title": "The Macro Minute: Is the ECB Still Too Accommodative After Its Rate Hike?",
+      "description": "📘 How to Retire on Time and Comfortably - Out February 16\n\nIn his new book, Darius Dale shares the principles behind 42 Macro’s systematic approach to managing portfolio risk and investing for retirement.\n\nPreorder your copy here: https://retireontimebook.com/\n\n📧 42 Macro Newsletters\n\n42 Macro publishes The Weekly and The Monthly, helping investors understand the economic trends, market developments, and risks shaping financial markets.\n\nIf you're an investor who wants to know what's happening, why it matters, and what it could mean for your portfolio, subscribe here: \nhttps://42macro.com/insights?src=social\n\nTrack the trends on 42 Macro socials!\n\nTwitter: https://bit.ly/3GcrD2b\n\n LinkedIn: https://bit.ly/3m3h7lS\n\nFacebook: https://bit.ly/30TzWQn",
+      "published_at": "2026-12-17T21:00:38Z",
+      "first_seen_at": "2026-12-18T06:21:00+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-18T10:11:25+09:00",
+      "transcript_language": null,
+      "transcript_chars": 11619,
+      "transcript_url": null,
+      "name_mentions": 8,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "[0:00] Happy Thursday out there, team 42. It's your skipper here, Darius Dale, presenting our macro minute for Thursday, December 17th, 2026. Hope everyone's having a great week. So, as always, we start with the executive summary from today's lead off morning note. ",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-18T10:11:25+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Darius Dale appears on video and presents the 42 Macro daily macro update and Q&A, discussing central bank policies, the US housing market, recession odds, and secular market risks.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Darius Dale highlights near-term economic resilience with low recession odds, but warns that central bank tightening, liquidity draining, and long-term secular shifts toward wealth redistribution pose significant risks of a severe secular bear market.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": "Long-term secular"
+      },
+      "quotes": [
+        {
+          "t": "00:52",
+          "t_sec": 52,
+          "speaker": "Darius Dale",
+          "topic": "liquidity",
+          "text": "Investors should expect more liquidity draining dollar strength in the months ahead if the ECB lacks the courage to act.",
+          "url": "https://www.youtube.com/watch?v=ou7S_56c3SI&t=52s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 30,
+          "caption_checked": true
+        },
+        {
+          "t": "02:06",
+          "t_sec": 126,
+          "speaker": "Darius Dale",
+          "topic": "housing",
+          "text": "This housing market is broken, and will remain broken as long as we stay in paradigm C.",
+          "url": "https://www.youtube.com/watch?v=ou7S_56c3SI&t=126s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 125,
+          "caption_checked": true
+        },
+        {
+          "t": "03:00",
+          "t_sec": 180,
+          "speaker": "Darius Dale",
+          "topic": "recession",
+          "text": "Initial and continuing joblessness claims currently signal a low probability of a developing recession in the resilient US economy, as do the 42 Macro Fab 5 recession signaling indicators and 42 Macro Business Cycle Model.",
+          "url": "https://www.youtube.com/watch?v=ou7S_56c3SI&t=180s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.2,
+          "caption_sec": 156,
+          "caption_checked": true
+        },
+        {
+          "t": "08:33",
+          "t_sec": 513,
+          "speaker": "Darius Dale",
+          "topic": "markets",
+          "text": "This could get very hairy from a secular bear market standpoint and my final point on this is the last, you know, time we saw a period of significant redistributive policies was the 1930s and that, you know, that decade included the worst secular bear market in US history.",
+          "url": "https://www.youtube.com/watch?v=ou7S_56c3SI&t=513s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.9,
+          "caption_sec": 493,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-18T10:11:25+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "00:15",
+          "point": "The ECB's rate hike increases the probability of a sustained risk-on regime via cross-border capital flows and Euro strength boosting global liquidity.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Medium-term"
+        },
+        {
+          "t": "00:52",
+          "point": "Investors should expect dollar strength and liquidity draining in the months ahead if central banks continue policy tightening.",
+          "condition": "If central banks stick to tightening policy to fight inflation",
+          "conviction": "base_case",
+          "horizon": "Months ahead"
+        },
+        {
+          "t": "01:23",
+          "point": "The US housing market remains broken and unable to recover due to a 316 basis point lock-in spread between marginal and effective mortgage rates.",
+          "condition": "While staying in Paradigm C",
+          "conviction": "base_case",
+          "horizon": "Ongoing"
+        },
+        {
+          "t": "02:15",
+          "point": "The Bank of England's rate hold at 4 percent is inconsistent with persistent above-target inflation projections.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Current"
+        },
+        {
+          "t": "03:00",
+          "point": "Jobless claims and proprietary macro indicators currently signal a low probability of an imminent US recession.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Near-term"
+        },
+        {
+          "t": "05:23",
+          "point": "Millennial and Gen Z voters taking over the electorate in 2028 could lead to significant wealth redistribution policies without violent revolution.",
+          "condition": "If younger generations dominate voting cohorts in upcoming election cycles",
+          "conviction": "base_case",
+          "horizon": "Long-term (2028+)"
+        },
+        {
+          "t": "08:06",
+          "point": "A major shift toward wealth redistribution will trigger a secular bear market by increasing capital asset supply while reducing structural demand.",
+          "condition": "If policy shifts heavily toward redistributive taxation and away from capital incentives",
+          "conviction": "risk_scenario",
+          "horizon": "Secular/Multi-year"
+        }
+      ],
+      "gemini_prompt_tokens": 19122,
+      "quotes_grade_count": {
+        "1차-A": 4,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "bkY6fzFbU-4",
       "url": "https://www.youtube.com/watch?v=bkY6fzFbU-4",
@@ -3793,8 +3996,8 @@
       "tier": 1,
       "role": "core",
       "match": "description",
-      "title": "MICRON TEST: $62.14B Revenue Bar Decides if the Chip Rally Holds | Thur Dec 17 Live Trading",
-      "description": "tastylive — Thursday, December 17th 2026\nAll times CT\n\n8:00–8:14 AM — tastylive Pre-Market — Gus (R)\n\n8:15–8:30 AM — Morning News — Chris (R), Gus (R)\n\n8:30–8:44 AM — Opening Bell — Chris (R), Julia (R)\n\n8:45–8:59 AM — Live Trading on Tasty — Chris (R), Julia (R)\n\n9:00–9:19 AM — Tasty Guest — Chris (R), Henry Schwartz (R)\n\n9:20–9:39 AM — Trading Charts — Chris (R), Tim Knight\n\n9:40–9:59 AM — Tasty Guest — Chris (R), Cem Karsan (R)\n\n10:00–10:15 AM — Trades of the Day — Julia (R)\n\n10:15–10:30 AM — Trades of the Day — Chris (R)\n\n10:30–10:45 AM — Trades of the Day — Errol (R)\n\n10:45–11:00 AM — Trades of the Day — Gus (R)\n\n11:00–11:15 AM — Trades of the Day — Jermal (R)\n\n11:15–11:30 AM — Trades of the Day — Ilya (R)\n\n11:30–11:45 AM — Technical Trading — Danielle Shay\n\n11:45 AM–12:15 PM — Risk and Reward — Gus (R), Errol (R)\n\n12:15–12:45 PM — Know Your Options — Dr. Jim Schultz (R)\n\n12:45–1:00 PM — Market Measures — Gad\n\n1:00–1:30 PM — Forex Focus — Ilya (R), Glen\n\n1:30–1:59 PM — Live Trading with TP — TP (R)\n\n2:00–2:29 PM — Trading Charts — Tim Knight\n\n2:30–3:01 PM — Last Call — Chris (R), Ilya (R)\n\nEND OF SHOW — 3:01 PM CT\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the next level, whether you are new to trading or a seasoned vete",
+      "title": "NVIDIA EXPLODES 11% After a 50% Crash! Did We Just Hit Bottom? | Thursday Dec 17 Live Trading",
+      "description": "tastylive Schedule — Thursday, December 17\nAll times CT\n\nMorning Programming\n- 8:00 AM – Morning Movers — Jermal Chandler\n- 8:15 AM – Morning News — Jermal & Chris Vecchio\n- 8:28 AM – What to Watch — Chris Vecchio\n- 8:30 AM – Opening Bell — Jermal & Julia Spina\n- 8:45 AM – Live Trading on Tasty — Jermal & Julia\n- 9:00 AM – Gamma Guy — Brent Kochuba with Jermal\n- 9:20 AM – Trading Charts — Tim Knight with Jermal\n- 9:40 AM – Live from Cboe — Errol Coleman with Jermal\nTrades of the Day\n- 10:00 AM – Tom Preston\n- 10:15 AM – Chris Vecchio\n- 10:30 AM – Errol Coleman\n- 10:45 AM – Sahil\n- 11:00 AM – Jermal Chandler\n- 11:15 AM – Ilya Spivak\nMidday & Afternoon Programming\n- 11:30 AM – Tasty Guest — Michelle Connell with Chris Vecchio\n- 11:45 AM – Technical Trading — Danielle Shay\n- 12:15 PM – Confirm and Send — Chris Vecchio & Tom Preston\n- 12:45 PM – Live from the TD — Marty & Q\n- 1:00 PM – Back to the Futures — Chris Vecchio & Ilya Spivak\n- 1:30 PM – Live Trades with TP — Tom Preston\n- 2:00 PM – Trading Charts — Tim Knight\n- 2:30 PM – Last Call — Chris Vecchio & Errol Coleman\n- 3:01 PM – Overtime — Chris Vecchio & Ilya Spivak\n3:30 PM – End of Livestream\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the next level, whether you are new to",
       "published_at": "2026-12-11T19:47:59Z",
       "first_seen_at": "2026-12-17T10:10:33+09:00",
       "is_short": null,
@@ -4548,327 +4751,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "PClqBqaIFsM",
-      "url": "https://www.youtube.com/watch?v=PClqBqaIFsM",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "description",
-      "title": "Dow Sinks Nearly 1,000 Points as the Market Selloff Continues | Thursday Dec 10 Live Trading",
-      "description": "tastylive — Thursday, December 10th 2026\nAll times CT\n\n8:00–8:14 AM — tastylive Pre-Market — Gus (R)\n\n8:15–8:30 AM — Morning News — Chris (R), Gus (R)\n\n8:30–8:44 AM — Opening Bell — Chris (R), Julia (R)\n\n8:45–8:59 AM — Live Trading on Tasty — Chris (R), Julia (R)\n\n9:00–9:19 AM — Tasty Guest — Chris (R), Henry Schwartz (R)\n\n9:20–9:39 AM — Trading Charts — Chris (R), Tim Knight\n\n9:40–9:59 AM — Tasty Guest — Chris (R), Cem Karsan (R)\n\n10:00–10:15 AM — Trades of the Day — Julia (R)\n\n10:15–10:30 AM — Trades of the Day — Chris (R)\n\n10:30–10:45 AM — Trades of the Day — Errol (R)\n\n10:45–11:00 AM — Trades of the Day — Gus (R)\n\n11:00–11:15 AM — Trades of the Day — Jermal (R)\n\n11:15–11:30 AM — Trades of the Day — Ilya (R)\n\n11:30–11:45 AM — Technical Trading — Danielle Shay\n\n11:45 AM–12:15 PM — Risk and Reward — Gus (R), Errol (R)\n\n12:15–12:45 PM — Know Your Options — Dr. Jim Schultz (R)\n\n12:45–1:00 PM — Market Measures — Gad\n\n1:00–1:30 PM — Forex Focus — Ilya (R), Glen\n\n1:30–1:59 PM — Live Trading with TP — TP (R)\n\n2:00–2:29 PM — Trading Charts — Tim Knight\n\n2:30–3:01 PM — Last Call — Chris (R), Ilya (R)\n\nEND OF SHOW — 3:01 PM CT\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the next level, whether you are new to trading or a seasoned vete",
-      "published_at": "2026-12-10T21:46:28Z",
-      "first_seen_at": "2026-12-11T06:50:35+09:00",
-      "is_short": false,
-      "transcript_status": "pending_quota",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": null,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "unavailable",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 3,
-      "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1109330.",
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "1YJ4o0Thbpg",
-      "url": "https://www.youtube.com/watch?v=1YJ4o0Thbpg",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Brent Kochuba",
-      "tier": 4,
-      "role": "observer",
-      "match": "description",
-      "title": "Why Volatility Looks Too Cheap Right Before December Expiration",
-      "description": "Brent Kochuba, founder of SpotGamma @SpotGamma, tells Chris Vecchio that something keeps rescuing the S&P 500 every time it breaks 7,200, and he is not sure what. Kochuba walks through the record share of same day options volume, why realized vol and the VIX disagree depending on the window, and the year end gamma that makes one level a magnet into December 31. He also lays out the path he thinks makes the most sense. Opinions are his own.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Has the bear thesis changed\n00:44 The rip back after CPI\n01:31 Something bids it at 7,200\n02:13 Why everybody is watching 7,250\n02:47 A gigaton of gamma into year end\n03:18 Why vol is arguably too cheap\n04:00 A window of weakness before opex\n04:49 Realized vol against the VIX\n05:32 Why both sides keep losing\n06:34 A record day for same day options\n07:07 The phantom bid explained\n07:41 What happened after November opex\n08:16 The Fed made things cloudier\n08:59 The 401k outage still unresolved\n10:14 Why are we not down three percent\n11:21 Would a 5% drop help Santa\n11:55 His clean path into year end\n\n#tastylive #brentkochuba #spotgamma #0dte #gammaexposure #optionsflow #volatility #spx #marketstructure #stockmarket\n\ntastylive is a real financial network, producing hours of live programming eve",
-      "published_at": "2026-12-10T19:00:41Z",
-      "first_seen_at": "2026-12-13T08:38:29+09:00",
-      "is_short": null,
-      "transcript_status": "skipped_old",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": null,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
-      "gemini_status": "skipped",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "e5FF_CbG_7A",
-      "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "Cem Karsan Says This Bounce Is Countertrend and One More Drop Is Coming",
-      "description": "Cem Karsan reads the move off the session low as flows rather than news. Post Fed vol compression, the largest December expiration on record and dealers who were short stock against long calls, and a market that simply could not crash. He expects the positive flows to peak early next week, then thin volumes into Christmas. Then a look at bonds, gold and silver, and the case that this was not a hawkish reaction to a hawkish Fed.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 What was behind the short covering into the close\n00:29 Why this is classic structural flows and not macro\n02:17 How hawkish the Fed actually was\n03:22 What bonds gold and silver are saying\n04:17 The path into the biggest OpEx in history\n05:04 When the positive flows peak next week\n06:01 Why the credit story has not gone away\n07:51 Why the Fed needs legitimacy before QE\n09:11 A world where COVID never happened\n10:09 Sports betting versus investing\n11:24 A bull market in dopamine\n\n#tastylive #overtime #cemkarsan #fomc #opex #volatility #marketstructure #optionsflow #macro #markets\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original s",
-      "published_at": "2026-12-10T15:00:34Z",
-      "first_seen_at": "2026-12-11T00:25:37+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-11T10:10:35+09:00",
-      "transcript_language": null,
-      "transcript_chars": 13371,
-      "transcript_url": null,
-      "name_mentions": 2,
-      "appearance_confirmed": true,
-      "appearance_excerpt": "be worth getting his opinion on because it  [7:46] pertains to some things in the stock market. But while we have them, Jem, there's there's you've been very open and we've all been talking about the Kabuki Theater and the song and dance that uh Fed chair Walsh, a friend of Stanley Draen Miller, of course, married to t",
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-11T10:10:35+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Cem Karsan appears on screen and speaks throughout the video about equity market flows, volatility compression, Fed policy, and market structure.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Cem Karsan expects a short-term counter-trend rally in US equities over the next 2-3 weeks driven by structural flows, short positioning, and volatility compression peaking around mid-next week, followed by the next leg down in equities early next year.",
-        "targets": [],
-        "timeframe": "Next 2 to 3 weeks short-term upside; next leg down expected early next year."
-      },
-      "quotes": [
-        {
-          "t": "00:20",
-          "t_sec": 20,
-          "speaker": "Cem Karsan",
-          "topic": "market_flows",
-          "text": "this is classic structural flows. there really is no other way to talk about it.",
-          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=20s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 55.1,
-          "caption_sec": 280,
-          "caption_conflict": true,
-          "caption_checked": true
-        },
-        {
-          "t": "01:21",
-          "t_sec": 81,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "if anything positioning is made people get a little bit shorter, a little more bearish in the context of very structurally positive flows and in the short-term that's very supportive.",
-          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=81s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 87.8,
-          "caption_sec": 64,
-          "caption_checked": true
-        },
-        {
-          "t": "05:04",
-          "t_sec": 304,
-          "speaker": "Cem Karsan",
-          "topic": "market_flows",
-          "text": "The path forward is structural positive flows peaking at the Monday into Wednesday of next week.",
-          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=304s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.8,
-          "caption_sec": 280,
-          "caption_checked": true
-        },
-        {
-          "t": "06:41",
-          "t_sec": 401,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "my view is that those flows are in the short term given how bearishly positioned people are and what sentiment is is ripe for counter-trend, but I want to be clear it's counter-trend.",
-          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=401s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 92.8,
-          "caption_sec": 373,
-          "caption_checked": true
-        },
-        {
-          "t": "07:01",
-          "t_sec": 421,
-          "speaker": "Cem Karsan",
-          "topic": "volatility",
-          "text": "If there's one thing that's going to be dominant for the next three weeks, two to three weeks, it's vol compression.",
-          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=421s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 97.3,
-          "caption_sec": 404,
-          "caption_checked": true
-        },
-        {
-          "t": "07:11",
-          "t_sec": 431,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "probably early next year after this period of almost head-scratching from a macro perspective vol compression support we'll get the next leg down.",
-          "url": "https://www.youtube.com/watch?v=e5FF_CbG_7A&t=431s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 73.1,
-          "caption_sec": 436,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-11T10:10:35+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "00:20",
-          "point": "Post-Fed market action is driven by structural flows, vol compression, and OpEx vanna/charm flows rather than macro news.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "01:21",
-          "point": "Short positioning and bearish sentiment in the context of positive structural flows provide short-term support for equities.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:04",
-          "point": "Structural positive flows will peak around Monday to Wednesday of next week ahead of December OpEx.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "next week"
-        },
-        {
-          "t": "06:41",
-          "point": "The near-term upside in equities is a counter-trend rally within a broader deteriorating macro environment.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "07:01",
-          "point": "Volatility compression will be the dominant market factor over the next two to three weeks.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "next 2-3 weeks"
-        },
-        {
-          "t": "07:11",
-          "point": "Equities are expected to experience their next major leg down early next year once volatility compression fades.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "early next year"
-        },
-        {
-          "t": "10:43",
-          "point": "The Fed will likely be forced to reverse course and ease policy within the next six to nine months as credit conditions tighten.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "6-9 months"
-        }
-      ],
-      "gemini_prompt_tokens": 27788,
-      "quotes_grade_count": {
-        "1차-A": 3,
-        "1차-B": 3,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "7_3js7b5ADo",
-      "url": "https://www.youtube.com/watch?v=7_3js7b5ADo",
-      "channel": "MenthorQ",
-      "channel_id": "UC7fQs5Toc9ODEQG0ih54W2w",
-      "channel_mode": "dedicated",
-      "person": "MenthorQ",
-      "tier": 4,
-      "role": "observer",
-      "match": "dedicated_channel",
-      "title": "CPI Day: Three Scenarios for the S&P 500 | MenthorQ Daily - Dec 10th 2026",
-      "description": "The Fed has raised rates, but today's CPI could reshape expectations for 2027. With SPX Net GEX at -$774M, dealer hedging could amplify the market's reaction.\n\nIn today's MenthorQ Daily:\n\n🔹 CPI & Fed: Three inflation scenarios and their potential market impact.\n\n🔹 S&P 500 Gamma Exposure: How MenthorQ's Gamma Levels help identify potential acceleration and stabilization zones.\n\n🔹 Nasdaq & AI Trade: Chipmakers and software stocks diverge as QQQ remains in negative gamma.\n\n🎯 Key Levels to Watch:\n\nSPX: 7,300 | 7,250 | 7,200\n\nQQQ: $655 | $650\n\nVIX: 20.50 | 22.00\n\n00:00 Cold open\n00:17 Intro\n00:46 CPI and the Fed's new path\n02:36 S&P gamma map: three ways the day can go\n04:34 AI trade: chips vs software, QQQ levels\n06:31 Recap and levels\n07:14 Close\n\n🎁 Check our Promo: https://menthorq.com/pricing/\n\n💎 Discover All Our Exclusive Offers: https://mq.link/live\n\n\n📲 Explore & Connect with MenthorQ\n\n🌐 Website – https://www.menthorq.com/\n🎓 Academy – https://www.menthorq.com/academy/\n🆓 Free Membership – https://menthorq.com/start-free/\n💳 Plans & Pricing – https://www.menthorq.com/pricing/\n🤖 Our Trading Models & Products – https://menthorq.com/products/\n🐦 Follow us on X (Twitter) – https://x.com/menthorqpro\n\n\n⚠️ Risk Disclosure: Trading futures, forex, options, and other financial instruments carries significant risk and may not be suitable for all investors. You could lose more than your initial investment. Only risk capital—money you can afford to lose—should be used for trading. Always as",
-      "published_at": "2026-12-10T13:00:16Z",
-      "first_seen_at": "2026-12-13T08:38:29+09:00",
-      "is_short": null,
-      "transcript_status": "skipped_old",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "older than transcript_max_age_hours when first discovered (backfill limit)",
-      "gemini_status": "skipped",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": "dedicated_channel",
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -4878,18 +4760,9 @@
     "people": {
       "Brent Kochuba": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-15T10:10:38+09:00",
-            "url": "https://www.youtube.com/watch?v=SnLC4bsbpxU",
-            "kind": "video",
-            "preview": "Brent Kochuba Is Backing Off His Bearish Call",
-            "grade": "1차-B",
-            "published_at": "2026-12-14T17:56:55Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-17T21:10:29+09:00",
             "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo",
@@ -4903,18 +4776,9 @@
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-12-15T10:10:38+09:00",
-            "url": "https://www.youtube.com/watch?v=CkYwgIuJe_U",
-            "kind": "video",
-            "preview": "Cem Karsan Says the Credit Market Is Telling the Truth",
-            "grade": "1차-A",
-            "published_at": "2026-12-15T00:45:06Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-16T10:10:28+09:00",
             "url": "https://www.youtube.com/watch?v=AKI8Aox9cPI",
@@ -4941,15 +4805,6 @@
         "non_noise": 3,
         "items": [
           {
-            "at": "2026-12-15T10:10:38+09:00",
-            "url": "https://www.youtube.com/watch?v=L_kCY3lyItE",
-            "kind": "video",
-            "preview": "How Will KISS Respond to the Bitcoin Network Getting Hacked?",
-            "grade": "1차-A",
-            "published_at": "2026-12-14T14:00:15Z",
-            "noise_hint": false
-          },
-          {
             "at": "2026-12-16T10:10:28+09:00",
             "url": "https://www.youtube.com/watch?v=rE8Y_e9ZzEQ",
             "kind": "video",
@@ -4966,6 +4821,15 @@
             "grade": "1차-A",
             "published_at": "2026-12-16T21:00:26Z",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-18T10:11:25+09:00",
+            "url": "https://www.youtube.com/watch?v=ou7S_56c3SI",
+            "kind": "video",
+            "preview": "The Macro Minute: Is the ECB Still Too Accommodative After Its Rate Hike?",
+            "grade": "1차-A",
+            "published_at": "2026-12-17T21:00:38Z",
+            "noise_hint": false
           }
         ]
       },
@@ -4981,22 +4845,6 @@
             "preview": "We're at a 'critical juncture' for both the S&P 500 and Nasdaq-100, says Fairlead's Katie Stockton",
             "grade": "1차-B",
             "published_at": "2026-12-14T13:31:27+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "MenthorQ": {
-        "role": "observer",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-15T10:10:38+09:00",
-            "url": "https://www.youtube.com/watch?v=wVzz-gdNBsE",
-            "kind": "video",
-            "preview": "Oracle Earnings: Can the AI Rally Survive? | MenthorQ Daily - Dec 14th 2026",
-            "grade": "1차-B",
-            "published_at": "2026-12-14T13:00:13Z",
             "noise_hint": false
           }
         ]
