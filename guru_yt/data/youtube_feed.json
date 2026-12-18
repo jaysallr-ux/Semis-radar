@@ -1,16 +1,16 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-18T10:11:25+09:00",
+  "generated_at": "2026-12-18T21:10:37+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-18T07:51:20+09:00",
-    "merged_from_discovery": 2,
+    "last_discovery_at": "2026-12-18T10:11:25+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 0,
+      "accepted": 3,
       "rejected": 0
     }
   },
@@ -135,7 +135,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-14T03:30:15+09:00",
+      "oldest_rss": "2026-12-15T01:30:25+09:00",
       "gap_possible": false,
       "matched": 13
     },
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-17T20:52:18+09:00",
+      "oldest_rss": "2026-12-18T00:42:04+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,8 +179,8 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-17T23:36:05+09:00",
-      "gap_possible": true,
+      "oldest_rss": "2026-12-18T02:02:54+09:00",
+      "gap_possible": false,
       "matched": 0
     },
     {
@@ -218,8 +218,8 @@
     }
   ],
   "quota": {
-    "yta_used_today": 1,
-    "yta_server_remaining": 9,
+    "yta_used_today": 2,
+    "yta_server_remaining": 8,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -228,8 +228,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 4,
-    "gemini_est_video_hours_today": 0.14,
+    "gemini_calls_today": 10,
+    "gemini_est_video_hours_today": 0.885,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -239,19 +239,19 @@
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
-    "expired": 1,
+    "expired": 0,
     "left_pending": 0,
     "waiting_for_gemini": 3
   },
   "gemini_stats": {
-    "attempted": 4,
+    "attempted": 6,
     "ready": 1,
-    "not_speaking": 0,
+    "not_speaking": 1,
     "busy": 0,
-    "errors": 0,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 2,
-    "chunked": 1,
+    "chunked": 0,
     "text_mode": 0,
     "quota_wait": 0
   },
@@ -278,29 +278,154 @@
       "transcript_chars": null,
       "transcript_url": null,
       "name_mentions": null,
-      "appearance_confirmed": null,
+      "appearance_confirmed": true,
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": "observer: captions are reserved for the core (T1)",
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-18T21:10:37+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Brent Kochuba appears in the video and discusses US equities, options positioning, gamma, implied volatility, and specific stocks like Micron and Anthropic.",
+      "stance": {
+        "us_equities": "bullish",
+        "summary": "Brent Kochuba views the equity market rally as driven by short-covering, vol crush, and negative gamma flows following under-positioning. He expects momentum to push the S&P 500 up toward the 7,200 level over a two-week window through year-end.",
+        "invalidation": "Rally could quickly fade if short-term flow dynamics reverse or if Micron earnings present a significant miss.",
+        "targets": [
+          "7200",
+          "7250"
+        ],
+        "timeframe": "2 weeks / end of year"
+      },
+      "quotes": [
+        {
+          "t": "0:25",
+          "t_sec": 25,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "I think people who are curious about the the strength of a sudden rally just kind of haven't been paying attention to positioning. Huge equity inflows today. A lot of that is short covering. People were very under positioned.",
+          "url": "https://www.youtube.com/watch?v=mtsOkdc32aA&t=25s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "1:25",
+          "t_sec": 85,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "Look, this is a two-week window, I think. And I can't spike a ball yet because this could all fade in a minute. I think if we get up into 7200 area, then I'll feel pretty good about what we've been saying.",
+          "url": "https://www.youtube.com/watch?v=mtsOkdc32aA&t=85s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "1:54",
+          "t_sec": 114,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "Right now, this is about momentum, which is driven by negative gamma, vol crush, and people suddenly having to sort of get off their tech shorts.",
+          "url": "https://www.youtube.com/watch?v=mtsOkdc32aA&t=114s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "3:06",
+          "t_sec": 186,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "To me this makes sense, and I think the momentum could carry us up into the 7200s.",
+          "url": "https://www.youtube.com/watch?v=mtsOkdc32aA&t=186s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "11:41",
+          "t_sec": 701,
+          "speaker": "Brent Kochuba",
+          "topic": "stocks",
+          "text": "I'm kind of leaning into wanting to buy put spreads for January, February on this thing, based on the fact that that vol on a relative basis seems a little cheap versus versus realized.",
+          "url": "https://www.youtube.com/watch?v=mtsOkdc32aA&t=701s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "14:13",
+          "t_sec": 853,
+          "speaker": "Brent Kochuba",
+          "topic": "stocks",
+          "text": "I don't think it's crazy to think you get a 10 to 15% move higher into the end of the year.",
+          "url": "https://www.youtube.com/watch?v=mtsOkdc32aA&t=853s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "14:41",
+          "t_sec": 881,
+          "speaker": "Brent Kochuba",
+          "topic": "us_equities",
+          "text": "Over Christmas, the average weekly move over Christmas, this is the average over the last 30 years, is 75 basis points higher. That's the average.",
+          "url": "https://www.youtube.com/watch?v=mtsOkdc32aA&t=881s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
       "gemini_error_count": 0,
       "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
+      "evidence_ready_at": "2026-12-18T21:10:37+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
       "transcript_retained": false,
       "quotes_grade_count": {
         "1차-A": 0,
-        "1차-B": 0,
+        "1차-B": 7,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [
+        {
+          "t": "0:12",
+          "point": "The sharp stock market rally is driven primarily by short covering, negative gamma, and under-positioning rather than news catalysts.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "1:25",
+          "point": "S&P 500 momentum could carry the index up to the 7,200 to 7,250 region over a two-week year-end window.",
+          "condition": "If negative gamma and short-covering momentum hold",
+          "conviction": "base_case",
+          "horizon": "2 weeks"
+        },
+        {
+          "t": "6:21",
+          "point": "Suppressed implied volatility during early-week market drops indicated a lack of downside panic, signaling that the selloff was running out of steam.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "11:41",
+          "point": "Buying put spreads on Anthropic for January or February makes sense due to cheap implied volatility relative to realized volatility ahead of its index inclusion.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "14:13",
+          "point": "Micron could potentially experience a 10% to 15% upside rally into year-end as dealers and short sellers are forced to re-price call exposure.",
+          "condition": "",
+          "conviction": "hypothetical",
+          "horizon": "end of year"
+        },
+        {
+          "t": "14:41",
+          "point": "Historically, the average weekly equity return over the Christmas holiday period over the last 30 years is 75 basis points higher.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Christmas week"
+        }
+      ],
+      "gemini_prompt_tokens": 31710
     },
     {
       "video_id": "ou7S_56c3SI",
@@ -455,6 +580,52 @@
       "gemini_prompt_tokens": 19122,
       "quotes_grade_count": {
         "1차-A": 4,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "irDtIvbA-5k",
+      "url": "https://www.youtube.com/watch?v=irDtIvbA-5k",
+      "channel": "SpotGamma",
+      "channel_id": "UCRa4yF0KVctjFkaKWAKvopg",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "x_self_link",
+      "title": "First Look: The New GEX, Now on 3,500+ Stocks from SpotGamma",
+      "description": "Where could the market pin, stall or accelerate?\n\nSpotGamma's new GEX Calendar is a heatmap of our proprietary gamma exposure (GEX) data across both strikes and expirations, up to 30 days out, with 3,500+ stocks covered. Join Mat Cashman, SpotGamma's Head of Education and Strategic Partnerships, for a free first look, live the day before quad witching.\n\nStart SpotGamma Alpha at 50% off your first month, just $149.50, and get the new GEX Calendar on 3,500+ stocks. Offer ends Monday, December 21, at 11:59 PM ET: https://spotgamma.com/register/spotgamma-alpha/?coupon=GEX50&utm_source=youtube&utm_medium=social&utm_campaign=gex_webinar&utm_content=pinned-comment-phase2\n\n###\n\nSpotGamma is for stock traders, index traders, futures traders, and options traders who want high-caliber options data and clear, insightful analysis on what's really driving markets. \n\nTry SpotGamma's Opening Setup™ free for one week — no credit card required: \n👉 https://spotgamma.com/opening-setup/\n\nSpotGamma subscribers get exclusive access to:\n• Founder's Note featuring expert analysis of the options market\n• Key Levels for the major indices that integrate across trading platforms \n• Ongoing Education with twice weekly Q&As and an active discord community\n•TRACE: Visualize support, resistance, & volatility on the S&P 500\n• HIRO: See the hedging impact of options in real-time\n• Volatility Dashboard: analyze volatility across strikes & expiries for any US stock\n• Synthetic Open Interest: See where buying/sel",
+      "published_at": "2026-12-17T17:54:12+00:00",
+      "first_seen_at": "2026-12-18T21:10:37+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core (T1)",
+      "gemini_status": "pending",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
@@ -633,6 +804,52 @@
       "quotes_grade_count": {
         "1차-A": 0,
         "1차-B": 4,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "zkl59xa2ymU",
+      "url": "https://www.youtube.com/watch?v=zkl59xa2ymU",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "match": "x_self_link",
+      "title": "Market Risk: Are You Ready for Quad Witching?",
+      "description": "Analyze S&P gamma index levels as they hit extreme lows ahead of upcoming 1231 option expiries. Understand the impact on volatility.\n\nThis breakdown focuses on how negative gamma readings and year-end option expiration cycles influence current market positioning. We examine how these technical factors, often amplified by Quad Witching, create specific pressure points for traders navigating the current landscape. Our analysis highlights the relationship between these shifts and institutional moves, such as the J.P. Morgan collar strategy, which continue to shape price action across major indices.\n\nBy reviewing these charts, you will gain clarity on why the market is reacting to these specific expiration dates and how to identify potential ripple effects in your portfolio. Understanding these mechanics provides a clearer view of institutional hedging and the resulting liquidity constraints that define modern market analysis.\n\nSubscribe for daily market breakdowns and tell us in the comments which trading topics you want us to analyze next.\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n\n📊 Watch tastylive: https://www.tastylive.com/\n📰 Get Tom Preston’s morning trade idea: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\n#options #trading #investing #finance #stocks #stockmarket #marketanalysis #",
+      "published_at": "2026-12-17T02:53:52+00:00",
+      "first_seen_at": "2026-12-18T21:10:37+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core (T1)",
+      "gemini_status": "pending",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -923,7 +1140,7 @@
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": null,
-      "gemini_status": "error",
+      "gemini_status": "unavailable",
       "gemini_model": null,
       "gemini_at": null,
       "gemini_mode": null,
@@ -931,7 +1148,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 2,
+      "gemini_error_count": 3,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1097614.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -2508,6 +2725,54 @@
       "evidence_grade": "제목·설명만 확인",
       "appearance_source": null,
       "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "viIQpCgunOE",
+      "url": "https://www.youtube.com/watch?v=viIQpCgunOE",
+      "channel": "DRM News",
+      "channel_id": "UCrvG04V6wbOau6fVJI01OlQ",
+      "channel_mode": "filter",
+      "person": "Darius Dale",
+      "tier": 1,
+      "role": "core",
+      "match": "x_self_link",
+      "title": "U.S. Vice President JD Vance FULL SPEECH at G20: AI, Jobs & Trump's Economic Vision | AC15",
+      "description": "U.S. Vice President JD Vance is set to address a G20 business roundtable in Miami, Florida, bringing attention to U.S. economic priorities and engagement with international business leaders.\n\nThe event provides a platform for discussions involving business representatives and the global economy as G20 members focus on international trade, investment and economic cooperation. Watch the latest coverage from Miami on DRM News.\n\n#JDVance #G20 #G20Summit #G20Business #BusinessRoundtable #Miami #Florida #USVicePresident #UnitedStates #USPolitics #GlobalEconomy #WorldEconomy #InternationalBusiness #Trade #Investment #EconomicPolicy #BusinessNews #WorldNews #USNews #drmnews #JDVance #G20 #G20Summit #Miami #Florida #USPolitics #TrumpAdministration #AmericanEconomy #EconomicPolicy #ArtificialIntelligence #SuperIntelligence #AIandJobs #AmericanWorkers #Manufacturing #USManufacturing #GlobalTrade #Tariffs #WorkerOwnership #BusinessRoundtable #DRMNews\n\nU.S. Vice President JD Vance FULL SPEECH at G20: AI, Jobs & Trump's Economic Vision | AC15\n\nJD Vance, JD Vance speech, G20 business roundtable, G20 Miami, JD Vance Miami, US Vice President, United States politics, G20 business meeting, global economy, international business leaders, business roundtable, US economic policy, global trade, international investment, Miami Florida news, G20 news, US news, business news, world news, DRM News\nJD Vance, JD Vance speech, JD Vance G20, JD Vance Miami, G20 business roundtable, G20 Miami, G20 summit, U",
+      "published_at": "2026-12-12T23:17:48+00:00",
+      "first_seen_at": "2026-12-18T21:10:37+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-18T21:10:37+09:00",
+      "transcript_language": null,
+      "transcript_chars": 33200,
+      "transcript_url": null,
+      "name_mentions": 0,
+      "appearance_confirmed": false,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "not_speaking",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-18T21:10:37+09:00",
+      "gemini_mode": "video",
+      "person_speaks": false,
+      "gemini_evidence": "Darius Dale does not appear or speak in the video. The sole speaker throughout the video is JD Vance.",
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "본인 발언 없음",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [],
+      "gemini_prompt_tokens": 70197,
       "quotes_grade_count": {
         "1차-A": 0,
         "1차-B": 0,
@@ -4703,54 +4968,6 @@
         "1차-B": 7,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "UR3OZ3udkp0",
-      "url": "https://www.youtube.com/watch?v=UR3OZ3udkp0",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "description",
-      "title": "Traders Just Spent Millions Betting Against the Rally",
-      "description": "Signal vs Noise flags roughly $24 million of bearish SPY option premium concentrated in February and March, placed just before the Federal Reserve raised rates. The buyer is not paying for an immediate plunge. The structure survives December expiration, the holidays and the January Fed meeting, which makes it look less like a day trade and more like a position. Chris Vecchio lays out the macro backdrop and where this lines up with Cem Karsan's countertrend call.\n\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Why traders were right about February\n01:20 The trade that crossed before the Fed\n02:24 How hawkish the Fed really was\n04:19 Why they can afford to be early\n06:16 The case for year end support\n07:49 The signal or the noise\n\n#tastylive #signalvsnoise #spy #optionsflow #unusualoptionsactivity #sp500 #bearishbets #volatility #fomc #stockmarket\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tas",
-      "published_at": "2026-12-11T02:05:28Z",
-      "first_seen_at": "2026-12-11T11:20:36+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": false,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "Gemini: person does not speak",
-      "gemini_status": "not_speaking",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-11T21:10:34+09:00",
-      "gemini_mode": "video",
-      "person_speaks": false,
-      "gemini_evidence": "Cem Karsan is mentioned by host Chris Vecchio, but does not personally appear or speak in the video.",
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "본인 발언 없음",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [],
-      "gemini_prompt_tokens": 16477,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -4760,8 +4977,8 @@
     "people": {
       "Brent Kochuba": {
         "role": "observer",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-12-17T21:10:29+09:00",
@@ -4770,6 +4987,15 @@
             "preview": "The Case for a Santa Claus Rally Nobody Is Expecting",
             "grade": "1차-B",
             "published_at": "2026-12-17T03:12:57Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-18T21:10:37+09:00",
+            "url": "https://www.youtube.com/watch?v=mtsOkdc32aA",
+            "kind": "video",
+            "preview": "Brent Kochuba Called This Rally and Explains What Triggered It",
+            "grade": "1차-B",
+            "published_at": "2026-12-17T22:33:55Z",
             "noise_hint": false
           }
         ]
@@ -4829,22 +5055,6 @@
             "preview": "The Macro Minute: Is the ECB Still Too Accommodative After Its Rate Hike?",
             "grade": "1차-A",
             "published_at": "2026-12-17T21:00:38Z",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Katie Stockton": {
-        "role": "observer",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-15T21:10:33+09:00",
-            "url": "https://www.youtube.com/watch?v=47vy0uny-b4",
-            "kind": "video",
-            "preview": "We're at a 'critical juncture' for both the S&P 500 and Nasdaq-100, says Fairlead's Katie Stockton",
-            "grade": "1차-B",
-            "published_at": "2026-12-14T13:31:27+00:00",
             "noise_hint": false
           }
         ]
