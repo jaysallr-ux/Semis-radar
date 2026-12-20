@@ -1,13 +1,13 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-20T10:10:41+09:00",
+  "generated_at": "2026-12-20T21:10:45+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-20T05:20:34+09:00",
-    "merged_from_discovery": 1,
+    "last_discovery_at": "2026-12-20T10:10:41+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-18T18:15:44+09:00",
+      "oldest_rss": "2026-12-18T18:18:56+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-19T04:49:05+09:00",
+      "oldest_rss": "2026-12-19T05:17:24+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -228,8 +228,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 5,
-    "gemini_est_video_hours_today": 5.89,
+    "gemini_calls_today": 10,
+    "gemini_est_video_hours_today": 6.93,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -241,16 +241,16 @@
     "skipped_short": 0,
     "expired": 0,
     "left_pending": 0,
-    "waiting_for_gemini": 4
+    "waiting_for_gemini": 3
   },
   "gemini_stats": {
     "attempted": 5,
-    "ready": 0,
-    "not_speaking": 1,
+    "ready": 2,
+    "not_speaking": 0,
     "busy": 0,
     "errors": 0,
     "left_pending": 0,
-    "budget_out": 6,
+    "budget_out": 4,
     "chunked": 1,
     "text_mode": 0,
     "quota_wait": 0
@@ -282,25 +282,131 @@
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": "observer: captions are reserved for the core (T1)",
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-20T21:10:45+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Joseph Wang appears on camera and speaks directly to the audience throughout the entire video from 0:00 to 13:36.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Joseph Wang views the market from a bearish perspective, characterising recent violent upward rallies as typical of bear markets. He highlights that foreign capital inflows into US equities—driven by chip/AI dollar recycling from East Asia—are slowing or reversing, removing a key tailwind for US stocks.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": ""
+      },
+      "quotes": [
+        {
+          "t": "0:21",
+          "t_sec": 21,
+          "speaker": "Joseph Wang",
+          "topic": "US Equities / Bear Market Rallies",
+          "text": "Now if you are a bear like me you look at this and say this is typical of bear markets. You have these huge huge upward violent rallies, vol crushes and so forth.",
+          "url": "https://www.youtube.com/watch?v=7wmURDyvHI8&t=21s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "2:51",
+          "t_sec": 171,
+          "speaker": "Joseph Wang",
+          "topic": "US Dollar / Global Financial Conditions",
+          "text": "So all this growing interest rate differential is causing the dollar to strengthen massively. Now this is really good if you are a US tourist, but traditionally speaking this is also a tightening of financial conditions globally, not so much in the US.",
+          "url": "https://www.youtube.com/watch?v=7wmURDyvHI8&t=171s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "10:06",
+          "t_sec": 606,
+          "speaker": "Joseph Wang",
+          "topic": "Foreign Capital Inflows / US Equities",
+          "text": "the flow has stopped and on net based on the most recent month of October there've been basically outflows. So it is a change in asset allocation where foreigners don't seem to be chasing US equities anymore",
+          "url": "https://www.youtube.com/watch?v=7wmURDyvHI8&t=606s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "10:45",
+          "t_sec": 645,
+          "speaker": "Joseph Wang",
+          "topic": "US Equities / Foreign Capital Flow",
+          "text": "So going forward, as we think about the equity market, a big driver of it has been huge huge foreign capital inflow, everyone chasing the AI movement, not just in the US, but abroad. Now if those guys are not as enthused about what's happening here, then then that's going to no longer be a tailwind going forward.",
+          "url": "https://www.youtube.com/watch?v=7wmURDyvHI8&t=645s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
       "gemini_error_count": 0,
       "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": "dedicated_channel",
+      "evidence_ready_at": "2026-12-20T21:10:45+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
       "transcript_retained": false,
       "quotes_grade_count": {
         "1차-A": 0,
-        "1차-B": 0,
+        "1차-B": 4,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [
+        {
+          "t": "0:21",
+          "point": "Recent violent rallies and volatility crushes in stock markets are typical behavior observed during bear markets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "2:51",
+          "point": "The growing interest rate differential between the US Fed and foreign central banks is driving a massive strengthening of the US dollar.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "3:46",
+          "point": "A surging US dollar tightens global financial conditions by expanding the local-currency value of dollar liabilities held by foreign banks and corporations.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "5:54",
+          "point": "A strong US dollar increases returns in local currency for foreign investors who hold dollar-denominated assets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "8:41",
+          "point": "East Asian trade surpluses from AI and semiconductor chip exports to the US have replaced the petrodollar as the primary global dollar recycling mechanism into US equities.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "10:06",
+          "point": "Foreign investors appear to have stopped chasing US equities, with recent data showing net capital outflows and shifting allocation strategy.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "11:48",
+          "point": "New York Fed survey data reveals that workers in high AI-exposure occupations report significantly higher subjective expectations of layoff and unemployment.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "12:56",
+          "point": "Growing fears of AI-driven job displacement among higher-income workers could increase personal risk aversion and suppress consumer spending.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 26254
     },
     {
       "video_id": "1vcIXr3N_Hs",
@@ -602,29 +708,336 @@
       "transcript_chars": 51146,
       "transcript_url": null,
       "name_mentions": 5,
-      "appearance_confirmed": null,
+      "appearance_confirmed": true,
       "appearance_excerpt": " happens. >> This is First Principles on the Excess Returns podcast network. Of course, we're joined by our good friend Andy Constant of Dan Spring Advisors, which joins us every month to talk about how he's thinking about the markets and a lot of times get into the the the underneath the the layers uh in first princip",
       "error_count": 0,
       "last_error": null,
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-20T21:10:45+09:00",
+      "gemini_mode": "video_chunks_2",
+      "person_speaks": true,
+      "gemini_evidence": "Andy Constan is shown speaking from his home office throughout the interview, analyzing macro conditions and discussing his 'Narratives Island' market map. / Andy Constan is seen and heard on screen from 39:30 to 57:16 discussing technological disruption, Fed policy, economic recession risks, and the debt ceiling's market impact.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Constan expects equities to churn over the next month or two rather than hitting new all-time highs, before ultimately succumbing to an actual economic slowdown. He identifies five mounting headwinds—including persistent high interest rates, aggressive corporate issuance to fund AI compute, an unexpectedly hawkish Federal Reserve, stretched earnings expectations, and tightening financial conditions—that will outweigh supportive lagging data. | Andy Constan notes that US equities are currently elevated while the economy remains near 'Higher for Longer Island'. However, he expects restrictive policy and tighter financial conditions to eventually force stock prices lower and slow the economy in order to bring inflation back down to target."
+      },
+      "quotes": [
+        {
+          "t": "2:04",
+          "t_sec": 124,
+          "speaker": "Andy Constan",
+          "topic": "portfolio construction",
+          "text": "Most people don't know and I don't know how the world's going to play out. So what I want to do is have a portfolio of assets that will um work in whatever happens.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=124s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 123,
+          "caption_checked": true
+        },
+        {
+          "t": "15:07",
+          "t_sec": 907,
+          "speaker": "Andy Constan",
+          "topic": "AI capex and asset prices",
+          "text": "And so my view has been that's been a major headwind for all asset prices, placing us southwest on this map where there's a pressure for interest rates to go higher and equity prices to fall because of that build out.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=907s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 80.9,
+          "caption_sec": 895,
+          "caption_checked": true
+        },
+        {
+          "t": "18:27",
+          "t_sec": 1107,
+          "speaker": "Andy Constan",
+          "topic": "AI infrastructure financing",
+          "text": "What I see is the end of the hyperscaler CapEx phase as just being the beginning of the rest of the economy being forced to lever up to consume this stuff.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=1107s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.7,
+          "caption_sec": 0,
+          "caption_checked": true
+        },
+        {
+          "t": "22:21",
+          "t_sec": 1341,
+          "speaker": "Andy Constan",
+          "topic": "US equity trajectory",
+          "text": "Now what I thought is neither of those things were going to happen, and that we were going to churn for the rest of the year. We weren't going to crash, we weren't going to V-bottom and go back to all-time highs. We were going to churn.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=1341s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.7,
+          "caption_sec": 1332,
+          "caption_checked": true
+        },
+        {
+          "t": "25:01",
+          "t_sec": 1501,
+          "speaker": "Andy Constan",
+          "topic": "Federal Reserve policy",
+          "text": "The Fed was very, very hawkish. December meeting was about as hawkish as I've seen them in in in quite some time.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=1501s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1488,
+          "caption_checked": true
+        },
+        {
+          "t": "25:57",
+          "t_sec": 1557,
+          "speaker": "Andy Constan",
+          "topic": "financial conditions",
+          "text": "Financial conditions will get tighter, and what I mean by that is lower stock prices, higher interest rates will make the cost of borrowing for a corporation or an individual mortgagor or anybody else more expensive",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=1557s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1550,
+          "caption_checked": true
+        },
+        {
+          "t": "27:00",
+          "t_sec": 1620,
+          "speaker": "Andy Constan",
+          "topic": "market headwinds",
+          "text": "So those five now—it used to be three poisons that are keeping a headwind on markets—it's now five when you add potentially churning equity markets that are not going to make their all-time highs and a hawkish central bank. That's a pretty heavy headwind that's being offset for the time being by um lagging data.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=1620s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1613,
+          "caption_checked": true
+        },
+        {
+          "t": "27:37",
+          "t_sec": 1657,
+          "speaker": "Andy Constan",
+          "topic": "economic slowdown and market direction",
+          "text": "We could churn for a month or two. But as we get toward the end of January, the Fed either does or doesn't hike, the data continues to be supportive, earnings continue to be good, I suspect there's going to be... the actual economy is not going to just be in a growth scare, but will actually start to slow down.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=1657s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1644,
+          "caption_checked": true
+        },
+        {
+          "t": "28:38",
+          "t_sec": 1718,
+          "speaker": "Andy Constan",
+          "topic": "economic growth outlook",
+          "text": "For sure, in that I think the economy can actually slow down.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=1718s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 94.9,
+          "caption_sec": 1704,
+          "caption_checked": true
+        },
+        {
+          "t": "39:30",
+          "t_sec": 2370,
+          "speaker": "Andy Constan",
+          "topic": "AI and Labor Market",
+          "text": "Employers aren't willing to fire the 45-year-old very productive well-trained person to replace with a 22-year-old and AI. So what they do is they dabble in AI and keep the 45-year-old.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=2370s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.7,
+          "caption_sec": 2351,
+          "caption_checked": true
+        },
+        {
+          "t": "40:18",
+          "t_sec": 2418,
+          "speaker": "Andy Constan",
+          "topic": "Technological Disruption Sequence",
+          "text": "The first thing that dies when you have a technological advancement is new hires of untrained unproductive people. Then the productive people die. Then the next people that come in are untrained, but capable of dealing in a new world.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=2418s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 2414,
+          "caption_checked": true
+        },
+        {
+          "t": "43:52",
+          "t_sec": 2632,
+          "speaker": "Andy Constan",
+          "topic": "Current Macro Environment",
+          "text": "Recession Island when you look at that chart, it's still a mile you know, you can't even see it where we're at right now. We're just off the coast of Higher for Longer Island right now. Equities are elevated. Bond yields are highish. The economy is strong. Inflation is above target. None of those things look like recession.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=2632s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 2630,
+          "caption_checked": true
+        },
+        {
+          "t": "45:08",
+          "t_sec": 2708,
+          "speaker": "Andy Constan",
+          "topic": "Federal Reserve Policy",
+          "text": "I do think it, but not because the policy makers have achieved their goal, but because of the other forces are going to do the work of the Fed for them.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=2708s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 99.3,
+          "caption_sec": 2690,
+          "caption_checked": true
+        },
+        {
+          "t": "46:34",
+          "t_sec": 2794,
+          "speaker": "Andy Constan",
+          "topic": "US Equities & Inflation Target",
+          "text": "On the other hand, it will cause the stock market to fall and the economy to slow, but you know, I think that's a reasonable price to pay.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=2794s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.8,
+          "caption_sec": 2784,
+          "caption_checked": true
+        },
+        {
+          "t": "51:06",
+          "t_sec": 3066,
+          "speaker": "Andy Constan",
+          "topic": "Bullish Equity Scenarios",
+          "text": "I don't think that's any of those things are going to happen, but that's the way we go east.",
+          "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo&t=3066s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 3066,
+          "caption_checked": true
+        }
+      ],
       "gemini_error_count": 0,
       "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "자막 확보, 인용 대기",
-      "appearance_source": null,
-      "transcript_retained": true,
+      "evidence_ready_at": "2026-12-20T21:10:45+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
       "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
+        "1차-A": 14,
+        "1차-B": 1,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [
+        {
+          "t": "2:04",
+          "point": "Rather than relying on Wall Street consensus forecasts, non-professional investors should maintain a diversified portfolio across asset classes that performs under any economic regime.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "14:31",
+          "point": "The massive AI buildout acts as a heavy headwind across asset prices because it forces significant debt and equity issuance, driving bond yields up and equity valuations down.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "16:21",
+          "point": "The end of hyperscaler CapEx will not ease capital pressures because end-users lack the free cash flow to buy compute and will be forced to lever up their balance sheets instead.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "22:21",
+          "point": "Markets are not headed for an immediate crash or a sharp V-shaped rebound to all-time highs, but are instead locked in a period of churn.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "25:01",
+          "point": "The Federal Reserve delivered an unexpectedly hawkish message with 17 of 18 members calling for two or more rate hikes, adding another major headwind to equity markets.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "27:00",
+          "point": "Five headwinds ('poisons')—high persistent interest rates, ongoing issuance to fund CapEx, elevated earnings expectations, hawkish central banking, and tightening financial conditions—are currently masked only by backward-looking economic data.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "27:37",
+          "point": "After churning through late January, the economy will transition from a mere growth scare into an actual economic slowdown, pushing equities and bond yields lower.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Early next year"
+        },
+        {
+          "t": "35:40",
+          "point": "AI technological disruption will displace older and mid-career workers while younger cohorts adapt, creating a multi-year transition drag on the labor market that has yet to show up in data.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "39:30",
+          "point": "Technological disruption initially halts the hiring of untrained new workers before eventually displacing older productive workers.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "42:43",
+          "point": "The transition into an AI-driven economy will force policy makers to intervene through taxes and transfers, creating a messy period with high risk of policy errors.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "43:52",
+          "point": "The economy is currently positioned near 'Higher for Longer Island', characterized by elevated equity valuations, strong growth, high bond yields, and above-target inflation.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "45:08",
+          "point": "The Federal Reserve likely does not need to raise rates much further because existing tight financial conditions and credit pressures will do the slowing for them.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "46:34",
+          "point": "Maintaining tight policy to bring inflation to target will inevitably cause equity prices to decline and economic growth to slow.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "48:48",
+          "point": "Bullish equity scenarios driven by rapid AI productivity, currency debasement, or rate suppression are theoretically possible but unlikely to happen in the core scenario.",
+          "condition": "",
+          "conviction": "not_expected",
+          "horizon": ""
+        },
+        {
+          "t": "53:42",
+          "point": "The upcoming debt ceiling standoff in early Q1 will trigger temporary market uncertainty, liquidity injections, and volatility before ultimately being resolved.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 116054
     },
     {
       "video_id": "mtsOkdc32aA",
@@ -3107,6 +3520,22 @@
     "lookback_hours": 72,
     "note": "Finding aid only, never evidence. Entries newer than the run's checkpoint (by the clock named here) are this run's new material. A person with at least one entry where noise_hint is false after the checkpoint must not be listed under '새 발언 없음'; read the full record before writing about it. noise_hint=true marks only obvious noise (games, bare reactions with nothing quoted); everything else still needs judging. If the checkpoint is older than lookback_hours, scan the full feed instead.",
     "people": {
+      "Andy Constan": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-20T21:10:45+09:00",
+            "url": "https://www.youtube.com/watch?v=Q42OqwMqzBo",
+            "kind": "video",
+            "preview": "Andy Constan Broke Down 2027 in One Map. It Doesn't End Where Wall Street Expects",
+            "grade": "1차-A",
+            "published_at": "2026-12-18T16:31:16Z",
+            "noise_hint": false
+          }
+        ]
+      },
       "Bob Elliott": {
         "role": "observer",
         "count": 5,
@@ -3161,18 +3590,9 @@
       },
       "Brent Kochuba": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-17T21:10:29+09:00",
-            "url": "https://www.youtube.com/watch?v=_ihXwmFTAVo",
-            "kind": "video",
-            "preview": "The Case for a Santa Claus Rally Nobody Is Expecting",
-            "grade": "1차-B",
-            "published_at": "2026-12-17T03:12:57Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-18T21:10:37+09:00",
             "url": "https://www.youtube.com/watch?v=mtsOkdc32aA",
@@ -3206,11 +3626,11 @@
         "non_noise": 1,
         "items": [
           {
-            "at": "2026-12-20T05:20:34+09:00",
+            "at": "2026-12-20T21:10:45+09:00",
             "url": "https://www.youtube.com/watch?v=7wmURDyvHI8",
             "kind": "video",
             "preview": "Markets Weekly December 19, 2026",
-            "grade": "제목·설명만 확인",
+            "grade": "1차-B",
             "published_at": "2026-12-19T20:04:35Z",
             "noise_hint": false
           }
