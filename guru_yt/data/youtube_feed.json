@@ -1,13 +1,13 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-19T21:10:55+09:00",
+  "generated_at": "2026-12-20T10:10:41+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-19T20:50:39+09:00",
-    "merged_from_discovery": 6,
+    "last_discovery_at": "2026-12-20T05:20:34+09:00",
+    "merged_from_discovery": 1,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
@@ -47,7 +47,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-29T23:00:29+09:00",
+      "oldest_rss": "2026-10-30T23:00:38+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -58,9 +58,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-20T22:43:32+09:00",
+      "oldest_rss": "2026-10-21T22:54:32+09:00",
       "gap_possible": false,
-      "matched": 2
+      "matched": 1
     },
     {
       "label": "Monetary Matters",
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-16T04:37:43+09:00",
+      "oldest_rss": "2026-12-16T06:30:25+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -102,7 +102,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-14T01:00:10+09:00",
+      "oldest_rss": "2026-11-15T01:00:07+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -124,7 +124,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-03-08T01:54:12+09:00",
+      "oldest_rss": "2026-03-15T01:49:29+09:00",
       "gap_possible": false,
       "matched": 1
     },
@@ -135,9 +135,9 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-15T10:15:28+09:00",
+      "oldest_rss": "2026-12-16T01:40:04+09:00",
       "gap_possible": false,
-      "matched": 11
+      "matched": 9
     },
     {
       "label": "Market Misbehavior with Dave Keller",
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-18T07:11:13+09:00",
+      "oldest_rss": "2026-12-18T18:15:44+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-19T01:25:46+09:00",
+      "oldest_rss": "2026-12-19T04:49:05+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -218,8 +218,8 @@
     }
   ],
   "quota": {
-    "yta_used_today": 1,
-    "yta_server_remaining": 9,
+    "yta_used_today": 0,
+    "yta_server_remaining": null,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -229,7 +229,7 @@
       "supadata": "ok"
     },
     "gemini_calls_today": 5,
-    "gemini_est_video_hours_today": 0.0,
+    "gemini_est_video_hours_today": 5.89,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -238,24 +238,70 @@
     "ready": 0,
     "unavailable": 0,
     "errors": 0,
-    "skipped_short": 4,
+    "skipped_short": 0,
     "expired": 0,
     "left_pending": 0,
     "waiting_for_gemini": 4
   },
   "gemini_stats": {
-    "attempted": 2,
+    "attempted": 5,
     "ready": 0,
-    "not_speaking": 0,
+    "not_speaking": 1,
     "busy": 0,
     "errors": 0,
     "left_pending": 0,
     "budget_out": 6,
-    "chunked": 0,
+    "chunked": 1,
     "text_mode": 0,
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "7wmURDyvHI8",
+      "url": "https://www.youtube.com/watch?v=7wmURDyvHI8",
+      "channel": "Joseph Wang",
+      "channel_id": "UCsJxlgjWIOcuEbOJZ591V3Q",
+      "channel_mode": "dedicated",
+      "person": "Joseph Wang",
+      "tier": 4,
+      "role": "observer",
+      "match": "dedicated_channel",
+      "title": "Markets Weekly December 19, 2026",
+      "description": "#federalreserve  #marketsanalysis\n00:00 - Intro \n01:24 - Dollar Surge\n06:31 - Chip flows wane\n11:12 - Workers fear AI\n\nFor macro courses:\nwww.centralbanking101.com\n\nMy best seller on monetary policy:\nhttps://www.amazon.com/dp/0999136771",
+      "published_at": "2026-12-19T20:04:35Z",
+      "first_seen_at": "2026-12-20T05:20:34+09:00",
+      "is_short": false,
+      "transcript_status": "not_needed",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": "observer: captions are reserved for the core (T1)",
+      "gemini_status": "pending",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": "dedicated_channel",
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "1vcIXr3N_Hs",
       "url": "https://www.youtube.com/watch?v=1vcIXr3N_Hs",
@@ -501,36 +547,38 @@
       "published_at": "2026-12-18T21:22:40Z",
       "first_seen_at": "2026-12-19T06:50:42+09:00",
       "is_short": false,
-      "transcript_status": "pending_quota",
+      "transcript_status": "not_needed",
       "transcript_provider": null,
       "transcript_ready_at": null,
       "transcript_language": null,
       "transcript_chars": null,
       "transcript_url": null,
       "name_mentions": null,
-      "appearance_confirmed": null,
+      "appearance_confirmed": false,
       "appearance_excerpt": null,
       "error_count": 0,
-      "last_error": null,
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
+      "last_error": "Gemini: person does not speak",
+      "gemini_status": "not_speaking",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-20T10:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": false,
+      "gemini_evidence": "Cem Karsan is listed on promotional graphics during the broadcast but does not physically appear or speak in this video.",
       "stance": null,
       "quotes": [],
       "gemini_error_count": 0,
       "gemini_last_error": null,
       "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
+      "evidence_grade": "본인 발언 없음",
+      "appearance_source": "gemini",
       "transcript_retained": false,
       "quotes_grade_count": {
         "1차-A": 0,
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [],
+      "gemini_prompt_tokens": 805728
     },
     {
       "video_id": "Q42OqwMqzBo",
@@ -542,7 +590,7 @@
       "tier": 1,
       "role": "core",
       "match": "title",
-      "title": "The Five Poisons for Stocks in 2027 | Andy Constan on Why the Sell-Off Was Only Step One",
+      "title": "Andy Constan Broke Down 2027 in One Map. It Doesn't End Where Wall Street Expects",
       "description": "Andy Constan of Damped Spring explains how he’s positioning his portfolio for 2027 and why he sees five forces weighing on stocks. Even if you knew exactly where the S&P 500 would end the year, could you hold on through the swings along the way?\n\nOn this episode of First Principles, Andy joins Justin Carbonneau and Jack Forehand to walk through his map of possible outcomes for stocks and bonds. He explains how he builds a portfolio he can hold across a range of scenarios and what he looks for before making a trade against the prevailing view.\n\nAndy’s first three concerns were the cost of financing the AI buildout, persistently high interest rates and ambitious earnings forecasts. He’s since added two concerns. The Fed has signaled a greater willingness to raise rates, and stocks could stay below their highs long enough to change how much households spend. Andy explains how a market that goes sideways could help turn a growth scare into an economic slowdown.\n\nOne question ties the AI boom to the broader economy. When the companies building data centers start collecting more money from customers, where will those customers get the cash? Andy makes the case that borrowing could shift from the tech giants to the businesses using AI. He also explains how faster productivity gains could change that calculation and give stocks room to rally.\n\nTopics covered:\n- What options prices tell investors about the range of outcomes for the S&P 500\n- How Andy Constan uses his island map to com",
       "published_at": "2026-12-18T16:31:16Z",
       "first_seen_at": "2026-12-19T01:50:36+09:00",
@@ -3052,415 +3100,6 @@
         "1차-B": 8,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "k8_YhEWZxio",
-      "url": "https://www.youtube.com/watch?v=k8_YhEWZxio",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "Cem Karsan on What to Own Instead of Tech",
-      "description": "Cem Karsan says nothing is going to replace tech as the growth engine next quarter, and that the decline he has been calling for still has a long way to run. So where does he want to be instead? Businesses with real cash flow trading well under what they are worth, judged on what they already earn rather than what they might become in two years.\n\n #tastylive #cemkarsan #macro #marketrotation #valueinvesting #cashflow #volatility #aibubble #stockmarket #tastytrade \n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the next level, whether you are new to trading or a seasoned veteran.\n\ntastylive content is created, produced, and provided solely by tastylive, Inc. (\"tastylive\") and is for informational and educational purposes only. It is not, nor is it intended to be, trading or investment advice or a recommendation that any security, futures contract, digital asset, other product, transaction, or investment strategy is suitable for any person. Trading securities, futures products, and digital assets involve risk and may result in a loss greater than the original amount invested. Investment information provided may not be appropriate for all investors and is provided without respect to individual investor financial sophistication, fina",
-      "published_at": "2026-12-13T00:15:35Z",
-      "first_seen_at": "2026-12-13T09:20:13+09:00",
-      "is_short": true,
-      "transcript_status": "skipped_short",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": null,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "short (skipped)",
-      "gemini_status": "skipped",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "viIQpCgunOE",
-      "url": "https://www.youtube.com/watch?v=viIQpCgunOE",
-      "channel": "DRM News",
-      "channel_id": "UCrvG04V6wbOau6fVJI01OlQ",
-      "channel_mode": "filter",
-      "person": "Darius Dale",
-      "tier": 1,
-      "role": "core",
-      "match": "x_self_link",
-      "title": "U.S. Vice President JD Vance FULL SPEECH at G20: AI, Jobs & Trump's Economic Vision | AC15",
-      "description": "U.S. Vice President JD Vance is set to address a G20 business roundtable in Miami, Florida, bringing attention to U.S. economic priorities and engagement with international business leaders.\n\nThe event provides a platform for discussions involving business representatives and the global economy as G20 members focus on international trade, investment and economic cooperation. Watch the latest coverage from Miami on DRM News.\n\n#JDVance #G20 #G20Summit #G20Business #BusinessRoundtable #Miami #Florida #USVicePresident #UnitedStates #USPolitics #GlobalEconomy #WorldEconomy #InternationalBusiness #Trade #Investment #EconomicPolicy #BusinessNews #WorldNews #USNews #drmnews #JDVance #G20 #G20Summit #Miami #Florida #USPolitics #TrumpAdministration #AmericanEconomy #EconomicPolicy #ArtificialIntelligence #SuperIntelligence #AIandJobs #AmericanWorkers #Manufacturing #USManufacturing #GlobalTrade #Tariffs #WorkerOwnership #BusinessRoundtable #DRMNews\n\nU.S. Vice President JD Vance FULL SPEECH at G20: AI, Jobs & Trump's Economic Vision | AC15\n\nJD Vance, JD Vance speech, G20 business roundtable, G20 Miami, JD Vance Miami, US Vice President, United States politics, G20 business meeting, global economy, international business leaders, business roundtable, US economic policy, global trade, international investment, Miami Florida news, G20 news, US news, business news, world news, DRM News\nJD Vance, JD Vance speech, JD Vance G20, JD Vance Miami, G20 business roundtable, G20 Miami, G20 summit, U",
-      "published_at": "2026-12-12T23:17:48+00:00",
-      "first_seen_at": "2026-12-18T21:10:37+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-18T21:10:37+09:00",
-      "transcript_language": null,
-      "transcript_chars": 33200,
-      "transcript_url": null,
-      "name_mentions": 0,
-      "appearance_confirmed": false,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "not_speaking",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-18T21:10:37+09:00",
-      "gemini_mode": "video",
-      "person_speaks": false,
-      "gemini_evidence": "Darius Dale does not appear or speak in the video. The sole speaker throughout the video is JD Vance.",
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "본인 발언 없음",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [],
-      "gemini_prompt_tokens": 70197,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "rDFVr0i-tkY",
-      "url": "https://www.youtube.com/watch?v=rDFVr0i-tkY",
-      "channel": "Joseph Wang",
-      "channel_id": "UCsJxlgjWIOcuEbOJZ591V3Q",
-      "channel_mode": "dedicated",
-      "person": "Joseph Wang",
-      "tier": 4,
-      "role": "observer",
-      "match": "dedicated_channel",
-      "title": "Markets Weekly December 12, 2026",
-      "description": "#federalreserve  #marketsanalysis\n00:00 - Intro \n00:52 - Higher for even longer\n04:17 - Ponzi winter\n\nFor macro courses:\nwww.centralbanking101.com\n\nMy best seller on monetary policy:\nhttps://www.amazon.com/dp/0999136771",
-      "published_at": "2026-12-12T18:00:37Z",
-      "first_seen_at": "2026-12-13T03:20:42+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "shadow: captions are reserved for the core 11",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-13T08:31:40+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Joseph Wang appears on camera and speaks throughout the video.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Joseph Wang views US equities as entering a challenging era or bear market characterized by stagnation or declines. He argues that persistent core inflation will force the Fed to maintain a 'higher for longer' rate path, while attractive real yields on bonds (such as 30-year TIPS) erode the 'there is no alternative' rationale for holding overvalued stocks.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": "Long-term transition over coming years"
-      },
-      "quotes": [
-        {
-          "t": "0:19",
-          "t_sec": 19,
-          "speaker": "Joseph Wang",
-          "topic": "Bear markets and rallies",
-          "text": "Remember, in bear markets, it's not, you know, a straight down collapse, it's kind of a grinding lower, punctuated by fierce bear market rallies.",
-          "url": "https://www.youtube.com/watch?v=rDFVr0i-tkY&t=19s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "1:36",
-          "t_sec": 96,
-          "speaker": "Joseph Wang",
-          "topic": "Fed inflation progress",
-          "text": "taking a step back, inflation really had -- Fed really hasn't done any, had any progress on inflation.",
-          "url": "https://www.youtube.com/watch?v=rDFVr0i-tkY&t=96s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "4:00",
-          "t_sec": 240,
-          "speaker": "Joseph Wang",
-          "topic": "Fed rate hike trajectory",
-          "text": "it really does look like we are entering into a new era where the Fed is just going to keep hiking and hiking and not cut until they actually see real, realized progress on inflation.",
-          "url": "https://www.youtube.com/watch?v=rDFVr0i-tkY&t=240s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "10:07",
-          "t_sec": 607,
-          "speaker": "Joseph Wang",
-          "topic": "US equity outlook",
-          "text": "I think that's going to fundamentally change the investing landscape going forward. It's not going to be so easy as to buy stocks because stocks always go up, but you could have years where, say, stagnant or declines, which is, of course, what they call a bear market.",
-          "url": "https://www.youtube.com/watch?v=rDFVr0i-tkY&t=607s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "11:51",
-          "t_sec": 711,
-          "speaker": "Joseph Wang",
-          "topic": "Buy and hold equity strategy",
-          "text": "it's just not good for the equity market. This kind of buy-and-hold, think number always go up thing is -- is not always going to work and I think we are in that phase as we transition into it",
-          "url": "https://www.youtube.com/watch?v=rDFVr0i-tkY&t=711s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-13T08:31:40+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "1:10",
-          "point": "Supercore inflation remains sticky and high, showing that the Fed has not made real progress on inflation.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "4:00",
-          "point": "The Fed will keep rate hikes going and will not cut until clear, realized progress on inflation is achieved.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "6:43",
-          "point": "The era of Zero Interest Rate Policy drove momentum trading and speculative asset bubbles by leaving investors with no alternative.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "long_term"
-        },
-        {
-          "t": "9:09",
-          "point": "High real yields on 30-year TIPS (around 3%) offer safe, inflation-protected returns that present a compelling alternative to stocks.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "long_term"
-        },
-        {
-          "t": "10:07",
-          "point": "Equities face a fundamental shift where passive buy-and-hold strategies may experience years of stagnation or price declines.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "long_term"
-        },
-        {
-          "t": "11:24",
-          "point": "Shifting political and social pressures toward higher taxation and redistribution will likely reduce fiscal deficits and weigh on corporate equity profitability.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "long_term"
-        }
-      ],
-      "gemini_prompt_tokens": 24787,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 5,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "h-uDR9AcuGo",
-      "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo",
-      "channel": "Excess Returns",
-      "channel_id": "UCPYvx_y92dvI1PSdiho0ALw",
-      "channel_mode": "filter",
-      "person": "Brent Kochuba",
-      "tier": 4,
-      "role": "observer",
-      "match": "description",
-      "title": "Big Sell-Off. Big Santa Rally? What the Options Market Says Comes Next",
-      "description": "Brent Kochuba of SpotGamma explains why December options expiration could change the direction of the S&P 500 even if the news stays bad. In this month’s OPEX Effect, Brent and Jack Forehand look at what happens to stocks when investors buy protection ahead of a selloff and what changes when those hedges expire.\n\nBrent lays out two paths to year-end. If stocks fall sharply into December 18, expiring puts could ease selling pressure and set up a Christmas rally. If the S&P 500 reaches 7,250 before expiration, he sees a stronger case for stocks to trade sideways. He explains why so many puts sit at that level, how the JPMorgan collar figures in, and how far the index can move before that strike loses its pull.\n\nJack and Brent also look at two clues investors can follow outside the options market. One is the gap between what stocks do overnight and what investors see during trading hours. The other is CoreWeave, where weakness in the AI trade has been more pronounced than in the Nasdaq.\n\nTopics covered:\n- Why peak fear is easier to recognize in hindsight\n- How dealer hedging can accelerate both a selloff and a rebound\n- What weak call demand says about investors’ appetite for upside\n- What the Thanksgiving rebound can teach investors about December expiration\n- How a holiday-shortened week changes the cost of holding puts\n- Why Brent Kochuba is watching the S&P 500’s 7,250 strike into December 31\n- What closing prices reveal about volatility that the trading day can miss\n- Why C",
-      "published_at": "2026-12-12T15:00:03Z",
-      "first_seen_at": "2026-12-13T08:38:29+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "observer: captions are reserved for the core 11",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-13T08:38:29+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Brent Kochuba appears on screen and speaks extensively throughout the video analyzing options market positioning, gamma curves, and price expectations for US equities.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Brent Kochuba expects short-term downside and elevated volatility for US equities toward 6,800–6,900 ahead of the December 18 OPEX, followed by a strong year-end rally targeting 7,250 by December 31.",
-        "targets": [
-          "6800",
-          "7250"
-        ],
-        "timeframe": "Through end of December"
-      },
-      "quotes": [
-        {
-          "t": "05:08",
-          "t_sec": 308,
-          "speaker": "Brent Kochuba",
-          "topic": "us_equities",
-          "text": "I think the market could rally to in this case 7250, or we go down to 6800, that's kind of like what I see over the next 1 to 2 weeks.",
-          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=308s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "05:54",
-          "t_sec": 354,
-          "speaker": "Brent Kochuba",
-          "topic": "volatility",
-          "text": "I feel like VIX should be 30, and I think there's a good chance to see VIX 30 before we get into OPEX next week.",
-          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=354s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "27:13",
-          "t_sec": 1633,
-          "speaker": "Brent Kochuba",
-          "topic": "us_equities",
-          "text": "I think that we could still have a pretty good drawdown in markets. Markets disagreeing with me this morning so far as we're at 7120, but I don't see support in the market from an options perspective until really 69 to 6800.",
-          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=1633s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "27:36",
-          "t_sec": 1656,
-          "speaker": "Brent Kochuba",
-          "topic": "us_equities",
-          "text": "I think that you want to buy December options expiration and I think we could get a huge move to 7250 by year end and kind of pin there at year end.",
-          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=1656s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "44:33",
-          "t_sec": 2673,
-          "speaker": "Brent Kochuba",
-          "topic": "volatility",
-          "text": "I argue that vol could very well be too cheap, and if that is too cheap then vol's got to catch up to where realized vol is and then spike over that to get some vol premium, which is a big risk for the market between now and I think Wednesday, Thursday.",
-          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=2673s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "59:20",
-          "t_sec": 3560,
-          "speaker": "Brent Kochuba",
-          "topic": "us_equities",
-          "text": "I think we could puke down to 6800 by next week, and then that could stage just a really, really big rally, with 7250 the number you've really got to watch.",
-          "url": "https://www.youtube.com/watch?v=h-uDR9AcuGo&t=3560s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-13T08:38:29+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "01:42",
-          "point": "The market is facing a confluence of multiple macro and geopolitical risks including interest rates, war, and AI credit concerns.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "05:54",
-          "point": "The VIX could spike to around 30 before next week's options expiration as volatility expands.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "27:13",
-          "point": "Options positioning shows minimal key support for the S&P 500 until the 6,800 to 6,900 area.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "27:36",
-          "point": "After the December OPEX clears, equities are positioned for a strong year-end rally targeting 7,250.",
-          "condition": "after December 18 OPEX",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "39:00",
-          "point": "Dealer gamma remains strongly negative below 7,500 on the S&P 500, which accelerates market moves in either direction.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "44:33",
-          "point": "Implied volatility is currently underpriced relative to realized volatility, creating near-term risk of a volatility spike.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "47:11",
-          "point": "A large concentration of put positions at 7,250 expiring December 31 could act as a price magnet for the market into year-end.",
-          "condition": "if volatility contracts post-OPEX",
-          "conviction": "base_case",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 119108,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 6,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -3545,36 +3184,11 @@
           }
         ]
       },
-      "Cem Karsan": {
+      "Darius Dale": {
         "role": "core",
         "count": 1,
         "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-17T10:10:33+09:00",
-            "url": "https://www.youtube.com/watch?v=-RMOAwJZhuo",
-            "kind": "video",
-            "preview": "Cem Karsan Says There Are Simply No Buyers for Debt",
-            "grade": "1차-A",
-            "published_at": "2026-12-16T23:38:28Z",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Darius Dale": {
-        "role": "core",
-        "count": 2,
-        "non_noise": 2,
-        "items": [
-          {
-            "at": "2026-12-17T10:10:33+09:00",
-            "url": "https://www.youtube.com/watch?v=apz7fo690uk",
-            "kind": "video",
-            "preview": "The Macro Minute: Does the U.S. Have More to Gain From an AI Deal With China?",
-            "grade": "1차-A",
-            "published_at": "2026-12-16T21:00:26Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-18T10:11:25+09:00",
             "url": "https://www.youtube.com/watch?v=ou7S_56c3SI",
@@ -3582,6 +3196,22 @@
             "preview": "The Macro Minute: Is the ECB Still Too Accommodative After Its Rate Hike?",
             "grade": "1차-A",
             "published_at": "2026-12-17T21:00:38Z",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Joseph Wang": {
+        "role": "observer",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-20T05:20:34+09:00",
+            "url": "https://www.youtube.com/watch?v=7wmURDyvHI8",
+            "kind": "video",
+            "preview": "Markets Weekly December 19, 2026",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-19T20:04:35Z",
             "noise_hint": false
           }
         ]
