@@ -1,12 +1,12 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-21T10:10:42+09:00",
+  "generated_at": "2026-12-21T21:10:39+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-20T21:10:45+09:00",
+    "last_discovery_at": "2026-12-21T10:10:42+09:00",
     "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-16T06:30:25+09:00",
+      "oldest_rss": "2026-12-16T22:30:07+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-19T05:01:07+09:00",
+      "oldest_rss": "2026-12-19T07:39:45+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-19T08:31:00+09:00",
+      "oldest_rss": "2026-12-19T08:57:00+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -228,7 +228,7 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 5,
+    "gemini_calls_today": 6,
     "gemini_est_video_hours_today": 1.861,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
@@ -244,9 +244,9 @@
     "waiting_for_gemini": 3
   },
   "gemini_stats": {
-    "attempted": 5,
-    "ready": 2,
-    "not_speaking": 1,
+    "attempted": 1,
+    "ready": 0,
+    "not_speaking": 0,
     "busy": 0,
     "errors": 1,
     "left_pending": 0,
@@ -1350,7 +1350,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1101249.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -3791,18 +3791,9 @@
       },
       "Brent Kochuba": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-18T21:10:37+09:00",
-            "url": "https://www.youtube.com/watch?v=mtsOkdc32aA",
-            "kind": "video",
-            "preview": "Brent Kochuba Called This Rally and Explains What Triggered It",
-            "grade": "1차-B",
-            "published_at": "2026-12-17T22:33:55Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-21T10:10:42+09:00",
             "url": "https://www.youtube.com/watch?v=zkl59xa2ymU",
@@ -3810,22 +3801,6 @@
             "preview": "Market Risk: Are You Ready for Quad Witching?",
             "grade": "1차-B",
             "published_at": "2026-12-17T02:53:52+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Darius Dale": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-18T10:11:25+09:00",
-            "url": "https://www.youtube.com/watch?v=ou7S_56c3SI",
-            "kind": "video",
-            "preview": "The Macro Minute: Is the ECB Still Too Accommodative After Its Rate Hike?",
-            "grade": "1차-A",
-            "published_at": "2026-12-17T21:00:38Z",
             "noise_hint": false
           }
         ]
