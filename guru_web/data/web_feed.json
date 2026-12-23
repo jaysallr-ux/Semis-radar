@@ -1,19 +1,8 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-23T10:05:52+09:00",
-  "data_ok": false,
-  "errors": {
-    "Andy Constan": "google news 실패 (gnews 503)",
-    "Cem Karsan": "google news 실패 (gnews 503)",
-    "Darius Dale": "google news 실패 (gnews 503)",
-    "Warren Pies": "google news 실패 (gnews 503)",
-    "Bob Elliott": "google news 실패 (gnews 503)",
-    "Brent Kochuba": "google news 실패 (gnews 503)",
-    "Jonathan Krinsky": "google news 실패 (gnews 503)",
-    "Joseph Wang": "google news 실패 (gnews 503)",
-    "Katie Stockton": "google news 실패 (gnews 503)",
-    "MenthorQ": "google news 실패 (gnews 503)"
-  },
+  "generated_at": "2026-12-23T21:05:33+09:00",
+  "data_ok": true,
+  "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
   "new_statement_clock": "evidence_ready_at",
   "discovery_complete": true,
@@ -23,9 +12,9 @@
       "person": "Andy Constan",
       "tier": 1,
       "role": "core",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
-      "items_in_window": 3,
+      "discovery_ok": true,
+      "error": null,
+      "items_in_window": 4,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -33,8 +22,8 @@
       "person": "Cem Karsan",
       "tier": 1,
       "role": "core",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
+      "discovery_ok": true,
+      "error": null,
       "items_in_window": 0,
       "scoring_items": 0,
       "pending_items": 0
@@ -43,8 +32,8 @@
       "person": "Darius Dale",
       "tier": 1,
       "role": "core",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
+      "discovery_ok": true,
+      "error": null,
       "items_in_window": 0,
       "scoring_items": 0,
       "pending_items": 0
@@ -53,8 +42,8 @@
       "person": "Warren Pies",
       "tier": 1,
       "role": "core",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
+      "discovery_ok": true,
+      "error": null,
       "items_in_window": 2,
       "scoring_items": 1,
       "pending_items": 0
@@ -63,9 +52,9 @@
       "person": "Bob Elliott",
       "tier": 4,
       "role": "observer",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
-      "items_in_window": 3,
+      "discovery_ok": true,
+      "error": null,
+      "items_in_window": 4,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -73,8 +62,8 @@
       "person": "Brent Kochuba",
       "tier": 4,
       "role": "observer",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
+      "discovery_ok": true,
+      "error": null,
       "items_in_window": 0,
       "scoring_items": 0,
       "pending_items": 0
@@ -83,18 +72,18 @@
       "person": "Jonathan Krinsky",
       "tier": 4,
       "role": "observer",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
-      "items_in_window": 10,
-      "scoring_items": 3,
+      "discovery_ok": true,
+      "error": null,
+      "items_in_window": 12,
+      "scoring_items": 4,
       "pending_items": 0
     },
     {
       "person": "Joseph Wang",
       "tier": 4,
       "role": "observer",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
+      "discovery_ok": true,
+      "error": null,
       "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
@@ -103,9 +92,9 @@
       "person": "Katie Stockton",
       "tier": 4,
       "role": "observer",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
-      "items_in_window": 1,
+      "discovery_ok": true,
+      "error": null,
+      "items_in_window": 3,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -113,25 +102,25 @@
       "person": "MenthorQ",
       "tier": 4,
       "role": "observer",
-      "discovery_ok": false,
-      "error": "google news 실패 (gnews 503)",
+      "discovery_ok": true,
+      "error": null,
       "items_in_window": 0,
       "scoring_items": 0,
       "pending_items": 0
     }
   ],
   "stats": {
-    "discovered": 0,
-    "new_items": 0,
-    "decoded": 0,
-    "bodies": 0,
-    "quotes_verified": 0,
+    "discovered": 75,
+    "new_items": 7,
+    "decoded": 7,
+    "bodies": 4,
+    "quotes_verified": 5,
     "video_candidates": 0,
-    "gemini_calls": 0,
+    "gemini_calls": 1,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 0,
+    "calls_today": 1,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -141,6 +130,154 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "BTIG’s Jonathan Krinsky Warns Wall Street’s Christmas Rally Comes With Some Rather Unpleasant Historical Baggage",
+      "outlet": "The Dark Side Of The Boom",
+      "published_at": "2026-12-23T04:00:48+00:00",
+      "discovered_at": "2026-12-23T21:05:33+09:00",
+      "article_url": "https://thedarksideoftheboom.substack.com/p/btigs-jonathan-krinsky-warns-wall",
+      "canonical_url": "https://thedarksideoftheboom.substack.com/p/btigs-jonathan-krinsky-warns-wall",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "video_page",
+      "title": "Fairlead's Katie Stockton shares the technical read on semiconductor charts",
+      "outlet": "CNBC",
+      "published_at": "2026-12-22T22:13:21+00:00",
+      "discovered_at": "2026-12-23T21:05:33+09:00",
+      "article_url": "https://www.cnbc.com/video/2026/12/22/fairleads-katie-stockton-shares-the-technical-read-on-semiconductor-charts.html",
+      "canonical_url": "https://www.cnbc.com/video/2026/12/22/fairleads-katie-stockton-shares-the-technical-read-on-semiconductor-charts.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0,
+      "yt_searched": true
+    },
+    {
+      "person": "Andy Constan",
+      "tier": 1,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Andy Constan: COST below mean in small-sample channel check",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-22T19:16:03+00:00",
+      "discovered_at": "2026-12-23T21:05:33+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4829582-cost-mean-channel-check/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4829582-cost-mean-channel-check/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
+    {
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "video_page",
+      "title": "Katie Stockton explains why this electronic design automation company is catching her attention",
+      "outlet": "CNBC",
+      "published_at": "2026-12-22T18:56:07+00:00",
+      "discovered_at": "2026-12-23T21:05:33+09:00",
+      "article_url": "https://www.cnbc.com/video/2026/12/22/katie-stockton-explains-why-this-electronic-design-automation-company-is-catching-her-attention.html",
+      "canonical_url": "https://www.cnbc.com/video/2026/12/22/katie-stockton-explains-why-this-electronic-design-automation-company-is-catching-her-attention.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_direct_quotes",
+      "gemini_error_count": 0,
+      "yt_searched": true
+    },
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Unlikely for the S&P 500 to rally above 7,400, says BTIG’s Jonathan Krinsky",
+      "outlet": "TradingView",
+      "published_at": "2026-12-22T16:19:58+00:00",
+      "discovered_at": "2026-12-23T21:05:33+09:00",
+      "article_url": "https://www.tradingview.com/news/seekingalpha:5225301ad094b:0-unlikely-for-the-s-p-500-to-rally-above-7-400-says-btig-s-jonathan-krinsky/",
+      "canonical_url": "https://www.tradingview.com/news/seekingalpha:5225301ad094b:0-unlikely-for-the-s-p-500-to-rally-above-7-400-says-btig-s-jonathan-krinsky/",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "we remain cautious and continue to think we have yet to see the final lows of this ongoing correction.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "adding that"
+        },
+        {
+          "text": "Interestingly, all the prior occurrences saw the rallies ultimately close above their 200 DMAs by at least a few %, but then roll over",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "he said"
+        },
+        {
+          "text": "cautious below the line and constructive above it, then you have defined your risk, but you are also vulnerable to whipsaws.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "if a trader is"
+        },
+        {
+          "text": "a break above 7,400 should not be construed as the be-all and end-all",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "the analyst cautioned that"
+        },
+        {
+          "text": "unlikely to pivot anytime soon.",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "reasons the Federal Reserve is"
+        }
+      ],
+      "direction_hint": "bearish",
+      "evidence_grade": "1차-인용",
+      "evidence_ready_at": "2026-12-23T21:05:33+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
+    {
+      "person": "Bob Elliott",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Bob Elliott: Ultra-bullish analysts expect little positive ANT free cash flow before 2030",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-22T14:30:31+00:00",
+      "discovered_at": "2026-12-23T21:05:33+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4824400-ant-cash-flow-outlook/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4824400-ant-cash-flow-outlook/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
     {
       "person": "Katie Stockton",
       "tier": 4,
@@ -595,8 +732,8 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-12-22T10:05:55+09:00",
@@ -606,13 +743,22 @@
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-21T12:43:02+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-23T21:05:33+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4829582-cost-mean-channel-check/",
+            "kind": "news_article",
+            "preview": "Andy Constan: COST below mean in small-sample channel check",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-22T19:16:03+00:00",
+            "noise_hint": false
           }
         ]
       },
       "Bob Elliott": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-21T10:05:46+09:00",
@@ -631,13 +777,22 @@
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-21T14:26:14+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-23T21:05:33+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4824400-ant-cash-flow-outlook/",
+            "kind": "news_article",
+            "preview": "Bob Elliott: Ultra-bullish analysts expect little positive ANT free cash flow before 2030",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-22T14:30:31+00:00",
+            "noise_hint": false
           }
         ]
       },
       "Jonathan Krinsky": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-22T10:05:55+09:00",
@@ -656,13 +811,31 @@
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-21T12:06:41+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-23T21:05:33+09:00",
+            "url": "https://thedarksideoftheboom.substack.com/p/btigs-jonathan-krinsky-warns-wall",
+            "kind": "news_article",
+            "preview": "BTIG’s Jonathan Krinsky Warns Wall Street’s Christmas Rally Comes With Some Rather Unpleasant Histo…",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-23T04:00:48+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-23T21:05:33+09:00",
+            "url": "https://www.tradingview.com/news/seekingalpha:5225301ad094b:0-unlikely-for-the-s-p-500-to-rally-above-7-400-says-btig-s-jonathan-krinsky/",
+            "kind": "news_article",
+            "preview": "Unlikely for the S&P 500 to rally above 7,400, says BTIG’s Jonathan Krinsky",
+            "grade": "1차-인용",
+            "published_at": "2026-12-22T16:19:58+00:00",
+            "noise_hint": false
           }
         ]
       },
       "Katie Stockton": {
         "role": "observer",
-        "count": 1,
-        "non_noise": 1,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-22T21:05:48+09:00",
@@ -671,6 +844,24 @@
             "preview": "Bitcoin Price Hangs on Katie Stockton's $41,600 Long-Term Support Line",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-22T09:00:00+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-23T21:05:33+09:00",
+            "url": "https://www.cnbc.com/video/2026/12/22/fairleads-katie-stockton-shares-the-technical-read-on-semiconductor-charts.html",
+            "kind": "video_page",
+            "preview": "Fairlead's Katie Stockton shares the technical read on semiconductor charts",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-22T22:13:21+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-23T21:05:33+09:00",
+            "url": "https://www.cnbc.com/video/2026/12/22/katie-stockton-explains-why-this-electronic-design-automation-company-is-catching-her-attention.html",
+            "kind": "video_page",
+            "preview": "Katie Stockton explains why this electronic design automation company is catching her attention",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-22T18:56:07+00:00",
             "noise_hint": false
           }
         ]
