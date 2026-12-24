@@ -1,25 +1,25 @@
 {
   "schema": "guru-manifest/v1",
-  "built_at": "2026-12-23T10:40:36+09:00",
+  "built_at": "2026-12-24T10:40:52+09:00",
   "note": "A repost_bundle record holds one person's quote posts of material published before this window (items: own text, quoted author and quoted_at, the original date); resolve it like a reply_bundle, and date any statement from the quoted material by quoted_at, never by the re-share. A reply_bundle record holds one person's replies to other accounts (items: each reply, its URL and the post it answers); resolve it with one rid and one source entry, and show only the items with substance. rid is fixed for this manifest. Every rid in records must be resolved in the report: cited by a source number [n] (several rids may share one [n] when they are the same appearance), or listed as noise by rid. auto_excluded records are games and bare reactions removed by code; they have no rid and need no handling. watch_only records (people flagged watch_only, e.g. Ryan Detrick) have no rid either: they are not shown in the reading section and are checked only for their T2 trigger. staged people (collected for a coming rules version) have no rid and are not part of this report; ignore staged_count. expected_records is the count to print; never recount.",
   "window": {
     "x": {
-      "lower_exclusive": "2026-12-22T10:15:55+09:00",
-      "upper": "2026-12-23T10:15:59+09:00",
+      "lower_exclusive": "2026-12-23T10:15:59+09:00",
+      "upper": "2026-12-24T10:15:56+09:00",
       "feed_regenerated_today": true
     },
     "yt": {
-      "lower_exclusive": "2026-12-22T10:10:34+09:00",
-      "upper": "2026-12-23T10:10:47+09:00",
+      "lower_exclusive": "2026-12-23T10:10:47+09:00",
+      "upper": "2026-12-24T10:10:50+09:00",
       "feed_regenerated_today": true
     },
     "web": {
-      "lower_exclusive": "2026-12-22T10:05:55+09:00",
-      "upper": "2026-12-23T10:05:52+09:00",
+      "lower_exclusive": "2026-12-23T10:05:52+09:00",
+      "upper": "2026-12-24T10:05:35+09:00",
       "feed_regenerated_today": true
     }
   },
-  "expected_records": 66,
+  "expected_records": 96,
   "rids": [
     "R001",
     "R002",
@@ -86,7 +86,37 @@
     "R063",
     "R064",
     "R065",
-    "R066"
+    "R066",
+    "R067",
+    "R068",
+    "R069",
+    "R070",
+    "R071",
+    "R072",
+    "R073",
+    "R074",
+    "R075",
+    "R076",
+    "R077",
+    "R078",
+    "R079",
+    "R080",
+    "R081",
+    "R082",
+    "R083",
+    "R084",
+    "R085",
+    "R086",
+    "R087",
+    "R088",
+    "R089",
+    "R090",
+    "R091",
+    "R092",
+    "R093",
+    "R094",
+    "R095",
+    "R096"
   ],
   "by_person": {
     "Andy Constan": [
@@ -109,52 +139,42 @@
       "R017",
       "R018",
       "R019",
-      "R020"
-    ],
-    "Cem Karsan": [
+      "R020",
       "R021",
       "R022",
       "R023",
-      "R024",
-      "R025",
-      "R026",
-      "R027"
+      "R024"
     ],
     "Darius Dale": [
+      "R025",
+      "R026",
+      "R027",
       "R028",
-      "R029"
-    ],
-    "Bob Elliott": [
+      "R029",
       "R030",
       "R031",
-      "R032"
+      "R032",
+      "R033"
     ],
-    "Brent Kochuba": [
-      "R033",
+    "Warren Pies": [
       "R034",
       "R035",
       "R036",
       "R037",
-      "R038",
+      "R038"
+    ],
+    "Bob Elliott": [
       "R039",
       "R040",
       "R041",
       "R042",
-      "R043"
-    ],
-    "Jonathan Krinsky": [
-      "R044"
-    ],
-    "Joseph Wang": [
+      "R043",
+      "R044",
       "R045",
       "R046",
-      "R047"
-    ],
-    "Katie Stockton": [
+      "R047",
       "R048",
-      "R049"
-    ],
-    "MenthorQ": [
+      "R049",
       "R050",
       "R051",
       "R052",
@@ -164,14 +184,52 @@
       "R056",
       "R057",
       "R058",
-      "R059",
+      "R059"
+    ],
+    "Brent Kochuba": [
       "R060",
       "R061",
       "R062",
       "R063",
       "R064",
       "R065",
-      "R066"
+      "R066",
+      "R067",
+      "R068"
+    ],
+    "Jonathan Krinsky": [
+      "R069",
+      "R070",
+      "R071"
+    ],
+    "Katie Stockton": [
+      "R072",
+      "R073"
+    ],
+    "MenthorQ": [
+      "R074",
+      "R075",
+      "R076",
+      "R077",
+      "R078",
+      "R079",
+      "R080",
+      "R081",
+      "R082",
+      "R083",
+      "R084",
+      "R085",
+      "R086",
+      "R087",
+      "R088",
+      "R089",
+      "R090",
+      "R091",
+      "R092",
+      "R093",
+      "R094",
+      "R095",
+      "R096"
     ]
   },
   "records": [
@@ -181,10 +239,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T19:10:42+09:00",
-      "url": "https://x.com/dampedspring/status/2135317097102160213",
+      "at": "2026-12-23T19:13:46+09:00",
+      "url": "https://x.com/dampedspring/status/2135680256732279075",
       "kind": "post",
-      "preview": "Nice one Ben."
+      "preview": "My phone's ring tone has been \"The Good, The Bad, and The Ugly\" for as long as ring tones have existed. RIP Clint."
     },
     {
       "rid": "R002",
@@ -192,10 +250,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T19:15:03+09:00",
-      "url": "https://x.com/dampedspring/status/2135318188782932231",
+      "at": "2026-12-23T19:51:23+09:00",
+      "url": "https://x.com/dampedspring/status/2135689722798158073",
       "kind": "post",
-      "preview": "You're surprised? Based on SPX one touch digitals the odds of hitting ATH sometime in 2027 are about 95% chance. It would be incredibly stu…"
+      "preview": "I'm leaning bearish but have hardly any short term risk. That said it's hard to be bearish when bank balance sheets are expanding at faster…"
     },
     {
       "rid": "R003",
@@ -203,10 +261,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T19:20:43+09:00",
-      "url": "https://x.com/dampedspring/status/2135319617539342736",
+      "at": "2026-12-23T20:01:12+09:00",
+      "url": "https://x.com/dampedspring/status/2135692190366290388",
       "kind": "post",
-      "preview": "Who cares? The market pricing predicts high probability. 75-95% chance of occurring. You would have to be extremely arrogant and over confi…"
+      "preview": "Something on the balance sheet is."
     },
     {
       "rid": "R004",
@@ -214,10 +272,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T19:27:02+09:00",
-      "url": "https://x.com/dampedspring/status/2135321206819627356",
+      "at": "2026-12-23T20:02:47+09:00",
+      "url": "https://x.com/dampedspring/status/2135692589512929343",
       "kind": "post",
-      "preview": "I am mildly short stocks in my 1-3 month horizon alpha position and expect more downside. Thats the full extent of my view. With that view …"
+      "preview": "Loans pic.twitter.com/u4e4Ay0llb"
     },
     {
       "rid": "R005",
@@ -225,10 +283,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T19:31:38+09:00",
-      "url": "https://x.com/dampedspring/status/2135322364132884514",
+      "at": "2026-12-23T20:03:58+09:00",
+      "url": "https://x.com/dampedspring/status/2135692888679776501",
       "kind": "post",
-      "preview": "No and maybe"
+      "preview": "You think that's what I'm doing? Hedging? All that matters is my position."
     },
     {
       "rid": "R006",
@@ -236,10 +294,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T20:30:58+09:00",
-      "url": "https://x.com/dampedspring/status/2135337294026412166",
+      "at": "2026-12-23T20:11:10+09:00",
+      "url": "https://x.com/dampedspring/status/2135694699599904981",
       "kind": "post",
-      "preview": "Indeed."
+      "preview": "Can't really just tweet my whole posture. This is the most recent long form view"
     },
     {
       "rid": "R007",
@@ -247,10 +305,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T20:34:36+09:00",
-      "url": "https://x.com/dampedspring/status/2135338208540135581",
+      "at": "2026-12-23T20:19:18+09:00",
+      "url": "https://x.com/dampedspring/status/2135696749092106316",
       "kind": "post",
-      "preview": "I figured I'd give Cathy a break and look at the 10 year return. 14% annualized. Not awful on face. Then Compared to QQQ. 19%. Oof. And of …"
+      "preview": "Year end happy holidays Current positioning At risk target in Beta (risk parity like diversified long only) neither leveraged or overweight…"
     },
     {
       "rid": "R008",
@@ -258,10 +316,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T20:47:25+09:00",
-      "url": "https://x.com/dampedspring/status/2135341433024315587",
+      "at": "2026-12-23T20:35:05+09:00",
+      "url": "https://x.com/dampedspring/status/2135700717096620452",
       "kind": "post",
-      "preview": "Msft Ant NVDA is the spot check. They are about right according to BBG"
+      "preview": "At risk target I have 100% of my AUM in beta. All my cash. I then leverage that in my alpha account. (Simply and not accurate in reality bu…"
     },
     {
       "rid": "R009",
@@ -269,10 +327,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T20:49:00+09:00",
-      "url": "https://x.com/dampedspring/status/2135341832821485820",
+      "at": "2026-12-23T20:35:42+09:00",
+      "url": "https://x.com/dampedspring/status/2135700875754733864",
       "kind": "post",
-      "preview": "Tbh probably right about where it does trade. But maybe less volatile. Because maybe less volatile maybe even marginally higher."
+      "preview": "Yep. Rear view mirror is supportive. Clearly it's the next move that matters."
     },
     {
       "rid": "R010",
@@ -280,10 +338,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T22:18:27+09:00",
-      "url": "https://x.com/dampedspring/status/2135364346016669885",
+      "at": "2026-12-23T20:36:40+09:00",
+      "url": "https://x.com/dampedspring/status/2135701117338112480",
       "kind": "post",
-      "preview": "It's an @omshanti08 sort of day this morning #IYKYK pic.twitter.com/xPCjQcYn0y"
+      "preview": "More detailed explanation"
     },
     {
       "rid": "R011",
@@ -291,10 +349,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T04:10:40+09:00",
-      "url": "https://x.com/dampedspring/status/2135452980551807445",
+      "at": "2026-12-23T20:38:23+09:00",
+      "url": "https://x.com/dampedspring/status/2135701551675318287",
       "kind": "post",
-      "preview": "$COST was below mean December 22nd crowded in my small sample size channel check 😂. Roast Beast and spiral ham acquired pic.twitter.com/5GN…"
+      "preview": "Most important is to say these charts are an accurate reflection of specifically what has happened in the past. That's the whole point. Wha…"
     },
     {
       "rid": "R012",
@@ -302,10 +360,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T04:48:01+09:00",
-      "url": "https://x.com/dampedspring/status/2135462381270728970",
+      "at": "2026-12-23T22:38:12+09:00",
+      "url": "https://x.com/dampedspring/status/2135731703037771871",
       "kind": "post",
-      "preview": "How isn't it?"
+      "preview": "We nailed the core PCE to the 3rd decimal place. Yay us. Just kidding everyone knew exactly what it was going to be because of the prior cp…"
     },
     {
       "rid": "R013",
@@ -313,10 +371,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T05:03:28+09:00",
-      "url": "https://x.com/dampedspring/status/2135466271302877503",
+      "at": "2026-12-23T23:07:19+09:00",
+      "url": "https://x.com/dampedspring/status/2135739029123379675",
       "kind": "post",
-      "preview": "We dont use the term bubble lightly and only called it a bubble one time in late May. Today we think the bubble has popped. The New DSR des…"
+      "preview": "So if the compute builders stop building and borrowing to finance it people think that borrowing overhang will stop. Think about it this wa…"
     },
     {
       "rid": "R014",
@@ -324,10 +382,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T05:20:57+09:00",
-      "url": "https://x.com/dampedspring/status/2135470668967731355",
+      "at": "2026-12-23T23:10:33+09:00",
+      "url": "https://x.com/dampedspring/status/2135739845209113069",
       "kind": "post",
-      "preview": "There are nearly 1/2 TN U.S. treasuries maturing between 9 and 11 years and massive quantities of other high grade fixed income securities …"
+      "preview": "BTC spikes for a second to close to 50k and bulls come out of the shadows like roaches. This bubble has popped. pic.twitter.com/m84wJNOQ2H"
     },
     {
       "rid": "R015",
@@ -335,10 +393,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T05:29:36+09:00",
-      "url": "https://x.com/dampedspring/status/2135472848122601931",
+      "at": "2026-12-24T03:13:42+09:00",
+      "url": "https://x.com/dampedspring/status/2135801035834945832",
       "kind": "post",
-      "preview": "Policymaker action could do it for sure. I lay out more bull cases at the back end of this podcast"
+      "preview": "So the \"narrowly defined\" Santa Claus rally is measured from tonight's close. Let's see how that goes."
     },
     {
       "rid": "R016",
@@ -346,10 +404,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T08:05:19+09:00",
-      "url": "https://x.com/dampedspring/status/2135512035744186508",
+      "at": "2026-12-24T03:36:04+09:00",
+      "url": "https://x.com/dampedspring/status/2135806663190007933",
       "kind": "post",
-      "preview": "Have you considered any other long term bear markets?"
+      "preview": "The narrow definition from the guy who coined the term is the last 5 trading days in December and the first two of January"
     },
     {
       "rid": "R017",
@@ -357,10 +415,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T08:10:35+09:00",
-      "url": "https://x.com/dampedspring/status/2135513360955220183",
+      "at": "2026-12-24T06:23:30+09:00",
+      "url": "https://x.com/dampedspring/status/2135848797213540722",
       "kind": "post",
-      "preview": "Not my chart but the gross majority of these companies are public and Bloomberg provides analyst consensus for 2030 for all the ones that a…"
+      "preview": "Happy new year"
     },
     {
       "rid": "R018",
@@ -368,10 +426,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T08:42:29+09:00",
-      "url": "https://x.com/dampedspring/status/2135521389470003695",
+      "at": "2026-12-24T06:24:27+09:00",
+      "url": "https://x.com/dampedspring/status/2135849036338909622",
       "kind": "post",
-      "preview": "Interesting. Is the specific pattern a long term down trend with violent spikes?"
+      "preview": "Hasn't started yet. The \"narrowly defined Santa\" period is from here today close of 7379"
     },
     {
       "rid": "R019",
@@ -379,10 +437,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T08:42:55+09:00",
-      "url": "https://x.com/dampedspring/status/2135521496323768477",
+      "at": "2026-12-24T06:26:42+09:00",
+      "url": "https://x.com/dampedspring/status/2135849603001905187",
       "kind": "post",
-      "preview": "Neutral. Equal weight in beta."
+      "preview": "And how do those replaced continue to spend? Either borrowing, dissaving or wealth transfers (funded by deficits)"
     },
     {
       "rid": "R020",
@@ -390,90 +448,90 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T09:27:29+09:00",
-      "url": "https://x.com/dampedspring/status/2135532713994260898",
+      "at": "2026-12-24T06:27:28+09:00",
+      "url": "https://x.com/dampedspring/status/2135849797664063664",
       "kind": "post",
-      "preview": "Yeah completely different in all most all ways. Agree @Namzes_G"
+      "preview": "How do you know?"
     },
     {
       "rid": "R021",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-22T15:13:29+09:00",
-      "url": "https://x.com/jam_croissant/status/2135257396679192581",
+      "at": "2026-12-24T07:03:16+09:00",
+      "url": "https://x.com/dampedspring/status/2135858806353530912",
       "kind": "post",
-      "preview": "A ‘policy mistake’"
+      "preview": "Holiday watch party here! Thanks guys."
     },
     {
       "rid": "R022",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T01:59:02+09:00",
-      "url": "https://x.com/jam_croissant/status/2135419854463422591",
+      "at": "2026-12-24T08:53:11+09:00",
+      "url": "https://x.com/dampedspring/status/2135886469533208904",
       "kind": "post",
-      "preview": "A $50 trillion increase in global equity values in two months puts the scale of modern markets into perspective. When markets move, the eff…"
+      "preview": "Price of bonds, economic momentum and lack of Fed cutting are his primary reasons which all seem valid."
     },
     {
       "rid": "R023",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T02:15:09+09:00",
-      "url": "https://x.com/jam_croissant/status/2135423909852058013",
+      "at": "2026-12-24T09:42:30+09:00",
+      "url": "https://x.com/dampedspring/status/2135898877337162084",
       "kind": "post",
-      "preview": "COVID Dec 2019 vibes… “What’s happening over there in China 🇨🇳 (Australia 🇦🇺) couldn’t possibly happen over here in the U.S. 🇺🇸…” Remember …"
+      "preview": "No. No it really wasn't."
     },
     {
       "rid": "R024",
-      "feed": "X",
-      "person": "Cem Karsan",
+      "feed": "web",
+      "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T02:28:29+09:00",
-      "url": "https://x.com/jam_croissant/status/2135427267387863248",
-      "kind": "post",
-      "preview": "pic.twitter.com/0MadmJCRMV"
+      "at": "2026-12-23T21:05:33+09:00",
+      "published_at": "2026-12-22T19:16:03+00:00",
+      "url": "https://tradersunion.com/news/market-voices/show/4829582-cost-mean-channel-check/",
+      "kind": "news_article",
+      "outlet": "Traders Union",
+      "grade": "제목·설명만 확인",
+      "preview": "Andy Constan: COST below mean in small-sample channel check"
     },
     {
       "rid": "R025",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Darius Dale",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T02:28:40+09:00",
-      "url": "https://x.com/jam_croissant/status/2135427312367943754",
+      "at": "2026-12-24T00:03:25+09:00",
+      "url": "https://x.com/DariusDale42/status/2135753148413174228",
       "kind": "post",
-      "preview": "pic.twitter.com/P1BFGyJhMa"
+      "preview": "Hi friends, Enjoy this timely update regarding the pending launch of the Park Edge Adaptive Risk™ ETF (KISS): Happy Holidays to each of you…"
     },
     {
       "rid": "R026",
       "feed": "X",
-      "person": "Cem Karsan",
+      "person": "Darius Dale",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T02:30:15+09:00",
-      "url": "https://x.com/jam_croissant/status/2135427710961017046",
+      "at": "2026-12-24T00:26:54+09:00",
+      "url": "https://x.com/DariusDale42/status/2135759058313388212",
       "kind": "post",
-      "preview": "pic.twitter.com/uD8Kf5c2Q7"
+      "preview": "The stock market has gotten really, really bad at interpreting economic data—likely because of 0DTE and the associated dealer flows. Good. …"
     },
     {
       "rid": "R027",
-      "feed": "YouTube",
-      "person": "Cem Karsan",
+      "feed": "X",
+      "person": "Darius Dale",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T10:10:47+09:00",
-      "published_at": "2026-12-22T22:15:23Z",
-      "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA",
-      "kind": "video",
-      "channel": "tastylive",
-      "grade": "1차-A",
-      "preview": "Cem Karsan Says a Crisis Is What Unlocks the Response"
+      "at": "2026-12-24T01:36:25+09:00",
+      "url": "https://x.com/DariusDale42/status/2135776551215980803",
+      "kind": "post",
+      "preview": "Thanks, boss! We appreciate you. pic.twitter.com/XBpvKuYdMV"
     },
     {
       "rid": "R028",
@@ -481,458 +539,814 @@
       "person": "Darius Dale",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T06:36:29+09:00",
-      "url": "https://x.com/DariusDale42/status/2135489677050171527",
+      "at": "2026-12-24T01:37:39+09:00",
+      "url": "https://x.com/DariusDale42/status/2135776863242850674",
       "kind": "post",
-      "preview": "Question: Are Treasury Bonds $TLT a buy if the U.S. loses the \"AI race\" to China? Answer:"
+      "preview": "If you enjoy the benefits of wisdom like this, you’re going to love the Holy Bible. Start with the Gospel of Matthew. 💜"
     },
     {
       "rid": "R029",
-      "feed": "YouTube",
+      "feed": "X",
       "person": "Darius Dale",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-23T10:10:47+09:00",
-      "published_at": "2026-12-22T21:00:25Z",
-      "url": "https://www.youtube.com/watch?v=JCtrX4toYKY",
-      "kind": "video",
-      "channel": "42 Macro",
-      "grade": "1차-A",
-      "preview": "The Macro Minute: A Widening Chip Dispute Clouds Any Risk-On Outlook"
+      "at": "2026-12-24T03:12:07+09:00",
+      "url": "https://x.com/DariusDale42/status/2135800634372931805",
+      "kind": "post",
+      "preview": "Thanks, Andrew! Merry Christmas to you and yours as well, my friend!"
     },
     {
       "rid": "R030",
       "feed": "X",
-      "person": "Bob Elliott",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T00:16:11+09:00",
-      "url": "https://x.com/BobEUnlimited/status/2135031585527509186",
+      "person": "Darius Dale",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T03:12:36+09:00",
+      "url": "https://x.com/DariusDale42/status/2135800757979144474",
       "kind": "post",
-      "preview": "Quite remarkable how Chinese policymakers have provided no short rate easing over the last 18m despite the clear domestic weakness. pic.twi…",
-      "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+      "preview": "Thanks, mate! Merry Christmas to you and yours as well, my friend!"
     },
     {
       "rid": "R031",
       "feed": "X",
-      "person": "Bob Elliott",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T23:15:06+09:00",
-      "url": "https://x.com/BobEUnlimited/status/2135378602036269529",
+      "person": "Darius Dale",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T03:12:48+09:00",
+      "url": "https://x.com/DariusDale42/status/2135800806796337391",
       "kind": "post",
-      "preview": "Even all those ultra-bullish analysts don't expect $ANT to deliver much positive free cash flow until 2030 at the earliest. pic.twitter.com…"
+      "preview": "Thanks, Hugh! Merry Christmas to you and yours as well, my friend!"
     },
     {
       "rid": "R032",
       "feed": "X",
-      "person": "Bob Elliott",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-23T02:15:00+09:00",
-      "url": "https://x.com/BobEUnlimited/status/2135423873076416547",
+      "person": "Darius Dale",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T03:57:21+09:00",
+      "url": "https://x.com/DariusDale42/status/2135812019916087553",
       "kind": "post",
-      "preview": "Even if every household in America had a $30/mo paid subscription, it be a mere 50bln in revenue. A far cry from the 3tln needed to generat…"
+      "preview": "Likewise, mate! Let's change the world, my friend. pic.twitter.com/J2n9GhMp2X"
     },
     {
       "rid": "R033",
       "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T10:00:01+09:00",
-      "url": "https://x.com/spotgamma/status/2135178513397531104",
+      "person": "Darius Dale",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T03:59:30+09:00",
+      "url": "https://x.com/DariusDale42/status/2135812561022914730",
       "kind": "post",
-      "preview": "Try our Opening Setup free for a week:",
-      "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+      "preview": "Thanks, mate. I appreciate you. Happy holidays!"
     },
     {
       "rid": "R034",
       "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T10:00:01+09:00",
-      "url": "https://x.com/spotgamma/status/2135178512546005140",
+      "person": "Warren Pies",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T03:43:13+09:00",
+      "url": "https://x.com/WarrenPies/status/2135808463263392151",
       "kind": "post",
-      "preview": "$MSTR went from $103 to $54 in a month. By Dec 16, dealers were short vega at every strike on our Equity Hub. When options start repricing …",
-      "late_found": "늦게 발견 (이번 창에서 처음 수집)"
+      "preview": "Remember, back in 2023 (video below), we argued that the Fed would be \"hyper-reactive\" enough to engineer a soft landing. Back then, they w…"
     },
     {
       "rid": "R035",
       "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T10:20:25+09:00",
-      "url": "https://x.com/spotgamma/status/2135183645564666077",
+      "person": "Warren Pies",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T03:46:52+09:00",
+      "url": "https://x.com/WarrenPies/status/2135809382898336255",
       "kind": "post",
-      "preview": "im back tomorrow!"
+      "preview": "The market has not recalibrated to the new reaction function. This is evidenced by the SOFR curve showing between 1 and 2 rate cuts between…"
     },
     {
       "rid": "R036",
       "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T10:21:18+09:00",
-      "url": "https://x.com/spotgamma/status/2135183867426517236",
+      "person": "Warren Pies",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T03:58:02+09:00",
+      "url": "https://x.com/WarrenPies/status/2135812191857127466",
       "kind": "post",
-      "preview": "all the risks that dropped the market last week are still around...but i think those are problems for January and not Xmas"
+      "preview": "It's really just survival politics. I do believe that there is a search for a scapegoat going on...The job of incumbents is to avoid gettin…"
     },
     {
       "rid": "R037",
       "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T21:26:53+09:00",
-      "url": "https://x.com/spotgamma/status/2135351366243778856",
+      "person": "Warren Pies",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T04:02:58+09:00",
+      "url": "https://x.com/WarrenPies/status/2135813431399776282",
       "kind": "post",
-      "preview": "A similar slice of this: 1-month SPX realized vol vs VIX is the most negative since April '25 tariff drama... Santa is helping the vol crus…"
+      "preview": "I think that is the consensus view and it is a relic of the 2023 reaction function. The 2027 reaction function will not allow for rate cuts…"
     },
     {
       "rid": "R038",
       "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-22T21:30:07+09:00",
-      "url": "https://x.com/spotgamma/status/2135352179422527817",
+      "person": "Warren Pies",
+      "role": "core",
+      "tier": 1,
+      "at": "2026-12-24T04:07:04+09:00",
+      "url": "https://x.com/WarrenPies/status/2135814465522376773",
       "kind": "post",
-      "preview": "very far OTM though...everyone is now coming in to pitch fresh ATHs but i think 7400s is probably best case...TBD"
+      "preview": "That is still to be determined...I don't think that 2/3 hikes in a vacuum kill the economy, but the realization that this rate policy is no…"
     },
     {
       "rid": "R039",
       "feed": "X",
-      "person": "Brent Kochuba",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T22:25:28+09:00",
-      "url": "https://x.com/spotgamma/status/2135366111294026013",
+      "at": "2026-12-23T19:37:24+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135686202313363613",
       "kind": "post",
-      "preview": "Watch Brent live at 11:00 am ET: 7,250 is the SPX strike to watch today. It's the largest position near price on TRACE, and almost none of …"
+      "preview": "GM early risers! Calling into Bloomberg Surveillance at 6am ET. Check it out!"
     },
     {
       "rid": "R040",
       "feed": "X",
-      "person": "Brent Kochuba",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T22:25:29+09:00",
-      "url": "https://x.com/spotgamma/status/2135366115593441334",
+      "at": "2026-12-23T20:28:00+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135698937571119185",
       "kind": "post",
-      "preview": "Try our Opening Setup free for a week:"
+      "preview": "Rise in bank assets relatively broad based, but tilted to financial leveraging + AI lending boom. Total up 1.8tln of which the line items g…"
     },
     {
       "rid": "R041",
       "feed": "X",
-      "person": "Brent Kochuba",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T09:55:40+09:00",
-      "url": "https://x.com/spotgamma/status/2135539805014618570",
+      "at": "2026-12-23T20:28:39+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135699098351329480",
       "kind": "post",
-      "preview": "Why correlation matters, with @mat_cashman pic.twitter.com/E2d0VieFyg"
+      "preview": "haha. me this morning."
     },
     {
       "rid": "R042",
       "feed": "X",
-      "person": "Brent Kochuba",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T09:55:41+09:00",
-      "url": "https://x.com/spotgamma/status/2135539807337996707",
+      "at": "2026-12-23T20:45:29+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135703335017832581",
       "kind": "post",
-      "preview": "Try our Opening Setup free for a week:"
+      "preview": "My sense is that we are at or past peak growth on the financial leverage areas of the balance sheet with banks getting more cautious about …"
     },
     {
       "rid": "R043",
-      "feed": "YouTube",
-      "person": "Brent Kochuba",
+      "feed": "X",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T10:10:47+09:00",
-      "published_at": "2026-12-22T20:28:36Z",
-      "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ",
-      "kind": "video",
-      "channel": "tastylive",
-      "grade": "1차-B",
-      "preview": "Brent Kochuba Is Buying Downside While It Is On Sale"
+      "at": "2026-12-23T20:51:27+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135704836393881858",
+      "kind": "post",
+      "preview": "1/2/2026 to 2/3/2026 | The new year started off with a view that either the economy was on a path debasement or weakness. The trade was lar…"
     },
     {
       "rid": "R044",
-      "feed": "web",
-      "person": "Jonathan Krinsky",
+      "feed": "X",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T21:05:48+09:00",
-      "published_at": "2026-12-21T12:06:41+00:00",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/btig-krinsky-warns-investors-against-120641969.html",
-      "kind": "news_article",
-      "outlet": "Yahoo Finance",
-      "grade": "제목·설명만 확인",
-      "preview": "BTIG’s Krinsky warns investors against chasing stock rally. Here is why."
+      "at": "2026-12-23T20:53:47+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135705423219167269",
+      "kind": "post",
+      "preview": "2/3/2026 to 3/2/2026 | After it became increasingly clear policymakers would Easy Street policy, I positioned long stocks vs. bonds. Over a…"
     },
     {
       "rid": "R045",
       "feed": "X",
-      "person": "Joseph Wang",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T14:35:42+09:00",
-      "url": "https://x.com/josephwang/status/2135247889064718477",
+      "at": "2026-12-23T20:55:03+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135705743110361348",
       "kind": "post",
-      "preview": "Guys basically everything we buy has Chinese components - many of which cannot be easily obtained elsewhere. If we go down this path there …"
+      "preview": "3/9/2026 to 3/27/2026 | The Iran war led to traditional Oil Shock positioning short both bonds and stocks, with both legs paying off in Mar…"
     },
     {
       "rid": "R046",
       "feed": "X",
-      "person": "Joseph Wang",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T01:20:51+09:00",
-      "url": "https://x.com/josephwang/status/2135410246856343814",
+      "at": "2026-12-23T20:56:55+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135706214793195935",
       "kind": "post",
-      "preview": "Retaliation could be much worse than the tariffs we have so far"
+      "preview": "3/27/2026 to 6/17/2026 | With oil prices running well above 100 bucks and little negative growth impact priced in, the next trade was expec…"
     },
     {
       "rid": "R047",
       "feed": "X",
-      "person": "Joseph Wang",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T01:33:25+09:00",
-      "url": "https://x.com/josephwang/status/2135413410678649180",
+      "at": "2026-12-23T21:01:05+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135707264321487329",
       "kind": "post",
-      "preview": "Treasuries are just a number in a database. Fed can always buy it all. I would worry more about the real goods and services that they canno…"
+      "preview": "7/28/2026 to 10/1/2026 | As the tensions heated up in the Mideast in late summer, conditions were shaping up for Renewed Disappointment wit…"
     },
     {
       "rid": "R048",
       "feed": "X",
-      "person": "Katie Stockton",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T07:36:15+09:00",
-      "url": "https://x.com/StocktonKatie/status/2135504718621278490",
+      "at": "2026-12-23T21:03:11+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135707789594874363",
       "kind": "post",
-      "preview": "The Santa Claus rally has yielded positive returns for the $SPX in 18 of the past 25 years, but its influence has waned. The first trading …"
+      "preview": "10/16/2026 to 12/10/2026 | By early fall the AI mania and nominal growth expectations priced in were extreme when it increasingly looked li…"
     },
     {
       "rid": "R049",
-      "feed": "web",
-      "person": "Katie Stockton",
+      "feed": "X",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T21:05:48+09:00",
-      "published_at": "2026-12-22T09:00:00+00:00",
-      "url": "https://cryptodaily.co.uk/2026/12/bitcoin-price-hangs-on-katie-stocktons-41-600-long-term-support-line",
-      "kind": "news_article",
-      "outlet": "Crypto Daily",
-      "grade": "제목·설명만 확인",
-      "preview": "Bitcoin Price Hangs on Katie Stockton's $41,600 Long-Term Support Line"
+      "at": "2026-12-23T21:13:52+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135710478072734020",
+      "kind": "post",
+      "preview": "While '26 was full of policy volatility & an AI mania and bust, the Nonconsensus thematic portfolio continued to add alpha with negative co…"
     },
     {
       "rid": "R050",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T18:30:10+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135306896949313666",
+      "at": "2026-12-23T21:15:35+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135710911805706264",
       "kind": "post",
-      "preview": "Check the option market first"
+      "preview": "hahaha... yeah. Which then of course leads to both of us looking for where we might be missing the coming growth boom!"
     },
     {
       "rid": "R051",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T20:18:36+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135334184839192649",
+      "at": "2026-12-23T21:17:17+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135711338378797384",
       "kind": "post",
-      "preview": "tagged heatmap shows more negative gamma today. Little bumpy"
+      "preview": "These days Im focused on the macro vs. the qualitative sense of banks intentions. What's the best place you find to get a feel of how the b…"
     },
     {
       "rid": "R052",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T20:23:29+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135335414101582014",
+      "at": "2026-12-23T21:18:54+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135711746283524487",
       "kind": "post",
-      "preview": "funny enough NQ tagged data is in positive gamma pic.twitter.com/3VRMpdDfdg"
+      "preview": "2026 Thematic Portfolio Review The year brought significant challenges from swift policy flips to an AI mania and bust. Fortunately the the…"
     },
     {
       "rid": "R053",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T20:32:32+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135337688488366163",
+      "at": "2026-12-23T21:25:55+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135713512777523548",
       "kind": "post",
-      "preview": "Here you go. Positive pic.twitter.com/69BwbCsJho"
+      "preview": "Its a portfolio designed to have negative correlation to a long-only book."
     },
     {
       "rid": "R054",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T20:45:00+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135340826154680729",
+      "at": "2026-12-23T23:15:18+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135741039801418109",
       "kind": "post",
-      "preview": "$ES top-of-book depth is 9.17mm vs an 11.22mm average, and about 40% of the S&P is in buyback blackout by 23 Dec. Thin books plus a CTA fli…"
+      "preview": "All the loans in my private credit funds with 5% quarterly redemption caps are priced at par. These must just be the bad funds. /s pic.twit…"
     },
     {
       "rid": "R055",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T21:58:39+09:00",
-      "url": "https://x.com/MenthorQpro/status/2135359361992307093",
+      "at": "2026-12-24T00:13:36+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135755711644938444",
       "kind": "post",
-      "preview": "$SPX closed in positive gamma, with Net GEX at +$135.40M. Key levels: •⁠ ⁠Call Resistance: 7,400 •⁠ ⁠0DTE Gamma Wall: 7,350 •⁠ ⁠1D Expected…"
+      "preview": "\"Do people really invest weighting their own personal anecdotal experience wildly over all else?\" Have you met a typical VC partner?"
     },
     {
       "rid": "R056",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T22:30:32+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135367384865337742",
+      "at": "2026-12-24T02:15:23+09:00",
+      "url": "https://x.com/BobEUnlimited/status/2135786359352623381",
       "kind": "post",
-      "preview": "The one we use is actually tagged the same as you see for spx around we were able to set up for qqq/nq. I believe we are the only ones that…"
+      "preview": "Negative earnings growth momentum in both the short and medium term estimates. h/t @yardeni pic.twitter.com/cEDkXLgvkJ"
     },
     {
       "rid": "R057",
-      "feed": "X",
-      "person": "MenthorQ",
+      "feed": "YouTube",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T22:32:48+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135367955911205178",
-      "kind": "post",
-      "preview": "Food and water"
+      "at": "2026-12-24T10:10:50+09:00",
+      "published_at": "2026-12-23T17:14:42Z",
+      "url": "https://www.youtube.com/watch?v=IXu_MdQNONQ",
+      "kind": "video",
+      "channel": "Bloomberg Television",
+      "grade": "1차-B",
+      "preview": "Stocks pare gains after final inflation print of the year"
     },
     {
       "rid": "R058",
-      "feed": "X",
-      "person": "MenthorQ",
+      "feed": "web",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T22:38:33+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135369401302143008",
-      "kind": "post",
-      "preview": "Test ride it. I can tell you more about it. Took us a while to get the license. But same concept as spx tagged"
+      "at": "2026-12-23T21:05:33+09:00",
+      "published_at": "2026-12-22T14:30:31+00:00",
+      "url": "https://tradersunion.com/news/market-voices/show/4824400-ant-cash-flow-outlook/",
+      "kind": "news_article",
+      "outlet": "Traders Union",
+      "grade": "제목·설명만 확인",
+      "preview": "Bob Elliott: Ultra-bullish analysts expect little positive ANT free cash flow before 2030"
     },
     {
       "rid": "R059",
-      "feed": "X",
-      "person": "MenthorQ",
+      "feed": "web",
+      "person": "Bob Elliott",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T22:45:00+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135371026137530382",
-      "kind": "post",
-      "preview": "The $SPX tagged heatmap shows negative gamma. at the same time we are in a thin liquidity environment then a holiday. Dealers short gamma i…"
+      "at": "2026-12-24T10:05:35+09:00",
+      "published_at": "2026-12-23T17:22:48+00:00",
+      "url": "https://tradersunion.com/news/market-voices/show/4845292-negative-earnings-growth-momentum/",
+      "kind": "news_article",
+      "outlet": "Traders Union",
+      "grade": "제목·설명만 확인",
+      "preview": "Short- and medium-term estimates show negative earnings growth momentum, Bob Elliott notes"
     },
     {
       "rid": "R060",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Brent Kochuba",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T22:54:01+09:00",
-      "url": "https://x.com/MenthorQpro/status/2135373294467727388",
+      "at": "2026-12-23T22:10:24+09:00",
+      "url": "https://x.com/spotgamma/status/2135724705453604914",
       "kind": "post",
-      "preview": "Positive gamma could help contain the initial reaction"
+      "preview": "$ANT fell 7% yesterday, its second straight drop since joining the Nasdaq-100. Its implied vol fell too, down 5 points. Put buyers still sh…"
     },
     {
       "rid": "R061",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Brent Kochuba",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-22T23:00:31+09:00",
-      "url": "https://x.com/MenthorQpro/status/2135374930254385619",
+      "at": "2026-12-23T22:10:25+09:00",
+      "url": "https://x.com/spotgamma/status/2135724708985459147",
       "kind": "post",
-      "preview": "Thin liquidity, fragile positioning, elevated gap risk."
+      "preview": "Get our full list of large options trades before the open. Try our Opening Setup free for a week:"
     },
     {
       "rid": "R062",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Brent Kochuba",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T00:57:23+09:00",
-      "url": "https://x.com/MenthorQpro/status/2135404340554985747",
+      "at": "2026-12-23T22:52:08+09:00",
+      "url": "https://x.com/spotgamma/status/2135735210037711253",
       "kind": "post",
-      "preview": "$ANT lost the 141 0DTE HVL and the 140 put support. It's sitting at 139.22, right on top of the 138.91 1D min. Yesterday's push got rejecte…"
+      "preview": "$IWM (RUT) IV is just a few points above 7 year lows 🫨 This, despite 1-month realized vol being ~25% On a related note, the 10year is back …"
     },
     {
       "rid": "R063",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Brent Kochuba",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T03:44:47+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135446466827043131",
+      "at": "2026-12-23T22:56:01+09:00",
+      "url": "https://x.com/spotgamma/status/2135736187830628485",
       "kind": "post",
-      "preview": "The heatmap is cumulative"
+      "preview": "....and here is RUT VIX, just 3 points from 7 year lows appreciate the post 🙏 pic.twitter.com/cGfRM16Qom"
     },
     {
       "rid": "R064",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Brent Kochuba",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T03:54:22+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135448878539563193",
+      "at": "2026-12-24T00:27:55+09:00",
+      "url": "https://x.com/spotgamma/status/2135759313431888034",
       "kind": "post",
-      "preview": "That is an important level. Because regime start changing when it crosses"
+      "preview": "SPX moved more than 1% in 10 of the last 21 sessions. The VIX is at 17, which implies about 1% a day. On TRACE, dealers are net short 43K p…"
     },
     {
       "rid": "R065",
       "feed": "X",
-      "person": "MenthorQ",
+      "person": "Brent Kochuba",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T04:05:48+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135451756297682960",
+      "at": "2026-12-24T00:27:56+09:00",
+      "url": "https://x.com/spotgamma/status/2135759316149739840",
       "kind": "post",
-      "preview": "Of course explained what i thought here"
+      "preview": "Read our full breakdown:"
     },
     {
       "rid": "R066",
       "feed": "X",
+      "person": "Brent Kochuba",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T02:00:48+09:00",
+      "url": "https://x.com/spotgamma/status/2135782686664831258",
+      "kind": "post",
+      "preview": "Brent Kochuba on @tastyliveshow: why a VIX of 17 looks too cheap, with the big 7,250 puts expiring Dec 31. pic.twitter.com/VWxKD4kxH9"
+    },
+    {
+      "rid": "R067",
+      "feed": "X",
+      "person": "Brent Kochuba",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T02:01:56+09:00",
+      "url": "https://x.com/spotgamma/status/2135782974318653864",
+      "kind": "post",
+      "preview": "Try our Opening Setup free for a week: Watch the full segment here:"
+    },
+    {
+      "rid": "R068",
+      "feed": "X",
+      "person": "Brent Kochuba",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:50:56+09:00",
+      "url": "https://x.com/spotgamma/status/2135885902841040979",
+      "kind": "post",
+      "preview": "The VIX closed at 15.68, its lowest level since Friday, Oct 16th. On Oct 16th the SPX was 7,730, +5% from today's close. In 26 of last 36 y…"
+    },
+    {
+      "rid": "R069",
+      "feed": "web",
+      "person": "Jonathan Krinsky",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T21:05:33+09:00",
+      "published_at": "2026-12-23T04:00:48+00:00",
+      "url": "https://thedarksideoftheboom.substack.com/p/btigs-jonathan-krinsky-warns-wall",
+      "kind": "news_article",
+      "outlet": "The Dark Side Of The Boom",
+      "grade": "제목·설명만 확인",
+      "preview": "BTIG’s Jonathan Krinsky Warns Wall Street’s Christmas Rally Comes With Some Rather Unpleasant Historical Baggage"
+    },
+    {
+      "rid": "R070",
+      "feed": "web",
+      "person": "Jonathan Krinsky",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T21:05:33+09:00",
+      "published_at": "2026-12-22T16:19:58+00:00",
+      "url": "https://www.tradingview.com/news/seekingalpha:5225301ad094b:0-unlikely-for-the-s-p-500-to-rally-above-7-400-says-btig-s-jonathan-krinsky/",
+      "kind": "news_article",
+      "outlet": "TradingView",
+      "grade": "1차-인용",
+      "preview": "Unlikely for the S&P 500 to rally above 7,400, says BTIG’s Jonathan Krinsky"
+    },
+    {
+      "rid": "R071",
+      "feed": "web",
+      "person": "Jonathan Krinsky",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T10:05:35+09:00",
+      "published_at": "2026-12-23T17:23:26+00:00",
+      "url": "https://www.cnbc.com/video/2026/12/23/market-lacks-the-breadth-washout-needed-to-bottom-btigs-krinsky.html",
+      "kind": "video_page",
+      "outlet": "CNBC",
+      "grade": "제목·설명만 확인",
+      "preview": "Market lacks the 'breadth washout' needed to bottom: BTIG's Krinsky"
+    },
+    {
+      "rid": "R072",
+      "feed": "web",
+      "person": "Katie Stockton",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T21:05:33+09:00",
+      "published_at": "2026-12-22T22:13:21+00:00",
+      "url": "https://www.cnbc.com/video/2026/12/22/fairleads-katie-stockton-shares-the-technical-read-on-semiconductor-charts.html",
+      "kind": "video_page",
+      "outlet": "CNBC",
+      "grade": "제목·설명만 확인",
+      "preview": "Fairlead's Katie Stockton shares the technical read on semiconductor charts"
+    },
+    {
+      "rid": "R073",
+      "feed": "web",
+      "person": "Katie Stockton",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T21:05:33+09:00",
+      "published_at": "2026-12-22T18:56:07+00:00",
+      "url": "https://www.cnbc.com/video/2026/12/22/katie-stockton-explains-why-this-electronic-design-automation-company-is-catching-her-attention.html",
+      "kind": "video_page",
+      "outlet": "CNBC",
+      "grade": "제목·설명만 확인",
+      "preview": "Katie Stockton explains why this electronic design automation company is catching her attention"
+    },
+    {
+      "rid": "R074",
+      "feed": "X",
       "person": "MenthorQ",
       "role": "observer",
       "tier": 4,
-      "at": "2026-12-23T09:05:37+09:00",
-      "url": "https://x.com/MenthorqGL/status/2135527207967895986",
+      "at": "2026-12-23T18:39:34+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135671647868989723",
       "kind": "post",
-      "preview": "Strike is for the netgex"
+      "preview": "here we go again, round and round we go"
+    },
+    {
+      "rid": "R075",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T20:41:18+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135702281701970005",
+      "kind": "post",
+      "preview": "$SPX closed at 7,316.91 in negative gamma, with Net GEX at −$56.08M. Key levels: •⁠ ⁠Call Resistance: 7,400 •⁠ ⁠HVL: 7,325 •⁠ ⁠0DTE Put Sup…"
+    },
+    {
+      "rid": "R076",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T20:58:08+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135706519001801131",
+      "kind": "post",
+      "preview": "It's almost Christmas!$NQ Roadmap 👀 pic.twitter.com/f5VLnn7T1I"
+    },
+    {
+      "rid": "R077",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T20:58:37+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135706643543494967",
+      "kind": "post",
+      "preview": "$NQ Roadmap guys"
+    },
+    {
+      "rid": "R078",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T21:35:17+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135715869867340084",
+      "kind": "post",
+      "preview": "If we look at $CL from a derivative perspective we can see that we moved in negative gamma and at the same time the forward curve prompt sp…"
+    },
+    {
+      "rid": "R079",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T22:00:02+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135722096260968648",
+      "kind": "post",
+      "preview": "This is a good point from @GammaGirlLab. Why is the HVL level important, and why you want to see where it is at the beginning and during th…"
+    },
+    {
+      "rid": "R080",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T22:00:17+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135722159372902884",
+      "kind": "post",
+      "preview": "3/ Gamma measures how quickly Delta changes as the underlying price moves. Gamma is particularly high near the money and close to expiratio…"
+    },
+    {
+      "rid": "R081",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T22:00:18+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135722163487584297",
+      "kind": "post",
+      "preview": "4/ Theta measures the impact of time decay on an option's value. As expiration approaches, options generally lose time value, all else bein…"
+    },
+    {
+      "rid": "R082",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T22:00:18+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135722165727072326",
+      "kind": "post",
+      "preview": "5/ Vega measures sensitivity to changes in implied volatility. When IV rises, option premiums generally increase, even if the underlying pr…"
+    },
+    {
+      "rid": "R083",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T22:00:19+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135722170357584318",
+      "kind": "post",
+      "preview": "8/ The Greeks are the language of options risk. Understanding them helps explain why option prices change, even when the underlying barely …"
+    },
+    {
+      "rid": "R084",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T22:00:19+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135722168948257246",
+      "kind": "post",
+      "preview": "7/ The Greeks don't operate in isolation. Price movements, time decay, volatility shifts and interest rate changes can influence an option'…"
+    },
+    {
+      "rid": "R085",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-23T22:00:19+09:00",
+      "url": "https://x.com/MenthorQpro/status/2135722167530639674",
+      "kind": "post",
+      "preview": "6/ Rho measures sensitivity to changes in interest rates. Rising rates generally increase call values and decrease put values, all else bei…"
+    },
+    {
+      "rid": "R086",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T01:49:15+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135779783028215989",
+      "kind": "post",
+      "preview": "$CL continues to be stuck around that 81 price range. That level has been the battleground and coincides with the High Volatility Level. If…"
+    },
+    {
+      "rid": "R087",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:26:20+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135879712534577521",
+      "kind": "post",
+      "preview": "God Bless. ❤️"
+    },
+    {
+      "rid": "R088",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:26:47+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135879823746564184",
+      "kind": "post",
+      "preview": "Half wow"
+    },
+    {
+      "rid": "R089",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:27:38+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135880037454778542",
+      "kind": "post",
+      "preview": "Dollar shows time and time again it is king. Also keep in mind that there is no real alternative including gold"
+    },
+    {
+      "rid": "R090",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:28:06+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135880153842503873",
+      "kind": "post",
+      "preview": "Best investment she ever made. Clips every year"
+    },
+    {
+      "rid": "R091",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:29:53+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135880602721161364",
+      "kind": "post",
+      "preview": "Interesting on iron ore. I never really traded that. Thanks for sharing"
+    },
+    {
+      "rid": "R092",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:30:31+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135880765766308340",
+      "kind": "post",
+      "preview": "As @SantiagoAuFund the milkshake theory is playing out. Dollar calls dollar"
+    },
+    {
+      "rid": "R093",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:33:06+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135881415216582695",
+      "kind": "post",
+      "preview": "Best to check vx futures"
+    },
+    {
+      "rid": "R094",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:33:40+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135881558108360746",
+      "kind": "post",
+      "preview": "Thin liquidity can be dangerous. Merry Christmas"
+    },
+    {
+      "rid": "R095",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:34:05+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135881659589554433",
+      "kind": "post",
+      "preview": "Productive land, as in ags?"
+    },
+    {
+      "rid": "R096",
+      "feed": "X",
+      "person": "MenthorQ",
+      "role": "observer",
+      "tier": 4,
+      "at": "2026-12-24T08:34:30+09:00",
+      "url": "https://x.com/MenthorqGL/status/2135881768246894839",
+      "kind": "post",
+      "preview": "Second is first loser"
     }
   ],
   "staged_count": 0,
   "watch_only_count": 0,
   "watch_only": [],
-  "auto_excluded_count": 1,
+  "auto_excluded_count": 3,
   "auto_excluded": [
     {
       "person": "Andy Constan",
-      "at": "2026-12-22T19:25:21+09:00",
-      "url": "https://x.com/dampedspring/status/2135320783870124322",
-      "preview": "Wordle 2,012 5/6* ⬜⬜⬜⬜🟨 ⬜⬜⬜🟩⬜ ⬜🟩🟨🟩⬜ ⬜🟩⬜🟩🟩 🟩🟩🟩🟩🟩"
+      "at": "2026-12-24T04:30:02+09:00",
+      "url": "https://x.com/dampedspring/status/2135820243327164656",
+      "preview": "lol 🥁"
+    },
+    {
+      "person": "Andy Constan",
+      "at": "2026-12-24T03:02:56+09:00",
+      "url": "https://x.com/dampedspring/status/2135798323995111890",
+      "preview": "A+"
+    },
+    {
+      "person": "Andy Constan",
+      "at": "2026-12-23T19:04:52+09:00",
+      "url": "https://x.com/dampedspring/status/2135678013408760033",
+      "preview": "Wordle 2,013 4/6* ⬜⬜⬜⬜🟩 🟨⬜⬜⬜🟩 ⬜⬜🟨⬜🟩 🟩🟩🟩🟩🟩 Yes. Yes."
     }
   ],
   "base_lowers": [
+    {
+      "x": "2026-12-23T10:15:59+09:00",
+      "yt": "2026-12-23T10:10:47+09:00",
+      "web": "2026-12-23T10:05:52+09:00"
+    },
     {
       "x": "2026-12-22T10:15:55+09:00",
       "yt": "2026-12-22T10:10:34+09:00",
@@ -942,11 +1356,6 @@
       "x": "2026-12-21T10:15:48+09:00",
       "yt": "2026-12-21T10:10:42+09:00",
       "web": "2026-12-21T10:05:46+09:00"
-    },
-    {
-      "x": "2026-12-20T10:15:56+09:00",
-      "yt": "2026-12-20T10:10:41+09:00",
-      "web": "2026-12-20T10:05:34+09:00"
     }
   ]
 }
