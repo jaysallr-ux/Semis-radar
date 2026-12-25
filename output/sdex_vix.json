@@ -2,11 +2,11 @@
  "schema": "sdex-vix/v2",
  "mode": "OBSERVATION_ONLY",
  "action": "NO_ACTION_SIGNAL",
- "generated_at_kst": "2026-12-24T17:05:45+09:00",
- "run_date_kst": "2026-12-24",
+ "generated_at_kst": "2026-12-25T16:40:54+09:00",
+ "run_date_kst": "2026-12-25",
  "run_slot": "SCHEDULED_WINDOW",
- "valid_for_report_date": "2026-12-24",
- "run_id": "51541929218",
+ "valid_for_report_date": "2026-12-25",
+ "run_id": "51749103721",
  "rule": {
   "threshold": 2.0,
   "lookback_sessions": 20,
@@ -19,32 +19,32 @@
  },
  "sources": {
   "SDEX_FRED": {
-   "last_updated": "2026-12-23 22:44:58-06",
+   "last_updated": "2026-12-24 22:44:56-06",
+   "observation_end": "2026-12-24",
+   "latest_obs": "2026-12-24"
+  },
+  "VIX_CBOE": {
+   "last_modified": "Fri, 25 Dec 2026 02:21:03 GMT",
+   "latest_obs": "2026-12-24"
+  },
+  "VIX_FRED": {
+   "last_updated": "2026-12-24 08:38:42-06",
    "observation_end": "2026-12-23",
    "latest_obs": "2026-12-23"
   },
-  "VIX_CBOE": {
-   "last_modified": "Thu, 24 Dec 2026 02:31:04 GMT",
-   "latest_obs": "2026-12-23"
-  },
-  "VIX_FRED": {
-   "last_updated": "2026-12-23 08:37:36-06",
-   "observation_end": "2026-12-22",
-   "latest_obs": "2026-12-22"
-  },
   "SPX": {
    "source": "yfinance ^GSPC",
-   "latest_obs": "2026-12-23"
+   "latest_obs": "2026-12-24"
   }
  },
  "data_status": "OK",
- "expected_latest_session": "2026-12-23",
- "latest_session": "2026-12-23",
+ "expected_latest_session": "2026-12-24",
+ "latest_session": "2026-12-24",
  "latest": {
-  "sdex": 60.43,
-  "vix": 15.68,
+  "sdex": 59.39,
+  "vix": 14.82,
   "vix_src": "CBOE",
-  "ratio": 3.854,
+  "ratio": 4.0074,
   "note": null
  },
  "window_status": {
@@ -83,9 +83,9 @@
     "entry_session": "2026-11-25",
     "entry_open": 7060.33,
     "basis": "RESEARCH_REPLAY_APPROX",
-    "1M": null,
-    "MAE_low_1M": null,
-    "end_1M": null,
+    "1M": 5.25,
+    "MAE_low_1M": -2.47,
+    "end_1M": "2026-12-24",
     "3M": null,
     "MAE_low_3M": null,
     "end_3M": null,
@@ -115,6 +115,6 @@
   "frozen": true
  },
  "report_lines": [
-  "🟢 SDEX/VIX 3.85 | 신규 투매 신호 없음 | 최근 신호 2026-11-20"
+  "🟢 SDEX/VIX 4.01 | 신규 투매 신호 없음 | 최근 신호 2026-11-20"
  ]
 }
