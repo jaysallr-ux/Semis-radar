@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-25T10:05:37+09:00",
+  "generated_at": "2026-12-25T21:05:35+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -110,10 +110,10 @@
     }
   ],
   "stats": {
-    "discovered": 52,
-    "new_items": 3,
-    "decoded": 3,
-    "bodies": 1,
+    "discovered": 47,
+    "new_items": 0,
+    "decoded": 1,
+    "bodies": 0,
     "quotes_verified": 0,
     "video_candidates": 0,
     "gemini_calls": 0,
@@ -574,18 +574,9 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 2,
+        "non_noise": 2,
         "items": [
-          {
-            "at": "2026-12-22T10:05:55+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4804250-constan-fade-rally-size/",
-            "kind": "news_article",
-            "preview": "Covered shorts on last dip; next trade is fading rally in size, Andy Constan says",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-21T12:43:02+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-23T21:05:33+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4829582-cost-mean-channel-check/",
@@ -608,18 +599,9 @@
       },
       "Bob Elliott": {
         "role": "observer",
-        "count": 4,
-        "non_noise": 4,
+        "count": 3,
+        "non_noise": 3,
         "items": [
-          {
-            "at": "2026-12-22T10:05:55+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4806364-cross-market-growth-bonds/",
-            "kind": "news_article",
-            "preview": "Cross-market growth expectations look much more reasonable, though bonds remain too bullish on a re…",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-21T14:26:14+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-23T21:05:33+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4824400-ant-cash-flow-outlook/",
@@ -651,18 +633,9 @@
       },
       "Jonathan Krinsky": {
         "role": "observer",
-        "count": 5,
-        "non_noise": 5,
+        "count": 4,
+        "non_noise": 4,
         "items": [
-          {
-            "at": "2026-12-22T10:05:55+09:00",
-            "url": "https://www.investing.com/news/stock-market-news/btigs-krinsky-warns-investors-against-chasing-stock-rally-here-is-why-5097888",
-            "kind": "news_article",
-            "preview": "BTIG’s Krinsky warns investors against chasing stock rally. Here is why. By Investing.com",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-21T21:22:04+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-22T21:05:48+09:00",
             "url": "https://finance.yahoo.com/markets/stocks/articles/btig-krinsky-warns-investors-against-120641969.html",
