@@ -1,13 +1,13 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-25T10:10:38+09:00",
+  "generated_at": "2026-12-25T21:10:40+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-25T03:20:32+09:00",
-    "merged_from_discovery": 2,
+    "last_discovery_at": "2026-12-25T10:10:38+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 0,
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-23T17:19:44+09:00",
+      "oldest_rss": "2026-12-23T20:23:09+09:00",
       "gap_possible": false,
       "matched": 1
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-24T06:35:53+09:00",
+      "oldest_rss": "2026-12-24T16:07:13+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -228,8 +228,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 2,
-    "gemini_est_video_hours_today": 3.373,
+    "gemini_calls_today": 3,
+    "gemini_est_video_hours_today": 3.625,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -244,13 +244,13 @@
     "waiting_for_gemini": 1
   },
   "gemini_stats": {
-    "attempted": 2,
+    "attempted": 1,
     "ready": 1,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 1,
+    "errors": 0,
     "left_pending": 0,
-    "budget_out": 1,
+    "budget_out": 0,
     "chunked": 0,
     "text_mode": 0,
     "quota_wait": 0
@@ -400,29 +400,129 @@
       "transcript_chars": null,
       "transcript_url": null,
       "name_mentions": null,
-      "appearance_confirmed": null,
+      "appearance_confirmed": true,
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": "observer: captions are reserved for the core (T1)",
-      "gemini_status": "pending",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-25T21:10:40+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Brent Kochuba is featured on screen as 'Gamma Guy with Brent Kochuba' and actively discusses market volatility, S&P 500 performance around Christmas, and options positioning.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Brent views the short-term equity rally as running on exhaust due to extreme volatility suppression heading into the Christmas holiday. He is betting on a pullback back toward the SPX 7,300 level for the following week and has been adding February and March downside put spreads given cheap options volatility.",
+        "targets": [
+          "SPX 7300"
+        ],
+        "timeframe": "Short-term to Q1"
+      },
+      "quotes": [
+        {
+          "t": "02:18",
+          "t_sec": 138,
+          "speaker": "Brent Kochuba",
+          "topic": "",
+          "text": "What's more interesting and more consistent is volatility contraction. So if you look at the VIX, the VIX almost always crashes... drops sharply into Christmas today and then rallies after.",
+          "url": "https://www.youtube.com/watch?v=2t25NyzOFh8&t=138s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "06:30",
+          "t_sec": 390,
+          "speaker": "Brent Kochuba",
+          "topic": "",
+          "text": "I just think it makes sense that next week is probably not the same follow-through that we saw this week, whether you look at this statistically over the years in terms of the holiday effect, whether you believe in these options flows that I do. I think it's kind of like running on exhaust a little bit at the moment.",
+          "url": "https://www.youtube.com/watch?v=2t25NyzOFh8&t=390s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "07:42",
+          "t_sec": 462,
+          "speaker": "Brent Kochuba",
+          "topic": "",
+          "text": "I would benefit greatly if the market kind of moves back into the 7300s for next week and kind of closes somewhere in the 7300s is what I'm betting. I've added February and March downside options, mainly because I think the volatility is cheap.",
+          "url": "https://www.youtube.com/watch?v=2t25NyzOFh8&t=462s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        },
+        {
+          "t": "09:54",
+          "t_sec": 594,
+          "speaker": "Brent Kochuba",
+          "topic": "",
+          "text": "I just don't know that we're ready to extend another 3, 4, 5% next week, which seems to be where some people are thinking that we end up.",
+          "url": "https://www.youtube.com/watch?v=2t25NyzOFh8&t=594s",
+          "speaker_verified": true,
+          "grade": "1차-B"
+        }
+      ],
       "gemini_error_count": 0,
       "gemini_last_error": null,
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
+      "evidence_ready_at": "2026-12-25T21:10:40+09:00",
+      "evidence_grade": "1차-B",
+      "appearance_source": "gemini",
       "transcript_retained": false,
       "quotes_grade_count": {
         "1차-A": 0,
-        "1차-B": 0,
+        "1차-B": 4,
         "excluded_speaker_mismatch": 0
-      }
+      },
+      "key_points": [
+        {
+          "t": "01:49",
+          "point": "The S&P 500 historically gains in the week leading into Christmas, winning 26 out of the last 36 years, but performance becomes much more mixed in the week following Christmas.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:18",
+          "point": "Volatility contraction into Christmas is a consistent trend, with the VIX dropping into the holiday and rebounding afterward.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "05:10",
+          "point": "Because volatility has already been crushed, there is little remaining options premium left to squeeze to continue driving equity prices higher.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "06:30",
+          "point": "The current equity market rally is running on exhaust, making continued strong upside follow-through next week unlikely.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "07:42",
+          "point": "Personal positioning includes short-dated butterflies targeted at SPX 7,300 for next week and February/March downside put spreads to take advantage of cheap implied volatility.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "09:54",
+          "point": "An additional 3% to 5% rally in equities next week is unlikely given how overextended the market currently is.",
+          "condition": "",
+          "conviction": "not_expected",
+          "horizon": ""
+        },
+        {
+          "t": "14:30",
+          "point": "Quantitative strategies dominate options flows by heavily selling front-end volatility during quiet holiday windows, though these short-vol trades turn off when VIX rises above 20.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 34522
     },
     {
       "video_id": "uqejAIP-zb8",
@@ -2905,8 +3005,8 @@
       },
       "Brent Kochuba": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-23T10:10:47+09:00",
@@ -2924,6 +3024,15 @@
             "preview": "SANTA RALLY KICKS OFF! Can the S&P 500 Smash Through 7,400? | Thursday Dec 24 Live Trading",
             "grade": "1차-B",
             "published_at": "2026-12-24T18:10:37Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-25T21:10:40+09:00",
+            "url": "https://www.youtube.com/watch?v=2t25NyzOFh8",
+            "kind": "video",
+            "preview": "Brent Kochuba Says the Christmas Rally Is Out of Fuel",
+            "grade": "1차-B",
+            "published_at": "2026-12-24T18:00:05Z",
             "noise_hint": false
           }
         ]
