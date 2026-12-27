@@ -1,12 +1,12 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-27T16:02:22+09:00",
+  "generated_at": "2026-12-27T21:10:41+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-27T10:10:40+09:00",
+    "last_discovery_at": "2026-12-27T16:02:22+09:00",
     "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-23T23:33:02+09:00",
+      "oldest_rss": "2026-12-23T23:49:46+09:00",
       "gap_possible": false,
       "matched": 1
     },
@@ -2330,22 +2330,6 @@
             "preview": "Brent Kochuba Says the Christmas Rally Is Out of Fuel",
             "grade": "1차-B",
             "published_at": "2026-12-24T18:00:05Z",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Cem Karsan": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-24T21:10:37+09:00",
-            "url": "https://www.youtube.com/watch?v=uqejAIP-zb8",
-            "kind": "video",
-            "preview": "Cem Karsan Says the Buying Stops Two Weeks Into January",
-            "grade": "1차-A",
-            "published_at": "2026-12-24T01:15:33Z",
             "noise_hint": false
           }
         ]
