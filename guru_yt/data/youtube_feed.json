@@ -1,12 +1,12 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-27T21:10:41+09:00",
+  "generated_at": "2026-12-28T10:10:40+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-27T16:02:22+09:00",
+    "last_discovery_at": "2026-12-27T21:10:41+09:00",
     "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
@@ -58,7 +58,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-30T22:38:14+09:00",
+      "oldest_rss": "2026-11-02T00:09:44+09:00",
       "gap_possible": false,
       "matched": 1
     },
@@ -69,7 +69,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-08-24T23:33:24+09:00",
+      "oldest_rss": "2026-08-25T22:00:34+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-22T02:30:08+09:00",
+      "oldest_rss": "2026-12-22T03:00:31+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -102,7 +102,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-22T02:33:07+09:00",
+      "oldest_rss": "2026-11-24T03:09:22+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -135,7 +135,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-21T07:30:57+09:00",
+      "oldest_rss": "2026-12-22T01:00:26+09:00",
       "gap_possible": false,
       "matched": 9
     },
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-23T23:49:46+09:00",
+      "oldest_rss": "2026-12-24T01:34:59+09:00",
       "gap_possible": false,
       "matched": 1
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-24T22:49:02+09:00",
+      "oldest_rss": "2026-12-25T00:54:41+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -212,7 +212,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-04T01:00:36+09:00",
+      "oldest_rss": "2026-10-05T21:00:00+09:00",
       "gap_possible": false,
       "matched": 0
     }
@@ -228,8 +228,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 2,
-    "gemini_est_video_hours_today": 0.292,
+    "gemini_calls_today": 0,
+    "gemini_est_video_hours_today": 0.0,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -2311,18 +2311,9 @@
     "people": {
       "Brent Kochuba": {
         "role": "observer",
-        "count": 2,
-        "non_noise": 2,
+        "count": 1,
+        "non_noise": 1,
         "items": [
-          {
-            "at": "2026-12-25T10:10:38+09:00",
-            "url": "https://www.youtube.com/watch?v=FBlovKsdh-w",
-            "kind": "video",
-            "preview": "SANTA RALLY KICKS OFF! Can the S&P 500 Smash Through 7,400? | Thursday Dec 24 Live Trading",
-            "grade": "1차-B",
-            "published_at": "2026-12-24T18:10:37Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-25T21:10:40+09:00",
             "url": "https://www.youtube.com/watch?v=2t25NyzOFh8",
