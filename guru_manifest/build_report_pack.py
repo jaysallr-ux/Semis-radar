@@ -83,7 +83,7 @@ def in_window(feeds: dict, window: dict) -> dict:
 def reason(kind: str, e: dict, auto_urls: set) -> str:
     if kind == "x":
         if e.get("url") in auto_urls:
-            return "auto_excluded (games / bare reactions, removed by code)"
+            return "auto_excluded (games / bare reactions / no market content, removed by code)"
         if (e.get("video_transcript") or {}).get("same_as_youtube"):
             return "X clip of a YouTube appearance already covered by an earlier report"
         return "not a ledger record (see build_manifest rules)"

@@ -105,8 +105,11 @@ def apply(p: dict, s: dict, client) -> str:
     if str(s.get("id")) != p["id"] or author != p["handle"].lower() or not (
             same_start(p.get("text") or "", theirs) or same_start(p.get("text") or "", raw)):
         return "mismatch"
-    if p.get("possibly_truncated") and len(_norm(theirs)) > len(_norm(p["text"])):
-        p["full_text"], p["full_text_source"] = theirs[:MAX_TEXT], SOURCE
+    if p.get("possibly_truncated"):
+        if len(_norm(theirs)) > len(_norm(p["text"])):
+            p["full_text"], p["full_text_source"] = theirs[:MAX_TEXT], SOURCE
+        else:  # only a link was cut off: no words are missing
+            p["possibly_truncated"] = False
     if p.get("verification") != "oembed":
         return "ok"
     pics, vids = media_of(s)

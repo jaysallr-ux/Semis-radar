@@ -42,7 +42,8 @@ FIELDS_NOTE = ("A repost_bundle record holds one person's quote posts of materia
                "post it answers); resolve it with one rid and one source entry, and show only the items with substance. "
                "rid is fixed for this manifest. Every rid in records must be resolved in the report: cited by a "
                "source number [n] (several rids may share one [n] when they are the same appearance), or listed "
-               "as noise by rid. auto_excluded records are games and bare reactions removed by code; they have no "
+               "as noise by rid. auto_excluded records are games, bare reactions and (Cem Karsan only, see why) posts "
+               "without any market content or show announcements, removed by code; they have no "
                "rid and need no handling. watch_only records (people flagged watch_only, e.g. Ryan Detrick) have no rid either: "
                "they are not shown in the reading section and are checked only for their T2 trigger. "
                "staged people (collected for a coming rules version) have no rid and are not part of this report; ignore staged_count. "
@@ -88,7 +89,11 @@ def x_records(feed: dict, lo: datetime, hi: datetime) -> tuple[list[dict], list[
              "_old_quote": bool(q_at and q_at <= lo - timedelta(days=1)),
              "video": (f"{vt.get('evidence_grade')} · 검증 인용 {sum(1 for x in vt.get('quotes') or [] if x.get('speaker_verified'))}개"
                        + (" · 전사가 이번 창에 완료" if late_video else "")) if vt.get("status") == "ready" else None}
-        (auto if pi.x_noise(p) else recs).append(r)
+        if pi.x_noise(p):
+            r["why"] = p.get("off_topic")
+            auto.append(r)
+        else:
+            recs.append(r)
     return recs, auto
 
 
@@ -270,7 +275,7 @@ def build_one(feeds: dict, lower: dict, now: datetime, watch: set, staged: froze
         "watch_only_count": len(watch_only),
         "watch_only": [{k: w[k] for k in ("person", "at", "url", "preview") if w.get(k)} for w in watch_only],
         "auto_excluded_count": len(auto),
-        "auto_excluded": [{k: a[k] for k in ("person", "at", "url", "preview") if a.get(k)} for a in auto],
+        "auto_excluded": [{k: a[k] for k in ("person", "at", "url", "preview", "why") if a.get(k)} for a in auto],
     }
 
 

@@ -42,6 +42,8 @@ def _preview(text: str | None, n: int = 100) -> str:
 
 
 def x_noise(post: dict) -> bool:
+    if post.get("off_topic"):  # set by guru_x/topic_filter.py, only for accounts that opted in
+        return True
     text = post.get("text") or ""
     if WORDLE_RE.search(text):
         return True

@@ -1,18 +1,16 @@
-"""Full dry run on the real pages, no keys, nothing committed."""
-import json, sys, time
+"""Full dry run, then today's ledger built from it. No keys, nothing committed."""
+import json, sys
+from datetime import datetime
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R)); sys.path.insert(0, str(R / "guru_manifest"))
 from guru_x import fetch_x as fx
-import guru_manifest.build_manifest as bm
-old = {p["id"]: p for p in json.load(open("guru_x/data/feed_full.json"))["posts"]}
-t0 = time.time(); f = fx.run(None); print("TIME", round(time.time() - t0))
-print("FX", json.dumps(f["fx_fill"])); print("WARN", json.dumps(f["collection_warnings"], ensure_ascii=False), f["new_alerts"], f["errors"])
-n = {p["id"]: p for p in f["posts"]}
+import build_manifest as bm
+f = fx.run(None)
+print("RUN", f["data_ok"], f["errors"], f["fx_fill"], "marked", f["off_topic_marked"], [w["code"] for w in f["collection_warnings"]])
 for p in f["posts"]:
-    x = p.get("fx")
-    if not x: continue
-    rc = (p.get("reply_context") or [{}])[0]; q = p.get("quoted_post") or {}
-    print("P", x["status"], p["created_at"][5:16], p["handle"], "len", len(p["text"]), "->", len(p.get("full_text") or ""), "media", len(p.get("media") or []), "vid", len(p.get("videos") or []), "| re", rc.get("author"), repr((rc.get("text") or "")[:50]), "| q", q.get("author"), repr((q.get("text") or "")[:50]), "|", repr(p["text"][:30]) if x["status"] != "ok" else "")
-print("LOST", [i for i in old if i not in n and old[i]["handle"] != "MenthorqGL" and fx.parse_ts(old[i]["created_at"]) > fx.now_utc() - fx.timedelta(days=6, hours=20)])
-print("TEXTCHANGED", sum(1 for i in n if i in old and n[i]["text"] != old[i]["text"]))
-f2 = fx.run(None); print("FX2", json.dumps(f2["fx_fill"]), "full kept", sum(1 for p in f2["posts"] if p.get("full_text")), "of", sum(1 for p in f["posts"] if p.get("full_text")))
+    if p["handle"] == "jam_croissant": print("KAR", p["created_at"][5:16], p.get("off_topic"), (p.get("fx") or {}).get("status"), "media", (p.get("media_summary") or {}).get("status") or len(p.get("media") or []), repr(p["text"][:80]))
+print("OTHERS", [p["handle"] for p in f["posts"] if p.get("off_topic") and p["handle"] != "jam_croissant"])
+m, c = bm.build(datetime.now(bm.KST))
+print("MAN", m["expected_records"], m["auto_excluded_count"], {k: len(v) for k, v in m["by_person"].items()})
+for a in m["auto_excluded"]: print("AUTO", json.dumps(a, ensure_ascii=False))
+for s in c["sets"]: print("SET", s["set"], s["expected_records"], s["auto_excluded_count"], len([a for a in s["auto_excluded"] if a.get("why")]))
