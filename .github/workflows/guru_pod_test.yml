@@ -20,4 +20,4 @@ jobs:
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           POD_TEST_FILE: guru_pod/test_items.json
-        run: time python guru_pod/collect_pod.py
+        run: sed -i "s/\"daily_calls\": 30/\"daily_calls\": 60/" guru_pod/config.json; time python guru_pod/collect_pod.py

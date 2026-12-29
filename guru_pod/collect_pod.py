@@ -98,6 +98,10 @@ class Quota(Exception):
     pass
 
 
+class Busy(Exception):
+    """Google answered 5xx on every retry: wait for the next run, not the item's fault."""
+
+
 def load(p: Path, default):
     try:
         return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -234,9 +238,14 @@ class Gemini:
                                         {"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(mp3).decode()}}]}],
                 "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": schema}}
         for attempt in range(3):
-            self.usage["calls"] += 1
             r = requests.post(f"{GEMINI_BASE}/{model}:generateContent", json=body, timeout=420,
                               headers={"x-goog-api-key": self.key, "Content-Type": "application/json"})
+            if r.status_code in (500, 502, 503, 504):  # not answered: not a used call
+                self.usage["busy"] = self.usage.get("busy", 0) + 1
+                if attempt < 2:
+                    time.sleep(20 * (attempt + 1))
+                continue
+            self.usage["calls"] += 1
             if r.status_code == 200:
                 j = r.json()
                 um = j.get("usageMetadata") or {}
@@ -248,11 +257,8 @@ class Gemini:
                 ids = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', r.text)))
                 self.usage["last_429"] = ids[:4]
                 raise Quota(f"429 {model} {ids[:2]}")
-            if r.status_code in (500, 502, 503, 504) and attempt < 2 and self.usage["calls"] < self.cap:
-                time.sleep(20 * (attempt + 1))
-                continue
             raise RuntimeError(f"gemini http {r.status_code}")
-        raise RuntimeError("gemini failed")
+        raise Busy("gemini 5xx")
 
 
 # ---------- verification ----------
@@ -434,6 +440,8 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
         except Quota as e:
             stopped = str(e)
             res = {"status": "waiting"}
+        except Busy as e:
+            res = {"status": "waiting", "note": str(e)}
         except Exception as e:
             res = {"status": "error", "error": f"{type(e).__name__}: {e}"[:160], "tries": it["tries"] + 1}
         rec.update(res)

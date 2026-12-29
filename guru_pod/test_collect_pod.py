@@ -131,3 +131,14 @@ def test_wrong_hit_does_not_end_the_search(monkeypatch, tmp_path):
     it = {"person": "Warren Pies", "published_at": "2026-12-11T22:17:02+00:00"}
     r = cp.process(it, CB, G(), cp.FREE_MODELS, str(tmp_path))
     assert r["status"] == "ready" and r["clip"].startswith("37:35")
+
+
+def test_server_busy_is_not_a_used_call(monkeypatch):
+    class R:
+        status_code, text = 503, ""
+    monkeypatch.setattr(cp.requests, "post", lambda *a, **k: R())
+    monkeypatch.setattr(cp.time, "sleep", lambda s: None)
+    g = cp.Gemini("k", {"calls": 0}, 5)
+    with pytest.raises(cp.Busy):
+        g.ask(cp.FREE_MODELS[0], "x", b"", {})
+    assert g.usage["calls"] == 0 and g.usage["busy"] == 3
