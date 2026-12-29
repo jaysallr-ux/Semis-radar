@@ -1,21 +1,18 @@
-"""Read-only: response shape of the public FxTwitter status API for a few posts already in the feed."""
-import json, re, sys, time, requests
-feed = json.load(open("guru_x/data/feed_full.json"))["posts"]
-def shape(v, d=0):
-    if isinstance(v, dict): return {k: shape(x, d + 1) for k, x in v.items()} if d < 5 else "{}"
-    if isinstance(v, list): return [shape(v[0], d + 1)] if v else []
-    return v[:46] if isinstance(v, str) else v
-pick = [p for p in feed if p["role"] == "core" and p.get("verification") == "oembed"]
-seen = set()
-for p in pick[:60]:
-    r = requests.get(f"https://api.fxtwitter.com/2/status/{p['id']}", headers={"User-Agent": "guru-stance-watch/1.0"}, timeout=30)
-    try: s = r.json().get("status") or {}
-    except Exception: s = {}
-    if not isinstance(s, dict): s = {}
-    m = s.get("media") or {}
-    kind = ("reply" if s.get("replying_to") else "") + ("quote" if s.get("quote") else "") + ("+" + "/".join(sorted(k for k in m if m.get(k))) if m else "")
-    print("K", r.status_code, p["handle"], kind or "plain", len(p["text"]), len(s.get("text") or ""), repr(p["text"][:40]), "|", repr((s.get("text") or "")[:40]))
-    if kind not in seen and len(seen) < 7:
-        seen.add(kind)
-        print("SHAPE", kind, json.dumps({k: shape(v) for k, v in s.items() if k not in ("author",)}, ensure_ascii=False)[:2600])
-    time.sleep(0.7)
+"""Full dry run on the real pages, no keys, nothing committed."""
+import json, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from guru_x import fetch_x as fx
+import guru_manifest.build_manifest as bm
+old = {p["id"]: p for p in json.load(open("guru_x/data/feed_full.json"))["posts"]}
+t0 = time.time(); f = fx.run(None); print("TIME", round(time.time() - t0))
+print("FX", json.dumps(f["fx_fill"])); print("WARN", json.dumps(f["collection_warnings"], ensure_ascii=False), f["new_alerts"], f["errors"])
+n = {p["id"]: p for p in f["posts"]}
+for p in f["posts"]:
+    x = p.get("fx")
+    if not x: continue
+    rc = (p.get("reply_context") or [{}])[0]; q = p.get("quoted_post") or {}
+    print("P", x["status"], p["created_at"][5:16], p["handle"], "len", len(p["text"]), "->", len(p.get("full_text") or ""), "media", len(p.get("media") or []), "vid", len(p.get("videos") or []), "| re", rc.get("author"), repr((rc.get("text") or "")[:50]), "| q", q.get("author"), repr((q.get("text") or "")[:50]), "|", repr(p["text"][:30]) if x["status"] != "ok" else "")
+print("LOST", [i for i in old if i not in n and old[i]["handle"] != "MenthorqGL" and fx.parse_ts(old[i]["created_at"]) > fx.now_utc() - fx.timedelta(days=6, hours=20)])
+print("TEXTCHANGED", sum(1 for i in n if i in old and n[i]["text"] != old[i]["text"]))
+f2 = fx.run(None); print("FX2", json.dumps(f2["fx_fill"]), "full kept", sum(1 for p in f2["posts"] if p.get("full_text")), "of", sum(1 for p in f["posts"] if p.get("full_text")))

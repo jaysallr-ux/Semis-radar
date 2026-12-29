@@ -27,10 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import person_index  # noqa: E402
 
 try:
-    from guru_x import grok_source, media_vision, video_audio
+    from guru_x import fx_fill, grok_source, media_vision, video_audio
 except ImportError:  # 직접 실행 시
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from guru_x import grok_source, media_vision, video_audio
+    from guru_x import fx_fill, grok_source, media_vision, video_audio
 
 BASE = "https://api.x.com/2"
 KST = ZoneInfo("Asia/Seoul")
@@ -123,7 +123,8 @@ def write_json(path: Path, obj, compact: bool = False) -> None:
     tmp.replace(path)
 
 
-def collection_warnings(stats: dict | None, selftest: str | None, posts: list[dict], now: datetime) -> list[dict]:
+def collection_warnings(stats: dict | None, selftest: str | None, posts: list[dict], now: datetime,
+                        fx: dict | None = None) -> list[dict]:
     """Plain warnings when a free X source stops working. alert=True ones also turn the workflow red once."""
     if not stats:
         return []
@@ -139,11 +140,13 @@ def collection_warnings(stats: dict | None, selftest: str | None, posts: list[di
         out.append({"code": "oembed_blocked", "alert": True,
                     "text": "X 예비 통로(oEmbed)가 막힘. 리스트에 없는 글과 답글을 받지 못함"})
     day = [p for p in posts if now - parse_ts(p["created_at"]) <= timedelta(hours=24) and p.get("role", "core") == "core"]
-    half = sum(1 for p in day if p.get("verification") == "oembed")
+    if fx and fx.get("status") not in ("ok", "off"):
+        out.append({"code": "fx_down", "alert": False, "text": "보조 통로(FxTwitter)가 응답하지 않음. 잘린 글은 앞부분만 있음"})
+    half = sum(1 for p in day if p.get("verification") == "oembed" and (p.get("fx") or {}).get("status") != "ok")
     if half:
         out.append({"code": "text_only", "alert": False,
                     "text": f"최근 24시간 T1 글 {len(day)}개 중 {half}개는 글자만 받음 (사진, 인용, 답글 맥락 없음)"})
-    cut = sum(1 for p in day if p.get("possibly_truncated"))
+    cut = sum(1 for p in day if p.get("possibly_truncated") and not p.get("full_text"))
     if cut:
         out.append({"code": "truncated", "alert": False,
                     "text": f"최근 24시간 T1 글 {cut}개는 뒤가 잘림 (possibly_truncated=true, 전문은 링크에서 확인)"})
@@ -383,12 +386,15 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
                    or (r.get("rev", 1) >= 3 and not r.get("has_media") and not (r.get("quoted_post") or {}).get("has_media"))}
         refresh = {pid: r.get("handle") for pid, r in posts.items() if pid not in current}
         inbox, inbox_info = read_inbox(now)
-        text_only = {pid for pid, r in posts.items() if r.get("verification") == "oembed"}
+        text_only = {pid for pid, r in posts.items() if r.get("verification") == "oembed" and (r.get("fx") or {}).get("status") != "ok"}
         res = grok_source.collect(gclient, cfg, accounts, now, current, manual, refresh, inbox_ids=inbox,
                                   text_only_ids=text_only)
         for r in res["records"]:
             old_rec = posts.get(r["id"])
             if old_rec:
+                for k in ("full_text", "full_text_source", "fx"):
+                    if old_rec.get(k) and k not in r:
+                        r[k] = old_rec[k]
                 r["discovered_via"] = sorted((set(old_rec.get("discovered_via", [])) | set(r["discovered_via"])) - {"refresh"})
                 if old_rec.get("first_seen_at"):
                     r["first_seen_at"] = old_rec["first_seen_at"]
@@ -438,6 +444,12 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
             p["media_summary"] = old_ms[p["id"]]
         if not p.get("video_transcript") and p["id"] in old_vt:
             p["video_transcript"] = old_vt[p["id"]]
+    fx_stats = None
+    if provider == "free":  # before the image and video readers, so they also see what this adds
+        try:
+            fx_stats = fx_fill.fill(kept, gclient, now, cfg.get("fx_fill"))
+        except Exception as e:
+            fx_stats = {"status": f"error: {str(e)[:80]}"}
     vision_stats = media_vision.describe_posts(kept, state, now, os.environ.get("GEMINI_API_KEY") or None,
                                                cfg.get("media_vision", {}))
     try:
@@ -458,7 +470,7 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         else:
             discovery_complete = oldest <= now - timedelta(hours=24)
 
-    warnings = collection_warnings(grok_stats, selftest, kept, now) if provider == "free" else []
+    warnings = collection_warnings(grok_stats, selftest, kept, now, fx_stats) if provider == "free" else []
     was = {w.get("code") for w in old_feed.get("collection_warnings") or []}
 
     fetched_at = iso_kst(now)
@@ -493,6 +505,8 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         "free": "Post IDs discovered via X profile embed and/or Grok x_search (URLs only, Grok wording discarded). "
                 "Text, author, and time come from X syndication (single post or public list page; oEmbed fallback, "
                 "text only), verbatim. Posts over 280 characters may be cut: see possibly_truncated. "
+                "full_text (when present) is the whole post via FxTwitter, a third party: author, post ID and the "
+                "beginning were matched to the text from X. "
                 "Discovery may miss posts; absence from this feed does not mean the person posted nothing.",
     }
     feed = {
@@ -513,6 +527,7 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         "new_alerts": [w["text"] for w in warnings if w["alert"] and w["code"] not in was],
         "accounts": acc_out,
         "cost_this_run": cost,
+        "fx_fill": fx_stats,
         "media_vision": vision_stats,
         "video_audio": video_stats,
         "posts": kept,
