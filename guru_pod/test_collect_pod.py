@@ -142,3 +142,12 @@ def test_server_busy_is_not_a_used_call(monkeypatch):
     with pytest.raises(cp.Busy):
         g.ask(cp.FREE_MODELS[0], "x", b"", {})
     assert g.usage["calls"] == 0 and g.usage["busy"] == 3
+
+
+def test_stock_sentence_kept_even_if_model_omits_it():
+    talk = "The Fed is going to keep going for a while longer, I am sure. " + Q + " Housing looks soft to us in every region we track."
+    a = tr(talk, quotes=["Housing looks soft to us in every region we track."])
+    kept, _ = cp.verify(a, tr(talk), "Warren Pies", 0)
+    assert kept[0]["text"] == Q and kept[0]["about_stocks"] and not kept[1]["about_stocks"]
+    assert cp.STOCK_RE.search(cp.norm("For now, we are at benchmark weight equities."))
+    assert cp.STOCK_RE.search(cp.norm("the S&P 500 makes new lows"))

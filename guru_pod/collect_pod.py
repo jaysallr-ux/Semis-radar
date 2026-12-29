@@ -54,6 +54,12 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; guru-pod/1.0)"}
 FREE_MODELS = ("models/gemini-3.5-flash-lite", "models/gemini-3.1-flash-lite")
 QUOTE_MATCH = 90
 ID_BASES = {"introduced_by_host", "addressed_by_name", "self_introduction"}
+# Sentences about stock direction or weight are taken by code, so the model cannot leave the decisive one out.
+STOCK_RE = re.compile(
+    r"\b(new lows?|new highs?|all time high|s and p|s p 500|benchmark weight|over ?weight|under ?weight|market weight|"
+    r"equity (?:exposure|weight|allocation|upside|market)|equities|stocks|stock market|capitulation|sell ?offs?|correction|"
+    r"bear market|bull market|bottom|downgrad\w*|upgrad\w*|nasdaq|straight line down|markets sell)\b")
+MAX_QUOTES = 12
 ACCESS = "공식 방송 음성(CNBC 팟캐스트 RSS)"
 
 LOCATE_SCHEMA = {"type": "OBJECT", "properties": {
@@ -271,6 +277,16 @@ def identified(tr: dict, person: str) -> bool:
     return any(is_person(s.get("name"), person) and s.get("basis") in ID_BASES for s in tr.get("speakers") or [])
 
 
+def stock_sentences(tr: dict, person: str) -> list[str]:
+    out = []
+    for t in tr.get("turns") or []:
+        if is_person(t.get("speaker"), person):
+            for x in re.split(r"(?<=[.?!])\s+", t.get("text", "")):
+                if len(norm(x)) >= 40 and STOCK_RE.search(norm(x)):
+                    out.append(x.strip())
+    return out
+
+
 def host_named(tr: dict, person: str) -> bool:
     """The transcript itself must show someone else saying the name; the model's own claim is not enough."""
     last = person.lower().split()[-1]
@@ -282,11 +298,14 @@ def verify(a: dict, b: dict, person: str, clip_start: float) -> tuple[list[dict]
     from rapidfuzz import fuzz
     ta, tb = own_text(a, person), own_text(b, person)
     named = all(identified(x, person) and host_named(x, person) for x in (a, b))
-    kept, rejected, turns = [], 0, a.get("turns") or []
-    for q in (a.get("quotes") or [])[:12]:
+    kept, rejected, turns, seen = [], 0, a.get("turns") or [], []
+    for q in stock_sentences(a, person) + (a.get("quotes") or [])[:12]:
         nq = norm(q)
-        if len(nq) < 40:
+        if len(nq) < 40 or any(nq in x or x in nq for x in seen):
             continue
+        if len(kept) >= MAX_QUOTES:
+            break
+        seen.append(nq)
         # numbers must agree exactly: "7,500" heard as "7,700" would still score above 90
         nums = re.findall(r"\d+", nq)
         ma = fuzz.partial_ratio(nq, ta) if len(ta) >= len(nq) else 0
@@ -300,7 +319,7 @@ def verify(a: dict, b: dict, person: str, clip_start: float) -> tuple[list[dict]
                   key=lambda i: fuzz.partial_ratio(nq, norm(turns[i]["text"])), default=None)
         t0 = secs(turns[idx]["t"]) if idx is not None else None
         before = next((t["text"] for t in reversed(turns[:idx or 0]) if not is_person(t.get("speaker"), person)), "")
-        kept.append({"text": q.strip()[:300], "t": clock(clip_start + t0) if t0 is not None else None,
+        kept.append({"text": q.strip()[:300], "about_stocks": bool(STOCK_RE.search(nq)), "t": clock(clip_start + t0) if t0 is not None else None,
                      "asked": before.strip()[-200:], "second_transcript_match": round(mb, 1), "speaker_verified": True})
     return kept, rejected
 
