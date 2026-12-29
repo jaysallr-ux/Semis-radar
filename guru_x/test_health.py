@@ -55,12 +55,19 @@ def test_issue_life():
     ok, down = bad()[0], bad({"list": "blocked_403"})[0]
     both = bad({"list": "blocked_403"}, "oembed fail")[0]
     assert go(ok) == "nothing to report" and not hub.issues
-    assert go(down) == "opened: list" and hub.issues[0]["assignees"] == ["owner"] and "blocked_403" in hub.issues[0]["body"]
+    assert go(down) == "opened: list" and "@owner" in hub.issues[0]["body"] and "blocked_403" in hub.issues[0]["body"]
     assert go(down, hours=12) == "already reported"
     assert go(both, hours=24) == "updated: list,oembed"
     assert go(both, hours=36) == "already reported" and go(both, days=5) == "updated: list,oembed"
     assert go(bad(fx=False)[0], days=5) == "nothing to report" and hub.issues[0]["state"] == "open"
     assert go(ok, days=6) == "closed" and hub.issues[0]["state"] == "closed"
+
+
+def test_duplicates_are_closed():
+    hub = Hub()
+    hub.issues = [{"title": h.TITLE, "body": f"x {h.MARK}list|{NOW.isoformat()} -->", "number": n, "state": "open", "user": {"type": "Bot"}} for n in (2, 1)]
+    assert h.sync(bad({"list": "blocked_403"})[0], hub, "owner", NOW) == "already reported"
+    assert [x for x in hub.log if x[0] == "PATCH"] == [("PATCH", "/issues/1")]
 
 
 def test_someone_elses_issue_is_left_alone():

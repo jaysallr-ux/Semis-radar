@@ -1,8 +1,8 @@
 """Is each free X source still working, and tell the owner when one is not.
 
 check()      every run: asks each source for something it must be able to answer, remembers since when it fails.
-main()       workflow step: keeps one GitHub issue open while something is broken, assigned to the owner so GitHub
-             mails him. Says when it changes, reminds every 3 days, closes the issue by itself when all is well again.
+main()       workflow step: keeps one GitHub issue open while something is broken, mentioning the owner so GitHub
+             mails him (checked 2026-12-29). Says when it changes, reminds every 3 days, closes the issue by itself when all is well again.
 """
 from __future__ import annotations
 
@@ -97,6 +97,8 @@ def sync(health: dict, api: Callable, owner: str, now: datetime) -> str:
     mine = [i for i in api("GET", "/issues", state="open", per_page=100)
             if i.get("title") == TITLE and MARK in (i.get("body") or "") and (i.get("user") or {}).get("type") == "Bot"]
     cur = mine[0] if mine else None
+    for extra in mine[1:]:  # GitHub's list can lag a few seconds, so two runs close together may both open one
+        api("PATCH", f"/issues/{extra['number']}", state="closed")
     if not broken:
         # a source that failed once but is still below its threshold is not a recovery
         if not cur or any(not h["ok"] for h in health.values()):
@@ -107,7 +109,7 @@ def sync(health: dict, api: Callable, owner: str, now: datetime) -> str:
     key = ",".join(sorted(broken))
     text = body(broken, health, owner) + f"\n\n{MARK}{key}|{now.isoformat(timespec='seconds')} -->"
     if not cur:
-        api("POST", "/issues", title=TITLE, body=text, assignees=[owner])
+        api("POST", "/issues", title=TITLE, body=text)  # the @mention in the text is what mails him
         return f"opened: {key}"
     was, _, at = cur["body"].split(MARK, 1)[1].split(" -->")[0].partition("|")
     if was == key and _ts(at) and now - _ts(at) < REMIND:
