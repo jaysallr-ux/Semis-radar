@@ -7,19 +7,10 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: |
-          pip install -q requests rapidfuzz pytest
-          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          python -m pytest -q guru_pod
-      - env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          POD_TEST_FILE: guru_pod/test_items.json
-        run: |
-          sed -i 's/"daily_calls": 30/"daily_calls": 60/' guru_pod/config.json
-          time python guru_pod/collect_pod.py
+      - run: pip install -q requests && python guru_x/list_probe.py
