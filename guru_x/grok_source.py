@@ -5,8 +5,9 @@
 - Grok(xAI) x_search (XAI_API_KEY 있을 때만). Grok 이 쓴 문장은 쓰지 않고 출처 URL 만 뽑는다
 
 검증 (그 글이 진짜 그 사람 글인가, 원문은 뭔가)
-- 1순위 X syndication tweet-result: 작성자, 정확한 시각, 원문, 답글/인용 여부
-- 2순위 X oEmbed: 작성자, 원문 HTML (시각은 게시물 ID snowflake 로 계산)
+- 1순위 X syndication tweet-result: 작성자, 정확한 시각, 원문, 답글/인용 여부 (2026-12-19 KST 부터 전부 403)
+- 2순위 X syndication 공개 리스트 화면: 작성자, 원문, 사진, 영상, 인용 글. 최근 약 60개만, 280자 넘는 글은 잘림
+- 3순위 X oEmbed: 작성자, 원문 HTML (시각은 게시물 ID snowflake 로 계산). 글자만 나옴
 작성자가 추적 대상 핸들과 다르면 버린다. 남에게 단 답글도 버린다.
 """
 
@@ -100,6 +101,30 @@ def oembed_text(html: str) -> str:
     return htmllib.unescape(body).strip()
 
 
+TAIL_LINK_RE = re.compile(r"(?:\s*(?:https?://\S+|pic\.(?:twitter|x)\.com/\S+))+\s*$")
+
+
+def looks_cut(text: str) -> bool:
+    """X shortens posts over 280 characters to text ending in an ellipsis, often followed by a link."""
+    body = TAIL_LINK_RE.sub("", text or "").rstrip()
+    return len(body) >= 200 and body.endswith(("…", "..."))
+
+
+def from_list(t: dict) -> dict:
+    """A tweet from the public list page in the shape of a syndication tweet-result, so one reader handles both.
+    The list page keeps media under extended_entities, the quoted post under quoted_status, the text in full_text."""
+    media = (t.get("extended_entities") or {}).get("media") or (t.get("entities") or {}).get("media") or []
+    out = {k: t.get(k) for k in ("id_str", "user", "entities", "in_reply_to_screen_name", "in_reply_to_status_id_str",
+                                 "note_tweet") if t.get(k)}
+    out["text"] = t.get("full_text") or t.get("text") or ""
+    out["created_at"] = snowflake_time(t["id_str"])
+    out["mediaDetails"] = [m for m in media if isinstance(m, dict) and m.get("media_url_https")]
+    q = t.get("quoted_status")
+    if isinstance(q, dict) and q.get("id_str"):
+        out["quoted_tweet"] = from_list({k: v for k, v in q.items() if k != "quoted_status"})
+    return out
+
+
 def media_list(syn: dict) -> list[dict]:
     """Image URLs from a syndication tweet: photos, plus the poster frame of a video/GIF (kind marks which)."""
     out, seen = [], set()
@@ -147,6 +172,7 @@ class GrokOembed:
         self.api_key = api_key
         self._post = http_post or self._requests_post
         self._get = http_get or self._requests_get
+        self.list_tweets: dict[str, dict] = {}  # posts on the public list page (reposts skipped), syndication shape
 
     def _requests_post(self, url: str, payload: dict) -> tuple[int, dict]:
         r = requests.post(url, json=payload, headers={"Authorization": f"Bearer {self.api_key}"}, timeout=180)
@@ -192,6 +218,10 @@ class GrokOembed:
             all_ids.append(int(t["id_str"]))
             if t.get("retweeted_status"):
                 continue
+            try:
+                self.list_tweets[t["id_str"]] = from_list(t)
+            except Exception:  # an unexpected shape costs this post's media, never the post or the run
+                pass
             out.append((t["id_str"], (t.get("user") or {}).get("screen_name") or ""))
         self.list_oldest = snowflake_time(str(min(all_ids))) if all_ids else None
         return out, f"ok ({len(entries)} entries)"
@@ -269,7 +299,7 @@ def reply_context(client: GrokOembed, syn: dict, depth: int = 2) -> list[dict]:
         pid = cur.get("in_reply_to_status_id_str")
         if not pid:
             break
-        par = client.syndication(pid)
+        par = client.syndication(pid) or client.list_tweets.get(pid)
         if not par:
             chain.append({"id": pid, "author": cur.get("in_reply_to_screen_name"), "available": False,
                           "url": f"https://x.com/{cur.get('in_reply_to_screen_name') or 'i'}/status/{pid}"})
@@ -284,55 +314,65 @@ def reply_context(client: GrokOembed, syn: dict, depth: int = 2) -> list[dict]:
     return chain
 
 
+def record_from(client: GrokOembed, post_id: str, syn: dict, by_handle: dict, via: str = "tweet_result") -> tuple[dict | None, str]:
+    """Feed record from a syndication tweet. via = which syndication page it came from (tweet_result or list_page)."""
+    h = (syn.get("user") or {}).get("screen_name") or ""
+    acc = by_handle.get(h.lower())
+    if not acc:
+        return None, "rejected_author"
+    reply_to = syn.get("in_reply_to_screen_name")
+    reply_other = bool(reply_to) and reply_to.lower() != h.lower()
+    note = (((syn.get("note_tweet") or {}).get("note_tweet_results") or {}).get("result") or {}).get("text")
+    text = htmllib.unescape(note or syn.get("text") or "").strip()
+    qt = syn.get("quoted_tweet") or {}
+    quoted = qt.get("id_str")
+    quoted_post = None
+    if quoted:
+        qnote = (((qt.get("note_tweet") or {}).get("note_tweet_results") or {}).get("result") or {}).get("text")
+        qauthor = (qt.get("user") or {}).get("screen_name")
+        qtext = htmllib.unescape(qnote or qt.get("text") or "").strip()
+        quoted_post = {
+            "id": quoted,
+            "author": qauthor,
+            "created_at": qt.get("created_at") or snowflake_time(quoted),
+            "url": f"https://x.com/{qauthor or 'i'}/status/{quoted}",
+            "text": qtext,
+            "available": bool(qtext),
+            "possibly_truncated": (not qnote) and looks_cut(qtext),
+            "has_media": bool(qt.get("photos") or qt.get("mediaDetails") or qt.get("video")),
+            "media": media_list(qt),
+            "videos": video_list(qt),
+        }
+    links = [u.get("expanded_url") for u in ((syn.get("entities") or {}).get("urls") or []) if u.get("expanded_url")]
+    return {
+        "id": post_id, "person": acc["person"], "handle": acc["handle"], "tier": acc["tier"], "role": acc.get("role", "core"),
+        "author_id": (syn.get("user") or {}).get("id_str"),
+        "created_at": syn.get("created_at") or snowflake_time(post_id),
+        "url": f"https://x.com/{acc['handle']}/status/{post_id}",
+        "text": text, "quoted_post_id": quoted, "quoted_post": quoted_post, "links": links,
+        "has_media": bool(syn.get("photos") or syn.get("mediaDetails") or syn.get("video")), "thread": [],
+        "media": media_list(syn),
+        "videos": video_list(syn),
+        "is_self_reply": bool(reply_to) and not reply_other,
+        "is_reply_to_other": reply_other,
+        "reply_context": reply_context(client, syn) if reply_to else [],
+        "verification": "syndication",
+        "verified_via": via,
+        "rev": 5,
+        "possibly_truncated": (not note) and looks_cut(text),
+    }, ("reply_other" if reply_other else "list_page" if via == "list_page" else "syndication")
+
+
 def verify(client: GrokOembed, post_id: str, hint: str | None, by_handle: dict) -> tuple[dict | None, str]:
-    """Returns (record or None, outcome). outcome: syndication / reply_other / oembed / rejected_author / failed.
+    """Returns (record or None, outcome). outcome: syndication / list_page / reply_other / oembed / rejected_author / failed.
     Replies to other accounts are kept (outcome reply_other) with the answered posts in reply_context: tracked
     people disclose trades and views in replies."""
     syn = client.syndication(post_id)
     if syn:
-        h = (syn.get("user") or {}).get("screen_name") or ""
-        acc = by_handle.get(h.lower())
-        if not acc:
-            return None, "rejected_author"
-        reply_to = syn.get("in_reply_to_screen_name")
-        reply_other = bool(reply_to) and reply_to.lower() != h.lower()
-        note = (((syn.get("note_tweet") or {}).get("note_tweet_results") or {}).get("result") or {}).get("text")
-        text = htmllib.unescape(note or syn.get("text") or "").strip()
-        qt = syn.get("quoted_tweet") or {}
-        quoted = qt.get("id_str")
-        quoted_post = None
-        if quoted:
-            qnote = (((qt.get("note_tweet") or {}).get("note_tweet_results") or {}).get("result") or {}).get("text")
-            qauthor = (qt.get("user") or {}).get("screen_name")
-            qtext = htmllib.unescape(qnote or qt.get("text") or "").strip()
-            quoted_post = {
-                "id": quoted,
-                "author": qauthor,
-                "created_at": qt.get("created_at") or snowflake_time(quoted),
-                "url": f"https://x.com/{qauthor or 'i'}/status/{quoted}",
-                "text": qtext,
-                "available": bool(qtext),
-                "has_media": bool(qt.get("photos") or qt.get("mediaDetails") or qt.get("video")),
-                "media": media_list(qt),
-                "videos": video_list(qt),
-            }
-        links = [u.get("expanded_url") for u in ((syn.get("entities") or {}).get("urls") or []) if u.get("expanded_url")]
-        return {
-            "id": post_id, "person": acc["person"], "handle": acc["handle"], "tier": acc["tier"], "role": acc.get("role", "core"),
-            "author_id": (syn.get("user") or {}).get("id_str"),
-            "created_at": syn.get("created_at") or snowflake_time(post_id),
-            "url": f"https://x.com/{acc['handle']}/status/{post_id}",
-            "text": text, "quoted_post_id": quoted, "quoted_post": quoted_post, "links": links,
-            "has_media": bool(syn.get("photos") or syn.get("mediaDetails") or syn.get("video")), "thread": [],
-            "media": media_list(syn),
-            "videos": video_list(syn),
-            "is_self_reply": bool(reply_to) and not reply_other,
-            "is_reply_to_other": reply_other,
-            "reply_context": reply_context(client, syn) if reply_to else [],
-            "verification": "syndication",
-            "rev": 5,
-            "possibly_truncated": (not note) and (text.endswith("…") or text.endswith("...")),
-        }, ("reply_other" if reply_other else "syndication")
+        return record_from(client, post_id, syn, by_handle)
+    listed = client.list_tweets.get(post_id)
+    if listed and listed.get("text"):
+        return record_from(client, post_id, listed, by_handle, via="list_page")
     emb = client.oembed(post_id, hint)
     if not emb:
         return None, "failed"
@@ -348,21 +388,23 @@ def verify(client: GrokOembed, post_id: str, hint: str | None, by_handle: dict) 
         "text": text, "quoted_post_id": None, "quoted_post": None, "links": [], "thread": [], "is_self_reply": None,
         "verification": "oembed",
         "rev": 3,
-        "possibly_truncated": text.endswith("…") or text.endswith("..."),
+        "possibly_truncated": looks_cut(text),
     }, "oembed"
 
 
 def collect(client: GrokOembed, cfg: dict, accounts: list[dict], now: datetime, known_ids: set[str],
             manual_ids: dict[str, str | None] | None = None,
             refresh_ids: dict[str, str | None] | None = None,
-            inbox_ids: dict[str, str | None] | None = None) -> dict:
+            inbox_ids: dict[str, str | None] | None = None,
+            text_only_ids: set[str] | None = None) -> dict:
     """Free discovery (profile embed) + optional Grok discovery, then free verification.
+    text_only_ids: known posts stored from oEmbed; re-read once when the list page shows them with media and quote.
     Returns {"records", "cost", "stats", "discovered_by_handle"}. Grok failure is recorded, not raised."""
     g = cfg.get("grok", {})
     by_handle = {a["handle"].lower(): a for a in accounts}
     window = timedelta(days=cfg.get("window_days", 7))
     stats = {"list": None, "timeline": {}, "grok": None, "manual": len(manual_ids or {}), "urls_found": 0, "already_known": 0, "too_old": 0,
-             "verified_syndication": 0, "verified_oembed": 0, "rejected_author": 0, "reply_other_kept": 0, "verify_failed": 0}
+             "verified_syndication": 0, "verified_list": 0, "upgraded_from_list": 0, "verified_oembed": 0, "rejected_author": 0, "reply_other_kept": 0, "verify_failed": 0}
     found: dict[str, str | None] = {}
     sources: dict[str, set] = {}
 
@@ -429,17 +471,27 @@ def collect(client: GrokOembed, cfg: dict, accounts: list[dict], now: datetime, 
     for pid, hint in found.items():
         if pid in known_ids:
             stats["already_known"] += 1
+            listed = client.list_tweets.get(pid)
+            if pid in (text_only_ids or ()) and listed and listed.get("text"):
+                rec, _ = record_from(client, pid, listed, by_handle, via="list_page")
+                if rec:
+                    stats["upgraded_from_list"] += 1
+                    rec["discovered_via"] = sorted(sources.get(pid, []))
+                    records.append(rec)
             continue
         if now - datetime.fromisoformat(snowflake_time(pid).replace("Z", "+00:00")) > window:
             stats["too_old"] += 1
             continue
         rec, outcome = verify(client, pid, hint, by_handle)
-        key = {"syndication": "verified_syndication", "oembed": "verified_oembed", "rejected_author": "rejected_author",
+        key = {"syndication": "verified_syndication", "list_page": "verified_list", "oembed": "verified_oembed", "rejected_author": "rejected_author",
                "reply_other": "reply_other_kept", "failed": "verify_failed"}[outcome]
         stats[key] += 1
         if rec:
             rec["discovered_via"] = sorted(sources.get(pid, []))
             records.append(rec)
+    listed = list(client.list_tweets.values())
+    stats["list_posts"] = len(listed)
+    stats["list_with_media_or_quote"] = sum(1 for t in listed if t.get("mediaDetails") or t.get("quoted_tweet"))
     return {"records": records, "cost": cost, "stats": stats}
 
 
