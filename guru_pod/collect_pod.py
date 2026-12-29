@@ -342,7 +342,9 @@ def process(item: dict, episodes: list[dict], gem: Gemini, models: tuple[str, st
         found = locate(gem, models[0], small, total, ep["show"], person, alias, tmp)
         if not found:
             continue
-        start, end = max(0.0, found[0] - 45), min(total, found[1] + 45, found[0] + 1500)
+        # the model often ends a segment too early, so at least eight minutes from the introduction are kept
+        start = max(0.0, found[0] - 45)
+        end = min(total, max(found[1] + 60, found[0] + 480), found[0] + 1500)
         clip = os.path.join(tmp, "c.mp3")
         ffmpeg("-ss", f"{start:.1f}", "-t", f"{end - start:.1f}", "-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", clip)
         audio = Path(clip).read_bytes()
