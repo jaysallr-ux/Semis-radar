@@ -1,25 +1,13 @@
 {
   "schema": "guru-pod/v1",
-  "generated_at": "2026-12-29T17:04:54+09:00",
+  "generated_at": "2026-12-30T04:52:02+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Official CNBC podcast RSS audio, only for episodes where guru_web found a cnbc.com/video page naming the person. quotes were written down by two separate models and match (numbers exactly). t = time in the episode; inserted ads can shift it by up to a few minutes. asked = the words just before, for context. No direction is given: in the trial the model's reading of it changed from run to run. Audio and transcripts are not stored.",
   "new_statement_clock": "evidence_ready_at",
   "gemini": {
-    "date": "2026-12-29",
-    "calls": 18,
-    "by_model": {
-      "models/gemini-3.5-transcribe": 16,
-      "models/gemini-3.5-flash-lite": 2
-    },
-    "last_429": [
-      "GenerateContentInputTokensPerModelPerMinute-FreeTier"
-    ],
-    "limits_seen": [
-      "GenerateContentInputTokensPerModelPerMinute-FreeTier=10000",
-      "GenerateRequestsPerDayPerProjectPerModel-FreeTier=25"
-    ],
-    "busy": 3,
+    "date": "2026-12-30",
+    "calls": 0,
     "daily_cap": 30,
     "stopped": null
   },
@@ -170,28 +158,6 @@
       "tries": 0,
       "evidence_ready_at": "2026-12-29T17:04:54+09:00",
       "evidence_basis": "공식 방송 음성(CNBC 팟캐스트 RSS)"
-    },
-    {
-      "person": "Katie Stockton",
-      "tier": 4,
-      "role": "observer",
-      "title": "Katie Stockton explains why this electronic design automation company is catching her attention",
-      "article_url": "https://www.cnbc.com/video/2026/12/22/katie-stockton-explains-why-this-electronic-design-automation-company-is-catching-her-attention.html",
-      "published_at": "2026-12-22T18:56:07+00:00",
-      "status": "person_not_found",
-      "searched": [
-        {
-          "episode": "CNBC Investing Club: Cramer's Morning Take on AMD",
-          "words": 477,
-          "name_heard_at": []
-        },
-        {
-          "episode": "U.S.-China Trade Truce, AI Stocks and the 2027 Market Outlook",
-          "words": 8443,
-          "name_heard_at": []
-        }
-      ],
-      "tries": 1
     }
   ]
 }
