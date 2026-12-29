@@ -26,6 +26,9 @@ VIDEO = {"media": [{"type": "video", "media_url_https": "https://pbs.twimg.com/v
                                            {"content_type": "video/mp4", "url": "https://video.twimg.com/lo.mp4", "bitrate": 1}]}}]}
 
 
+OEMBED: dict[str, str] = {}
+
+
 def client(tweets, list_status=200):
     page = '<script id="__NEXT_DATA__" type="application/json">%s</script>' % json.dumps(
         {"props": {"pageProps": {"timeline": {"entries": [{"content": {"tweet": t}} for t in tweets]}}}})
@@ -36,7 +39,7 @@ def client(tweets, list_status=200):
         if "tweet-result" in url:
             return 403, {"raw": ""}
         i = params["url"].rsplit("/", 1)[1]
-        return 200, {"html": f"<p>oembed {i}</p>", "author_url": "https://twitter.com/jam_croissant"}
+        return 200, {"html": f"<p>{OEMBED.get(i, 'oembed ' + i)}</p>", "author_url": "https://twitter.com/jam_croissant"}
     return g.GrokOembed(None, http_get=get)
 
 
@@ -76,6 +79,15 @@ def test_cut_marker():
     long = "a" * 250
     assert g.looks_cut(long + "… https://t.co/x pic.twitter.com/y") and g.looks_cut(long + "…")
     assert not g.looks_cut("Hmm…") and not g.looks_cut(long) and not g.looks_cut(long + " https://t.co/x")
+
+
+def test_unmarked_cut_on_list_page():
+    a, b, c, q = pid(1), pid(2), pid(3), pid(9)
+    body = "a" * 270
+    OEMBED.update({a: body + "… https://t.co/x", b: body})
+    r = {x["id"]: x for x in run([tw(a, body + " https://t.co/z"), tw(b, body), tw(c, "hi", quoted_status=tw(q, body, who="o"))])["records"]}
+    assert r[a]["possibly_truncated"] is True and r[b]["possibly_truncated"] is False and r[c]["possibly_truncated"] is False
+    assert r[c]["quoted_post"]["possibly_truncated"] is True
 
 
 def codes(stats, st="syndication fail, oembed ok", posts=()):
