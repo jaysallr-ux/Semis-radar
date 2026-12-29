@@ -55,7 +55,7 @@ def test_issue_life():
     ok, down = bad()[0], bad({"list": "blocked_403"})[0]
     both = bad({"list": "blocked_403"}, "oembed fail")[0]
     assert go(ok) == "nothing to report" and not hub.issues
-    assert go(down) == "opened: list" and hub.issues[0]["assignees"] == ["owner"] and "blocked_403" in hub.issues[0]["body"]
+    assert go(down) == "opened: list" and "@owner" in hub.issues[0]["body"] and "blocked_403" in hub.issues[0]["body"]
     assert go(down, hours=12) == "already reported"
     assert go(both, hours=24) == "updated: list,oembed"
     assert go(both, hours=36) == "already reported" and go(both, days=5) == "updated: list,oembed"

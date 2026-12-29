@@ -105,7 +105,7 @@ jobs:
           done
           exit 1
 
-      # One GitHub issue, assigned to the owner (GitHub mails him), open only while a source is broken.
+      # One GitHub issue that mentions the owner (GitHub mails him), open only while a source is broken.
       # A red run alone would not reach him: the morning runs are started by the github-actions bot.
       - name: Report broken X sources
         if: steps.guard.outputs.run == 'true'

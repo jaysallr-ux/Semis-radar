@@ -1,8 +1,8 @@
 """Is each free X source still working, and tell the owner when one is not.
 
 check()      every run: asks each source for something it must be able to answer, remembers since when it fails.
-main()       workflow step: keeps one GitHub issue open while something is broken, assigned to the owner so GitHub
-             mails him. Says when it changes, reminds every 3 days, closes the issue by itself when all is well again.
+main()       workflow step: keeps one GitHub issue open while something is broken, mentioning the owner so GitHub
+             mails him (checked 2026-12-29). Says when it changes, reminds every 3 days, closes the issue by itself when all is well again.
 """
 from __future__ import annotations
 
@@ -109,7 +109,7 @@ def sync(health: dict, api: Callable, owner: str, now: datetime) -> str:
     key = ",".join(sorted(broken))
     text = body(broken, health, owner) + f"\n\n{MARK}{key}|{now.isoformat(timespec='seconds')} -->"
     if not cur:
-        api("POST", "/issues", title=TITLE, body=text, assignees=[owner])
+        api("POST", "/issues", title=TITLE, body=text)  # the @mention in the text is what mails him
         return f"opened: {key}"
     was, _, at = cur["body"].split(MARK, 1)[1].split(" -->")[0].partition("|")
     if was == key and _ts(at) and now - _ts(at) < REMIND:
