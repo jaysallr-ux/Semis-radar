@@ -1,0 +1,23 @@
+name: guru-pod-test
+on:
+  push:
+    branches: ["test/guru-pod"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q requests rapidfuzz pytest
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python -m pytest -q guru_pod
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POD_TEST_FILE: guru_pod/test_items.json
+        run: time python guru_pod/collect_pod.py
