@@ -7,7 +7,8 @@ clips never reach YouTube. The same broadcast is published, free, in CNBC's own 
 What it does
 1. Trigger: cnbc.com/video items already in guru_web/data/web_feed.json (tracked person named in the headline).
 2. Episode: the official RSS episode of the same show and US date. Nothing else is downloaded.
-3. Locate: one Gemini call finds where the person speaks. Only that part is cut out.
+3. Locate: the episode is heard in 10-minute pieces until the person is found. Only that part is cut out. (One call
+   for a whole 43-minute episode missed the guest or got the times wrong in the 2026-12-29 trial.)
 4. Transcribe twice, with two different models. A quote is kept only if both transcripts contain it
    (>= QUOTE_MATCH) in the person's own turns and the host named the person on air.
 
@@ -74,13 +75,15 @@ TRANSCRIPT_SCHEMA = {"type": "OBJECT", "properties": {
     "required": ["speakers", "turns", "quotes", "direction_hint"]}
 
 LOCATE_PROMPT = (
-    "This is a full episode of the CNBC show {show}. Find every part where {person} is a guest and speaks. "
-    "A host must introduce or address this person by name; never identify anyone from voice alone. "
+    "This is a 10-minute piece of the CNBC show {show}. Find every part where {person}{alias} is a guest and speaks. "
+    "The name may be spelled differently by ear. A host must introduce or address this person by name; never identify "
+    "anyone from voice alone. The piece may start or end in the middle of the interview. "
     "Return speaks (true/false) and segments: start and end as mm:ss from the beginning of this audio, covering the "
     "host's introduction through the end of the conversation with {person}, and host_words = the host's exact words "
-    "that name {person}. If {person} is only mentioned, speaks=false and segments=[].")
+    "that name {person}. If {person} is only mentioned or announced for later, speaks=false and segments=[].")
 TRANSCRIPT_PROMPT = (
-    "Transcribe this CNBC interview clip word for word in English. Do not summarize, correct or shorten.\n"
+    "The guest {person}{alias} is on this CNBC clip; write the name exactly so when the host says it. "
+    "Transcribe the clip word for word in English. Do not summarize, correct or shorten.\n"
     "- speakers: everyone who speaks, name (\"unknown\" if not named on air) and basis. Never identify anyone from "
     "voice alone.\n"
     "- turns: the whole conversation in order; speaker, t = start as m:ss in this clip, text = exact words.\n"
@@ -301,29 +304,49 @@ def page_text(url: str) -> str:
         return ""
 
 
+def locate(gem: Gemini, model: str, src: str, total: float, show: str, person: str, alias: str, tmp: str,
+           piece: int = 600, overlap: int = 30) -> tuple[float, float] | None:
+    """Start and end of the person's appearance. Goes on one piece past the first hit when the talk runs to its edge."""
+    prompt, part = LOCATE_PROMPT.format(show=show, person=person, alias=alias), os.path.join(tmp, "p.mp3")
+    span, at = None, 0.0
+    while at < total - 20:
+        length = min(piece + overlap, total - at)
+        ffmpeg("-ss", f"{at:.1f}", "-t", f"{length:.1f}", "-i", src, "-c", "copy", part)
+        loc = gem.ask(model, prompt, Path(part).read_bytes(), LOCATE_SCHEMA)
+        segs = [(secs(s["start"]), secs(s["end"])) for s in loc.get("segments") or [] if s.get("host_words") or span]
+        segs = [(a, min(b, length)) for a, b in segs if a is not None and b is not None and 0 <= a < b and a < length]
+        if loc.get("speaks") and segs:
+            lo, hi = at + min(a for a, _ in segs), at + max(b for _, b in segs)
+            span = (min(span[0], lo), max(span[1], hi)) if span else (lo, hi)
+            if hi < at + length - 60:
+                return span
+        elif span:
+            return span
+        at += piece
+    return span
+
+
 def process(item: dict, episodes: list[dict], gem: Gemini, models: tuple[str, str], tmp: str) -> dict:
     person, page_at = item["person"], ts(item["published_at"])
     cands = rank_episodes(episodes, page_at, item.get("page_text", ""))
     if not cands:
         return {"status": "no_episode_yet"}
+    alias = f" ({item['alias']})" if item.get("alias") else ""
     tried = []
     for ep in cands[:2]:
         src, small = os.path.join(tmp, "e.mp3"), os.path.join(tmp, "s.mp3")
         download(ep["audio"], src)
         ffmpeg("-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "24k", small)
         total = duration_of(small)
-        loc = gem.ask(models[0], LOCATE_PROMPT.format(show=ep["show"], person=person), Path(small).read_bytes(), LOCATE_SCHEMA)
         tried.append(ep["title"])
-        segs = [(secs(s["start"]), secs(s["end"])) for s in loc.get("segments") or [] if s.get("host_words")]
-        segs = [(a, b) for a, b in segs if a is not None and b is not None and 0 <= a < b and a < total]
-        if not loc.get("speaks") or not segs:
+        found = locate(gem, models[0], small, total, ep["show"], person, alias, tmp)
+        if not found:
             continue
-        start = max(0.0, min(a for a, _ in segs) - 60)
-        end = min(total, max(b for _, b in segs) + 60, start + 1500)
+        start, end = max(0.0, found[0] - 45), min(total, found[1] + 45, found[0] + 1500)
         clip = os.path.join(tmp, "c.mp3")
         ffmpeg("-ss", f"{start:.1f}", "-t", f"{end - start:.1f}", "-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", clip)
         audio = Path(clip).read_bytes()
-        prompt = TRANSCRIPT_PROMPT.format(person=person)
+        prompt = TRANSCRIPT_PROMPT.format(person=person, alias=alias)
         a = gem.ask(models[0], prompt, audio, TRANSCRIPT_SCHEMA)
         b = gem.ask(models[1], prompt, audio, TRANSCRIPT_SCHEMA)
         quotes, rejected = verify(a, b, person, start)
@@ -332,7 +355,7 @@ def process(item: dict, episodes: list[dict], gem: Gemini, models: tuple[str, st
                 "episode_url": ep["audio"].split("?")[0], "episode_published_at": ep["published_at"].isoformat(),
                 "broadcast_date_et": page_at.astimezone(ET_ZONE).date().isoformat(), "clip": f"{clock(start)}-{clock(end)}",
                 "speaker_basis": sorted({s["basis"] for s in a["speakers"] + b["speakers"] if is_person(s["name"], person)}),
-                "quotes": quotes, "quotes_rejected": rejected, "transcribers": list(models),
+                "quotes": quotes, "quotes_rejected": rejected, "own_words_heard": [len(own_text(a, person).split()), len(own_text(b, person).split())], "transcribers": list(models),
                 "direction_hint": a.get("direction_hint") if same else "mixed"}
     return {"status": "person_not_found", "tried": tried}
 
@@ -343,7 +366,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
     state = load(STATE_PATH, {}) if test_items is None else {}
     day = now.astimezone(KST).date().isoformat()
     usage = state.get("gemini") if (state.get("gemini") or {}).get("date") == day else {"date": day, "calls": 0}
-    gem = Gemini(key, usage, cfg.get("daily_calls", 12))
+    gem = Gemini(key, usage, cfg.get("daily_calls", 30))
     models = tuple(m for m in cfg.get("models", FREE_MODELS) if m in FREE_MODELS)[:2]
     if len(models) < 2:
         models = FREE_MODELS
@@ -351,9 +374,10 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
     feed = load(FEED_PATH, {}) if test_items is None else {}
     done = {i["article_url"]: i for i in feed.get("items", [])}
     errors: dict[str, str] = {}
+    people = {p["person"]: next((a for a in p.get("aliases", []) if " " in a or any(c.isdigit() for c in a)), "")
+              for p in load(PEOPLE_PATH, {}).get("people", [])}
 
     if test_items is None:
-        people = {p["person"] for p in load(PEOPLE_PATH, {}).get("people", [])}
         src = [i for i in load(WEB_FEED, {}).get("items", []) if i.get("source_kind") == "video_page"
                and "cnbc.com/video/" in i["canonical_url"].lower() and i["person"] in people]
     else:
@@ -366,7 +390,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
         if old.get("status") in ("ready", "no_verified_quotes", "person_not_found") or old.get("tries", 0) >= 4:
             continue
         todo.append({"person": i["person"], "tier": i.get("tier"), "role": i.get("role"), "title": i["title"],
-                     "article_url": url, "published_at": i["published_at"], "tries": old.get("tries", 0)})
+                     "article_url": url, "alias": people.get(i["person"], ""), "published_at": i["published_at"], "tries": old.get("tries", 0)})
     todo.sort(key=lambda i: (i["tier"] or 9, -ts(i["published_at"]).timestamp()))
 
     episodes = []

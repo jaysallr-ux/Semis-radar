@@ -95,3 +95,19 @@ def test_quota_keeps_item_waiting(monkeypatch, tmp_path):
     monkeypatch.setattr(cp, "process", lambda *a, **k: {"status": "ready", "quotes": [1]})
     f = cp.run("k", now=now)
     assert f["items"][0]["status"] == "ready" and f["items"][0]["evidence_ready_at"]
+
+
+def test_locate_pieces(monkeypatch, tmp_path):
+    monkeypatch.setattr(cp, "ffmpeg", lambda *a: (tmp_path / "p.mp3").write_bytes(b"x"))
+    no = {"speaks": False, "segments": []}
+    seg = lambda a, b: {"speaks": True, "segments": [{"start": a, "end": b, "host_words": "Warren Pies"}]}
+
+    class G:
+        def __init__(self, *r): self.r, self.n = list(r), 0
+        def ask(self, *a): self.n += 1; return self.r.pop(0)
+    f = lambda g: cp.locate(g, "m", "s", 2545, "Closing Bell", "Warren Pies", "", str(tmp_path))
+    g = G(no, no, no, seg("08:40", "10:25"), seg("00:00", "02:10"))
+    assert f(g) == (2320, 2530) and g.n == 5
+    g = G(seg("01:40", "04:00"))
+    assert f(g) == (100, 240) and g.n == 1
+    assert f(G(no, no, no, no, no)) is None
