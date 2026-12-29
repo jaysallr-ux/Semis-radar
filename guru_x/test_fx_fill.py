@@ -76,6 +76,12 @@ def test_complete_flag_and_time():
         assert p["full_text_complete"] is whole and len(p["full_text"]) <= fx.MAX_TEXT and p["full_text_at"] == NOW.isoformat()
 
 
+def test_authors_own_ellipsis_and_old_flag():
+    p = post(text=LONG[:270] + "… pic.twitter.com/a", possibly_truncated=False)
+    run([p], {p["id"]: ans(p, LONG * 3 + "Not engagement farming…")})
+    assert p["possibly_truncated"] is True and p["full_text_complete"] is True
+
+
 def test_only_a_link_was_cut():
     p = post(text=LONG + "…", possibly_truncated=True)
     run([p], {p["id"]: ans(p, LONG + "https://example.com/book")})

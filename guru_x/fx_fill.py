@@ -118,14 +118,17 @@ def apply(p: dict, s: dict, client, at: str) -> str:
     author = ((s.get("author") or {}).get("screen_name") or "").lower()
     theirs = (s.get("text") or "").strip()
     raw = ((s.get("raw_text") or {}).get("text") or "").strip()
-    cut = bool(p.get("possibly_truncated"))
-    match = next((t for t in (theirs, raw) if same_post(p.get("text") or "", t, cut)), None)
+    cut = bool(p.get("possibly_truncated")) or gs.looks_cut(p.get("text") or "")
+    # raw_text is the same post before links are written out; an absent one must not pass as "no words"
+    match = next((t for t in ([theirs, raw] if raw else [theirs]) if same_post(p.get("text") or "", t, cut)), None)
     if str(s.get("id")) != p["id"] or author != p["handle"].lower() or match is None:
         return "mismatch"
     if cut:
+        p["possibly_truncated"] = True
         if len(_norm(match)) > len(_norm(p["text"])):
             p["full_text"], p["full_text_source"], p["full_text_at"] = match[:MAX_TEXT], SOURCE, at
-            p["full_text_complete"] = len(match) <= MAX_TEXT and not gs.looks_cut(match)
+            # X cuts at about 280 characters; an ellipsis at the end of a longer text is the author's own
+            p["full_text_complete"] = len(match) <= MAX_TEXT and not (gs.looks_cut(match) and gs.body_len(match) <= 320)
         else:  # only a link was cut off: no words are missing
             p["possibly_truncated"] = False
     if p.get("verification") != "oembed":
