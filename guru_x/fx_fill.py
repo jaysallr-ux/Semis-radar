@@ -90,6 +90,21 @@ def _from_x(client, pid: str, who: str | None) -> dict | None:
             "text": gs.htmllib.unescape(text).strip(), "available": bool(text.strip()), "possibly_truncated": cut}
 
 
+def alive(post_id: str, handle: str, get: Callable = _get, sleep: Callable = time.sleep) -> bool:
+    """Does the service still return a known old post correctly? Asked twice before saying no."""
+    for wait in (0, 15):
+        sleep(wait)
+        try:
+            code, body = get(API.format(id=post_id))
+            s = (body or {}).get("status") if code == 200 else None
+            if isinstance(s, dict) and str(s.get("id")) == post_id and (s.get("text") or s.get("media")) \
+                    and ((s.get("author") or {}).get("screen_name") or "").lower() == handle.lower():
+                return True
+        except Exception:
+            pass
+    return False
+
+
 def needs_fill(p: dict) -> bool:
     fx = p.get("fx") or {}
     if fx.get("status") in ("ok", "mismatch") or fx.get("tries", 0) >= 3:

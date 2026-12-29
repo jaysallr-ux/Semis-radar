@@ -1,16 +1,12 @@
-"""Full dry run, then today's ledger built from it. No keys, nothing committed."""
-import json, sys
-from datetime import datetime
+"""Dry run with the real sources, then one clearly labelled test notice to see that it reaches the owner."""
+import json, os, sys
+from datetime import datetime, timezone
 from pathlib import Path
-R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R)); sys.path.insert(0, str(R / "guru_manifest"))
-from guru_x import fetch_x as fx
-import build_manifest as bm
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from guru_x import fetch_x as fx, health as h
 f = fx.run(None)
-print("RUN", f["data_ok"], f["errors"], f["fx_fill"], "marked", f["off_topic_marked"], [w["code"] for w in f["collection_warnings"]])
-for p in f["posts"]:
-    if p["handle"] == "jam_croissant": print("KAR", p["created_at"][5:16], p.get("off_topic"), (p.get("fx") or {}).get("status"), "media", (p.get("media_summary") or {}).get("status") or len(p.get("media") or []), repr(p["text"][:80]))
-print("OTHERS", [p["handle"] for p in f["posts"] if p.get("off_topic") and p["handle"] != "jam_croissant"])
-m, c = bm.build(datetime.now(bm.KST))
-print("MAN", m["expected_records"], m["auto_excluded_count"], {k: len(v) for k, v in m["by_person"].items()})
-for a in m["auto_excluded"]: print("AUTO", json.dumps(a, ensure_ascii=False))
-for s in c["sets"]: print("SET", s["set"], s["expected_records"], s["auto_excluded_count"], len([a for a in s["auto_excluded"] if a.get("why")]))
+print("HEALTH", json.dumps(f["source_health"], ensure_ascii=False)); print("WARN", f["collection_warnings"], f["errors"], [a["handle"] for a in f["accounts"]])
+repo = os.environ["GITHUB_REPOSITORY"]; api = h.GitHub(repo, os.environ["GITHUB_TOKEN"]); now = datetime.now(timezone.utc)
+print("REAL", h.sync(f["source_health"], api, "jaysallr-ux", now))
+fake = {**f["source_health"], "fx": {"ok": False, "alert": True, "detail": "시험 알림입니다. 실제로 막힌 게 아닙니다", "since": now.isoformat(timespec="seconds"), "fails": 2}}
+print("TEST", h.sync(fake, api, "jaysallr-ux", now)); print("AGAIN", h.sync(fake, api, "jaysallr-ux", now))
