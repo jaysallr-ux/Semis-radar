@@ -27,10 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import person_index  # noqa: E402
 
 try:
-    from guru_x import fx_fill, grok_source, media_vision, video_audio
+    from guru_x import fx_fill, grok_source, media_vision, topic_filter, video_audio
 except ImportError:  # 직접 실행 시
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from guru_x import fx_fill, grok_source, media_vision, video_audio
+    from guru_x import fx_fill, grok_source, media_vision, topic_filter, video_audio
 
 BASE = "https://api.x.com/2"
 KST = ZoneInfo("Asia/Seoul")
@@ -459,6 +459,10 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
             kept, load_json(ROOT.parent / "guru_yt" / "data" / "youtube_feed.json", {"videos": []}))
     except Exception as e:  # never let video work break the feed
         video_stats = {"status": f"error: {str(e)[:80]}"}
+    try:  # after the image and video readers: a post is judged on everything it holds
+        off_topic = topic_filter.mark(kept, accounts)
+    except Exception as e:
+        off_topic = f"error: {str(e)[:60]}"
     kept.sort(key=lambda p: p["created_at"], reverse=True)
 
     discovery_complete = provider == "x_api"
@@ -528,6 +532,7 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         "accounts": acc_out,
         "cost_this_run": cost,
         "fx_fill": fx_stats,
+        "off_topic_marked": off_topic,
         "media_vision": vision_stats,
         "video_audio": video_stats,
         "posts": kept,
