@@ -97,6 +97,8 @@ def sync(health: dict, api: Callable, owner: str, now: datetime) -> str:
     mine = [i for i in api("GET", "/issues", state="open", per_page=100)
             if i.get("title") == TITLE and MARK in (i.get("body") or "") and (i.get("user") or {}).get("type") == "Bot"]
     cur = mine[0] if mine else None
+    for extra in mine[1:]:  # GitHub's list can lag a few seconds, so two runs close together may both open one
+        api("PATCH", f"/issues/{extra['number']}", state="closed")
     if not broken:
         # a source that failed once but is still below its threshold is not a recovery
         if not cur or any(not h["ok"] for h in health.values()):

@@ -63,6 +63,13 @@ def test_issue_life():
     assert go(ok, days=6) == "closed" and hub.issues[0]["state"] == "closed"
 
 
+def test_duplicates_are_closed():
+    hub = Hub()
+    hub.issues = [{"title": h.TITLE, "body": f"x {h.MARK}list|{NOW.isoformat()} -->", "number": n, "state": "open", "user": {"type": "Bot"}} for n in (2, 1)]
+    assert h.sync(bad({"list": "blocked_403"})[0], hub, "owner", NOW) == "already reported"
+    assert [x for x in hub.log if x[0] == "PATCH"] == [("PATCH", "/issues/1")]
+
+
 def test_someone_elses_issue_is_left_alone():
     hub = Hub()
     hub.issues = [{"title": h.TITLE, "body": h.MARK, "number": 9, "state": "open", "user": {"type": "User"}}]
