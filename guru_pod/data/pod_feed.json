@@ -1,18 +1,19 @@
 {
   "schema": "guru-pod/v1",
-  "generated_at": "2026-12-29T16:10:17+09:00",
+  "generated_at": "2026-12-29T17:04:54+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Official CNBC podcast RSS audio, only for episodes where guru_web found a cnbc.com/video page naming the person. quotes were written down by two separate models and match (numbers exactly). t = time in the episode; inserted ads can shift it by up to a few minutes. asked = the words just before, for context. No direction is given: in the trial the model's reading of it changed from run to run. Audio and transcripts are not stored.",
   "new_statement_clock": "evidence_ready_at",
   "gemini": {
     "date": "2026-12-29",
-    "calls": 5,
+    "calls": 18,
     "by_model": {
-      "models/gemini-3.5-transcribe": 5
+      "models/gemini-3.5-transcribe": 16,
+      "models/gemini-3.5-flash-lite": 2
     },
     "last_429": [
-      "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+      "GenerateContentInputTokensPerModelPerMinute-FreeTier"
     ],
     "limits_seen": [
       "GenerateContentInputTokensPerModelPerMinute-FreeTier=10000",
@@ -20,7 +21,7 @@
     ],
     "busy": 3,
     "daily_cap": 30,
-    "stopped": "429 models/gemini-3.5-transcribe ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']"
+    "stopped": null
   },
   "items": [
     {
@@ -30,9 +31,67 @@
       "title": "Market lacks the 'breadth washout' needed to bottom: BTIG's Krinsky",
       "article_url": "https://www.cnbc.com/video/2026/12/23/market-lacks-the-breadth-washout-needed-to-bottom-btigs-krinsky.html",
       "published_at": "2026-12-23T17:23:26+00:00",
-      "status": "waiting",
-      "note": "gemini 5xx",
-      "tries": 0
+      "status": "ready",
+      "show": "Squawk on the Street",
+      "episode_title": "2027 Tech Predictions, Former CEA Chair on Inflation & Oil Prices Fall",
+      "episode_url": "https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/0daee86e-6674-48a5-9f62-201eb6b08c4c/audio/128/default.mp3",
+      "episode_published_at": "2026-12-23T17:40:00+00:00",
+      "broadcast_date_et": "2026-12-23",
+      "clip": "30:55-40:25",
+      "speaker_basis": [
+        "introduced_by_host"
+      ],
+      "quotes": [
+        {
+          "text": "Um, one of the studies we looked at, we we just came off of a four-day rally in the S&P of over 5%, but what was rare about it is that it closed within 8% of the 52 week high, uh so not in a bear market and under but yet under the 200-day moving average.",
+          "about_stocks": true,
+          "t": "31:43",
+          "asked": "riving the market into year end, let's bring in US Bank Corp BTIIG chief market technician Jonathan Krinsky. Jonathan good to see you. So the death cross, we're approaching it. Should we be concerned?",
+          "second_transcript_match": 98.1,
+          "speaker_verified": true
+        },
+        {
+          "text": "I think the second point is um and this is the an issue that we've been highlighting is that we never got a full breath wash out and historically, in fact, we have never seen the S&P bottom after an 11% or bigger drawdown until you've seen a full breath wash out with less than 17% of uh S&P componen",
+          "about_stocks": true,
+          "t": "32:34",
+          "asked": "riving the market into year end, let's bring in US Bank Corp BTIIG chief market technician Jonathan Krinsky. Jonathan good to see you. So the death cross, we're approaching it. Should we be concerned?",
+          "second_transcript_match": 94.9,
+          "speaker_verified": true
+        },
+        {
+          "text": "And then the final point we'd we'd highlight is that, you know, these these rallies, the counterturn rallies are in some way self-defeating because if you follow the Nasdaq uh rallies, they pretty much have coincided uh tick for tick with the odds of Fed uh rate hikes.",
+          "about_stocks": true,
+          "t": "33:03",
+          "asked": "riving the market into year end, let's bring in US Bank Corp BTIIG chief market technician Jonathan Krinsky. Jonathan good to see you. So the death cross, we're approaching it. Should we be concerned?",
+          "second_transcript_match": 96.2,
+          "speaker_verified": true
+        },
+        {
+          "text": "And so when you add it all up, I think you still want to be favoring selling rallies and assuming that um we have more downside here.",
+          "about_stocks": false,
+          "t": "33:30",
+          "asked": "",
+          "second_transcript_match": 97.7,
+          "speaker_verified": true
+        }
+      ],
+      "quotes_rejected": 0,
+      "transcribers": [
+        "models/gemini-3.5-transcribe",
+        "models/gemini-3.5-flash-lite"
+      ],
+      "searched": [
+        {
+          "episode": "2027 Tech Predictions, Former CEA Chair on Inflation & Oil Prices Fall",
+          "words": 8607,
+          "name_heard_at": [
+            "31:25"
+          ]
+        }
+      ],
+      "tries": 0,
+      "evidence_ready_at": "2026-12-29T17:04:54+09:00",
+      "evidence_basis": "공식 방송 음성(CNBC 팟캐스트 RSS)"
     },
     {
       "person": "Katie Stockton",
@@ -41,8 +100,76 @@
       "title": "Fairlead's Katie Stockton shares the technical read on semiconductor charts",
       "article_url": "https://www.cnbc.com/video/2026/12/22/fairleads-katie-stockton-shares-the-technical-read-on-semiconductor-charts.html",
       "published_at": "2026-12-22T22:13:21+00:00",
-      "status": "waiting",
-      "tries": 0
+      "status": "ready",
+      "show": "Closing Bell",
+      "episode_title": "Chip Export Controls, AI Fears and 2027 Market Setups",
+      "episode_url": "https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/29810af0-c866-4a21-9d2a-aabff9f7ad04/audio/128/default.mp3",
+      "episode_published_at": "2026-12-23T05:30:03+00:00",
+      "broadcast_date_et": "2026-12-22",
+      "clip": "24:54-34:24",
+      "speaker_basis": [
+        "introduced_by_host"
+      ],
+      "quotes": [
+        {
+          "text": "If if the S&P 500 or the socks were to get through that 50 day again, the next hurdle is at the 200 day moving average.",
+          "about_stocks": true,
+          "t": "27:47",
+          "asked": "es. Katie, what do you see for the semis? And Katie, is it your sense that I mean the broader market can can make headway if in fact all we get from semis is, you know, these phases of relief rallies?",
+          "second_transcript_match": 99.1,
+          "speaker_verified": true
+        },
+        {
+          "text": "And naturally if the socks is rallying that much, you'd expect the S&P 500 to also be strong.",
+          "about_stocks": true,
+          "t": "28:04",
+          "asked": "es. Katie, what do you see for the semis? And Katie, is it your sense that I mean the broader market can can make headway if in fact all we get from semis is, you know, these phases of relief rallies?",
+          "second_transcript_match": 98.9,
+          "speaker_verified": true
+        },
+        {
+          "text": "And yesterday, it confirmed a breakout above the 50 day moving average.",
+          "about_stocks": false,
+          "t": "26:21",
+          "asked": "he stocks down 5% but still up 10% in a week. So what's the next direction for this crucial group? Joining us now, Katie Stockton, founder of Fairlead Strategies. Katie, what do you see for the semis?",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "And the breakout above the 50 day I see is promising for the continuation of the relief rally.",
+          "about_stocks": false,
+          "t": "26:47",
+          "asked": "he stocks down 5% but still up 10% in a week. So what's the next direction for this crucial group? Joining us now, Katie Stockton, founder of Fairlead Strategies. Katie, what do you see for the semis?",
+          "second_transcript_match": 98.9,
+          "speaker_verified": true
+        },
+        {
+          "text": "And that decline did lead to what we would call a bearish reversal of the longer term uptrend that was defined by our weekly cloud model.",
+          "about_stocks": false,
+          "t": "26:58",
+          "asked": "he stocks down 5% but still up 10% in a week. So what's the next direction for this crucial group? Joining us now, Katie Stockton, founder of Fairlead Strategies. Katie, what do you see for the semis?",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        }
+      ],
+      "quotes_rejected": 0,
+      "transcribers": [
+        "models/gemini-3.5-transcribe",
+        "models/gemini-3.5-flash-lite"
+      ],
+      "searched": [
+        {
+          "episode": "Chip Export Controls, AI Fears and 2027 Market Setups",
+          "words": 8162,
+          "name_heard_at": [
+            "25:24",
+            "30:01"
+          ]
+        }
+      ],
+      "tries": 0,
+      "evidence_ready_at": "2026-12-29T17:04:54+09:00",
+      "evidence_basis": "공식 방송 음성(CNBC 팟캐스트 RSS)"
     },
     {
       "person": "Katie Stockton",
@@ -51,8 +178,20 @@
       "title": "Katie Stockton explains why this electronic design automation company is catching her attention",
       "article_url": "https://www.cnbc.com/video/2026/12/22/katie-stockton-explains-why-this-electronic-design-automation-company-is-catching-her-attention.html",
       "published_at": "2026-12-22T18:56:07+00:00",
-      "status": "waiting",
-      "tries": 0
+      "status": "person_not_found",
+      "searched": [
+        {
+          "episode": "CNBC Investing Club: Cramer's Morning Take on AMD",
+          "words": 477,
+          "name_heard_at": []
+        },
+        {
+          "episode": "U.S.-China Trade Truce, AI Stocks and the 2027 Market Outlook",
+          "words": 8443,
+          "name_heard_at": []
+        }
+      ],
+      "tries": 1
     }
   ]
 }
