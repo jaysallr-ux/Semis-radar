@@ -56,6 +56,26 @@ def test_wrong_text_author_or_id_is_dropped():
         assert st["mismatch"] == 1 and {k: v for k, v in p.items() if k != "fx"} == before
 
 
+def test_post_without_words_is_never_taken_on_trust():
+    p = post(text="👂 https://t.co/a")
+    st, _ = run([p], {p["id"]: ans(p, "Sell everything tomorrow", media={"all": [{"type": "photo", "url": "https://pbs.twimg.com/a.jpg"}]})})
+    assert st["mismatch"] == 1 and "media" not in p
+    p = post(text="👂 https://t.co/a")
+    assert run([p], {p["id"]: ans(p, "👂")})[0]["filled"] == 1
+
+
+def test_whole_post_must_be_equal():
+    p = post(text="yes")
+    assert run([p], {p["id"]: ans(p, "yesterday was the top")})[0]["mismatch"] == 1
+
+
+def test_complete_flag_and_time():
+    for tail, whole in (("Lower lows.", True), ("and the market" + "…", False), ("a" * fx.MAX_TEXT, False)):
+        p = post(text=LONG[:270] + "…", possibly_truncated=True)
+        run([p], {p["id"]: ans(p, LONG + tail)})
+        assert p["full_text_complete"] is whole and len(p["full_text"]) <= fx.MAX_TEXT and p["full_text_at"] == NOW.isoformat()
+
+
 def test_only_a_link_was_cut():
     p = post(text=LONG + "…", possibly_truncated=True)
     run([p], {p["id"]: ans(p, LONG + "https://example.com/book")})

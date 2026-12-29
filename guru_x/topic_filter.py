@@ -2,7 +2,8 @@
 
 A post is marked only when its own text, the quoted and answered posts, the description of its images and the
 transcript of its video are all known and none of them holds a market word. Anything not fully known is kept.
-Announcements of a show ("live in 10 minutes") are marked too, unless they carry a view of their own.
+Announcements of a show ("live in 10 minutes") are marked too, under the same condition, unless they, their image or
+their clip carry a view.
 Marked posts stay in the feed; the morning ledger lists them under auto_excluded with their link.
 """
 from __future__ import annotations
@@ -32,11 +33,11 @@ def _clean(*parts) -> str:
     return " ".join(NOISE.sub(" ", str(p)) for p in parts if p).strip()
 
 
-def _known(p: dict) -> bool:
+def _known(p: dict, bare_link_ok: bool = False) -> bool:
     """False while any part of the post is missing: then it is kept for the reader."""
     if p.get("verification") == "oembed" and (p.get("fx") or {}).get("status") != "ok":
         return False
-    if p.get("possibly_truncated") and not p.get("full_text"):
+    if p.get("possibly_truncated") and not p.get("full_text_complete"):
         return False
     q = p.get("quoted_post") or {}
     if (p.get("quoted_post_id") and not q.get("text") and not q.get("media")) or q.get("possibly_truncated"):
@@ -48,16 +49,15 @@ def _known(p: dict) -> bool:
     if (p.get("videos") or q.get("videos")) and (p.get("video_transcript") or {}).get("status") != "ready":
         return False
     words = _clean(p.get("text"))
-    if (p.get("links") or "http" in (p.get("text") or "")) and not q and not p.get("media") and not p.get("reply_context") and len(words) < 25:
+    if not bare_link_ok and (p.get("links") or "http" in (p.get("text") or "")) and not q and not p.get("media") and not p.get("reply_context") and len(words) < 25:
         return False  # a bare link to something nobody has read
     return True
 
 
 def reason(p: dict) -> str | None:
     text = _clean(p.get("full_text") or p.get("text"))
-    if ANNOUNCE.search(text) and not p.get("quoted_post") and not VIEW.search(text):
-        return "방송 예고"
-    if not _known(p):
+    announce = bool(ANNOUNCE.search(text)) and not p.get("quoted_post")
+    if not _known(p, bare_link_ok=announce):  # an announcement's link is the show itself, still to come
         return None
     q, vt = p.get("quoted_post") or {}, p.get("video_transcript") or {}
     parts = [p.get("text"), p.get("full_text"), q.get("text"), *p.get("links", [])]
@@ -65,6 +65,8 @@ def reason(p: dict) -> str | None:
     for i in (p.get("media_summary") or {}).get("images") or []:
         parts += [i.get("image_text"), i.get("what_it_shows")]
     parts += [vt.get(k) for k in ("quotes", "key_points", "transcript", "summary")]
+    if announce and not VIEW.search(_clean(*parts)):  # also looks for a view inside the image or the clip
+        return "방송 예고"
     return None if MARKET.search(_clean(*parts)) else "시장 얘기 없음"
 
 

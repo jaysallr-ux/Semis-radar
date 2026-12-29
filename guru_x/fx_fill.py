@@ -27,7 +27,7 @@ except ImportError:
 API = "https://api.fxtwitter.com/2/status/{id}"
 UA = {"User-Agent": "guru-stance-watch/1.0 (personal reading, twice a day)"}
 SOURCE = "fxtwitter"
-MAX_TEXT = 8000
+MAX_TEXT = 25000  # the longest post X allows
 LINK_RE = re.compile(r"(?:https?://|pic\.(?:twitter|x)\.com/|(?:www\.)?[\w-]+\.(?:com|co|be|org|net)/)\S*", re.I)
 
 
@@ -45,10 +45,11 @@ def _norm(text: str) -> str:
     return re.sub(r"[\W_]+", "", LINK_RE.sub(" ", t)).lower()
 
 
-def same_start(ours: str, theirs: str) -> bool:
-    """True when the text from X (possibly cut, possibly without the leading @names) begins the other text."""
+def same_post(ours: str, theirs: str, cut: bool) -> bool:
+    """Is their text the post we have from X? A cut post must be the beginning of theirs, a whole one must equal it.
+    A post without words (emoji, a link) matches only a text that has no words either: nothing is taken unchecked."""
     a, b = _norm(ours), _norm(theirs)
-    return b.startswith(a) if a else True
+    return b.startswith(a) if a and cut else a == b
 
 
 def _x_host(url: str) -> bool:
@@ -112,17 +113,19 @@ def needs_fill(p: dict) -> bool:
     return p.get("verification") == "oembed" or bool(p.get("possibly_truncated"))
 
 
-def apply(p: dict, s: dict, client) -> str:
+def apply(p: dict, s: dict, client, at: str) -> str:
     """Fill one post. Returns ok or mismatch. The text from X is never replaced."""
     author = ((s.get("author") or {}).get("screen_name") or "").lower()
     theirs = (s.get("text") or "").strip()
     raw = ((s.get("raw_text") or {}).get("text") or "").strip()
-    if str(s.get("id")) != p["id"] or author != p["handle"].lower() or not (
-            same_start(p.get("text") or "", theirs) or same_start(p.get("text") or "", raw)):
+    cut = bool(p.get("possibly_truncated"))
+    match = next((t for t in (theirs, raw) if same_post(p.get("text") or "", t, cut)), None)
+    if str(s.get("id")) != p["id"] or author != p["handle"].lower() or match is None:
         return "mismatch"
-    if p.get("possibly_truncated"):
-        if len(_norm(theirs)) > len(_norm(p["text"])):
-            p["full_text"], p["full_text_source"] = theirs[:MAX_TEXT], SOURCE
+    if cut:
+        if len(_norm(match)) > len(_norm(p["text"])):
+            p["full_text"], p["full_text_source"], p["full_text_at"] = match[:MAX_TEXT], SOURCE, at
+            p["full_text_complete"] = len(match) <= MAX_TEXT and not gs.looks_cut(match)
         else:  # only a link was cut off: no words are missing
             p["possibly_truncated"] = False
     if p.get("verification") != "oembed":
@@ -172,7 +175,7 @@ def fill(posts: list[dict], client, now: datetime, cfg: dict | None = None, get:
             if not isinstance(s, dict) or not s.get("id"):
                 raise RuntimeError(f"http {code}")
             row = 0
-            fx["status"] = apply(p, s, client)
+            fx["status"] = apply(p, s, client, now.isoformat(timespec="seconds"))
         except Exception as e:  # never let the helper source break the feed
             row += 1
             fx["status"], fx["error"] = "error", str(e)[:60]

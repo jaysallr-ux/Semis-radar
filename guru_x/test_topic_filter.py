@@ -41,6 +41,17 @@ def test_kept_when_something_is_unknown():
         assert t.reason(q) is None, q
 
 
+def test_announcement_waits_for_its_image_and_text():
+    say = "Live in 10 minutes on the show https://t.co/a"
+    img = [{"url": "u"}]
+    seen = lambda what: {"status": "ready", "images": [{"what_it_shows": what}]}  # noqa: E731
+    assert t.reason(p(say, media=img)) is None
+    assert t.reason(p(say, media=img, media_summary=seen("Two men at a desk"))) == "방송 예고"
+    assert t.reason(p(say, media=img, media_summary=seen("A slide: S&P 500 to 6,200"))) is None
+    assert t.reason(p(say, possibly_truncated=True)) is None
+    assert t.reason(p(say, possibly_truncated=True, full_text=say + " I expect a crash", full_text_complete=True)) is None
+
+
 def test_only_opted_in_accounts():
     a, b = p("Happy birthday to my friend"), {**p("Happy birthday to my friend"), "handle": "dampedspring"}
     assert t.mark([a, b], [{"handle": "jam_croissant", "topic_filter": True}, {"handle": "dampedspring"}]) == 1

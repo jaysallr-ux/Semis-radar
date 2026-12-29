@@ -4,7 +4,6 @@ on:
     branches: ["test/guru-pod"]
 permissions:
   contents: read
-  issues: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,7 +14,6 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -q requests && git clone -q --depth 1 https://github.com/jaysallr-ux/pickle-inbox "$RUNNER_TEMP/pickle-inbox" || true
-      - run: python guru_x/test_health.py && python guru_x/live_check.py
+      - run: python guru_manifest/test_late_full_text.py && python guru_x/live_check.py
         env:
           PICKLE_INBOX_DIR: ${{ runner.temp }}/pickle-inbox
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
