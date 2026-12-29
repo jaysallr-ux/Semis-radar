@@ -131,7 +131,7 @@ def collection_warnings(sources: dict, posts: list[dict], now: datetime) -> list
     if half:
         out.append({"code": "text_only", "alert": False,
                     "text": f"최근 24시간 T1 글 {len(day)}개 중 {half}개는 글자만 받음 (사진, 인용, 답글 맥락 없음)"})
-    cut = sum(1 for p in day if p.get("possibly_truncated") and not p.get("full_text"))
+    cut = sum(1 for p in day if p.get("possibly_truncated") and not p.get("full_text_complete"))
     if cut:
         out.append({"code": "truncated", "alert": False,
                     "text": f"최근 24시간 T1 글 {cut}개는 뒤가 잘림 (possibly_truncated=true, 전문은 링크에서 확인)"})
@@ -143,7 +143,7 @@ def slim_feed(feed: dict, now: datetime) -> dict:
     lo = now - timedelta(hours=SLIM_HOURS)
 
     def recent(p: dict) -> bool:
-        for v in (p.get("created_at"), p.get("first_seen_at"), (p.get("video_transcript") or {}).get("at"),
+        for v in (p.get("created_at"), p.get("first_seen_at"), p.get("full_text_at"), (p.get("video_transcript") or {}).get("at"),
                   (p.get("media_summary") or {}).get("at")):
             try:
                 if v and datetime.fromisoformat(str(v).replace("Z", "+00:00")) > lo:
@@ -377,7 +377,7 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         for r in res["records"]:
             old_rec = posts.get(r["id"])
             if old_rec:
-                for k in ("full_text", "full_text_source", "fx"):
+                for k in ("full_text", "full_text_source", "full_text_at", "full_text_complete", "fx"):
                     if old_rec.get(k) and k not in r:
                         r[k] = old_rec[k]
                 r["discovered_via"] = sorted((set(old_rec.get("discovered_via", [])) | set(r["discovered_via"])) - {"refresh"})
@@ -499,7 +499,8 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
                 "Text, author, and time come from X syndication (single post or public list page; oEmbed fallback, "
                 "text only), verbatim. Posts over 280 characters may be cut: see possibly_truncated. "
                 "full_text (when present) is the whole post via FxTwitter, a third party: author, post ID and the "
-                "beginning were matched to the text from X. "
+                "beginning were matched to the text from X. full_text_complete=false means it is still cut; "
+                "full_text_at is when it was obtained. "
                 "Discovery may miss posts; absence from this feed does not mean the person posted nothing.",
     }
     feed = {

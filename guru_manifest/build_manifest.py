@@ -40,6 +40,8 @@ FIELDS_NOTE = ("A repost_bundle record holds one person's quote posts of materia
                "any statement from the quoted material by quoted_at, never by the re-share. "
                "A reply_bundle record holds one person's replies to other accounts (items: each reply, its URL and the "
                "post it answers); resolve it with one rid and one source entry, and show only the items with substance. "
+               "late_full_text marks a post an earlier report could read only in part: read the rest of it in full_text, keep "
+               "its original date, and never count it as a second statement or vote. "
                "rid is fixed for this manifest. Every rid in records must be resolved in the report: cited by a "
                "source number [n] (several rids may share one [n] when they are the same appearance), or listed "
                "as noise by rid. auto_excluded records are games, bare reactions and (Cem Karsan only, see why) posts "
@@ -71,7 +73,10 @@ def x_records(feed: dict, lo: datetime, hi: datetime) -> tuple[list[dict], list[
         late_video = bool(at and vt_at and at <= lo < vt_at <= hi)
         seen = pi._parse(p.get("first_seen_at"))
         late_found = bool(at and seen and at <= lo < seen <= hi)  # e.g. a reply the list embed hid, found via Pickle
-        if not at or not ((lo < at <= hi) or late_video or late_found):
+        ft_at = pi._parse(p.get("full_text_at")) if p.get("full_text") else None
+        # an earlier report could read only the beginning of this post: bring it back once, for the rest of it
+        late_text = bool(at and ft_at and at <= lo < ft_at <= hi and not late_found)
+        if not at or not ((lo < at <= hi) or late_video or late_found or late_text):
             continue
         q = p.get("quoted_post") or {}
         rc = p.get("reply_context") or []
@@ -83,6 +88,7 @@ def x_records(feed: dict, lo: datetime, hi: datetime) -> tuple[list[dict], list[
              "in_reply_to": [f"@{c.get('author')}: {pi._preview(c.get('text'), 100)}" for c in rc] or None,
              "_same_yt": vt.get("same_as_youtube"),
              "late_found": "늦게 발견 (이번 창에서 처음 수집)" if late_found and not late_video else None,
+             "late_full_text": "전문이 이번 창에 확보됨 (앞부분은 이전 창에서 다룬 글, 발언일은 원래 게시일)" if late_text else None,
              "_reply_other": bool(p.get("is_reply_to_other")),
              "quoted_at": kst(q_at)[:10] if q_at else None,
              # re-share of something published well before this window (e.g. 5x "ICYMI" of old 42 Macro clips)
@@ -163,7 +169,7 @@ def bundle_replies(recs: list[dict]) -> list[dict]:
         out.append({"feed": "X", "person": person, "role": rs[0]["role"], "tier": rs[0]["tier"], "at": rs[-1]["at"],
                     "url": rs[-1]["url"], "kind": "reply_bundle",
                     "preview": f"다른 계정에 단 답글 {len(rs)}개 묶음",
-                    "items": [{k: r[k] for k in ("at", "url", "preview", "in_reply_to", "late_found") if r.get(k)} for r in rs]})
+                    "items": [{k: r[k] for k in ("at", "url", "preview", "in_reply_to", "late_found", "late_full_text") if r.get(k)} for r in rs]})
     return out
 
 
@@ -187,7 +193,7 @@ def bundle_reposts(recs: list[dict]) -> list[dict]:
                     "url": rs[-1]["url"], "kind": "repost_bundle",
                     "preview": f"예전 글·영상 재공유 {len(rs)}개 묶음 (원본 {min(qd)}~{max(qd)})",
                     "_same_yt": None,
-                    "items": [{k: r[k] for k in ("at", "url", "preview", "quoted_author", "quoted_at", "video") if r.get(k)}
+                    "items": [{k: r[k] for k in ("at", "url", "preview", "quoted_author", "quoted_at", "video", "late_full_text") if r.get(k)}
                               for r in rs]})
     return out
 
