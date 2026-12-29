@@ -111,3 +111,23 @@ def test_locate_pieces(monkeypatch, tmp_path):
     g = G(seg("01:40", "04:00"))
     assert f(g) == (100, 240) and g.n == 1
     assert f(G(no, no, no, no, no)) is None
+
+
+def test_name_must_be_in_both_transcripts():
+    silent = "Joining us now is our next guest. Where do stocks go from here?"
+    assert cp.verify(tr(Q, host=silent), tr(Q), "Warren Pies", 0) == ([], 1)
+
+
+def test_wrong_hit_does_not_end_the_search(monkeypatch, tmp_path):
+    monkeypatch.setattr(cp, "download", lambda u, p: Path(p).write_bytes(b"x"))
+    monkeypatch.setattr(cp, "ffmpeg", lambda *a: Path(a[-1]).write_bytes(b"x"))
+    monkeypatch.setattr(cp, "duration_of", lambda p: 2545.0)
+    hits = [(200, 260), (2300, 2400)]
+    monkeypatch.setattr(cp, "locate", lambda *a: hits.pop(0) if hits else None)
+    replies = [tr("x", host="Hello."), tr("x", host="Hello."), tr(Q), tr(Q)]
+
+    class G:
+        def ask(self, *a): return replies.pop(0)
+    it = {"person": "Warren Pies", "published_at": "2026-12-11T22:17:02+00:00"}
+    r = cp.process(it, CB, G(), cp.FREE_MODELS, str(tmp_path))
+    assert r["status"] == "ready" and r["clip"].startswith("37:35")

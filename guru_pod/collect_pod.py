@@ -82,7 +82,8 @@ LOCATE_PROMPT = (
     "host's introduction through the end of the conversation with {person}, and host_words = the host's exact words "
     "that name {person}. If {person} is only mentioned or announced for later, speaks=false and segments=[].")
 TRANSCRIPT_PROMPT = (
-    "The guest {person}{alias} is on this CNBC clip; write the name exactly so when the host says it. "
+    "This CNBC clip may or may not include the guest {person}{alias}; if a host says that name, write it exactly so. "
+    "Label a turn {person} only if a host introduced or addressed that speaker by this name in the clip. "
     "Transcribe the clip word for word in English. Do not summarize, correct or shorten.\n"
     "- speakers: everyone who speaks, name (\"unknown\" if not named on air) and basis. Never identify anyone from "
     "voice alone.\n"
@@ -264,11 +265,17 @@ def identified(tr: dict, person: str) -> bool:
     return any(is_person(s.get("name"), person) and s.get("basis") in ID_BASES for s in tr.get("speakers") or [])
 
 
+def host_named(tr: dict, person: str) -> bool:
+    """The transcript itself must show someone else saying the name; the model's own claim is not enough."""
+    last = person.lower().split()[-1]
+    return any(last in norm(t.get("text", "")).split() for t in tr.get("turns") or [] if not is_person(t.get("speaker"), person))
+
+
 def verify(a: dict, b: dict, person: str, clip_start: float) -> tuple[list[dict], int]:
     """Quotes proposed by transcript a that both transcripts contain in the person's own turns."""
     from rapidfuzz import fuzz
     ta, tb = own_text(a, person), own_text(b, person)
-    named = identified(a, person) and identified(b, person)
+    named = all(identified(x, person) and host_named(x, person) for x in (a, b))
     kept, rejected, turns = [], 0, a.get("turns") or []
     for q in (a.get("quotes") or [])[:12]:
         nq = norm(q)
@@ -305,10 +312,10 @@ def page_text(url: str) -> str:
 
 
 def locate(gem: Gemini, model: str, src: str, total: float, show: str, person: str, alias: str, tmp: str,
-           piece: int = 600, overlap: int = 30) -> tuple[float, float] | None:
+           at: float = 0.0, piece: int = 600, overlap: int = 30) -> tuple[float, float] | None:
     """Start and end of the person's appearance. Goes on one piece past the first hit when the talk runs to its edge."""
     prompt, part = LOCATE_PROMPT.format(show=show, person=person, alias=alias), os.path.join(tmp, "p.mp3")
-    span, at = None, 0.0
+    span = None
     while at < total - 20:
         length = min(piece + overlap, total - at)
         ffmpeg("-ss", f"{at:.1f}", "-t", f"{length:.1f}", "-i", src, "-c", "copy", part)
@@ -339,26 +346,35 @@ def process(item: dict, episodes: list[dict], gem: Gemini, models: tuple[str, st
         ffmpeg("-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "24k", small)
         total = duration_of(small)
         tried.append(ep["title"])
-        found = locate(gem, models[0], small, total, ep["show"], person, alias, tmp)
-        if not found:
-            continue
-        # the model often ends a segment too early, so at least eight minutes from the introduction are kept
-        start = max(0.0, found[0] - 45)
-        end = min(total, max(found[1] + 60, found[0] + 480), found[0] + 1500)
-        clip = os.path.join(tmp, "c.mp3")
-        ffmpeg("-ss", f"{start:.1f}", "-t", f"{end - start:.1f}", "-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", clip)
-        audio = Path(clip).read_bytes()
-        prompt = TRANSCRIPT_PROMPT.format(person=person, alias=alias)
-        a = gem.ask(models[0], prompt, audio, TRANSCRIPT_SCHEMA)
-        b = gem.ask(models[1], prompt, audio, TRANSCRIPT_SCHEMA)
-        quotes, rejected = verify(a, b, person, start)
-        same = a.get("direction_hint") == b.get("direction_hint")
-        return {"status": "ready" if quotes else "no_verified_quotes", "show": ep["show"], "episode_title": ep["title"],
-                "episode_url": ep["audio"].split("?")[0], "episode_published_at": ep["published_at"].isoformat(),
-                "broadcast_date_et": page_at.astimezone(ET_ZONE).date().isoformat(), "clip": f"{clock(start)}-{clock(end)}",
-                "speaker_basis": sorted({s["basis"] for s in a["speakers"] + b["speakers"] if is_person(s["name"], person)}),
-                "quotes": quotes, "quotes_rejected": rejected, "own_words_heard": [len(own_text(a, person).split()), len(own_text(b, person).split())], "transcribers": list(models),
-                "direction_hint": a.get("direction_hint") if same else "mixed"}
+        at, last = 0.0, None
+        for _ in range(3):  # a wrong hit (a preview, another guest) must not end the search
+            found = locate(gem, models[0], small, total, ep["show"], person, alias, tmp, at)
+            if not found:
+                break
+            # the model often ends a segment too early, so at least eight minutes from the introduction are kept
+            start = max(0.0, found[0] - 45)
+            end = min(total, max(found[1] + 60, found[0] + 480), found[0] + 1500)
+            clip = os.path.join(tmp, "c.mp3")
+            ffmpeg("-ss", f"{start:.1f}", "-t", f"{end - start:.1f}", "-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", clip)
+            audio = Path(clip).read_bytes()
+            prompt = TRANSCRIPT_PROMPT.format(person=person, alias=alias)
+            a = gem.ask(models[0], prompt, audio, TRANSCRIPT_SCHEMA)
+            b = gem.ask(models[1], prompt, audio, TRANSCRIPT_SCHEMA)
+            quotes, rejected = verify(a, b, person, start)
+            same = a.get("direction_hint") == b.get("direction_hint")
+            last = {"status": "ready" if quotes else "no_verified_quotes", "show": ep["show"], "episode_title": ep["title"],
+                    "episode_url": ep["audio"].split("?")[0], "episode_published_at": ep["published_at"].isoformat(),
+                    "broadcast_date_et": page_at.astimezone(ET_ZONE).date().isoformat(), "clip": f"{clock(start)}-{clock(end)}",
+                    "speaker_basis": sorted({s["basis"] for s in a["speakers"] + b["speakers"] if is_person(s["name"], person)}),
+                    "host_named": [host_named(a, person), host_named(b, person)],
+                    "own_words_heard": [len(own_text(a, person).split()), len(own_text(b, person).split())],
+                    "quotes": quotes, "quotes_rejected": rejected, "transcribers": list(models),
+                    "direction_hint": (a.get("direction_hint") if same else "mixed") if quotes else None}
+            if quotes:
+                return last
+            at = found[1] + 30
+        if last and all(last["host_named"]):
+            return last
     return {"status": "person_not_found", "tried": tried}
 
 
