@@ -91,8 +91,8 @@ def test_preview_does_not_end_the_search(monkeypatch, tmp_path):
     monkeypatch.setattr(cp, "download", lambda u, p: Path(p).write_bytes(b"x"))
     monkeypatch.setattr(cp, "ffmpeg", lambda *a: Path(a[-1]).write_bytes(b"x"))
     monkeypatch.setattr(cp, "duration_of", lambda p: 2545.0)
-    early = said(("h", "Later Warren Pies."), t0=100)
-    late = said(("h", HOST), ("g", Q), t0=2300)
+    early = said(("0:h", "Later Warren Pies."), t0=100)
+    late = said(("2:h", HOST), ("2:g", Q), t0=2300)
     monkeypatch.setattr(cp, "listen", lambda *a: early + late)
     replies = [tr("Nothing about it.", quotes=[]), tr(Q)]
 
