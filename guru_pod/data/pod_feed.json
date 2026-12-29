@@ -1,0 +1,58 @@
+{
+  "schema": "guru-pod/v1",
+  "generated_at": "2026-12-29T16:10:17+09:00",
+  "data_ok": true,
+  "errors": {},
+  "source": "Official CNBC podcast RSS audio, only for episodes where guru_web found a cnbc.com/video page naming the person. quotes were written down by two separate models and match (numbers exactly). t = time in the episode; inserted ads can shift it by up to a few minutes. asked = the words just before, for context. No direction is given: in the trial the model's reading of it changed from run to run. Audio and transcripts are not stored.",
+  "new_statement_clock": "evidence_ready_at",
+  "gemini": {
+    "date": "2026-12-29",
+    "calls": 5,
+    "by_model": {
+      "models/gemini-3.5-transcribe": 5
+    },
+    "last_429": [
+      "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+    ],
+    "limits_seen": [
+      "GenerateContentInputTokensPerModelPerMinute-FreeTier=10000",
+      "GenerateRequestsPerDayPerProjectPerModel-FreeTier=25"
+    ],
+    "busy": 3,
+    "daily_cap": 30,
+    "stopped": "429 models/gemini-3.5-transcribe ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']"
+  },
+  "items": [
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "title": "Market lacks the 'breadth washout' needed to bottom: BTIG's Krinsky",
+      "article_url": "https://www.cnbc.com/video/2026/12/23/market-lacks-the-breadth-washout-needed-to-bottom-btigs-krinsky.html",
+      "published_at": "2026-12-23T17:23:26+00:00",
+      "status": "waiting",
+      "note": "gemini 5xx",
+      "tries": 0
+    },
+    {
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "title": "Fairlead's Katie Stockton shares the technical read on semiconductor charts",
+      "article_url": "https://www.cnbc.com/video/2026/12/22/fairleads-katie-stockton-shares-the-technical-read-on-semiconductor-charts.html",
+      "published_at": "2026-12-22T22:13:21+00:00",
+      "status": "waiting",
+      "tries": 0
+    },
+    {
+      "person": "Katie Stockton",
+      "tier": 4,
+      "role": "observer",
+      "title": "Katie Stockton explains why this electronic design automation company is catching her attention",
+      "article_url": "https://www.cnbc.com/video/2026/12/22/katie-stockton-explains-why-this-electronic-design-automation-company-is-catching-her-attention.html",
+      "published_at": "2026-12-22T18:56:07+00:00",
+      "status": "waiting",
+      "tries": 0
+    }
+  ]
+}

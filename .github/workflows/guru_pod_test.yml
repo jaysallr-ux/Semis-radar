@@ -7,10 +7,13 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q requests && python guru_x/list_probe.py
+      - run: pip install -q requests && git clone -q --depth 1 https://github.com/jaysallr-ux/pickle-inbox "$RUNNER_TEMP/pickle-inbox" || true
+      - run: python guru_x/test_list_page.py && python guru_x/live_check.py
+        env:
+          PICKLE_INBOX_DIR: ${{ runner.temp }}/pickle-inbox

@@ -123,6 +123,33 @@ def write_json(path: Path, obj, compact: bool = False) -> None:
     tmp.replace(path)
 
 
+def collection_warnings(stats: dict | None, selftest: str | None, posts: list[dict], now: datetime) -> list[dict]:
+    """Plain warnings when a free X source stops working. alert=True ones also turn the workflow red once."""
+    if not stats:
+        return []
+    out = []
+    lst = str(stats.get("list") or "미설정")
+    if not lst.startswith("ok"):
+        out.append({"code": "list_blocked", "alert": True,
+                    "text": f"X 공개 리스트가 막힘 ({lst}). 새 글의 사진, 영상, 인용 글을 받지 못함"})
+    elif stats.get("list_posts", 0) >= 15 and not stats.get("list_with_media_or_quote"):
+        out.append({"code": "list_changed", "alert": True,
+                    "text": "X 공개 리스트 형식이 바뀐 것으로 보임. 사진, 영상, 인용 글이 하나도 읽히지 않음"})
+    if selftest and "oembed ok" not in selftest:
+        out.append({"code": "oembed_blocked", "alert": True,
+                    "text": "X 예비 통로(oEmbed)가 막힘. 리스트에 없는 글과 답글을 받지 못함"})
+    day = [p for p in posts if now - parse_ts(p["created_at"]) <= timedelta(hours=24) and p.get("role", "core") == "core"]
+    half = sum(1 for p in day if p.get("verification") == "oembed")
+    if half:
+        out.append({"code": "text_only", "alert": False,
+                    "text": f"최근 24시간 T1 글 {len(day)}개 중 {half}개는 글자만 받음 (사진, 인용, 답글 맥락 없음)"})
+    cut = sum(1 for p in day if p.get("possibly_truncated"))
+    if cut:
+        out.append({"code": "truncated", "alert": False,
+                    "text": f"최근 24시간 T1 글 {cut}개는 뒤가 잘림 (possibly_truncated=true, 전문은 링크에서 확인)"})
+    return out
+
+
 def slim_feed(feed: dict, now: datetime) -> dict:
     """Posts whose created_at, first_seen_at, transcript or image reading falls in the last SLIM_HOURS."""
     lo = now - timedelta(hours=SLIM_HOURS)
@@ -280,7 +307,9 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
     old_feed = load_json(FULL_PATH, None) or load_json(FEED_PATH, {})
     # people removed from the roster drop out; everyone else takes the current tier and role (roster changes)
     by_person = {a["person"]: a for a in accounts}
-    posts = {p["id"]: p for p in old_feed.get("posts", []) if p.get("person") in by_person}
+    handles = {a["handle"].lower() for a in accounts}  # one person can have several accounts: drop only the removed one
+    posts = {p["id"]: p for p in old_feed.get("posts", [])
+             if p.get("person") in by_person and (p.get("handle") or "").lower() in handles}
     for p in posts.values():
         p["tier"], p["role"] = by_person[p["person"]]["tier"], by_person[p["person"]].get("role", "core")
 
@@ -354,10 +383,14 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
                    or (r.get("rev", 1) >= 3 and not r.get("has_media") and not (r.get("quoted_post") or {}).get("has_media"))}
         refresh = {pid: r.get("handle") for pid, r in posts.items() if pid not in current}
         inbox, inbox_info = read_inbox(now)
-        res = grok_source.collect(gclient, cfg, accounts, now, current, manual, refresh, inbox_ids=inbox)
+        text_only = {pid for pid, r in posts.items() if r.get("verification") == "oembed"}
+        res = grok_source.collect(gclient, cfg, accounts, now, current, manual, refresh, inbox_ids=inbox,
+                                  text_only_ids=text_only)
         for r in res["records"]:
             old_rec = posts.get(r["id"])
             if old_rec:
+                if r.get("possibly_truncated") and not grok_source.looks_cut(old_rec.get("text") or ""):
+                    r["text"], r["possibly_truncated"] = old_rec["text"], False  # never swap a whole text for a cut one
                 r["discovered_via"] = sorted((set(old_rec.get("discovered_via", [])) | set(r["discovered_via"])) - {"refresh"})
                 if old_rec.get("first_seen_at"):
                     r["first_seen_at"] = old_rec["first_seen_at"]
@@ -427,6 +460,9 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         else:
             discovery_complete = oldest <= now - timedelta(hours=24)
 
+    warnings = collection_warnings(grok_stats, selftest, kept, now) if provider == "free" else []
+    was = {w.get("code") for w in old_feed.get("collection_warnings") or []}
+
     fetched_at = iso_kst(now)
     acc_out = []
     for a in accounts:
@@ -457,7 +493,8 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
     sources = {
         "x_api": "X API v2 (official). author verified by user_id. text is verbatim.",
         "free": "Post IDs discovered via X profile embed and/or Grok x_search (URLs only, Grok wording discarded). "
-                "Text, author, and time come from X syndication (or X oEmbed fallback), verbatim. "
+                "Text, author, and time come from X syndication (single post or public list page; oEmbed fallback, "
+                "text only), verbatim. Posts over 280 characters may be cut: see possibly_truncated. "
                 "Discovery may miss posts; absence from this feed does not mean the person posted nothing.",
     }
     feed = {
@@ -474,6 +511,8 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         "window_days": cfg.get("window_days", 7),
         "budget_stop": budget_stop,
         "errors": errors,
+        "collection_warnings": warnings,
+        "new_alerts": [w["text"] for w in warnings if w["alert"] and w["code"] not in was],
         "accounts": acc_out,
         "cost_this_run": cost,
         "media_vision": vision_stats,
@@ -501,7 +540,7 @@ def main() -> int:
     ap.parse_args()
     feed = run(os.environ.get("X_BEARER_TOKEN") or None, xai_key=os.environ.get("XAI_API_KEY") or None)
     print(json.dumps({k: feed[k] for k in ("generated_at", "provider", "data_ok", "errors", "cost_this_run",
-                                           "oembed_selftest", "discovery_stats")},
+                                           "oembed_selftest", "discovery_stats", "collection_warnings")},
                      ensure_ascii=False, indent=2))
     print(f"posts in window: {len(feed['posts'])}")
     return 0

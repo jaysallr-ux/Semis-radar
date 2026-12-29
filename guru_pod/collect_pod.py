@@ -72,9 +72,8 @@ TRANSCRIPT_SCHEMA = {"type": "OBJECT", "properties": {
         "basis": {"type": "STRING", "enum": sorted(ID_BASES | {"voice_only_unidentified"})}},
         "required": ["name", "basis"]}},
     "turns": {"type": "ARRAY", "items": TURN},
-    "quotes": {"type": "ARRAY", "items": {"type": "STRING"}},
-    "direction_hint": {"type": "STRING", "enum": ["bullish", "bearish", "neutral", "mixed", "none"]}},
-    "required": ["speakers", "turns", "quotes", "direction_hint"]}
+    "quotes": {"type": "ARRAY", "items": {"type": "STRING"}}},
+    "required": ["speakers", "turns", "quotes"]}
 
 TRANSCRIPT_PROMPT = (
     "This CNBC clip may or may not include the guest {person}{alias}; if a host says that name, write it exactly so. "
@@ -85,8 +84,7 @@ TRANSCRIPT_PROMPT = (
     "- turns: the whole conversation in order; speaker, t = start as m:ss in this clip, text = exact words.\n"
     "- quotes: up to 12 full sentences copied exactly from the turns of {person} about US stocks, index levels, "
     "equity allocation or positioning, the Fed, the economy, or timing. Put stock direction, allocation and timing "
-    "first. Never use words of hosts or other guests.\n"
-    "- direction_hint: the US-equity direction {person} states for about the next 1 to 3 months, or none.")
+    "first. Never use words of hosts or other guests.")
 
 
 class Quota(Exception):
@@ -179,6 +177,8 @@ def rank_episodes(episodes: list[dict], page_at: datetime, page_text: str) -> li
                 score += 200
             else:
                 score += max(0.0, late - 60) / 10
+                if late > 150:  # another show's clip: do not spend the quota on this episode
+                    score += 100
             if named == "closing bell":
                 score += 0 if (hour == 16) == overtime else 20
         else:
@@ -413,8 +413,7 @@ def process(item: dict, episodes: list[dict], gem: Gemini, model: str, tmp: str)
                     "episode_url": ep["audio"].split("?")[0], "episode_published_at": ep["published_at"].isoformat(),
                     "broadcast_date_et": page_at.astimezone(ET_ZONE).date().isoformat(), "clip": f"{clock(start)}-{clock(end)}",
                     "speaker_basis": sorted({s["basis"] for s in tr["speakers"] if is_person(s["name"], person)}),
-                    "quotes": quotes, "quotes_rejected": rejected, "transcribers": [STT_MODEL, model],
-                    "direction_hint": tr.get("direction_hint") if quotes else None}
+                    "quotes": quotes, "quotes_rejected": rejected, "transcribers": [STT_MODEL, model]}
             if quotes:
                 return {**last, "searched": tried}
     return {**(last or {"status": "person_not_found"}), "searched": tried}
@@ -461,9 +460,11 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
                 episodes += parse_rss(r.text, f["show"])
             except Exception as e:
                 errors[f["show"]] = str(e)[:120]
-    stopped = None
+    stopped, t0 = None, time.monotonic()
     for it in todo:
         rec = {k: it[k] for k in ("person", "tier", "role", "title", "article_url", "published_at")}
+        if not stopped and time.monotonic() - t0 > cfg.get("time_budget_sec", 900):
+            stopped = "time budget"  # the job must end in time to save what it has
         if stopped:
             done.setdefault(it["article_url"], {**rec, "status": "waiting", "tries": it["tries"]})
             continue
@@ -492,7 +493,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
            "source": "Official CNBC podcast RSS audio, only for episodes where guru_web found a cnbc.com/video page naming the "
                      "person. quotes were written down by two separate models and match (numbers exactly). t = time in the episode; "
                      "inserted ads can shift it by up to a few minutes. asked = the words just before, for context. "
-                     "direction_hint is a model's reading, never evidence. Audio and transcripts are not stored.",
+                     "No direction is given: in the trial the model's reading of it changed from run to run. Audio and transcripts are not stored.",
            "new_statement_clock": "evidence_ready_at", "gemini": {**usage, "daily_cap": gem.cap, "stopped": stopped},
            "items": items}
     if test_items is None:

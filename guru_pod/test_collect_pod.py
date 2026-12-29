@@ -31,6 +31,7 @@ def test_episode_by_time_and_show():
     assert first("2026-12-11T22:17:02+00:00") == "overtime11"
     assert first("2026-12-11T22:17:02+00:00", "joins 'Closing Bell Overtime' to share") == "overtime11"
     assert first("2026-12-11T16:30:00+00:00", "joins 'Squawk on the Street'") == "squawk11"
+    assert cp.rank_episodes(CB + SQ, cp.ts("2026-12-11T18:56:00+00:00"), "") == []  # 1:56pm ET: neither show
     assert cp.rank_episodes(CB, cp.ts("2026-12-20T20:00:00+00:00"), "") == []
 
 
@@ -41,7 +42,7 @@ Q = "I think we are going to make new lows, probably in the first quarter, and s
 def tr(text, host=HOST, basis="introduced_by_host", quotes=None):
     return {"speakers": [{"name": "Warren Pies", "basis": basis}, {"name": "Host", "basis": "voice_only_unidentified"}],
             "turns": [{"speaker": "Host", "t": "0:01", "text": host}, {"speaker": "Warren Pies", "t": "0:09", "text": text}],
-            "quotes": quotes or [text], "direction_hint": "bearish"}
+            "quotes": quotes or [text]}
 
 
 def said(*turns, t0=600.0):
