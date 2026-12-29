@@ -110,6 +110,13 @@ def looks_cut(text: str) -> bool:
     return len(body) >= 200 and body.endswith(("…", "..."))
 
 
+LONG_BODY = 240
+
+
+def body_len(text: str) -> int:
+    return len(TAIL_LINK_RE.sub("", text or "").rstrip())
+
+
 def from_list(t: dict) -> dict:
     """A tweet from the public list page in the shape of a syndication tweet-result, so one reader handles both.
     The list page keeps media under extended_entities, the quoted post under quoted_status, the text in full_text."""
@@ -338,7 +345,7 @@ def record_from(client: GrokOembed, post_id: str, syn: dict, by_handle: dict, vi
             "url": f"https://x.com/{qauthor or 'i'}/status/{quoted}",
             "text": qtext,
             "available": bool(qtext),
-            "possibly_truncated": (not qnote) and looks_cut(qtext),
+            "possibly_truncated": (not qnote) and (looks_cut(qtext) or (via == "list_page" and body_len(qtext) >= LONG_BODY)),
             "has_media": bool(qt.get("photos") or qt.get("mediaDetails") or qt.get("video")),
             "media": media_list(qt),
             "videos": video_list(qt),
@@ -363,6 +370,16 @@ def record_from(client: GrokOembed, post_id: str, syn: dict, by_handle: dict, vi
     }, ("reply_other" if reply_other else "list_page" if via == "list_page" else "syndication")
 
 
+def list_record(client: GrokOembed, post_id: str, by_handle: dict) -> tuple[dict | None, str]:
+    """Record from the list page. That page cuts long posts at about 280 characters without any mark; oEmbed ends the
+    same text with an ellipsis, so it is asked only for long ones to tell a cut post from a complete one."""
+    rec, outcome = record_from(client, post_id, client.list_tweets[post_id], by_handle, via="list_page")
+    if rec and body_len(rec["text"]) >= LONG_BODY:
+        emb = client.oembed(post_id, rec["handle"])
+        rec["possibly_truncated"] = looks_cut(oembed_text(emb["html"])) if emb else True
+    return rec, outcome
+
+
 def verify(client: GrokOembed, post_id: str, hint: str | None, by_handle: dict) -> tuple[dict | None, str]:
     """Returns (record or None, outcome). outcome: syndication / list_page / reply_other / oembed / rejected_author / failed.
     Replies to other accounts are kept (outcome reply_other) with the answered posts in reply_context: tracked
@@ -370,9 +387,8 @@ def verify(client: GrokOembed, post_id: str, hint: str | None, by_handle: dict) 
     syn = client.syndication(post_id)
     if syn:
         return record_from(client, post_id, syn, by_handle)
-    listed = client.list_tweets.get(post_id)
-    if listed and listed.get("text"):
-        return record_from(client, post_id, listed, by_handle, via="list_page")
+    if (client.list_tweets.get(post_id) or {}).get("text"):
+        return list_record(client, post_id, by_handle)
     emb = client.oembed(post_id, hint)
     if not emb:
         return None, "failed"
@@ -471,9 +487,8 @@ def collect(client: GrokOembed, cfg: dict, accounts: list[dict], now: datetime, 
     for pid, hint in found.items():
         if pid in known_ids:
             stats["already_known"] += 1
-            listed = client.list_tweets.get(pid)
-            if pid in (text_only_ids or ()) and listed and listed.get("text"):
-                rec, _ = record_from(client, pid, listed, by_handle, via="list_page")
+            if pid in (text_only_ids or ()) and (client.list_tweets.get(pid) or {}).get("text"):
+                rec, _ = list_record(client, pid, by_handle)
                 if rec:
                     stats["upgraded_from_list"] += 1
                     rec["discovered_via"] = sorted(sources.get(pid, []))

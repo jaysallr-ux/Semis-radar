@@ -389,8 +389,6 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         for r in res["records"]:
             old_rec = posts.get(r["id"])
             if old_rec:
-                if r.get("possibly_truncated") and not grok_source.looks_cut(old_rec.get("text") or ""):
-                    r["text"], r["possibly_truncated"] = old_rec["text"], False  # never swap a whole text for a cut one
                 r["discovered_via"] = sorted((set(old_rec.get("discovered_via", [])) | set(r["discovered_via"])) - {"refresh"})
                 if old_rec.get("first_seen_at"):
                     r["first_seen_at"] = old_rec["first_seen_at"]
