@@ -34,29 +34,73 @@ def test_episode_by_time_and_show():
     assert cp.rank_episodes(CB, cp.ts("2026-12-20T20:00:00+00:00"), "") == []
 
 
-def tr(text, host="Warren Pies joins us now. Where do stocks go?", basis="introduced_by_host", quotes=None):
+HOST = "Warren Pies joins us now. Where do stocks go?"
+Q = "I think we are going to make new lows, probably in the first quarter, and stay below 7,700."
+
+
+def tr(text, host=HOST, basis="introduced_by_host", quotes=None):
     return {"speakers": [{"name": "Warren Pies", "basis": basis}, {"name": "Host", "basis": "voice_only_unidentified"}],
             "turns": [{"speaker": "Host", "t": "0:01", "text": host}, {"speaker": "Warren Pies", "t": "0:09", "text": text}],
             "quotes": quotes or [text], "direction_hint": "bearish"}
 
 
-Q = "I think we are going to make new lows, probably in the first quarter, and stay below 7,700."
+def said(*turns, t0=600.0):
+    out = []
+    for lab, text in turns:
+        for w in text.split():
+            out.append((t0 + len(out) * 0.4, w, lab))
+    return out
 
 
 def test_quote_needs_both_transcripts():
-    kept, bad = cp.verify(tr(Q), tr(Q.replace("going to", "gonna")), "Warren Pies", 600)
-    assert bad == 0 and kept[0]["t"] == "10:09" and kept[0]["asked"].endswith("Where do stocks go?")
-    assert cp.verify(tr(Q), tr("Something else entirely was said about housing and the consumer here today."), "Warren Pies", 0)[0] == []
+    kept, bad = cp.verify(tr(Q), said(("h", HOST), ("g", Q.replace("going to", "gonna"))), "Warren Pies", "h")
+    assert bad == 0 and kept[0]["t"] == "10:03" and kept[0]["asked"].endswith("Where do stocks go?")
+    other = "Something else entirely was said about housing and the consumer here today by the guest."
+    assert cp.verify(tr(Q), said(("h", HOST), ("g", other)), "Warren Pies", "h") == ([], 1)
 
 
 def test_number_mismatch_rejected():
-    assert cp.verify(tr(Q), tr(Q.replace("7,700", "7,500")), "Warren Pies", 0) == ([], 1)
+    assert cp.verify(tr(Q), said(("h", HOST), ("g", Q.replace("7,700", "7,500"))), "Warren Pies", "h") == ([], 1)
 
 
-def test_host_words_and_unnamed_speaker_rejected():
-    host = "So you are saying the market makes new lows in the first quarter of next year, is that right?"
-    assert cp.verify(tr(Q, host=host, quotes=[host]), tr(Q, host=host), "Warren Pies", 0)[0] == []
-    assert cp.verify(tr(Q, basis="voice_only_unidentified"), tr(Q), "Warren Pies", 0)[0] == []
+def test_wrong_speaker_rejected():
+    # the second model gives the host's words to the guest: the voice label shows it is the host
+    assert cp.verify(tr(Q), said(("h", HOST + " " + Q)), "Warren Pies", "h") == ([], 1)
+    # half host, half guest
+    assert cp.verify(tr(Q), said(("h", HOST + " " + Q[:45]), ("g", Q[45:])), "Warren Pies", "h") == ([], 1)
+    assert cp.verify(tr(Q, basis="voice_only_unidentified"), said(("h", HOST), ("g", Q)), "Warren Pies", "h") == ([], 1)
+
+
+def test_name_hits_by_ear():
+    w = said(("h", "Coming up Warren Pyes on the Fed."), ("x", "word " * 400), ("h", "Let us bring in Warren Pies of 3Fourteen. Warren, hi."))
+    hits = cp.name_hits(w, "Warren Pies")
+    assert len(hits) == 2 and w[hits[1]][1] == "Warren"
+    assert cp.name_hits(said(("h", "Warren Buffett and Elizabeth Warren spoke about pies today.")), "Warren Pies") == []
+
+
+def test_stock_sentence_kept_even_if_model_omits_it():
+    talk = "The Fed is going to keep going for a while longer, I am sure. " + Q + " Housing looks soft to us in every region we track."
+    a = tr(talk, quotes=["Housing looks soft to us in every region we track."])
+    kept, _ = cp.verify(a, said(("h", HOST), ("g", talk)), "Warren Pies", "h")
+    assert kept[0]["text"] == Q and kept[0]["about_stocks"] and not kept[1]["about_stocks"]
+    assert cp.STOCK_RE.search(cp.norm("For now, we are at benchmark weight equities."))
+    assert cp.STOCK_RE.search(cp.norm("the S&P 500 makes new lows"))
+
+
+def test_preview_does_not_end_the_search(monkeypatch, tmp_path):
+    monkeypatch.setattr(cp, "download", lambda u, p: Path(p).write_bytes(b"x"))
+    monkeypatch.setattr(cp, "ffmpeg", lambda *a: Path(a[-1]).write_bytes(b"x"))
+    monkeypatch.setattr(cp, "duration_of", lambda p: 2545.0)
+    early = said(("h", "Later Warren Pies."), t0=100)
+    late = said(("h", HOST), ("g", Q), t0=2300)
+    monkeypatch.setattr(cp, "listen", lambda *a: early + late)
+    replies = [tr("Nothing about it.", quotes=[]), tr(Q)]
+
+    class G:
+        def ask(self, *a): return replies.pop(0)
+    it = {"person": "Warren Pies", "published_at": "2026-12-11T22:17:02+00:00"}
+    r = cp.process(it, CB, G(), cp.FREE_MODELS[0], str(tmp_path))
+    assert r["status"] == "ready" and r["clip"].startswith("37:50") and r["quotes"][0]["about_stocks"]
 
 
 def test_only_free_models_and_cap(monkeypatch):
@@ -97,42 +141,6 @@ def test_quota_keeps_item_waiting(monkeypatch, tmp_path):
     assert f["items"][0]["status"] == "ready" and f["items"][0]["evidence_ready_at"]
 
 
-def test_locate_pieces(monkeypatch, tmp_path):
-    monkeypatch.setattr(cp, "ffmpeg", lambda *a: (tmp_path / "p.mp3").write_bytes(b"x"))
-    no = {"speaks": False, "segments": []}
-    seg = lambda a, b: {"speaks": True, "segments": [{"start": a, "end": b, "host_words": "Warren Pies"}]}
-
-    class G:
-        def __init__(self, *r): self.r, self.n = list(r), 0
-        def ask(self, *a): self.n += 1; return self.r.pop(0)
-    f = lambda g: cp.locate(g, "m", "s", 2545, "Closing Bell", "Warren Pies", "", str(tmp_path))
-    g = G(no, no, no, seg("08:40", "10:25"), seg("00:00", "02:10"))
-    assert f(g) == (2320, 2530) and g.n == 5
-    g = G(seg("01:40", "04:00"))
-    assert f(g) == (100, 240) and g.n == 1
-    assert f(G(no, no, no, no, no)) is None
-
-
-def test_name_must_be_in_both_transcripts():
-    silent = "Joining us now is our next guest. Where do stocks go from here?"
-    assert cp.verify(tr(Q, host=silent), tr(Q), "Warren Pies", 0) == ([], 1)
-
-
-def test_wrong_hit_does_not_end_the_search(monkeypatch, tmp_path):
-    monkeypatch.setattr(cp, "download", lambda u, p: Path(p).write_bytes(b"x"))
-    monkeypatch.setattr(cp, "ffmpeg", lambda *a: Path(a[-1]).write_bytes(b"x"))
-    monkeypatch.setattr(cp, "duration_of", lambda p: 2545.0)
-    hits = [(200, 260), (2300, 2400)]
-    monkeypatch.setattr(cp, "locate", lambda *a: hits.pop(0) if hits else None)
-    replies = [tr("x", host="Hello."), tr("x", host="Hello."), tr(Q), tr(Q)]
-
-    class G:
-        def ask(self, *a): return replies.pop(0)
-    it = {"person": "Warren Pies", "published_at": "2026-12-11T22:17:02+00:00"}
-    r = cp.process(it, CB, G(), cp.FREE_MODELS, str(tmp_path))
-    assert r["status"] == "ready" and r["clip"].startswith("37:35")
-
-
 def test_server_busy_is_not_a_used_call(monkeypatch):
     class R:
         status_code, text = 503, ""
@@ -143,11 +151,3 @@ def test_server_busy_is_not_a_used_call(monkeypatch):
         g.ask(cp.FREE_MODELS[0], "x", b"", {})
     assert g.usage["calls"] == 0 and g.usage["busy"] == 3
 
-
-def test_stock_sentence_kept_even_if_model_omits_it():
-    talk = "The Fed is going to keep going for a while longer, I am sure. " + Q + " Housing looks soft to us in every region we track."
-    a = tr(talk, quotes=["Housing looks soft to us in every region we track."])
-    kept, _ = cp.verify(a, tr(talk), "Warren Pies", 0)
-    assert kept[0]["text"] == Q and kept[0]["about_stocks"] and not kept[1]["about_stocks"]
-    assert cp.STOCK_RE.search(cp.norm("For now, we are at benchmark weight equities."))
-    assert cp.STOCK_RE.search(cp.norm("the S&P 500 makes new lows"))

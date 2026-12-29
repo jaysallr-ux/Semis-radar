@@ -7,10 +7,11 @@ clips never reach YouTube. The same broadcast is published, free, in CNBC's own 
 What it does
 1. Trigger: cnbc.com/video items already in guru_web/data/web_feed.json (tracked person named in the headline).
 2. Episode: the official RSS episode of the same show and US date. Nothing else is downloaded.
-3. Locate: the episode is heard in 10-minute pieces until the person is found. Only that part is cut out. (One call
-   for a whole 43-minute episode missed the guest or got the times wrong in the 2026-12-29 trial.)
-4. Transcribe twice, with two different models. A quote is kept only if both transcripts contain it
-   (>= QUOTE_MATCH) in the person's own turns and the host named the person on air.
+3. Listen once with a speech-to-text model (word times and speaker labels). Code, not a model, looks for the
+   person's name in it. In the 2026-12-29 trial, asking a model "does this person speak, and when" was unreliable.
+4. Cut the part after the name and have a second, different model write down who says what.
+5. A quote is kept only if the second model gives it to the person, the speech-to-text words match
+   (>= QUOTE_MATCH, numbers exactly), and its voice label is not the voice that said the person's name.
 
 Rules
 - FREE_MODELS only. Any other model name in config is ignored, and there is no paid fallback: when the free quota
@@ -52,6 +53,7 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; guru-pod/1.0)"}
 # Models with a free tier on Google's price page (checked 2026-12-29). Flash is left out on purpose: its small daily
 # free quota belongs to the YouTube collector.
 FREE_MODELS = ("models/gemini-3.5-flash-lite", "models/gemini-3.1-flash-lite")
+STT_MODEL = "models/gemini-3.5-transcribe"  # speech to text, free tier, its own quota
 QUOTE_MATCH = 90
 ID_BASES = {"introduced_by_host", "addressed_by_name", "self_introduction"}
 # Sentences about stock direction or weight are taken by code, so the model cannot leave the decisive one out.
@@ -62,12 +64,6 @@ STOCK_RE = re.compile(
 MAX_QUOTES = 12
 ACCESS = "공식 방송 음성(CNBC 팟캐스트 RSS)"
 
-LOCATE_SCHEMA = {"type": "OBJECT", "properties": {
-    "speaks": {"type": "BOOLEAN"},
-    "segments": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-        "start": {"type": "STRING"}, "end": {"type": "STRING"}, "host_words": {"type": "STRING"}},
-        "required": ["start", "end", "host_words"]}}},
-    "required": ["speaks", "segments"]}
 TURN = {"type": "OBJECT", "properties": {"speaker": {"type": "STRING"}, "t": {"type": "STRING"}, "text": {"type": "STRING"}},
         "required": ["speaker", "t", "text"]}
 TRANSCRIPT_SCHEMA = {"type": "OBJECT", "properties": {
@@ -80,13 +76,6 @@ TRANSCRIPT_SCHEMA = {"type": "OBJECT", "properties": {
     "direction_hint": {"type": "STRING", "enum": ["bullish", "bearish", "neutral", "mixed", "none"]}},
     "required": ["speakers", "turns", "quotes", "direction_hint"]}
 
-LOCATE_PROMPT = (
-    "This is a 10-minute piece of the CNBC show {show}. Find every part where {person}{alias} is a guest and speaks. "
-    "The name may be spelled differently by ear. A host must introduce or address this person by name; never identify "
-    "anyone from voice alone. The piece may start or end in the middle of the interview. "
-    "Return speaks (true/false) and segments: start and end as mm:ss from the beginning of this audio, covering the "
-    "host's introduction through the end of the conversation with {person}, and host_words = the host's exact words "
-    "that name {person}. If {person} is only mentioned or announced for later, speaks=false and segments=[].")
 TRANSCRIPT_PROMPT = (
     "This CNBC clip may or may not include the guest {person}{alias}; if a host says that name, write it exactly so. "
     "Label a turn {person} only if a host introduced or addressed that speaker by this name in the clip. "
@@ -235,36 +224,56 @@ class Gemini:
     def __init__(self, key: str | None, usage: dict, cap: int):
         self.key, self.usage, self.cap = key, usage, cap
 
-    def ask(self, model: str, prompt: str, mp3: bytes, schema: dict) -> dict:
-        if model not in FREE_MODELS:
+    def _post(self, model: str, body: dict) -> dict:
+        if model not in (*FREE_MODELS, STT_MODEL):
             raise ValueError(f"not an allowed free model: {model}")
         if not self.key or self.usage["calls"] >= self.cap:
             raise Quota("daily cap" if self.key else "no key")
-        body = {"contents": [{"parts": [{"text": prompt},
-                                        {"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(mp3).decode()}}]}],
-                "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": schema}}
         for attempt in range(3):
-            r = requests.post(f"{GEMINI_BASE}/{model}:generateContent", json=body, timeout=420,
-                              headers={"x-goog-api-key": self.key, "Content-Type": "application/json"})
-            if r.status_code in (500, 502, 503, 504):  # not answered: not a used call
+            try:
+                r = requests.post(f"{GEMINI_BASE}/{model}:generateContent", json=body, timeout=240,
+                                  headers={"x-goog-api-key": self.key, "Content-Type": "application/json"})
+                code = r.status_code
+            except requests.Timeout:
+                code = 504
+            if code in (500, 502, 503, 504):  # not answered: not a used call
                 self.usage["busy"] = self.usage.get("busy", 0) + 1
                 if attempt < 2:
                     time.sleep(20 * (attempt + 1))
                 continue
             self.usage["calls"] += 1
-            if r.status_code == 200:
-                j = r.json()
-                um = j.get("usageMetadata") or {}
-                self.usage["tokens_in"] = self.usage.get("tokens_in", 0) + (um.get("promptTokenCount") or 0)
-                self.usage["tokens_out"] = self.usage.get("tokens_out", 0) + (um.get("candidatesTokenCount") or 0)
-                self.usage.setdefault("by_model", {})[model] = self.usage.get("by_model", {}).get(model, 0) + 1
-                return json.loads("".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"]))
-            if r.status_code == 429:
+            if code == 200:
+                by = self.usage.setdefault("by_model", {})
+                by[model] = by.get(model, 0) + 1
+                return r.json()
+            if code == 429:
                 ids = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', r.text)))
                 self.usage["last_429"] = ids[:4]
                 raise Quota(f"429 {model} {ids[:2]}")
-            raise RuntimeError(f"gemini http {r.status_code}")
+            raise RuntimeError(f"gemini http {code}: {r.text[:200]}")
         raise Busy("gemini 5xx")
+
+    @staticmethod
+    def _audio(mp3: bytes) -> dict:
+        return {"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(mp3).decode()}}
+
+    def ask(self, model: str, prompt: str, mp3: bytes, schema: dict) -> dict:
+        j = self._post(model, {"contents": [{"parts": [{"text": prompt}, self._audio(mp3)]}], "generationConfig": {
+            "temperature": 0, "responseMimeType": "application/json", "responseSchema": schema}})
+        return json.loads("".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"]))
+
+    def words(self, mp3: bytes) -> list[tuple[float, str, str]]:
+        """[(second, word, voice label)] from the speech-to-text model."""
+        j = self._post(STT_MODEL, {"contents": [{"parts": [self._audio(mp3)]}], "generationConfig": {
+            "audioTranscriptionConfig": {"diarization": True, "wordTimestamp": True}}})
+        out = []
+        for part in j["candidates"][0]["content"].get("parts") or []:
+            tr = part.get("audioTranscription") or {}
+            out += [(float(str(w.get("startOffset", "0s")).rstrip("s") or 0), w.get("word", ""), tr.get("speakerLabel", ""))
+                    for w in tr.get("words") or []]
+        if not out:
+            raise RuntimeError("speech to text: no words")
+        return out
 
 
 # ---------- verification ----------
@@ -287,40 +296,59 @@ def stock_sentences(tr: dict, person: str) -> list[str]:
     return out
 
 
-def host_named(tr: dict, person: str) -> bool:
-    """The transcript itself must show someone else saying the name; the model's own claim is not enough."""
-    last = person.lower().split()[-1]
-    return any(last in norm(t.get("text", "")).split() for t in tr.get("turns") or [] if not is_person(t.get("speaker"), person))
+def flatten(words: list[tuple[float, str, str]]) -> tuple[str, list[int]]:
+    """Normalized text of the words, and for each character the index of its word."""
+    text, idx = "", []
+    for i, (_, w, _) in enumerate(words):
+        n = norm(w)
+        if n:
+            text += n + " "
+            idx += [i] * (len(n) + 1)
+    return text, idx
 
 
-def verify(a: dict, b: dict, person: str, clip_start: float) -> tuple[list[dict], int]:
-    """Quotes proposed by transcript a that both transcripts contain in the person's own turns."""
+def name_hits(words: list[tuple[float, str, str]], person: str) -> list[int]:
+    """Word positions where the person's name is said. By ear 'Pies' may be written 'Pyes' or 'Pize'."""
     from rapidfuzz import fuzz
-    ta, tb = own_text(a, person), own_text(b, person)
-    named = all(identified(x, person) and host_named(x, person) for x in (a, b))
-    kept, rejected, turns, seen = [], 0, a.get("turns") or [], []
-    for q in stock_sentences(a, person) + (a.get("quotes") or [])[:12]:
+    first, last = norm(person).split()[0], norm(person).split()[-1]
+    toks = [norm(w) for _, w, _ in words]
+    hits = []
+    for i, t in enumerate(toks[:-1]):
+        nxt = toks[i + 1].removesuffix("'s")
+        if fuzz.ratio(t, first) >= 85 and nxt[:1] == last[:1] and fuzz.ratio(nxt, last) >= 50:
+            if not hits or words[i][0] - words[hits[-1]][0] > 90:
+                hits.append(i)
+    return hits
+
+
+def verify(tr: dict, words: list[tuple[float, str, str]], person: str, host_label: str) -> tuple[list[dict], int]:
+    """words = speech-to-text words of the same clip; host_label = the voice that said the person's name."""
+    from rapidfuzz import fuzz
+    own, (heard, idx) = own_text(tr, person), flatten(words)
+    kept, rejected, seen = [], 0, []
+    for q in stock_sentences(tr, person) + (tr.get("quotes") or [])[:12]:
         nq = norm(q)
         if len(nq) < 40 or any(nq in x or x in nq for x in seen):
             continue
         if len(kept) >= MAX_QUOTES:
             break
         seen.append(nq)
-        # numbers must agree exactly: "7,500" heard as "7,700" would still score above 90
+        al = fuzz.partial_ratio_alignment(nq, heard) if len(heard) >= len(nq) else None
+        score = al.score if al else 0
         nums = re.findall(r"\d+", nq)
-        ma = fuzz.partial_ratio(nq, ta) if len(ta) >= len(nq) else 0
-        al = fuzz.partial_ratio_alignment(nq, tb) if len(tb) >= 0.8 * len(nq) else None
-        mb = al.score if al else 0
-        near = tb[max(0, al.dest_start - 15): al.dest_end + 15] if al else ""
-        if not named or ma < 97 or mb < QUOTE_MATCH or any(n not in re.findall(r"\d+", near) for n in nums):
+        near = re.findall(r"\d+", heard[max(0, al.dest_start - 15): al.dest_end + 15]) if al else []
+        span = idx[al.dest_start: al.dest_end] if al else []
+        labels = [words[i][2] for i in dict.fromkeys(span)]
+        label = max(set(labels), key=labels.count) if labels else ""
+        if (not identified(tr, person) or fuzz.partial_ratio(nq, own) < 97 or score < QUOTE_MATCH
+                or any(n not in near for n in nums) or not label or label == host_label
+                or labels.count(label) < 0.8 * len(labels)):
             rejected += 1
             continue
-        idx = max((i for i, t in enumerate(turns) if is_person(t.get("speaker"), person)),
-                  key=lambda i: fuzz.partial_ratio(nq, norm(turns[i]["text"])), default=None)
-        t0 = secs(turns[idx]["t"]) if idx is not None else None
-        before = next((t["text"] for t in reversed(turns[:idx or 0]) if not is_person(t.get("speaker"), person)), "")
-        kept.append({"text": q.strip()[:300], "about_stocks": bool(STOCK_RE.search(nq)), "t": clock(clip_start + t0) if t0 is not None else None,
-                     "asked": before.strip()[-200:], "second_transcript_match": round(mb, 1), "speaker_verified": True})
+        first = span[0]
+        before = " ".join(w for _, w, lab in words[max(0, first - 400): first] if lab != label)
+        kept.append({"text": q.strip()[:300], "about_stocks": bool(STOCK_RE.search(nq)), "t": clock(words[first][0]),
+                     "asked": before[-200:].strip(), "second_transcript_match": round(score, 1), "speaker_verified": True})
     return kept, rejected
 
 
@@ -336,71 +364,52 @@ def page_text(url: str) -> str:
         return ""
 
 
-def locate(gem: Gemini, model: str, src: str, total: float, show: str, person: str, alias: str, tmp: str,
-           at: float = 0.0, piece: int = 600, overlap: int = 30) -> tuple[float, float] | None:
-    """Start and end of the person's appearance. Goes on one piece past the first hit when the talk runs to its edge."""
-    prompt, part = LOCATE_PROMPT.format(show=show, person=person, alias=alias), os.path.join(tmp, "p.mp3")
-    span = None
-    while at < total - 20:
-        length = min(piece + overlap, total - at)
-        ffmpeg("-ss", f"{at:.1f}", "-t", f"{length:.1f}", "-i", src, "-c", "copy", part)
-        loc = gem.ask(model, prompt, Path(part).read_bytes(), LOCATE_SCHEMA)
-        segs = [(secs(s["start"]), secs(s["end"])) for s in loc.get("segments") or [] if s.get("host_words") or span]
-        segs = [(a, min(b, length)) for a, b in segs if a is not None and b is not None and 0 <= a < b and a < length]
-        if loc.get("speaks") and segs:
-            lo, hi = at + min(a for a, _ in segs), at + max(b for _, b in segs)
-            span = (min(span[0], lo), max(span[1], hi)) if span else (lo, hi)
-            if hi < at + length - 60:
-                return span
-        elif span:
-            return span
-        at += piece
-    return span
+def listen(gem: Gemini, src: str, total: float, tmp: str, piece: int = 900) -> list[tuple[float, str, str]]:
+    """The whole episode as words. 15-minute pieces keep the answer well inside the model's output limit."""
+    out, n = [], max(1, round(total / piece))
+    for k in range(n):
+        at, part = total * k / n, os.path.join(tmp, "p.mp3")
+        ffmpeg("-ss", f"{at:.2f}", "-t", f"{total / n:.2f}", "-i", src, "-c", "copy", part)
+        # voice labels start over in each piece, so they are kept apart by piece
+        out += [(at + t, w, f"{k}:{lab}") for t, w, lab in gem.words(Path(part).read_bytes())]
+    return out
 
 
-def process(item: dict, episodes: list[dict], gem: Gemini, models: tuple[str, str], tmp: str) -> dict:
+def process(item: dict, episodes: list[dict], gem: Gemini, model: str, tmp: str) -> dict:
     person, page_at = item["person"], ts(item["published_at"])
     cands = rank_episodes(episodes, page_at, item.get("page_text", ""))
     if not cands:
         return {"status": "no_episode_yet"}
     alias = f" ({item['alias']})" if item.get("alias") else ""
-    tried = []
+    tried, last = [], None
     for ep in cands[:2]:
         src, small = os.path.join(tmp, "e.mp3"), os.path.join(tmp, "s.mp3")
         download(ep["audio"], src)
-        ffmpeg("-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "24k", small)
+        ffmpeg("-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k", small)
         total = duration_of(small)
-        tried.append(ep["title"])
-        at, last = 0.0, None
-        for _ in range(3):  # a wrong hit (a preview, another guest) must not end the search
-            found = locate(gem, models[0], small, total, ep["show"], person, alias, tmp, at)
-            if not found:
-                break
-            # the model often ends a segment too early, so at least eight minutes from the introduction are kept
-            start = max(0.0, found[0] - 45)
-            end = min(total, max(found[1] + 60, found[0] + 480), found[0] + 1500)
+        words = listen(gem, small, total, tmp)
+        hits = name_hits(words, person)
+        tried.append({"episode": ep["title"], "words": len(words), "name_heard_at": [clock(words[i][0]) for i in hits]})
+        for i in hits[:4]:  # an early hit is often only a preview of the guest
+            start, end = max(0.0, words[i][0] - 30), min(total, words[i][0] + 540)
             clip = os.path.join(tmp, "c.mp3")
             ffmpeg("-ss", f"{start:.1f}", "-t", f"{end - start:.1f}", "-i", src, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", clip)
-            audio = Path(clip).read_bytes()
-            prompt = TRANSCRIPT_PROMPT.format(person=person, alias=alias)
-            a = gem.ask(models[0], prompt, audio, TRANSCRIPT_SCHEMA)
-            b = gem.ask(models[1], prompt, audio, TRANSCRIPT_SCHEMA)
-            quotes, rejected = verify(a, b, person, start)
-            same = a.get("direction_hint") == b.get("direction_hint")
+            tr = gem.ask(model, TRANSCRIPT_PROMPT.format(person=person, alias=alias), Path(clip).read_bytes(), TRANSCRIPT_SCHEMA)
+            part, host = [w for w in words if start <= w[0] < end], words[i][2]
+            if len({w[2].split(":")[0] for w in part}) > 1:  # clip crosses two pieces: hear it again as one
+                part = [(start + t, w, lab) for t, w, lab in gem.words(Path(clip).read_bytes())]
+                again = name_hits(part, person)
+                host = part[again[0]][2] if again else host
+            quotes, rejected = verify(tr, part, person, host)
             last = {"status": "ready" if quotes else "no_verified_quotes", "show": ep["show"], "episode_title": ep["title"],
                     "episode_url": ep["audio"].split("?")[0], "episode_published_at": ep["published_at"].isoformat(),
                     "broadcast_date_et": page_at.astimezone(ET_ZONE).date().isoformat(), "clip": f"{clock(start)}-{clock(end)}",
-                    "speaker_basis": sorted({s["basis"] for s in a["speakers"] + b["speakers"] if is_person(s["name"], person)}),
-                    "host_named": [host_named(a, person), host_named(b, person)],
-                    "own_words_heard": [len(own_text(a, person).split()), len(own_text(b, person).split())],
-                    "quotes": quotes, "quotes_rejected": rejected, "transcribers": list(models),
-                    "direction_hint": (a.get("direction_hint") if same else "mixed") if quotes else None}
+                    "speaker_basis": sorted({s["basis"] for s in tr["speakers"] if is_person(s["name"], person)}),
+                    "quotes": quotes, "quotes_rejected": rejected, "transcribers": [STT_MODEL, model],
+                    "direction_hint": tr.get("direction_hint") if quotes else None}
             if quotes:
-                return last
-            at = found[1] + 30
-        if last and all(last["host_named"]):
-            return last
-    return {"status": "person_not_found", "tried": tried}
+                return {**last, "searched": tried}
+    return {**(last or {"status": "person_not_found"}), "searched": tried}
 
 
 def run(key: str | None, now: datetime | None = None, test_items: list[dict] | None = None) -> dict:
@@ -410,9 +419,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
     day = now.astimezone(KST).date().isoformat()
     usage = state.get("gemini") if (state.get("gemini") or {}).get("date") == day else {"date": day, "calls": 0}
     gem = Gemini(key, usage, cfg.get("daily_calls", 30))
-    models = tuple(m for m in cfg.get("models", FREE_MODELS) if m in FREE_MODELS)[:2]
-    if len(models) < 2:
-        models = FREE_MODELS
+    model = next((m for m in cfg.get("models", FREE_MODELS) if m in FREE_MODELS), FREE_MODELS[0])
     window = timedelta(days=cfg.get("window_days", 7))
     feed = load(FEED_PATH, {}) if test_items is None else {}
     done = {i["article_url"]: i for i in feed.get("items", [])}
@@ -430,7 +437,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
         url, old = i["canonical_url"], done.get(i["canonical_url"], {})
         if test_items is None and now - ts(i["published_at"]) > window:
             continue
-        if old.get("status") in ("ready", "no_verified_quotes", "person_not_found") or old.get("tries", 0) >= 4:
+        if old.get("status") == "ready" or old.get("tries", 0) >= 3:
             continue
         todo.append({"person": i["person"], "tier": i.get("tier"), "role": i.get("role"), "title": i["title"],
                      "article_url": url, "alias": people.get(i["person"], ""), "published_at": i["published_at"], "tries": old.get("tries", 0)})
@@ -455,7 +462,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
         it["page_text"] = page_text(it["article_url"])
         try:
             with tempfile.TemporaryDirectory() as tmp:
-                res = process(it, episodes, gem, models, tmp)
+                res = process(it, episodes, gem, model, tmp)
         except Quota as e:
             stopped = str(e)
             res = {"status": "waiting"}
@@ -464,7 +471,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
         except Exception as e:
             res = {"status": "error", "error": f"{type(e).__name__}: {e}"[:160], "tries": it["tries"] + 1}
         rec.update(res)
-        rec.setdefault("tries", it["tries"])
+        rec.setdefault("tries", it["tries"] + (rec["status"] in ("no_verified_quotes", "person_not_found")))
         if rec["status"] == "ready":
             rec["evidence_ready_at"] = now.astimezone(KST).isoformat(timespec="seconds")
             rec["evidence_basis"] = ACCESS
@@ -475,7 +482,7 @@ def run(key: str | None, now: datetime | None = None, test_items: list[dict] | N
     out = {"schema": "guru-pod/v1", "generated_at": now.astimezone(KST).isoformat(timespec="seconds"),
            "data_ok": not errors, "errors": errors,
            "source": "Official CNBC podcast RSS audio, only for episodes where guru_web found a cnbc.com/video page naming the "
-                     "person. quotes were heard by two separate models and match (numbers exactly). t = time in the episode; "
+                     "person. quotes were written down by two separate models and match (numbers exactly). t = time in the episode; "
                      "inserted ads can shift it by up to a few minutes. asked = the words just before, for context. "
                      "direction_hint is a model's reading, never evidence. Audio and transcripts are not stored.",
            "new_statement_clock": "evidence_ready_at", "gemini": {**usage, "daily_cap": gem.cap, "stopped": stopped},
