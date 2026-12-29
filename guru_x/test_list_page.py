@@ -96,7 +96,7 @@ def test_missing_parts_are_reported():
     def codes(*posts):
         return [w["code"] for w in fx.collection_warnings({}, list(posts), NOW)]
     assert codes(p) == ["text_only", "truncated"] and codes({**p, "role": "observer"}) == []
-    assert codes({**p, "fx": {"status": "ok"}, "full_text": "x"}) == []
+    assert codes({**p, "fx": {"status": "ok"}, "full_text": "x", "full_text_complete": True}) == []
 
 
 if __name__ == "__main__":
