@@ -113,6 +113,7 @@ def test_only_free_models_and_cap(monkeypatch):
     monkeypatch.setattr(cp.requests, "post", lambda *a, **k: R())
     with pytest.raises(cp.Quota):
         g.ask(cp.FREE_MODELS[0], "x", b"", {})
+    g.usage["calls"] = 1
     with pytest.raises(cp.Quota, match="daily cap"):
         g.ask(cp.FREE_MODELS[0], "x", b"", {})
 
@@ -139,6 +140,19 @@ def test_quota_keeps_item_waiting(monkeypatch, tmp_path):
     monkeypatch.setattr(cp, "process", lambda *a, **k: {"status": "ready", "quotes": [1]})
     f = cp.run("k", now=now)
     assert f["items"][0]["status"] == "ready" and f["items"][0]["evidence_ready_at"]
+
+
+def test_per_minute_limit_waits(monkeypatch):
+    class R:
+        def __init__(self, code, text=""): self.status_code, self.text = code, text
+        def json(self): return {"ok": 1}
+    seq = [R(429, '{"quotaId": "GenerateContentInputTokensPerModelPerMinute-FreeTier", "quotaValue": "30000"}'), R(200)]
+    slept = []
+    monkeypatch.setattr(cp.requests, "post", lambda *a, **k: seq.pop(0))
+    monkeypatch.setattr(cp.time, "sleep", slept.append)
+    g = cp.Gemini("k", {"calls": 0}, 5)
+    assert g._post(cp.STT_MODEL, {}) == {"ok": 1} and slept == [65] and g.usage["calls"] == 1
+    assert g.usage["limits_seen"] == ["GenerateContentInputTokensPerModelPerMinute-FreeTier=30000"]
 
 
 def test_server_busy_is_not_a_used_call(monkeypatch):

@@ -229,7 +229,8 @@ class Gemini:
             raise ValueError(f"not an allowed free model: {model}")
         if not self.key or self.usage["calls"] >= self.cap:
             raise Quota("daily cap" if self.key else "no key")
-        for attempt in range(3):
+        attempt = waits = 0
+        while attempt < 3:
             try:
                 r = requests.post(f"{GEMINI_BASE}/{model}:generateContent", json=body, timeout=240,
                                   headers={"x-goog-api-key": self.key, "Content-Type": "application/json"})
@@ -238,17 +239,24 @@ class Gemini:
                 code = 504
             if code in (500, 502, 503, 504):  # not answered: not a used call
                 self.usage["busy"] = self.usage.get("busy", 0) + 1
-                if attempt < 2:
-                    time.sleep(20 * (attempt + 1))
+                attempt += 1
+                if attempt < 3:
+                    time.sleep(20 * attempt)
                 continue
-            self.usage["calls"] += 1
             if code == 200:
+                self.usage["calls"] += 1
                 by = self.usage.setdefault("by_model", {})
                 by[model] = by.get(model, 0) + 1
                 return r.json()
             if code == 429:
                 ids = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', r.text)))
                 self.usage["last_429"] = ids[:4]
+                self.usage["limits_seen"] = sorted(set(self.usage.get("limits_seen", []) + [
+                    f"{a}={b}" for a, b in re.findall(r'"quotaId":\s*"([^"]+)".*?"quotaValue":\s*"([^"]+)"', r.text, re.S)]))[:6]
+                if ids and all("PerMinute" in i for i in ids) and waits < 4:  # only the per-minute limit: wait it out
+                    waits += 1
+                    time.sleep(65)
+                    continue
                 raise Quota(f"429 {model} {ids[:2]}")
             raise RuntimeError(f"gemini http {code}: {r.text[:200]}")
         raise Busy("gemini 5xx")
