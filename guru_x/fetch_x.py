@@ -280,7 +280,9 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
     old_feed = load_json(FULL_PATH, None) or load_json(FEED_PATH, {})
     # people removed from the roster drop out; everyone else takes the current tier and role (roster changes)
     by_person = {a["person"]: a for a in accounts}
-    posts = {p["id"]: p for p in old_feed.get("posts", []) if p.get("person") in by_person}
+    handles = {a["handle"].lower() for a in accounts}  # one person can have several accounts: drop only the removed one
+    posts = {p["id"]: p for p in old_feed.get("posts", [])
+             if p.get("person") in by_person and (p.get("handle") or "").lower() in handles}
     for p in posts.values():
         p["tier"], p["role"] = by_person[p["person"]]["tier"], by_person[p["person"]].get("role", "core")
 
