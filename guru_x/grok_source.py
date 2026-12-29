@@ -16,6 +16,7 @@ from __future__ import annotations
 import html as htmllib
 import json
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
@@ -231,6 +232,7 @@ class GrokOembed:
                 pass
             out.append((t["id_str"], (t.get("user") or {}).get("screen_name") or ""))
         self.list_oldest = snowflake_time(str(min(all_ids))) if all_ids else None
+        self.list_newest = snowflake_time(str(max(all_ids))) if all_ids else None
         return out, f"ok ({len(entries)} entries)"
 
     def timeline_ids(self, handle: str) -> tuple[list[str], str]:
@@ -431,7 +433,15 @@ def collect(client: GrokOembed, cfg: dict, accounts: list[dict], now: datetime, 
         except Exception as e:
             pairs, st = [], f"error_{type(e).__name__}"
         stats["list"] = st
+        if not st.startswith("ok"):  # one short hiccup is not a block: ask again before saying so
+            time.sleep(cfg.get("list_retry_sec", 30))
+            try:
+                pairs, st = client.list_ids(str(list_id))
+            except Exception as e:
+                pairs, st = [], f"error_{type(e).__name__}"
+            stats["list"] = st
         stats["list_oldest"] = getattr(client, "list_oldest", None)
+        stats["list_newest"] = getattr(client, "list_newest", None)
         for pid, h in pairs:
             if h.lower() in by_handle:
                 found.setdefault(pid, by_handle[h.lower()]["handle"])

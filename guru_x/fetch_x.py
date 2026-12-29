@@ -27,10 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import person_index  # noqa: E402
 
 try:
-    from guru_x import fx_fill, grok_source, media_vision, topic_filter, video_audio
+    from guru_x import fx_fill, grok_source, health, media_vision, topic_filter, video_audio
 except ImportError:  # 직접 실행 시
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from guru_x import fx_fill, grok_source, media_vision, topic_filter, video_audio
+    from guru_x import fx_fill, grok_source, health, media_vision, topic_filter, video_audio
 
 BASE = "https://api.x.com/2"
 KST = ZoneInfo("Asia/Seoul")
@@ -123,25 +123,10 @@ def write_json(path: Path, obj, compact: bool = False) -> None:
     tmp.replace(path)
 
 
-def collection_warnings(stats: dict | None, selftest: str | None, posts: list[dict], now: datetime,
-                        fx: dict | None = None) -> list[dict]:
-    """Plain warnings when a free X source stops working. alert=True ones also turn the workflow red once."""
-    if not stats:
-        return []
-    out = []
-    lst = str(stats.get("list") or "미설정")
-    if not lst.startswith("ok"):
-        out.append({"code": "list_blocked", "alert": True,
-                    "text": f"X 공개 리스트가 막힘 ({lst}). 새 글의 사진, 영상, 인용 글을 받지 못함"})
-    elif stats.get("list_posts", 0) >= 15 and not stats.get("list_with_media_or_quote"):
-        out.append({"code": "list_changed", "alert": True,
-                    "text": "X 공개 리스트 형식이 바뀐 것으로 보임. 사진, 영상, 인용 글이 하나도 읽히지 않음"})
-    if selftest and "oembed ok" not in selftest:
-        out.append({"code": "oembed_blocked", "alert": True,
-                    "text": "X 예비 통로(oEmbed)가 막힘. 리스트에 없는 글과 답글을 받지 못함"})
+def collection_warnings(sources: dict, posts: list[dict], now: datetime) -> list[dict]:
+    """Plain warnings for the report: broken sources first, then what is missing from the last day's T1 posts."""
+    out = health.warnings(sources)
     day = [p for p in posts if now - parse_ts(p["created_at"]) <= timedelta(hours=24) and p.get("role", "core") == "core"]
-    if fx and fx.get("status") not in ("ok", "off"):
-        out.append({"code": "fx_down", "alert": False, "text": "보조 통로(FxTwitter)가 응답하지 않음. 잘린 글은 앞부분만 있음"})
     half = sum(1 for p in day if p.get("verification") == "oembed" and (p.get("fx") or {}).get("status") != "ok")
     if half:
         out.append({"code": "text_only", "alert": False,
@@ -474,8 +459,12 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         else:
             discovery_complete = oldest <= now - timedelta(hours=24)
 
-    warnings = collection_warnings(grok_stats, selftest, kept, now, fx_stats) if provider == "free" else []
-    was = {w.get("code") for w in old_feed.get("collection_warnings") or []}
+    sources_health: dict = {}
+    if provider == "free":
+        st_cfg = cfg.get("oembed_selftest") or {}
+        fx_ok = fx_fill.alive(st_cfg["post_id"], st_cfg["handle"]) if st_cfg and (cfg.get("fx_fill") or {}).get("enabled", True) else None
+        sources_health = health.check(grok_stats or {}, selftest, fx_ok, inbox_info, old_feed.get("source_health"), now)
+    warnings = collection_warnings(sources_health, kept, now) if provider == "free" else []
 
     fetched_at = iso_kst(now)
     acc_out = []
@@ -528,7 +517,7 @@ def run(token: str | None, http_get: Callable | None = None, now: datetime | Non
         "budget_stop": budget_stop,
         "errors": errors,
         "collection_warnings": warnings,
-        "new_alerts": [w["text"] for w in warnings if w["alert"] and w["code"] not in was],
+        "source_health": sources_health,
         "accounts": acc_out,
         "cost_this_run": cost,
         "fx_fill": fx_stats,

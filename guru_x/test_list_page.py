@@ -44,7 +44,7 @@ def client(tweets, list_status=200):
 
 
 def run(tweets, known=(), text_only=(), inbox=None, **kw):
-    return g.collect(client(tweets, **kw), {"x_list_id": "9"}, ACC, NOW, set(known), inbox_ids=inbox, text_only_ids=set(text_only))
+    return g.collect(client(tweets, **kw), {"x_list_id": "9", "list_retry_sec": 0}, ACC, NOW, set(known), inbox_ids=inbox, text_only_ids=set(text_only))
 
 
 def test_photo_video_quote():
@@ -90,19 +90,13 @@ def test_unmarked_cut_on_list_page():
     assert r[c]["quoted_post"]["possibly_truncated"] is True
 
 
-def codes(stats, st="syndication fail, oembed ok", posts=()):
-    return [w["code"] for w in fx.collection_warnings(stats, st, list(posts), NOW)]
-
-
-def test_warnings():
-    ok = {"list": "ok (60 entries)", "list_posts": 50, "list_with_media_or_quote": 20}
-    assert codes(ok) == []
-    assert codes({"list": "blocked_403"}) == ["list_blocked"]
-    assert codes({**ok, "list_with_media_or_quote": 0}) == ["list_changed"]
-    assert codes(ok, "syndication fail, oembed fail: 응답 없음") == ["oembed_blocked"]
+def test_missing_parts_are_reported():
     p = {"created_at": g.snowflake_time(pid(1)), "role": "core", "verification": "oembed", "possibly_truncated": True}
-    assert codes(ok, posts=[p]) == ["text_only", "truncated"]
-    assert codes(ok, posts=[{**p, "role": "observer"}]) == []
+
+    def codes(*posts):
+        return [w["code"] for w in fx.collection_warnings({}, list(posts), NOW)]
+    assert codes(p) == ["text_only", "truncated"] and codes({**p, "role": "observer"}) == []
+    assert codes({**p, "fx": {"status": "ok"}, "full_text": "x"}) == []
 
 
 if __name__ == "__main__":

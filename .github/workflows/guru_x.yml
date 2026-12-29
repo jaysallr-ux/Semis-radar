@@ -17,12 +17,14 @@ on:
       - "guru_x/grok_source.py"
       - "guru_x/fx_fill.py"
       - "guru_x/topic_filter.py"
+      - "guru_x/health.py"
       - "guru_x/accounts.json"
       - "guru_x/data/manual_ids.json"
       - "guru_x/data/inbox/**"
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: guru-x
@@ -103,14 +105,17 @@ jobs:
           done
           exit 1
 
-      - name: Alert when a free X source newly stops working
-        # The feed is already saved above. A red run makes GitHub notify the owner, once per new problem.
+      # One GitHub issue, assigned to the owner (GitHub mails him), open only while a source is broken.
+      # A red run alone would not reach him: the morning runs are started by the github-actions bot.
+      - name: Report broken X sources
         if: steps.guard.outputs.run == 'true'
-        run: |
-          python - <<'PY'
-          import json, sys
-          new = json.load(open("guru_x/data/feed.json", encoding="utf-8")).get("new_alerts") or []
-          for t in new:
-              print(f"::error::{t}")
-          sys.exit(1 if new else 0)
-          PY
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python guru_x/health.py
+
+      - name: Report a crashed run
+        if: failure() && steps.guard.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python guru_x/health.py --crashed
