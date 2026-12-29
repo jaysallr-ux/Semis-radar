@@ -31,6 +31,7 @@ def test_episode_by_time_and_show():
     assert first("2026-12-11T22:17:02+00:00") == "overtime11"
     assert first("2026-12-11T22:17:02+00:00", "joins 'Closing Bell Overtime' to share") == "overtime11"
     assert first("2026-12-11T16:30:00+00:00", "joins 'Squawk on the Street'") == "squawk11"
+    assert cp.rank_episodes(CB + SQ, cp.ts("2026-12-11T18:56:00+00:00"), "") == []  # 1:56pm ET: neither show
     assert cp.rank_episodes(CB, cp.ts("2026-12-20T20:00:00+00:00"), "") == []
 
 

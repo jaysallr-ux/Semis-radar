@@ -177,6 +177,8 @@ def rank_episodes(episodes: list[dict], page_at: datetime, page_text: str) -> li
                 score += 200
             else:
                 score += max(0.0, late - 60) / 10
+                if late > 150:  # another show's clip: do not spend the quota on this episode
+                    score += 100
             if named == "closing bell":
                 score += 0 if (hour == 16) == overtime else 20
         else:
