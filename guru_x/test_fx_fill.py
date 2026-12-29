@@ -56,6 +56,12 @@ def test_wrong_text_author_or_id_is_dropped():
         assert st["mismatch"] == 1 and {k: v for k, v in p.items() if k != "fx"} == before
 
 
+def test_only_a_link_was_cut():
+    p = post(text=LONG + "…", possibly_truncated=True)
+    run([p], {p["id"]: ans(p, LONG + "https://example.com/book")})
+    assert p["possibly_truncated"] is False and "full_text" not in p
+
+
 def test_reply_words_come_from_x():
     p = post(text="Yes, short")
     run([p], {p["id"]: ans(p, "@friend Yes, short", replying_to={"screen_name": "friend", "status": pid(2)})})
