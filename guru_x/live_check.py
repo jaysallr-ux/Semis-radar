@@ -1,22 +1,21 @@
-"""Dry run on the real X pages, no keys, nothing committed. Prints counts and field shapes."""
-import collections, json, sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from guru_x import fetch_x as fx
-old = {p["id"]: p for p in json.load(open("guru_x/data/feed_full.json"))["posts"]}
-f = fx.run(None)
-print("STATS", json.dumps(f["discovery_stats"], ensure_ascii=False))
-print("OK", f["data_ok"], f["errors"], "WARN", json.dumps(f["collection_warnings"], ensure_ascii=False), "ALERT", f["new_alerts"], f["oembed_selftest"], "complete", f["discovery_complete"])
-new = {p["id"]: p for p in f["posts"]}
-c = collections.Counter()
-for i, p in new.items():
-    if p.get("verified_via") != "list_page": continue
-    c[p["handle"], "upgraded" if i in old else "new"] += 1
-    q = p.get("quoted_post") or {}
-    print("L", "up " if i in old else "new", p["created_at"][5:16], p["handle"], "media", [m["kind"] for m in p["media"]], "vid", len(p["videos"]),
-          "q", q.get("author"), len(q.get("text") or ""), len(q.get("media") or []), "cut", p["possibly_truncated"], q.get("possibly_truncated"),
-          "len", len(p["text"]), repr(p["text"][-45:]), "first_seen_kept", (old.get(i) or {}).get("first_seen_at") == p.get("first_seen_at"))
-print("COUNT", dict(c))
-print("LOST", [i for i in old if i not in new and old[i]["handle"] not in ("MenthorqGL",) and fx.parse_ts(old[i]["created_at"]) > fx.now_utc() - fx.timedelta(days=6, hours=20)])
-cut = [p for p in new.values() if p.get("possibly_truncated")]
-print("CUT flagged", len(cut), "bytes full", Path("guru_x/data/feed_full.json").stat().st_size, "slim", Path("guru_x/data/feed.json").stat().st_size)
+"""Read-only: response shape of the public FxTwitter status API for a few posts already in the feed."""
+import json, re, sys, time, requests
+feed = json.load(open("guru_x/data/feed_full.json"))["posts"]
+def shape(v, d=0):
+    if isinstance(v, dict): return {k: shape(x, d + 1) for k, x in v.items()} if d < 5 else "{}"
+    if isinstance(v, list): return [shape(v[0], d + 1)] if v else []
+    return v[:46] if isinstance(v, str) else v
+pick = [p for p in feed if p["role"] == "core" and p.get("verification") == "oembed"]
+seen = set()
+for p in pick[:60]:
+    r = requests.get(f"https://api.fxtwitter.com/2/status/{p['id']}", headers={"User-Agent": "guru-stance-watch/1.0"}, timeout=30)
+    try: s = r.json().get("status") or {}
+    except Exception: s = {}
+    if not isinstance(s, dict): s = {}
+    m = s.get("media") or {}
+    kind = ("reply" if s.get("replying_to") else "") + ("quote" if s.get("quote") else "") + ("+" + "/".join(sorted(k for k in m if m.get(k))) if m else "")
+    print("K", r.status_code, p["handle"], kind or "plain", len(p["text"]), len(s.get("text") or ""), repr(p["text"][:40]), "|", repr((s.get("text") or "")[:40]))
+    if kind not in seen and len(seen) < 7:
+        seen.add(kind)
+        print("SHAPE", kind, json.dumps({k: shape(v) for k, v in s.items() if k not in ("author",)}, ensure_ascii=False)[:2600])
+    time.sleep(0.7)
