@@ -9,6 +9,8 @@ Fields
   runs: report_1100 = the 11:00 KST report this file is built for (the first 11:00 after generated_at; the file is
        built at 10:40), next_report_1100 = the 11:00 report after that. Each has last_closed_session, the newest US
        session closed by then.
+  spx_history: closes of the last 252 finished sessions as {US date: close}, oldest first. missing lists every session of
+       that window without a usable close; it is never filled, estimated or taken from another source.
 An expiry is the session N sessions after the source date in recent+upcoming; a stance is expired once
 sessions.last_completed >= expiry. "Expires before the next report" means expiry <= runs.next_report_1100.last_closed_session.
 
@@ -17,6 +19,7 @@ Usage: python guru_manifest/build_market.py
 from __future__ import annotations
 
 import json
+import math
 import sys
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
@@ -27,9 +30,12 @@ OUT = REPO / "guru_manifest" / "data" / "market.json"
 KST = ZoneInfo("Asia/Seoul")
 NY = ZoneInfo("America/New_York")
 CLOSE = time(16, 0)
+HISTORY = 252
 
 # NYSE full-day holidays. Extend each December.
 HOLIDAYS = {
+    date(2025, 1, 1), date(2025, 1, 9), date(2025, 1, 20), date(2025, 2, 17), date(2025, 4, 18), date(2025, 5, 26),
+    date(2025, 6, 19), date(2025, 7, 4), date(2025, 9, 1), date(2025, 11, 27), date(2025, 12, 25),
     date(2026, 1, 1), date(2026, 1, 19), date(2026, 2, 16), date(2026, 4, 3), date(2026, 5, 25), date(2026, 6, 19),
     date(2026, 7, 3), date(2026, 9, 7), date(2026, 11, 26), date(2026, 12, 25),
     date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26), date(2027, 5, 31), date(2027, 6, 18),
@@ -76,7 +82,7 @@ def next_run(now_kst: datetime, hour: int) -> datetime:
 def _yfinance(errs: list[str]) -> list[tuple[date, float]]:
     try:
         import yfinance as yf
-        df = yf.download("^GSPC", period="3mo", auto_adjust=False, progress=False, threads=False)
+        df = yf.download("^GSPC", period="2y", auto_adjust=False, progress=False, threads=False)
         if df is not None and not df.empty:
             col = df["Close"]
             if hasattr(col, "columns"):
@@ -97,7 +103,7 @@ def _stooq(errs: list[str]) -> list[tuple[date, float]]:
         rows = [(date.fromisoformat(x["Date"]), float(x["Close"])) for x in csv.DictReader(io.StringIO(r.text))
                 if x.get("Close") not in (None, "", "null")]
         if rows:
-            return rows[-80:]
+            return rows[-400:]
         errs.append("stooq: empty")
     except Exception as e:  # noqa: BLE001
         errs.append(f"stooq: {str(e)[:150]}")
@@ -154,6 +160,20 @@ def spx_block(rows: list[tuple[date, float]], closed: date, source: str | None) 
     return out
 
 
+def history_block(rows: list[tuple[date, float]], closed: date, source: str | None) -> dict:
+    """Closes of the last HISTORY sessions up to `closed`. Later dates, non-session days, unusable values and days for
+    which the source gives two different closes are left out; the session then appears in missing."""
+    seen: dict[date, set[float]] = {}
+    for d, c in rows:
+        if math.isfinite(c) and c > 0:
+            seen.setdefault(d, set()).add(round(c, 2))
+    window = sessions_back(closed, HISTORY)
+    closes = {d.isoformat(): next(iter(seen[d])) for d in window if len(seen.get(d, ())) == 1}
+    return {"source": source, "sessions": HISTORY, "first": window[0].isoformat(), "last": window[-1].isoformat(),
+            "count": len(closes), "missing": [d.isoformat() for d in window if d.isoformat() not in closes],
+            "closes": closes}
+
+
 def build(now: datetime | None = None, rows=None, source=None, errs=None) -> dict:
     now = (now or datetime.now(KST)).astimezone(KST)
     closed = last_closed(now)
@@ -171,6 +191,7 @@ def build(now: datetime | None = None, rows=None, source=None, errs=None) -> dic
                      "recent": [d.isoformat() for d in sessions_back(closed, 25)],
                      "upcoming": [{"n": i + 1, "date": d.isoformat()} for i, d in enumerate(sessions_forward(closed, 40))]},
         "runs": runs,
+        "spx_history": history_block(rows, closed, source),
     }
 
 
@@ -178,6 +199,7 @@ def main() -> int:
     out = build()
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("generated_at", "spx", "errors")}, ensure_ascii=False))
+    print("spx_history:", {k: v for k, v in out["spx_history"].items() if k != "closes"})
     return 0
 
 

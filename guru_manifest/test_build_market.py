@@ -90,3 +90,70 @@ def test_spx_block_gap_nulls_only_affected_figures():
     rows = [(d, 100.0 + i) for i, d in enumerate(days) if d != days[-6]]   # the 5-sessions-ago close is missing
     b = bm.spx_block(rows, closed, "t")
     assert b["chg_1d_pct"] is not None and b["chg_5d_pct"] is None and b["high_20d"] is None
+
+
+CLOSED = date(2026, 12, 28)
+
+
+def year(n=bm.HISTORY + 40, closed=CLOSED):
+    return [(d, 5000.0 + i) for i, d in enumerate(bm.sessions_back(closed, n))]
+
+
+def test_history_window_order_and_values():
+    rows = year()
+    h = bm.history_block(rows[::-1], CLOSED, "t")          # source order does not matter
+    days = [date.fromisoformat(d) for d in h["closes"]]
+    assert days == bm.sessions_back(CLOSED, 252) and len(set(days)) == 252
+    assert h["count"] == 252 and h["missing"] == [] and h["source"] == "t"
+    assert (h["first"], h["last"]) == (days[0].isoformat(), "2026-12-28")
+    assert h["closes"] == {d.isoformat(): c for d, c in rows[-252:]}
+
+
+def test_history_never_contains_a_future_or_unfinished_session():
+    rows = year() + [(date(2026, 12, 29), 9999.0), (date(2027, 1, 4), 9999.0)]
+    h = bm.history_block(rows, CLOSED, "t")
+    assert max(h["closes"]) == "2026-12-28" and 9999.0 not in h["closes"].values()
+    assert h == bm.history_block(year(), CLOSED, "t")
+    # 05:30 KST: New York is still trading, so that day's price is not a close
+    out = bm.build(now=k(2026, 12, 29, 5, 30), rows=year(), source="t", errs=[])
+    assert out["sessions"]["last_completed"] == max(out["spx_history"]["closes"]) == "2026-12-24"
+
+
+def test_history_lists_gaps_and_does_not_fill_them():
+    rows = year()
+    gone = {rows[-1][0], rows[-30][0], rows[-252][0]}
+    h = bm.history_block([r for r in rows if r[0] not in gone], CLOSED, "t")
+    assert h["missing"] == sorted(d.isoformat() for d in gone) and h["count"] == 249
+    assert not set(h["missing"]) & set(h["closes"])
+    short = bm.history_block(rows[-60:], CLOSED, "t")
+    assert short["count"] == 60 and len(short["missing"]) == 192
+    empty = bm.history_block([], CLOSED, None)
+    assert empty["count"] == 0 and len(empty["missing"]) == 252 and empty["closes"] == {}
+
+
+def test_history_duplicates_bad_values_and_non_sessions():
+    rows = year()
+    same, differ, nan, zero, neg = (rows[-i][0] for i in (2, 3, 4, 5, 6))
+    rows = [(d, {nan: float("nan"), zero: 0.0, neg: -1.0}.get(d, c)) for d, c in rows]
+    rows += [(same, dict(rows)[same]), (differ, 1.0)]
+    rows += [(date(2026, 12, 25), 1.0), (date(2026, 12, 26), 1.0)]    # holiday, Saturday
+    h = bm.history_block(rows, CLOSED, "t")
+    assert same.isoformat() in h["closes"], "an identical duplicate is harmless"
+    assert h["missing"] == sorted(d.isoformat() for d in (differ, nan, zero, neg))
+    assert "2026-12-25" not in h["closes"] and "2026-12-26" not in h["closes"]
+
+
+def test_history_is_the_only_change_to_the_file():
+    rows = year()
+    out = bm.build(now=k(2026, 12, 29, 10, 40), rows=rows, source="t", errs=[])
+    assert list(out) == ["generated_at", "spx", "errors", "sessions", "runs", "spx_history"]
+    assert out["spx"] == bm.spx_block(rows[-60:], CLOSED, "t"), "a longer download does not change the figures"
+    assert list(out["spx"]) == ["market_date", "close", "chg_1d_pct", "chg_5d_pct", "high_20d", "dd_from_20d_high_pct",
+                                "source", "stale"]
+    assert len(out["sessions"]["recent"]) == 25 and len(out["sessions"]["upcoming"]) == 40
+    assert out["spx_history"]["closes"][out["spx"]["market_date"]] == out["spx"]["close"]
+
+
+def test_calendar_covers_the_whole_history_window():
+    first = bm.sessions_back(date(2026, 1, 5), bm.HISTORY)[0]
+    assert first.year == 2025 and not bm.is_session(date(2025, 12, 25)) and not bm.is_session(date(2025, 1, 9))

@@ -1,0 +1,39 @@
+name: guru-market-checks
+
+# Read-only checks for changes to the market data builder. Commits nothing.
+on:
+  pull_request:
+    paths:
+      - "guru_manifest/build_market.py"
+      - "guru_manifest/test_build_market.py"
+      - ".github/workflows/guru_market_checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pytest yfinance requests
+      - name: Tests
+        run: cd guru_manifest && python -m pytest -q -p no:cacheprovider test_build_market.py
+      - name: Live build, not committed
+        run: |
+          cp guru_manifest/data/market.json /tmp/old.json
+          python guru_manifest/build_market.py
+          python - <<'PY'
+          import json
+          old, new = json.load(open("/tmp/old.json")), json.load(open("guru_manifest/data/market.json"))
+          assert [k for k in new if k != "spx_history"] == [k for k in old if k != "spx_history"], "existing keys changed"
+          assert list(new["spx"]) == list(old["spx"]) and list(new["sessions"]) == list(old["sessions"])
+          h = new["spx_history"]
+          print("LIVE", json.dumps(h))
+          assert list(h["closes"]) == sorted(h["closes"]) and h["last"] == new["sessions"]["last_completed"]
+          PY
+          wc -c /tmp/old.json guru_manifest/data/market.json
