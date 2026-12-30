@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-30T10:52:44+09:00",
+  "generated_at": "2026-12-30T21:05:33+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -74,7 +74,7 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 2,
+      "items_in_window": 1,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -84,7 +84,7 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 1,
+      "items_in_window": 2,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -101,8 +101,8 @@
   ],
   "stats": {
     "discovered": 28,
-    "new_items": 0,
-    "decoded": 0,
+    "new_items": 1,
+    "decoded": 2,
     "bodies": 0,
     "quotes_verified": 0,
     "video_candidates": 0,
@@ -120,6 +120,25 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Joseph Wang",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "Joseph Wang: Increasingly asks AI to summarize YouTube videos instead of watching them",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-30T02:56:41+00:00",
+      "discovered_at": "2026-12-30T21:05:33+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4903453-ai-summarizes-youtube-videos/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4903453-ai-summarizes-youtube-videos/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
     {
       "person": "Jim Paulsen",
       "tier": 4,
@@ -294,25 +313,6 @@
       "gemini_status": "no_direct_quotes",
       "gemini_error_count": 0,
       "yt_searched": true
-    },
-    {
-      "person": "Jonathan Krinsky",
-      "tier": 4,
-      "role": "observer",
-      "source_kind": "news_article",
-      "title": "BTIG’s Jonathan Krinsky Warns Wall Street’s Christmas Rally Comes With Some Rather Unpleasant Historical Baggage",
-      "outlet": "The Dark Side Of The Boom",
-      "published_at": "2026-12-23T04:00:48+00:00",
-      "discovered_at": "2026-12-23T21:05:33+09:00",
-      "article_url": "https://thedarksideoftheboom.substack.com/p/btigs-jonathan-krinsky-warns-wall",
-      "canonical_url": "https://thedarksideoftheboom.substack.com/p/btigs-jonathan-krinsky-warns-wall",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -363,8 +363,8 @@
       },
       "Joseph Wang": {
         "role": "observer",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-12-27T21:05:50+09:00",
@@ -373,6 +373,15 @@
             "preview": "SPX price prediction: 2027 outlook puts index at 6,500 (7,400 today), 10-year rate at 4% (5% today)…",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-27T02:30:31+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-30T21:05:33+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4903453-ai-summarizes-youtube-videos/",
+            "kind": "news_article",
+            "preview": "Joseph Wang: Increasingly asks AI to summarize YouTube videos instead of watching them",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-30T02:56:41+00:00",
             "noise_hint": false
           }
         ]
