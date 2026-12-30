@@ -95,18 +95,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          WEB_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          # guru_pod puts WEB_RUN in its run title, so runs started by hand are never mistaken for this one.
+          title="guru-pod-feed (web $WEB_RUN)"
           started() {
-            n=$(gh api "repos/$GH_REPO/actions/workflows/guru_pod.yml/runs?event=workflow_dispatch&created=%3E%3D$since" --jq .total_count) || return 1
-            [ "${n:-0}" -gt 0 ]
+            titles=$(gh api "repos/$GH_REPO/actions/workflows/guru_pod.yml/runs?event=workflow_dispatch&per_page=30" --jq '.workflow_runs[].display_title') || return 1
+            grep -Fxq "$title" <<< "$titles"
           }
+          accepted=""
           for i in 1 2 3; do
-            gh workflow run guru_pod.yml --ref main || echo "dispatch $i failed"
-            for j in 1 2 3 4; do
-              sleep 10
-              if started; then echo "guru_pod started"; exit 0; fi
-            done
+            if gh workflow run guru_pod.yml --ref main -f web_run="$WEB_RUN"; then accepted=1; break; fi
+            echo "request $i was not accepted"
+            sleep 10
+            if started; then accepted=1; break; fi  # the answer got lost but the run exists
           done
-          echo "::warning::guru_pod did not start"
+          if [ -z "$accepted" ]; then echo "::warning::guru_pod could not be started"; exit 1; fi
+          # Accepted: from here on only look, never request again.
+          for i in $(seq 1 18); do
+            if started; then echo "guru_pod started"; exit 0; fi
+            sleep 10
+          done
+          echo "::warning::guru_pod was requested but its run was not seen within 3 minutes"
           exit 1

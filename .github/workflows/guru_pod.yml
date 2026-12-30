@@ -1,9 +1,15 @@
 name: guru-pod-feed
+run-name: guru-pod-feed${{ inputs.web_run && format(' (web {0})', inputs.web_run) || '' }}
 
 # Started by the start_audio job of guru_web.yml after a successful web collection (guru_web finds the CNBC
 # pages this step starts from), or by hand. No workflow_run trigger, so one web run starts it only once.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      web_run:
+        description: "Filled in by guru_web. Leave empty when starting by hand."
+        required: false
+        default: ""
 
 permissions:
   contents: write
