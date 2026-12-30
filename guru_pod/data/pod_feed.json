@@ -1,17 +1,340 @@
 {
   "schema": "guru-pod/v1",
-  "generated_at": "2026-12-30T04:52:02+09:00",
+  "generated_at": "2026-12-30T10:33:05+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Official CNBC podcast RSS audio, only for episodes where guru_web found a cnbc.com/video page naming the person. quotes were written down by two separate models and match (numbers exactly). t = time in the episode; inserted ads can shift it by up to a few minutes. asked = the words just before, for context. No direction is given: in the trial the model's reading of it changed from run to run. Audio and transcripts are not stored.",
   "new_statement_clock": "evidence_ready_at",
   "gemini": {
     "date": "2026-12-30",
-    "calls": 0,
+    "calls": 12,
+    "by_model": {
+      "models/gemini-3.5-transcribe": 9,
+      "models/gemini-3.5-flash-lite": 3
+    },
+    "last_429": [
+      "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+    ],
+    "limits_seen": [
+      "GenerateContentInputTokensPerModelPerMinute-FreeTier=10000"
+    ],
+    "busy": 1,
     "daily_cap": 30,
     "stopped": null
   },
   "items": [
+    {
+      "person": "Jim Paulsen",
+      "tier": 4,
+      "role": "observer",
+      "title": "Leuthold Group's Jim Paulsen: Contractionary force takes time to hit the economy",
+      "article_url": "https://www.cnbc.com/video/2026/12/29/leuthold-groups-jim-paulsen-contractionary-force-takes-time-to-hit-the-economy.html",
+      "published_at": "2026-12-29T21:50:43+00:00",
+      "status": "ready",
+      "show": "Closing Bell",
+      "episode_title": "AI Trade, Cyber Trust & 2027 Market Risks | Closing Bell: Overtime",
+      "episode_url": "https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/6cf24aa6-b18f-4637-bdad-2537c17a3a62/audio/128/default.mp3",
+      "episode_published_at": "2026-12-29T22:28:54+00:00",
+      "broadcast_date_et": "2026-12-29",
+      "clip": "34:14-43:44",
+      "speaker_basis": [
+        "addressed_by_name"
+      ],
+      "quotes": [
+        {
+          "text": "Yeah, I mean that double bottom looks pretty good, but I I guess I kind of think there has been as you mentioned, quite a bit of contractionary force put in place, Mike.",
+          "about_stocks": true,
+          "t": "35:17",
+          "asked": "cks outperform. What what's the message of this market coming at a time when when I think you could kind of fairly say it looks like there's been a pretty good tactical low in the in the stock market.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "Yeah, really the entire correction in this stock market in the S&P has been entirely limited to what I call new era stocks, technology and communication services sectors.",
+          "about_stocks": true,
+          "t": "36:48",
+          "asked": "hat change the the assessment of what that means? I know you've been very focused on how the the kind of AI part of the stock market has performed relative to I guess you might call the older economy.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "So it has been mainly a new era Bear market here from what we've seen.",
+          "about_stocks": true,
+          "t": "37:01",
+          "asked": "hat change the the assessment of what that means? I know you've been very focused on how the the kind of AI part of the stock market has performed relative to I guess you might call the older economy.",
+          "second_transcript_match": 94.2,
+          "speaker_verified": true
+        },
+        {
+          "text": "And some of that takes some time before it starts hitting the economy.",
+          "about_stocks": false,
+          "t": "35:24",
+          "asked": "cks outperform. What what's the message of this market coming at a time when when I think you could kind of fairly say it looks like there's been a pretty good tactical low in the in the stock market.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "You know, not only have rates gone up, the curves flattened from tens to twos and money supply and real terms has been kind of punk.",
+          "about_stocks": false,
+          "t": "35:27",
+          "asked": "cks outperform. What what's the message of this market coming at a time when when I think you could kind of fairly say it looks like there's been a pretty good tactical low in the in the stock market.",
+          "second_transcript_match": 91.5,
+          "speaker_verified": true
+        },
+        {
+          "text": "As you mentioned the dollar, we've also had crude oil and inflation up, real wages are coming down.",
+          "about_stocks": false,
+          "t": "35:35",
+          "asked": "cks outperform. What what's the message of this market coming at a time when when I think you could kind of fairly say it looks like there's been a pretty good tactical low in the in the stock market.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "So I think that'll come home to roost and I think we're seeing a little bit of that now with with like the surprise index falling recently a fair amount last month and and the GDP now a fourth quarter estimate for GDP coming down and uh even the unemployment reports of late have been weaker.",
+          "about_stocks": false,
+          "t": "35:40",
+          "asked": "cks outperform. What what's the message of this market coming at a time when when I think you could kind of fairly say it looks like there's been a pretty good tactical low in the in the stock market.",
+          "second_transcript_match": 97.9,
+          "speaker_verified": true
+        },
+        {
+          "text": "And I think if we get a weaker tone, I think the Fed will have to revisit whether it's more concerned about inflation or more concerned about growth, and I think investors will be a little spooked by recession.",
+          "about_stocks": false,
+          "t": "35:57",
+          "asked": "cks outperform. What what's the message of this market coming at a time when when I think you could kind of fairly say it looks like there's been a pretty good tactical low in the in the stock market.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "And I think that's what we might get here in the first quarter.",
+          "about_stocks": false,
+          "t": "36:08",
+          "asked": "cks outperform. What what's the message of this market coming at a time when when I think you could kind of fairly say it looks like there's been a pretty good tactical low in the in the stock market.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "The remaining nine sectors are actually up over the same time period.",
+          "about_stocks": false,
+          "t": "36:57",
+          "asked": "hat change the the assessment of what that means? I know you've been very focused on how the the kind of AI part of the stock market has performed relative to I guess you might call the older economy.",
+          "second_transcript_match": 97.1,
+          "speaker_verified": true
+        }
+      ],
+      "quotes_rejected": 2,
+      "transcribers": [
+        "models/gemini-3.5-transcribe",
+        "models/gemini-3.5-flash-lite"
+      ],
+      "searched": [
+        {
+          "episode": "AI Trade, Cyber Trust & 2027 Market Risks | Closing Bell: Overtime",
+          "words": 8915,
+          "name_heard_at": [
+            "34:44",
+            "39:05"
+          ]
+        }
+      ],
+      "tries": 0,
+      "evidence_ready_at": "2026-12-30T10:33:05+09:00",
+      "evidence_basis": "공식 방송 음성(CNBC 팟캐스트 RSS)"
+    },
+    {
+      "person": "Warren Pies",
+      "tier": 1,
+      "role": "core",
+      "title": "Watch CNBC's full interview with 3Fourteen Research co-founder Warren Pies",
+      "article_url": "https://www.cnbc.com/video/2026/12/29/watch-cnbcs-full-interview-with-3fourteen-research-co-founder-warren-pies.html",
+      "published_at": "2026-12-29T15:38:09+00:00",
+      "status": "ready",
+      "show": "Squawk on the Street",
+      "episode_title": "Squawk on the Street: Fed Collar, AI Hacks and Housing Outlook",
+      "episode_url": "https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/9f1bb0ff-1b93-46b3-be6a-452a6c7ba99c/audio/128/default.mp3",
+      "episode_published_at": "2026-12-29T16:37:20+00:00",
+      "broadcast_date_et": "2026-12-29",
+      "clip": "05:02-14:32",
+      "speaker_basis": [
+        "introduced_by_host"
+      ],
+      "quotes": [
+        {
+          "text": "Yeah, our view is that when that's going to be the dynamic that defines at least the first quarter of 2027, probably the whole first half of 2027.",
+          "about_stocks": false,
+          "t": "06:04",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 97.2,
+          "speaker_verified": true
+        },
+        {
+          "text": "And the structure the way we've labeled it is the Fed collar.",
+          "about_stocks": false,
+          "t": "06:13",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "Everyone's familiar with the Fed put, meaning that if the market drops enough, the Fed comes in there and kind of uh has some policy relief that supports equity prices.",
+          "about_stocks": false,
+          "t": "06:17",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 99.4,
+          "speaker_verified": true
+        },
+        {
+          "text": "The Fed collar, it it it harkens back to uh an options trade where you're selling a call and buying a put.",
+          "about_stocks": false,
+          "t": "06:26",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 98.1,
+          "speaker_verified": true
+        },
+        {
+          "text": "And I think that's what the Fed doing, the focus on financial conditions from Morris.",
+          "about_stocks": false,
+          "t": "06:37",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 95.2,
+          "speaker_verified": true
+        },
+        {
+          "text": "And ultimately the five years we've spent above inflation target. I just think we've transitioned to this place where the Fed has uh, back in 2023, they're willing to sacrifice their credibility to support markets.",
+          "about_stocks": false,
+          "t": "06:40",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 98.1,
+          "speaker_verified": true
+        },
+        {
+          "text": "I think that the theme of the first part of 2027 is that they will sacrifice markets to support their ensure up their credibility.",
+          "about_stocks": false,
+          "t": "06:54",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 96.1,
+          "speaker_verified": true
+        },
+        {
+          "text": "Yeah, my way too precise prediction is that peak hawkishness is at least a quarter away still.",
+          "about_stocks": false,
+          "t": "07:36",
+          "asked": "his inflation just because of, you know, lapping some of the big inflation numbers from the year before. So clearly you don't think that that's uh that's a mode that we're going to be able to rely on.",
+          "second_transcript_match": 95.7,
+          "speaker_verified": true
+        }
+      ],
+      "quotes_rejected": 3,
+      "transcribers": [
+        "models/gemini-3.5-transcribe",
+        "models/gemini-3.5-flash-lite"
+      ],
+      "searched": [
+        {
+          "episode": "Squawk on the Street: Fed Collar, AI Hacks and Housing Outlook",
+          "words": 8813,
+          "name_heard_at": [
+            "05:32"
+          ]
+        }
+      ],
+      "tries": 0,
+      "evidence_ready_at": "2026-12-30T10:33:05+09:00",
+      "evidence_basis": "공식 방송 음성(CNBC 팟캐스트 RSS)"
+    },
+    {
+      "person": "Warren Pies",
+      "tier": 1,
+      "role": "core",
+      "title": "Warren Pies says the Fed will sacrifice markets to support its credibility in 2027",
+      "article_url": "https://www.cnbc.com/video/2026/12/29/warren-pies-says-the-fed-will-sacrifice-markets-to-support-its-credibility-in-2027.html",
+      "published_at": "2026-12-29T15:21:43+00:00",
+      "status": "ready",
+      "show": "Squawk on the Street",
+      "episode_title": "Squawk on the Street: Fed Collar, AI Hacks and Housing Outlook",
+      "episode_url": "https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/9f1bb0ff-1b93-46b3-be6a-452a6c7ba99c/audio/128/default.mp3",
+      "episode_published_at": "2026-12-29T16:37:20+00:00",
+      "broadcast_date_et": "2026-12-29",
+      "clip": "05:02-14:32",
+      "speaker_basis": [
+        "introduced_by_host"
+      ],
+      "quotes": [
+        {
+          "text": "Well, I do expect yields to make new highs.",
+          "about_stocks": true,
+          "t": "10:32",
+          "asked": "would potentially push up the financing costs for some of those CAPEX expectations. I mean, does that create a level of vulnerability given just the extent to which it's helping GDP growth right now?",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "the Fed collar. Everyone's familiar with the Fed put, meaning that if the market drops enough, the Fed comes in there and kind of um has some policy relief that supports equity prices.",
+          "about_stocks": false,
+          "t": "06:15",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "The Fed collar, it it it harkens back to an options trade where you're selling a call and buying a put.",
+          "about_stocks": false,
+          "t": "06:26",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 96.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "I think that's what the Fed doing, the focus on financial conditions for Morse. And ultimately, the five years we've spent above inflation target. I just think we've transitioned to this place where the Fed has um back in 2023, they were willing to sacrifice their credibility to support markets.",
+          "about_stocks": false,
+          "t": "06:37",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 96.6,
+          "speaker_verified": true
+        },
+        {
+          "text": "I think that the theme of the first part of 2027 is that they will sacrifice markets to support their ensure up their credibility.",
+          "about_stocks": false,
+          "t": "06:54",
+          "asked": "ing to be in response. Where do you think that all comes together in terms of, you know, the market having to uh essentially confront the idea that the Fed is uh is likely going to try to restrain it.",
+          "second_transcript_match": 96.1,
+          "speaker_verified": true
+        },
+        {
+          "text": "peak hawkishness is at least a quarter away still.",
+          "about_stocks": false,
+          "t": "07:39",
+          "asked": "his inflation just because of, you know, lapping some of the big inflation numbers from the year before. So clearly you don't think that that's uh that's a mode that we're going to be able to rely on.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        },
+        {
+          "text": "I think all of those cuts will get priced out of the market before this whole Fed collar saga is over.",
+          "about_stocks": false,
+          "t": "08:21",
+          "asked": "his inflation just because of, you know, lapping some of the big inflation numbers from the year before. So clearly you don't think that that's uh that's a mode that we're going to be able to rely on.",
+          "second_transcript_match": 100.0,
+          "speaker_verified": true
+        }
+      ],
+      "quotes_rejected": 5,
+      "transcribers": [
+        "models/gemini-3.5-transcribe",
+        "models/gemini-3.5-flash-lite"
+      ],
+      "searched": [
+        {
+          "episode": "Squawk on the Street: Fed Collar, AI Hacks and Housing Outlook",
+          "words": 8813,
+          "name_heard_at": [
+            "05:32"
+          ]
+        }
+      ],
+      "tries": 0,
+      "evidence_ready_at": "2026-12-30T10:33:05+09:00",
+      "evidence_basis": "공식 방송 음성(CNBC 팟캐스트 RSS)"
+    },
     {
       "person": "Jonathan Krinsky",
       "tier": 4,
@@ -74,84 +397,6 @@
           "words": 8607,
           "name_heard_at": [
             "31:25"
-          ]
-        }
-      ],
-      "tries": 0,
-      "evidence_ready_at": "2026-12-29T17:04:54+09:00",
-      "evidence_basis": "공식 방송 음성(CNBC 팟캐스트 RSS)"
-    },
-    {
-      "person": "Katie Stockton",
-      "tier": 4,
-      "role": "observer",
-      "title": "Fairlead's Katie Stockton shares the technical read on semiconductor charts",
-      "article_url": "https://www.cnbc.com/video/2026/12/22/fairleads-katie-stockton-shares-the-technical-read-on-semiconductor-charts.html",
-      "published_at": "2026-12-22T22:13:21+00:00",
-      "status": "ready",
-      "show": "Closing Bell",
-      "episode_title": "Chip Export Controls, AI Fears and 2027 Market Setups",
-      "episode_url": "https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/29810af0-c866-4a21-9d2a-aabff9f7ad04/audio/128/default.mp3",
-      "episode_published_at": "2026-12-23T05:30:03+00:00",
-      "broadcast_date_et": "2026-12-22",
-      "clip": "24:54-34:24",
-      "speaker_basis": [
-        "introduced_by_host"
-      ],
-      "quotes": [
-        {
-          "text": "If if the S&P 500 or the socks were to get through that 50 day again, the next hurdle is at the 200 day moving average.",
-          "about_stocks": true,
-          "t": "27:47",
-          "asked": "es. Katie, what do you see for the semis? And Katie, is it your sense that I mean the broader market can can make headway if in fact all we get from semis is, you know, these phases of relief rallies?",
-          "second_transcript_match": 99.1,
-          "speaker_verified": true
-        },
-        {
-          "text": "And naturally if the socks is rallying that much, you'd expect the S&P 500 to also be strong.",
-          "about_stocks": true,
-          "t": "28:04",
-          "asked": "es. Katie, what do you see for the semis? And Katie, is it your sense that I mean the broader market can can make headway if in fact all we get from semis is, you know, these phases of relief rallies?",
-          "second_transcript_match": 98.9,
-          "speaker_verified": true
-        },
-        {
-          "text": "And yesterday, it confirmed a breakout above the 50 day moving average.",
-          "about_stocks": false,
-          "t": "26:21",
-          "asked": "he stocks down 5% but still up 10% in a week. So what's the next direction for this crucial group? Joining us now, Katie Stockton, founder of Fairlead Strategies. Katie, what do you see for the semis?",
-          "second_transcript_match": 100.0,
-          "speaker_verified": true
-        },
-        {
-          "text": "And the breakout above the 50 day I see is promising for the continuation of the relief rally.",
-          "about_stocks": false,
-          "t": "26:47",
-          "asked": "he stocks down 5% but still up 10% in a week. So what's the next direction for this crucial group? Joining us now, Katie Stockton, founder of Fairlead Strategies. Katie, what do you see for the semis?",
-          "second_transcript_match": 98.9,
-          "speaker_verified": true
-        },
-        {
-          "text": "And that decline did lead to what we would call a bearish reversal of the longer term uptrend that was defined by our weekly cloud model.",
-          "about_stocks": false,
-          "t": "26:58",
-          "asked": "he stocks down 5% but still up 10% in a week. So what's the next direction for this crucial group? Joining us now, Katie Stockton, founder of Fairlead Strategies. Katie, what do you see for the semis?",
-          "second_transcript_match": 100.0,
-          "speaker_verified": true
-        }
-      ],
-      "quotes_rejected": 0,
-      "transcribers": [
-        "models/gemini-3.5-transcribe",
-        "models/gemini-3.5-flash-lite"
-      ],
-      "searched": [
-        {
-          "episode": "Chip Export Controls, AI Fears and 2027 Market Setups",
-          "words": 8162,
-          "name_heard_at": [
-            "25:24",
-            "30:01"
           ]
         }
       ],
