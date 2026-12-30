@@ -1,16 +1,16 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-29T21:10:44+09:00",
+  "generated_at": "2026-12-30T10:10:39+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-29T11:20:46+09:00",
-    "merged_from_discovery": 2,
+    "last_discovery_at": "2026-12-30T07:20:39+09:00",
+    "merged_from_discovery": 3,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0
     }
   },
@@ -25,7 +25,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-26T22:36:47+09:00",
+      "oldest_rss": "2026-10-27T05:00:33+09:00",
       "gap_possible": false,
       "matched": 2
     },
@@ -36,7 +36,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-03T00:47:58+09:00",
+      "oldest_rss": "2026-11-03T03:07:46+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -47,7 +47,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-08T00:00:02+09:00",
+      "oldest_rss": "2026-11-10T00:00:28+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -58,7 +58,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-03T00:01:40+09:00",
+      "oldest_rss": "2026-11-03T23:06:47+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -69,7 +69,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-08-25T22:00:34+09:00",
+      "oldest_rss": "2026-08-27T03:36:39+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -78,9 +78,10 @@
       "channel_id": "UCkrwgzhIBKccuDsi_SvZtnQ",
       "resolved_by": "config",
       "rss_ok": true,
-      "rss_count": 50,
-      "list_source": "data_api",
-      "oldest_rss": "2026-05-13T16:00:08+09:00",
+      "rss_count": 15,
+      "list_source": "rss",
+      "data_api_error": "api ReadTimeout",
+      "oldest_rss": "2026-10-20T23:42:48+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -91,7 +92,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-23T06:38:03+09:00",
+      "oldest_rss": "2026-12-24T04:56:52+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -102,7 +103,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-25T01:00:11+09:00",
+      "oldest_rss": "2026-11-26T01:00:08+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -135,7 +136,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-23T02:23:29+09:00",
+      "oldest_rss": "2026-12-23T09:00:35+09:00",
       "gap_possible": false,
       "matched": 11
     },
@@ -168,7 +169,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-24T14:00:02+09:00",
+      "oldest_rss": "2026-12-28T14:00:13+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +180,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-26T16:23:32+09:00",
+      "oldest_rss": "2026-12-29T03:50:43+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -190,14 +191,14 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-10-05T21:00:00+09:00",
+      "oldest_rss": "2026-10-07T21:00:28+09:00",
       "gap_possible": false,
       "matched": 0
     }
   ],
   "quota": {
-    "yta_used_today": 2,
-    "yta_server_remaining": 8,
+    "yta_used_today": 3,
+    "yta_server_remaining": 7,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -207,26 +208,26 @@
       "supadata": "ok"
     },
     "gemini_calls_today": 5,
-    "gemini_est_video_hours_today": 0.678,
+    "gemini_est_video_hours_today": 0.384,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 0,
-    "ready": 0,
+    "attempted": 3,
+    "ready": 3,
     "unavailable": 0,
     "errors": 0,
-    "skipped_short": 2,
+    "skipped_short": 0,
     "expired": 0,
     "left_pending": 0,
-    "waiting_for_gemini": 1
+    "waiting_for_gemini": 2
   },
   "gemini_stats": {
-    "attempted": 1,
-    "ready": 0,
+    "attempted": 5,
+    "ready": 3,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 1,
+    "errors": 2,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -234,6 +235,541 @@
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "g_GJFF1PtlY",
+      "url": "https://www.youtube.com/watch?v=g_GJFF1PtlY",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "description",
+      "title": "Nvidia Down 41% From October High! Can $140 Hold as China Curbs Loom? | Tuesday Dec 29 Live Trading",
+      "description": "tastylive — Tuesday, December 29th 2026\nAll times CT\n\n\nMorning Programming\n- 8:00 AM – Morning Movers — Jermal Chandler & Michele Steele\n- 8:18 AM – Morning News — Jermal, Michele & Chris Vecchio\n- 8:28 AM – What to Watch — Chris Vecchio\n- 8:30 AM – Opening Bell — Jermal & Julia Spina\n- 8:45 AM – Live Trading on Tasty — Jermal & Julia\n- 9:00 AM – Tasty Guest — Christopher Brecher with Jermal\n- 9:20 AM – Trading Charts — Tim Knight with Jermal\n- 9:40 AM – Live from Cboe — Errol Coleman with Jermal\nTrades of the Day\n- 10:00 AM – Tom Preston\n- 10:15 AM – Chris Vecchio\n- 10:30 AM – Errol Coleman\n- 10:45 AM – Gad\n- 11:00 AM – Jermal Chandler\n- 11:15 AM – Ilya Spivak\nMidday & Afternoon Programming\n- 11:30 AM – Technical Trading — Danielle Shay\n- 12:00 PM – Risk and Reward — Errol Coleman\n- 12:15 PM – Confirm and Send — Chris Vecchio & Tom Preston\n- 12:45 PM – Market Measures — Gad\n- 1:00 PM – Back to the Futures — Chris Vecchio & Ilya Spivak\n- 1:30 PM – Live Trades with TP — Tom Preston & Klink\n- 2:00 PM – Trading Charts — Tim Knight\n- 2:30 PM – Last Call — Chris Vecchio & Errol Coleman\n- 3:01 PM – Overtime — Chris Vecchio & Ilya Spivak with Cem Karsan\n3:30 PM – End of Livestream\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the next ",
+      "published_at": "2026-12-29T21:51:48Z",
+      "first_seen_at": "2026-12-30T07:20:39+09:00",
+      "is_short": false,
+      "transcript_status": "pending_quota",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "error",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 1,
+      "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1092766.",
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "vvwMgxhmCcw",
+      "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw",
+      "channel": "42 Macro",
+      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
+      "channel_mode": "dedicated",
+      "person": "Darius Dale",
+      "tier": 1,
+      "role": "core",
+      "match": "dedicated_channel",
+      "title": "The Macro Minute: What Does Taiwan’s Pushback Mean for Markets?",
+      "description": "📘 How to Retire on Time and Comfortably - Out February 16\n\nIn his new book, Darius Dale shares the principles behind 42 Macro’s systematic approach to managing portfolio risk and investing for retirement.\n\nPreorder your copy here: https://retireontimebook.com/\n\n📧 42 Macro Newsletters\n\n42 Macro publishes The Weekly and The Monthly, helping investors understand the economic trends, market developments, and risks shaping financial markets.\n\nIf you're an investor who wants to know what's happening, why it matters, and what it could mean for your portfolio, subscribe here: \nhttps://42macro.com/insights?src=social\n\nTrack the trends on 42 Macro socials!\n\nTwitter: https://bit.ly/3GcrD2b\n\n LinkedIn: https://bit.ly/3m3h7lS\n\nFacebook: https://bit.ly/30TzWQn",
+      "published_at": "2026-12-29T21:00:25Z",
+      "first_seen_at": "2026-12-30T06:20:37+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-30T10:10:39+09:00",
+      "transcript_language": null,
+      "transcript_chars": 17318,
+      "transcript_url": null,
+      "name_mentions": 7,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "[0:00] Happy Tuesday out there, team. 42, it's your skipper here, Darius Dale, presenting our macro minute for Tuesday, December 29th, 2026. I just want to say this is our last macro minute of the year. We just want to thank you uh for being on this incredible journ",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-30T10:10:39+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Darius Dale is present on camera and speaking throughout the video.",
+      "stance": {
+        "us_equities": "bullish",
+        "summary": "Darius Dale expects markets to perform well through 2027 and into the first half of 2028, though he cautions that sticky inflation, potential bond yield spikes, and geopolitical friction between the US, China, and Taiwan present risk scenarios to a sustained risk-on market environment.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": "Through 1H 2028"
+      },
+      "quotes": [
+        {
+          "t": "02:49",
+          "t_sec": 169,
+          "speaker": "Darius Dale",
+          "topic": "US Equities & Geopolitics",
+          "text": "The Taiwanese government's chilling response to POTUS's alignment with Chinese President Xi Jinping on the One China principle reduced the probability of a sustained risk-on market regime.",
+          "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw&t=169s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 152,
+          "caption_checked": true
+        },
+        {
+          "t": "06:19",
+          "t_sec": 379,
+          "speaker": "Darius Dale",
+          "topic": "Inflation Forecast",
+          "text": "Our US GRID model has already has core PCE inflation persistently surprising to the upside through the end of our rolling one-year forecast horizon.",
+          "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw&t=379s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.3,
+          "caption_sec": 367,
+          "caption_checked": true
+        },
+        {
+          "t": "07:19",
+          "t_sec": 439,
+          "speaker": "Darius Dale",
+          "topic": "Fed Policy & Inflation",
+          "text": "So the 42 Macro PCE deflator breadth model signaled the Fed will not be able to take a transitory victory lap on inflation in Q2 of next year as many pundits and strategists are currently calling for if the FOMC does not continue to play action passes set up the run, i.e., tightening cyclically to ease structurally.",
+          "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw&t=439s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.4,
+          "caption_sec": 428,
+          "caption_checked": true
+        },
+        {
+          "t": "07:37",
+          "t_sec": 457,
+          "speaker": "Darius Dale",
+          "topic": "Fed Policy & Growth",
+          "text": "Investors who are increasingly begging for a near-term Fed pivot had better be careful what they wish for because the only thing, according to our analysis of the data, that's going to stop this Federal Reserve from taking away the punch bowl is a sharper-than-expected slowdown in growth that is not fully priced into asset markets at the current juncture.",
+          "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw&t=457s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 428,
+          "caption_checked": true
+        },
+        {
+          "t": "09:23",
+          "t_sec": 563,
+          "speaker": "Darius Dale",
+          "topic": "Bond Yields & Data Center Capex",
+          "text": "It's our view that if the politically induced slowdown in data center construction, which we know is coming, is less is shallower than what's currently priced into markets, then you're going to see upper pressure on bond yields as the hyper-scalers look to I want to say it's about $940 billion of investment grade supply that they have to issue over the next year or so.",
+          "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw&t=563s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 94.5,
+          "caption_sec": 552,
+          "caption_checked": true
+        },
+        {
+          "t": "13:04",
+          "t_sec": 784,
+          "speaker": "Darius Dale",
+          "topic": "Market Outlook",
+          "text": "Between now and then, it's our still our core fundamental belief that markets are going to do well next year and perhaps do well even into the first half or through the first half of 2028.",
+          "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw&t=784s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.8,
+          "caption_sec": 765,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-30T10:10:39+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "02:49",
+          "point": "The Taiwanese government's response to US political positioning on the One China principle reduces the probability of a sustained risk-on market regime.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": "medium_term"
+        },
+        {
+          "t": "06:19",
+          "point": "Core PCE inflation is expected to persistently surprise to the upside over the one-year forecast horizon according to the 42 Macro GRID model.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "1 year"
+        },
+        {
+          "t": "07:19",
+          "point": "The Federal Reserve will be unable to declare victory on inflation in Q2 unless it keeps cyclical policy sufficiently tight.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Q2 next year"
+        },
+        {
+          "t": "07:37",
+          "point": "A sharper-than-expected slowdown in economic growth is the only factor that would force the Fed to halt its policy tightening, a risk not currently priced into asset markets.",
+          "condition": "if economic growth slows much faster than expected",
+          "conviction": "hypothetical",
+          "horizon": "near_term"
+        },
+        {
+          "t": "09:23",
+          "point": "If data center capex slowdown is shallower than anticipated, massive corporate debt issuance will put upward pressure on bond yields.",
+          "condition": "if data center construction slowdown is shallower than priced into markets",
+          "conviction": "base_case",
+          "horizon": "1 year"
+        },
+        {
+          "t": "10:24",
+          "point": "The Treasury and Federal Reserve will likely establish backstop buying mechanisms to cap bond yield volatility without full-scale yield curve control.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "near_term"
+        },
+        {
+          "t": "11:48",
+          "point": "Investors holding illiquid private assets should aim to exit before late 2028 due to expectations of an emerging secular bear market.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": "by late 2028"
+        },
+        {
+          "t": "13:04",
+          "point": "Equity markets are projected to perform well through next year and potentially into the first half of 2028.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "through 1H 2028"
+        }
+      ],
+      "gemini_prompt_tokens": 28684,
+      "quotes_grade_count": {
+        "1차-A": 6,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "EA-dmB1vkAY",
+      "url": "https://www.youtube.com/watch?v=EA-dmB1vkAY",
+      "channel": "CNBC Television",
+      "channel_id": "UCvJJ_dzjViJCoLf5uKUTwoA",
+      "channel_mode": "filter",
+      "person": "Warren Pies",
+      "tier": 1,
+      "role": "core",
+      "match": "web_discovery",
+      "title": "Warren Pies says the Fed will sacrifice markets to support its credibility in 2027",
+      "description": "Warren Pies, co-founder of 3Fourteen Research, joins ‘Squawk on the Street’ to discuss markets heading into 2027, the Fed’s possible next moves, and more.",
+      "published_at": "2026-12-29T16:30:00+00:00",
+      "first_seen_at": "2026-12-30T10:10:39+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-30T10:10:39+09:00",
+      "transcript_language": null,
+      "transcript_chars": 3347,
+      "transcript_url": null,
+      "name_mentions": 5,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "0 IN THE FIRST HALF OF 2027. THAT WOULD BE A DOUBLE DIGIT PERCENTAGE MOVE DOWN FROM HERE. JOINING US NOW, CO-FOUNDER OF 314 RESEARCH,  [0:30] WARREN PIES. WARREN GOOD MORNING. GOOD TO SEE YOU. >> GOOD MORNING. NICE TO BE HERE. >> SO WE WERE TALKING EARLIER ABOUT THIS DYNAMIC WHERE, YOU KNOW, AS THE STOCK MARKET GETS MO",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-30T10:10:39+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Warren Pies, co-founder of 3Fourteen Research, appears on CNBC Real-Time and discusses his outlook for the Fed policy, interest rates, and US equity market risks in early 2027.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Warren Pies expects a choppy and risky environment for US equities through H1 2027 under a 'Fed collar', where the Federal Reserve is willing to sacrifice market upside to restore its credibility against inflation.",
+        "timeframe": "H1 2027"
+      },
+      "quotes": [
+        {
+          "t": "0:53",
+          "t_sec": 53,
+          "speaker": "Warren Pies",
+          "topic": "fed_collar",
+          "text": "Yeah, our view is that when that's going to be the dynamic that defines at least the first quarter of 2027, probably the whole first half of 2027. And the structure, the way we've labeled it, is the Fed collar.",
+          "url": "https://www.youtube.com/watch?v=EA-dmB1vkAY&t=53s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 60,
+          "caption_checked": true
+        },
+        {
+          "t": "1:37",
+          "t_sec": 97,
+          "speaker": "Warren Pies",
+          "topic": "us_equities",
+          "text": "I think that the theme of the first part of 2027 is that they will sacrifice markets to support their and shore up their credibility. So I think it's a choppy and risky time for markets in the early part of 2027.",
+          "url": "https://www.youtube.com/watch?v=EA-dmB1vkAY&t=97s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.1,
+          "caption_sec": 90,
+          "caption_checked": true
+        },
+        {
+          "t": "2:25",
+          "t_sec": 145,
+          "speaker": "Warren Pies",
+          "topic": "fed_policy",
+          "text": "Yeah, my way-too-precise prediction is that peak hawkishness is at least a quarter away still. So no, we haven't seen that in my view.",
+          "url": "https://www.youtube.com/watch?v=EA-dmB1vkAY&t=145s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.9,
+          "caption_sec": 152,
+          "caption_checked": true
+        },
+        {
+          "t": "2:55",
+          "t_sec": 175,
+          "speaker": "Warren Pies",
+          "topic": "interest_rates",
+          "text": "I think all of those cuts will get priced out of the market before this whole Fed collar saga is over.",
+          "url": "https://www.youtube.com/watch?v=EA-dmB1vkAY&t=175s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 61.6,
+          "caption_sec": 182,
+          "caption_conflict": true,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-30T10:10:39+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "0:53",
+          "point": "The market in H1 2027 will be defined by a 'Fed collar', capping upside in equities as financial conditions remain tight.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "H1 2027"
+        },
+        {
+          "t": "1:37",
+          "point": "The Federal Reserve will prioritize restoring its credibility on inflation over supporting equity markets in early 2027.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "H1 2027"
+        },
+        {
+          "t": "2:25",
+          "point": "Peak Fed hawkishness is still at least a quarter away as the Fed's reaction function remains more hawkish than consensus expects.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Q1-Q2 2027"
+        },
+        {
+          "t": "2:55",
+          "point": "Market expectations for rate cuts will be completely priced out before the Fed collar regime ends.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "2027-2028"
+        }
+      ],
+      "gemini_prompt_tokens": 6725,
+      "quotes_grade_count": {
+        "1차-A": 3,
+        "1차-B": 1,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "8bdQxvnKwHc",
+      "url": "https://www.youtube.com/watch?v=8bdQxvnKwHc",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Cem Karsan Warns This Quiet Market Is Building Pressure",
+      "description": "Cem Karsan tells Julia Spina why a quiet stock market may be hiding pressure, like tectonic plates before an earthquake. He walks through record dispersion, structural volatility compression at the S&P 500 level, and nearly $3 trillion a year of structured products chasing yield. Cem explains why calm can last longer than expected, why he has circled January opex, and the narrow window before the end of March when he believes tail risks start to surface.\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Macro versus supply and demand\n00:45 The dispersion chart explained\n03:41 Calm is not the same as safe\n04:33 January opex and the risk window\n05:46 Structured products near $3 trillion\n07:40 Cem's narrow window for tail risk\n\n#tastylive #cemkarsan #volatility #vix #dispersion #tailrisk #structuredproducts #stockmarket #optionstrading #marketoutlook\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you take your trading to the nex",
+      "published_at": "2026-12-29T15:11:16Z",
+      "first_seen_at": "2026-12-30T00:20:38+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-30T10:10:39+09:00",
+      "transcript_language": null,
+      "transcript_chars": 7498,
+      "transcript_url": null,
+      "name_mentions": 0,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-30T10:10:39+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Cem Karsan appears on screen and speaks extensively about market structure, S&P 500 volatility dispersion, structured products, and market risk timelines.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Cem Karsan highlights that while structural volatility compression and an AI bubble are keeping equity markets supported short term, latent market pressure is building. He expects market risks to emerge between January and March OPEX, recommending long volatility exposure ahead of Q1.",
+        "invalidation": "",
+        "targets": [],
+        "timeframe": "Q1 (January - March)"
+      },
+      "quotes": [
+        {
+          "t": "02:05",
+          "t_sec": 125,
+          "speaker": "Cem Karsan",
+          "topic": "volatility",
+          "text": "This is because we are getting structural vol compression at the S&P 500 level.",
+          "url": "https://www.youtube.com/watch?v=8bdQxvnKwHc&t=125s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.4,
+          "caption_sec": 122,
+          "caption_checked": true
+        },
+        {
+          "t": "03:25",
+          "t_sec": 205,
+          "speaker": "Cem Karsan",
+          "topic": "markets",
+          "text": "And, importantly, at the moment we have a bubble in AI that is itself holding up the whole market.",
+          "url": "https://www.youtube.com/watch?v=8bdQxvnKwHc&t=205s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 93.7,
+          "caption_sec": 185,
+          "caption_checked": true
+        },
+        {
+          "t": "04:33",
+          "t_sec": 273,
+          "speaker": "Cem Karsan",
+          "topic": "market timing",
+          "text": "January OPEX is what we've circled for some time as as the most probable timing for risk and and again, much like COVID, it could last till February.",
+          "url": "https://www.youtube.com/watch?v=8bdQxvnKwHc&t=273s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 95.9,
+          "caption_sec": 248,
+          "caption_checked": true
+        },
+        {
+          "t": "08:16",
+          "t_sec": 496,
+          "speaker": "Cem Karsan",
+          "topic": "trading strategy",
+          "text": "I believe they will start before the end of March. Okay? It's not a long amount of time. I'm giving you a narrow window. You definitely, in my opinion, want to own March or end of March quarterly right vol. And I think in the very short term, you can be short kind of the next two weeks or so to monetize if you want against that. But but the real trade here is ultimately going to be long vol coming out of of this and into the new year.",
+          "url": "https://www.youtube.com/watch?v=8bdQxvnKwHc&t=496s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.5,
+          "caption_sec": 493,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-30T10:10:39+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "00:21",
+          "point": "Short-term market moves over weeks or months are driven primarily by supply, demand, and market structure rather than broad macro trends.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:05",
+          "point": "Structural volatility compression at the S&P 500 level is suppressing index volatility while pushing individual stock dispersion higher.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "03:25",
+          "point": "An AI bubble combined with index volatility suppression is artificially supporting the broader equity market despite escalating global macro and political risks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "04:18",
+          "point": "Volatility compression builds hidden pressure like tectonic plates, meaning any eventual release will result in a much larger market reaction.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "04:33",
+          "point": "January OPEX extending into February remains the most probable window for market risk to materialize.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Jan-Feb"
+        },
+        {
+          "t": "05:41",
+          "point": "Growth in yield-seeking structured products to nearly $3 trillion is the primary structural engine driving index volatility compression.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "06:43",
+          "point": "An unwind of structured products would require an extended volatility event, which would lead to substantially lower equity prices over a prolonged period.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        },
+        {
+          "t": "08:16",
+          "point": "Traders should focus on buying March option volatility as market tail risks are expected to surface before the end of the first quarter.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Q1"
+        }
+      ],
+      "gemini_prompt_tokens": 17126,
+      "quotes_grade_count": {
+        "1차-A": 4,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "EiWWlcM1EK8",
       "url": "https://www.youtube.com/watch?v=EiWWlcM1EK8",
@@ -554,7 +1090,7 @@
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": "observer: captions are reserved for the core (T1)",
-      "gemini_status": "error",
+      "gemini_status": "unavailable",
       "gemini_model": null,
       "gemini_at": null,
       "gemini_mode": null,
@@ -562,7 +1098,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 2,
+      "gemini_error_count": 3,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1119998.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -1599,545 +2135,6 @@
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "5_RVRM3I8wA",
-      "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "The Liquidity Trap: Why the Market Is About to Break",
-      "description": "Cem Karsan lays out why he thinks the real constraint is the refinancing wall rather than the level of rates. Cash has come off hyperscaler balance sheets, the capex build out leans on borrowing, and there are not enough buyers for the supply that has to be rolled. He explains why Shiller uses a ten year window, what the 1968 to 1982 stretch should teach traders, and why he thinks the scale of response needed only arrives in a crisis.\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Cybersecurity and the AI trade\n01:04 The bigger forces at work\n01:47 The inequality backdrop he cites\n02:36 What that does to multiples\n03:19 The 1968 to 1982 environment\n05:25 A long cycle just starting\n07:51 The dollar and its leverage\n10:04 Why he says a difficult decade\n12:12 What it means for markets\n14:52 What would have to not happen\n17:32 A crisis without a decline\n18:07 The refinancing problem underneath\n19:21 Markets went nowhere back then\n\n#tastylive #cemkarsan #debtcrisis #refinancing #bondmarket #liquidity #macro #capex #stockmarket #tastytrade\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our expert",
-      "published_at": "2026-12-22T22:15:23Z",
-      "first_seen_at": "2026-12-23T07:20:37+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-23T10:10:47+09:00",
-      "transcript_language": null,
-      "transcript_chars": 19816,
-      "transcript_url": null,
-      "name_mentions": 0,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-23T10:10:47+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Cem Karsan appears in the studio on the right side of the screen wearing glasses and a tan blazer, speaking extensively about market liquidity, debt crisis, populism, and equity market outlook.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Cem Karsan expects U.S. equities to experience a market decline first driven by high debt levels, refinancing pressures, and geopolitical/populist friction, followed eventually by a strong rally powered by massive Fed quantitative easing and debt monetization that pushes nominal asset prices higher with inflation.",
-        "invalidation": "A scenario where the U.S. government provides trillions of dollars in massive fiscal/monetary support immediately without allowing a market decline first.",
-        "targets": [
-          "8500"
-        ],
-        "timeframe": "6 to 12 months"
-      },
-      "quotes": [
-        {
-          "t": "02:40",
-          "t_sec": 160,
-          "speaker": "Cem Karsan",
-          "topic": "Populism and market multiples",
-          "text": "We increase interest rates, we increase inflation, which ultimately drives lower multiples at stocks, sucks money out of equities, at the time when financialization we are now at 500% the size of equity markets relative to GDP.",
-          "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA&t=160s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 156,
-          "caption_checked": true
-        },
-        {
-          "t": "07:09",
-          "t_sec": 429,
-          "speaker": "Cem Karsan",
-          "topic": "Supply-side response and markets",
-          "text": "The net result will not be actually more equality. It will drive more growth, it will drive a more supply-side response, it'll keep markets going.",
-          "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA&t=429s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 97.9,
-          "caption_sec": 404,
-          "caption_checked": true
-        },
-        {
-          "t": "12:40",
-          "t_sec": 760,
-          "speaker": "Cem Karsan",
-          "topic": "Market trajectory and timing",
-          "text": "I think the highest probability path is lower regardless, the question is is the training of 2025 and 2026, Liberation Day, the constructed and managed buy stocks now, the deal in two weeks, in 2026, is this in Q1, this whole process of trying to normalize what is going to happen.",
-          "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA&t=760s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 94.5,
-          "caption_sec": 741,
-          "caption_checked": true
-        },
-        {
-          "t": "17:52",
-          "t_sec": 1072,
-          "speaker": "Cem Karsan",
-          "topic": "Market crisis impact",
-          "text": "A crisis itself doesn't necessarily mean a lower market down. Highly probable that it will first.",
-          "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA&t=1072s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 1049,
-          "caption_checked": true
-        },
-        {
-          "t": "18:24",
-          "t_sec": 1104,
-          "speaker": "Cem Karsan",
-          "topic": "Debt and bond crisis",
-          "text": "This is a bond crisis, it is a debt crisis, there is a ton of malinvestment, money needs to be refinanced or assets need to be sold off.",
-          "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA&t=1104s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 97.7,
-          "caption_sec": 1079,
-          "caption_checked": true
-        },
-        {
-          "t": "19:00",
-          "t_sec": 1140,
-          "speaker": "Cem Karsan",
-          "topic": "Government debt monetization",
-          "text": "Who is going to buy the debt? And the answer's the U.S. government. The U.S. government comes and buys that debt, prints the dollars to buy the debt, and then this all gets resolved.",
-          "url": "https://www.youtube.com/watch?v=5_RVRM3I8wA&t=1140s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.0,
-          "caption_sec": 1110,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-23T10:10:47+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "02:39",
-          "point": "Left-wing populist political shifts tend to raise inflation and interest rates, reducing stock valuation multiples and pulling capital from equities.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "04:20",
-          "point": "Trump Accounts represent an attempt to address populist demand while locking funds into long-term stock investments to force supply-side capital creation.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "long_term"
-        },
-        {
-          "t": "12:40",
-          "point": "The highest probability path for equity markets is to move lower first before central bank liquidity and quantitative easing are unleashed.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "near_term"
-        },
-        {
-          "t": "15:49",
-          "point": "Reaching S&P 8,500 by the end of Q1 would require an absence of severe cyber disruptions, political threats, and geopolitical escalations.",
-          "condition": "if markets reach 8,500 by end of Q1",
-          "conviction": "hypothetical",
-          "horizon": "Q1"
-        },
-        {
-          "t": "18:24",
-          "point": "The real underlying financial threat is a treasury bond and debt refinancing crisis due to lack of foreign buyers.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "19:00",
-          "point": "The U.S. government will ultimately be forced to print dollars and buy its own debt, creating inflationary growth that eventually drives stock prices up.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "long_term"
-        }
-      ],
-      "gemini_prompt_tokens": 39114,
-      "quotes_grade_count": {
-        "1차-A": 6,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "JCtrX4toYKY",
-      "url": "https://www.youtube.com/watch?v=JCtrX4toYKY",
-      "channel": "42 Macro",
-      "channel_id": "UCu0L0QCubkYD3Cd9jSdxTNQ",
-      "channel_mode": "dedicated",
-      "person": "Darius Dale",
-      "tier": 1,
-      "role": "core",
-      "match": "dedicated_channel",
-      "title": "The Macro Minute: A Widening Chip Dispute Clouds Any Risk-On Outlook",
-      "description": "📘 How to Retire on Time and Comfortably - Out February 16\n\nIn his new book, Darius Dale shares the principles behind 42 Macro’s systematic approach to managing portfolio risk and investing for retirement.\n\nPreorder your copy here: https://retireontimebook.com/\n\n📧 42 Macro Newsletters\n\n42 Macro publishes The Weekly and The Monthly, helping investors understand the economic trends, market developments, and risks shaping financial markets.\n\nIf you're an investor who wants to know what's happening, why it matters, and what it could mean for your portfolio, subscribe here: \nhttps://42macro.com/insights?src=social\n\nTrack the trends on 42 Macro socials!\n\nTwitter: https://bit.ly/3GcrD2b\n\n LinkedIn: https://bit.ly/3m3h7lS\n\nFacebook: https://bit.ly/30TzWQn",
-      "published_at": "2026-12-22T21:00:25Z",
-      "first_seen_at": "2026-12-23T06:20:40+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-23T10:10:47+09:00",
-      "transcript_language": null,
-      "transcript_chars": 11575,
-      "transcript_url": null,
-      "name_mentions": 3,
-      "appearance_confirmed": true,
-      "appearance_excerpt": "[0:00] Happy Tuesday out there, Team 42. It's your skipper here, Darius Dale, presenting our macro minute for Tuesday, December 22nd, 2026. As always, we'll start with the executive summary from today's Lead-Off Morning Note. So let's dive right in. What did we lea",
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-23T10:10:47+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Darius Dale appears on camera and speaks throughout the entire video from 00:00 to 09:49.",
-      "stance": {
-        "us_equities": "bearish",
-        "summary": "Darius Dale maintains a cautious to bearish outlook on risk assets and US equities, citing an unraveling US-China trade détente, negative net economic return on AI spending, tightening credit conditions on mid-market debt maturities, and long-term weakness in the US labor market.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": "Medium-to-long term (2026-2030)"
-      },
-      "quotes": [
-        {
-          "t": "01:46",
-          "t_sec": 106,
-          "speaker": "Darius Dale",
-          "topic": "US-China Trade & Economy",
-          "text": "The key takeaway is we remain of the view that the fragile US-China trade détente is set to unravel in a potentially very hazardous way for both the US military and corporate America over the medium term.",
-          "url": "https://www.youtube.com/watch?v=JCtrX4toYKY&t=106s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 99.5,
-          "caption_sec": 92,
-          "caption_checked": true
-        },
-        {
-          "t": "03:05",
-          "t_sec": 185,
-          "speaker": "Darius Dale",
-          "topic": "AI & Technology",
-          "text": "The key takeaway is we remain of the view that the cost of diffusing AI vastly exceeds the benefits from diffusing AI at the current juncture.",
-          "url": "https://www.youtube.com/watch?v=JCtrX4toYKY&t=185s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 156,
-          "caption_checked": true
-        },
-        {
-          "t": "04:20",
-          "t_sec": 260,
-          "speaker": "Darius Dale",
-          "topic": "Economy & Labor Market",
-          "text": "The key takeaway here is one of the more under-discussed aspects of the K-shaped economy is the K-shaped nature of business performance, which is highly supportive of our jobless recovery theme over the long term because historically, nearly two-thirds of employment growth comes from small businesses.",
-          "url": "https://www.youtube.com/watch?v=JCtrX4toYKY&t=260s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 248,
-          "caption_checked": true
-        },
-        {
-          "t": "04:46",
-          "t_sec": 286,
-          "speaker": "Darius Dale",
-          "topic": "Fed Policy & Labor Market",
-          "text": "Thus, the US labor market is effectively toast over the long term, unless the Fed meaningfully lowers the policy rate, which would roil the Treasury bond market in the absence of implicit or explicit yield curve control.",
-          "url": "https://www.youtube.com/watch?v=JCtrX4toYKY&t=286s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 279,
-          "caption_checked": true
-        },
-        {
-          "t": "07:38",
-          "t_sec": 458,
-          "speaker": "Darius Dale",
-          "topic": "Bonds & Investment Strategy",
-          "text": "in a world where growth is structurally slower than it currently is, then you're talking about, you know, wanting to be long the long-term bond market.",
-          "url": "https://www.youtube.com/watch?v=JCtrX4toYKY&t=458s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 92.5,
-          "caption_sec": 430,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-23T10:10:47+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "00:11",
-          "point": "Condemnation of recent US AI export controls by China, the EU, Netherlands, and Japan reduces the probability of a sustained risk-on market regime.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "01:46",
-          "point": "The fragile US-China trade détente is likely to unravel in a hazardous manner for both the US military and corporate America over the medium term.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "03:05",
-          "point": "The cost of diffusing AI exceeds the benefits at present, and rising cyber incidents will likely force strict AI safety regulations that depress return on invested capital for AI capex.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        },
-        {
-          "t": "03:42",
-          "point": "Elevated interest rates pose severe refinancing risks for mid-market corporate borrowers facing a cumulative $2.1 trillion in debt maturities by 2030.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        },
-        {
-          "t": "04:20",
-          "point": "A K-shaped business performance environment supports a long-term jobless recovery theme as small businesses face pressure while large firms replace workers with AI efficiencies.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "04:46",
-          "point": "The US labor market faces long-term structural failure unless the Fed significantly cuts policy rates, which would risk disrupting Treasury bond markets without yield curve control.",
-          "condition": "Unless the Fed meaningfully cuts policy rates",
-          "conviction": "risk_scenario",
-          "horizon": ""
-        },
-        {
-          "t": "06:31",
-          "point": "If China floods global markets with cheap compute, global AI profitability will be structurally suppressed, deflating the global AI capex bubble.",
-          "condition": "If China pursues a strategy of supplying cheap AI compute globally",
-          "conviction": "hypothetical",
-          "horizon": ""
-        }
-      ],
-      "gemini_prompt_tokens": 19297,
-      "quotes_grade_count": {
-        "1차-A": 5,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
-    },
-    {
-      "video_id": "Df79yGuxxBQ",
-      "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Brent Kochuba",
-      "tier": 4,
-      "role": "observer",
-      "match": "title",
-      "title": "Brent Kochuba Is Buying Downside While It Is On Sale",
-      "description": "Brent Kochuba explains why the thing holding this market up has an expiry date on it. The December thirty first position has been decaying into a little buying every day, and once it is gone there is nothing underneath. He walks the gamma map above and below, why he thinks volatility has got too cheap to ignore, why he added longer dated put spreads while still betting on a pin, and what Anthropic's index add really did.\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Watching the big expiration\n01:03 Why options are getting cheap\n02:05 The gamma map explained\n03:26 Why the puts hold it up\n04:32 Why he added put spreads\n06:48 The technical level above\n08:50 Two reasons no rally left\n09:59 Why he says vol is cheap\n14:12 Realized versus implied volatility\n17:53 Why January is different\n21:29 Into the single stock space\n26:27 The index add pattern\n27:33 The SpaceX comparison he draws\n29:19 Negative gamma at that level\n\n#tastylive #brentkochuba #spotgamma #gammaexposure #optionsflow #volatility #vix #anthropic #stockmarket #tastytrade\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts n",
-      "published_at": "2026-12-22T20:28:36Z",
-      "first_seen_at": "2026-12-23T05:50:37+09:00",
-      "is_short": false,
-      "transcript_status": "not_needed",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": "observer: captions are reserved for the core (T1)",
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-23T10:10:47+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Brent Kochuba appears visually on screen wearing a green cap and brown hoodie, labeled with the handle @SPOTGAMMA, and speaks throughout the entire video segment about stock market positioning, volatility, and options flows.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Expects US equities to remain supported/pinned around the 7250-7300 level into the December 31 expiration due to options charm and time decay, but sees upside limited above 7350-7400 by dealer positive gamma resistance. Recommends adding February/March put spreads to hedge against a potential sharp market correction early in the new year as volatility rises and downside negative gamma leaves the market without structural support down to 7000.",
-        "invalidation": "An extreme unexpected catalyst like major geopolitical news or massive multi-trillion dollar corporate announcements that overrides options gamma resistance.",
-        "targets": [
-          "7250",
-          "7300",
-          "7350",
-          "7400",
-          "7000"
-        ],
-        "timeframe": "Through December 31 expiration and into Q1"
-      },
-      "quotes": [
-        {
-          "t": "01:03",
-          "t_sec": 63,
-          "speaker": "Brent Kochuba",
-          "topic": "US Equities Options Strategy",
-          "text": "options now are getting kind of cheap and so I am starting to talk about adding February or March put spreads on the index side because I think vol is cheap and I think that the potential for the market to have a correction as we move through the end of the year is rather high.",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=63s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "01:22",
-          "t_sec": 82,
-          "speaker": "Brent Kochuba",
-          "topic": "SPX Target & Support Levels",
-          "text": "while I do still believe and I'm positioned to... profit the most if we do close right in this area 7250 to 7300 on 12/31, I've started to add put spreads now in case we do get a bad headline, something that moves the market lower because there is no support in this market now down to 7000.",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=82s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "03:15",
-          "t_sec": 195,
-          "speaker": "Brent Kochuba",
-          "topic": "SPX Market Support",
-          "text": "when you look at this map, what do you see? You see blue, and you see blue related to 7250. And so this blue is telling us that dealers or the market making community will have light stock to buy... The decay of those puts is a little bit of buying every day... It's a market that all else equal is now supported at or above 7250.",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=195s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "05:24",
-          "t_sec": 324,
-          "speaker": "Brent Kochuba",
-          "topic": "Resistance Levels & Dealer Gamma",
-          "text": "I'm trying to flag here is this 7400 7500 area and this blue color... called positive gamma and it is resistance. What it's showing us is that traders are short calls, market makers are long those calls, which gives them positive gamma, which means that as the market rallies up through 7350, we would expect dealers... to be selling stock or selling futures against a rally, which would in theory create resistance at that level.",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=324s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "08:48",
-          "t_sec": 528,
-          "speaker": "Brent Kochuba",
-          "topic": "Market Rally Capacity & Downside Risk",
-          "text": "item number one or reason number one I don't think that there's much rally left in this market is that. Number two as we just talked about, there's a ton of negative gamma to the downside, which means that if you get bad news... there's nothing that stops that market from dropping sharply",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=528s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "11:42",
-          "t_sec": 702,
-          "speaker": "Brent Kochuba",
-          "topic": "Volatility Dynamics",
-          "text": "expectations about volatility, forward volatility, have hit their low. And part of this is because traders are short vol and selling vol over the holiday, and it's likely that vol gets bid back up as we enter the new year.",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=702s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "17:12",
-          "t_sec": 1032,
-          "speaker": "Brent Kochuba",
-          "topic": "Post-Expiration Outlook",
-          "text": "Once we move through 12/31... it's nothing but negative gamma below. And the reason that we'd stick around this area for positioning purposes doesn't exist anymore.",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=1032s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        },
-        {
-          "t": "23:25",
-          "t_sec": 1405,
-          "speaker": "Brent Kochuba",
-          "topic": "Mega Cap Tech Flows",
-          "text": "Where are the call buyers? If there was call buyers you would see that the data points would be way over here... but none of the other Mag 7 names are moving up really at all.",
-          "url": "https://www.youtube.com/watch?v=Df79yGuxxBQ&t=1405s",
-          "speaker_verified": true,
-          "grade": "1차-B"
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-23T10:10:47+09:00",
-      "evidence_grade": "1차-B",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "01:03",
-          "point": "Adding February or March index put spreads is recommended because implied volatility is cheap and market correction risk after year-end is high.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "Q1"
-        },
-        {
-          "t": "01:22",
-          "point": "The market lacks structural options gamma support below 7250 down to the 7000 level, leaving equities vulnerable to sharp downside moves if bad headlines emerge.",
-          "condition": "",
-          "conviction": "risk_scenario",
-          "horizon": "Short term"
-        },
-        {
-          "t": "03:15",
-          "point": "Time decay and charm flows from short put positions will provide supportive daily dealer buying at or above 7250 through the December 31 expiration.",
-          "condition": "Through December 31 expiration",
-          "conviction": "base_case",
-          "horizon": "Near term"
-        },
-        {
-          "t": "05:24",
-          "point": "Positive dealer gamma exposure between 7350 and 7500 will create strong overhead market resistance by forcing market makers to sell futures against rallies.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "Near term"
-        },
-        {
-          "t": "11:42",
-          "point": "Implied volatility indices like VIX are at low levels due to holiday vol selling, but volatility is likely to be re-bid higher entering the new year.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "Early 2024"
-        },
-        {
-          "t": "17:12",
-          "point": "After the December 31 options expiration, supportive charm flows disappear while deep negative gamma remains below, increasing downside fragile market dynamics.",
-          "condition": "After December 31 expiration",
-          "conviction": "base_case",
-          "horizon": "Q1"
-        },
-        {
-          "t": "23:25",
-          "point": "Single-stock options positioning shows a lack of call buying in Mega-cap tech stocks, indicating a decay in bullish sentiment rather than a fresh expansion rally.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "Near term"
-        }
-      ],
-      "gemini_prompt_tokens": 57202,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 8,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -2163,8 +2160,8 @@
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-12-29T10:10:44+09:00",
@@ -2174,13 +2171,22 @@
             "grade": "1차-A",
             "published_at": "2026-12-28T23:15:33Z",
             "noise_hint": false
+          },
+          {
+            "at": "2026-12-30T10:10:39+09:00",
+            "url": "https://www.youtube.com/watch?v=8bdQxvnKwHc",
+            "kind": "video",
+            "preview": "Cem Karsan Warns This Quiet Market Is Building Pressure",
+            "grade": "1차-A",
+            "published_at": "2026-12-29T15:11:16Z",
+            "noise_hint": false
           }
         ]
       },
       "Darius Dale": {
         "role": "core",
-        "count": 1,
-        "non_noise": 1,
+        "count": 2,
+        "non_noise": 2,
         "items": [
           {
             "at": "2026-12-29T10:10:44+09:00",
@@ -2189,6 +2195,15 @@
             "preview": "The Macro Minute: U.S. Airstrikes on Cuba Raise the Stakes for Markets",
             "grade": "1차-A",
             "published_at": "2026-12-28T21:00:33Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-30T10:10:39+09:00",
+            "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw",
+            "kind": "video",
+            "preview": "The Macro Minute: What Does Taiwan’s Pushback Mean for Markets?",
+            "grade": "1차-A",
+            "published_at": "2026-12-29T21:00:25Z",
             "noise_hint": false
           }
         ]
@@ -2205,6 +2220,22 @@
             "preview": "Markets Outlook 2027",
             "grade": "1차-B",
             "published_at": "2026-12-26T17:55:44Z",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Warren Pies": {
+        "role": "core",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2026-12-30T10:10:39+09:00",
+            "url": "https://www.youtube.com/watch?v=EA-dmB1vkAY",
+            "kind": "video",
+            "preview": "Warren Pies says the Fed will sacrifice markets to support its credibility in 2027",
+            "grade": "1차-A",
+            "published_at": "2026-12-29T16:30:00+00:00",
             "noise_hint": false
           }
         ]
