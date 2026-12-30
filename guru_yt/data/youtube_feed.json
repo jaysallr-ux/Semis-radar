@@ -1,13 +1,13 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-30T10:10:39+09:00",
+  "generated_at": "2026-12-30T21:10:41+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-30T07:20:39+09:00",
-    "merged_from_discovery": 3,
+    "last_discovery_at": "2026-12-30T10:10:39+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
       "accepted": 1,
@@ -78,10 +78,9 @@
       "channel_id": "UCkrwgzhIBKccuDsi_SvZtnQ",
       "resolved_by": "config",
       "rss_ok": true,
-      "rss_count": 15,
-      "list_source": "rss",
-      "data_api_error": "api ReadTimeout",
-      "oldest_rss": "2026-10-20T23:42:48+09:00",
+      "rss_count": 50,
+      "list_source": "data_api",
+      "oldest_rss": "2026-05-13T16:00:08+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -92,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-24T04:56:52+09:00",
+      "oldest_rss": "2026-12-24T06:36:32+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -136,7 +135,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-23T09:00:35+09:00",
+      "oldest_rss": "2026-12-23T11:30:13+09:00",
       "gap_possible": false,
       "matched": 11
     },
@@ -169,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-28T14:00:13+09:00",
+      "oldest_rss": "2026-12-28T18:12:12+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -180,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-29T03:50:43+09:00",
+      "oldest_rss": "2026-12-29T04:23:46+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -197,8 +196,8 @@
     }
   ],
   "quota": {
-    "yta_used_today": 3,
-    "yta_server_remaining": 7,
+    "yta_used_today": 4,
+    "yta_server_remaining": 6,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -207,14 +206,14 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 5,
-    "gemini_est_video_hours_today": 0.384,
+    "gemini_calls_today": 7,
+    "gemini_est_video_hours_today": 0.889,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
   "stats": {
-    "attempted": 3,
-    "ready": 3,
+    "attempted": 1,
+    "ready": 1,
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
@@ -223,11 +222,11 @@
     "waiting_for_gemini": 2
   },
   "gemini_stats": {
-    "attempted": 5,
-    "ready": 3,
+    "attempted": 2,
+    "ready": 1,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 2,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -269,7 +268,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1092766.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -278,6 +277,183 @@
       "quotes_grade_count": {
         "1차-A": 0,
         "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "OTOX7EsJCgs",
+      "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs",
+      "channel": "Mario Nawfal",
+      "channel_id": "UCTWBp-39z6tvz4-LQB-Z_QA",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "x_self_link",
+      "title": "CEM KARSAN: AMERICA HAS ENTERED THE FOURTH TURNING — 40 YEARS OF ECONOMIC POLICY ARE UNRAVELING",
+      "description": "Join this channel to get access to perks:\nhttps://www.youtube.com/channel/UCTWBp-39z6tvz4-LQB-Z_QA/join\n\nhttps://marionawfal.com/\nhttps://twitter.com/MarioNawfal\nhttps://www.linkedin.com/in/mario-nawfal/\nhttps://www.instagram.com/marionawfal/\nhttps://roundtable.club/\n\nMario Nawfal is the host of the largest show on X, with regular guests including Elon Musk, Hunter Biden, Prime Minister Imran Khan, President Bolsonaro, President Milei, President Lukashenko, FM Lavrov, Presidential Candidate Robert F. Kennedy, Trump Allies including Vivek Ramaswamy and Roger Stone, various US senators, business leaders such as Marc Andreessen, Mark Cuban, Bill Ackman and David Sacks.\n\nMario’s known as the largest and most trusted, unbiased coverage of all world events.\n\nHe is also the CEO of the Attention Company, a conglomerate of crypto, AI and longevity incubators, consisting of over 700 portfolio companies.",
+      "published_at": "2026-12-29T21:44:19+00:00",
+      "first_seen_at": "2026-12-30T21:10:41+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-30T21:10:41+09:00",
+      "transcript_language": null,
+      "transcript_chars": 32214,
+      "transcript_url": null,
+      "name_mentions": 0,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-30T21:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Cem Karsan appears on video on the right panel and speaks extensively throughout the interview starting at 01:17, discussing US equity valuations, inflation, global conflict, and macroeconomic policy.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "Cem Karsan views US equity markets as massively over-financialized and sitting in an overvalued bubble relative to GDP. He argues that a market decline or crisis will likely be required to force the Federal Reserve to inject liquidity via Quantitative Easing, though structural inflation and supply-side policies could ultimately support asset prices long term.",
+        "targets": [],
+        "timeframe": "Medium-to-long term (next 1-5 years)"
+      },
+      "quotes": [
+        {
+          "t": "01:17",
+          "t_sec": 77,
+          "speaker": "Cem Karsan",
+          "topic": "Geopolitics / Global Conflict",
+          "text": "I think we need to call this what it is, which is we've been in a global conflict, which I would call World War III, for a number of years now.",
+          "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs&t=77s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 54.0,
+          "caption_sec": 187,
+          "caption_conflict": true,
+          "caption_checked": true
+        },
+        {
+          "t": "07:18",
+          "t_sec": 438,
+          "speaker": "Cem Karsan",
+          "topic": "US Equity Market / Debt",
+          "text": "We have massive debt, we are massively over-financialized. Again, I've said this before, but we have 500% bigger equity market relative to GDP, relative to the size of the economy, than we had in 1975.",
+          "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs&t=438s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 430,
+          "caption_checked": true
+        },
+        {
+          "t": "14:02",
+          "t_sec": 842,
+          "speaker": "Cem Karsan",
+          "topic": "US Policy / Inflation",
+          "text": "I think Trump at all really... listen, they're pro-growth at all costs, and they would much prefer inflation.",
+          "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs&t=842s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.1,
+          "caption_sec": 834,
+          "caption_checked": true
+        },
+        {
+          "t": "14:33",
+          "t_sec": 873,
+          "speaker": "Cem Karsan",
+          "topic": "Inflation / Deflation",
+          "text": "Deflation would be... that debt would become very quickly unsustainable, which it already is without deflation, and you would make a bubble even more overvalued.",
+          "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs&t=873s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.1,
+          "caption_sec": 865,
+          "caption_checked": true
+        },
+        {
+          "t": "15:48",
+          "t_sec": 948,
+          "speaker": "Cem Karsan",
+          "topic": "Monetary Policy / Crisis",
+          "text": "Necessitates a bit of a crisis to bring that liquidity back to the table, to get the Federal Reserve on board for more QE, to create a response... to fund the next wave of investment.",
+          "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs&t=948s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 86.4,
+          "caption_sec": 927,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-30T21:10:41+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "01:17",
+          "point": "The world is engaged in an ongoing global conflict equivalent to World War III through proxy battles and cyber warfare.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "02:48",
+          "point": "Rising global protectionism and populism historically lead to heightened international conflict.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "07:18",
+          "point": "The US equity market is massively over-financialized, reaching 500% larger relative to GDP than in 1975.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "14:02",
+          "point": "A future Trump administration would prioritize pro-growth policies at all costs and prefer higher inflation to deflate national debt.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "14:33",
+          "point": "Deflation is the single worst scenario for the US economy because it makes debt completely unsustainable and worsens equity overvaluation.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "15:48",
+          "point": "A market decline or economic crisis will be necessary to compel the Federal Reserve to return to Quantitative Easing and restore liquidity.",
+          "condition": "To force the Fed to provide liquidity for capital expenditures",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "17:41",
+          "point": "Right-wing populist policy may address economic inequality by distributing equity shares to lower-income citizens while maintaining supply-side growth.",
+          "condition": "",
+          "conviction": "hypothetical",
+          "horizon": ""
+        },
+        {
+          "t": "25:01",
+          "point": "A Chinese invasion of Taiwan would severely choke global semiconductor dominance where TSMC manufactures 80-90% of advanced chips.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": ""
+        }
+      ],
+      "gemini_prompt_tokens": 69025,
+      "quotes_grade_count": {
+        "1차-A": 3,
+        "1차-B": 2,
         "excluded_speaker_mismatch": 0
       }
     },
@@ -2160,8 +2336,8 @@
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-29T10:10:44+09:00",
@@ -2179,6 +2355,15 @@
             "preview": "Cem Karsan Warns This Quiet Market Is Building Pressure",
             "grade": "1차-A",
             "published_at": "2026-12-29T15:11:16Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-30T21:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs",
+            "kind": "video",
+            "preview": "CEM KARSAN: AMERICA HAS ENTERED THE FOURTH TURNING — 40 YEARS OF ECONOMIC POLICY ARE UNRAVELING",
+            "grade": "1차-A",
+            "published_at": "2026-12-29T21:44:19+00:00",
             "noise_hint": false
           }
         ]
@@ -2204,22 +2389,6 @@
             "preview": "The Macro Minute: What Does Taiwan’s Pushback Mean for Markets?",
             "grade": "1차-A",
             "published_at": "2026-12-29T21:00:25Z",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Joseph Wang": {
-        "role": "observer",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-27T10:10:40+09:00",
-            "url": "https://www.youtube.com/watch?v=82d5nX5s-Sk",
-            "kind": "video",
-            "preview": "Markets Outlook 2027",
-            "grade": "1차-B",
-            "published_at": "2026-12-26T17:55:44Z",
             "noise_hint": false
           }
         ]
