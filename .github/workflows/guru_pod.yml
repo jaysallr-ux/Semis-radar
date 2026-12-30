@@ -1,12 +1,9 @@
 name: guru-pod-feed
 
-# Runs after each guru-web-feed run, because guru_web finds the CNBC pages this step starts from.
+# Started by the start_audio job of guru_web.yml after a successful web collection (guru_web finds the CNBC
+# pages this step starts from), or by hand. No workflow_run trigger, so one web run starts it only once.
 on:
   workflow_dispatch: {}
-  workflow_run:
-    workflows: ["guru-web-feed"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: write
