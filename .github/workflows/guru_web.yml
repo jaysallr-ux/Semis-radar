@@ -23,6 +23,8 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      collected: ${{ steps.guard.outputs.run }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,4 +77,44 @@ jobs:
             git pull --rebase && git push && exit 0
             sleep 5
           done
+          exit 1
+
+  # Starts guru_pod as a separate run. Skipped when the web job failed or the slot guard skipped it.
+  # workflow_run is not used: it does not fire after a run that dispatch-tick started with GITHUB_TOKEN.
+  # A problem here never turns this run red, so dispatch-tick does not repeat the web collection.
+  start_audio:
+    needs: collect
+    if: needs.collect.outputs.collected == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      actions: write
+    steps:
+      - name: Start guru_pod
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WEB_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          # guru_pod puts WEB_RUN in its run title, so runs started by hand are never mistaken for this one.
+          title="guru-pod-feed (web $WEB_RUN)"
+          started() {
+            titles=$(gh api "repos/$GH_REPO/actions/workflows/guru_pod.yml/runs?event=workflow_dispatch&per_page=30" --jq '.workflow_runs[].display_title') || return 1
+            grep -Fxq "$title" <<< "$titles"
+          }
+          accepted=""
+          for i in 1 2 3; do
+            if gh workflow run guru_pod.yml --ref main -f web_run="$WEB_RUN"; then accepted=1; break; fi
+            echo "request $i was not accepted"
+            sleep 10
+            if started; then accepted=1; break; fi  # the answer got lost but the run exists
+          done
+          if [ -z "$accepted" ]; then echo "::warning::guru_pod could not be started"; exit 1; fi
+          # Accepted: from here on only look, never request again.
+          for i in $(seq 1 18); do
+            if started; then echo "guru_pod started"; exit 0; fi
+            sleep 10
+          done
+          echo "::warning::guru_pod was requested but its run was not seen within 3 minutes"
           exit 1
