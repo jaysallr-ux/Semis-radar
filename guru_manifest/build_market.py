@@ -3,7 +3,8 @@ report writer never counts sessions or searches the web for closes.
 
 Fields
   spx: market_date (last US session close), close, chg_1d_pct, chg_5d_pct, high_20d (highest close of the last
-       20 sessions incl. today), dd_from_20d_high_pct, source. null values mean the fetch failed.
+       20 sessions incl. today), dd_from_20d_high_pct, source. null values mean the fetch failed. A close older than
+       the last session is shown with stale=true; one older than the last 60 sessions (about 3 months) is not shown.
   sessions: last_completed (US date of the newest finished session at generated_at), recent (last 25 finished
        sessions, newest last) and upcoming (next 40 sessions, index 1 = the next session to trade).
   runs: report_1100 = the 11:00 KST report this file is built for (the first 11:00 after generated_at; the file is
@@ -31,6 +32,7 @@ KST = ZoneInfo("Asia/Seoul")
 NY = ZoneInfo("America/New_York")
 CLOSE = time(16, 0)
 HISTORY = 252
+MAX_AGE = 60    # sessions: an older newest close is treated as no close at all
 
 # NYSE full-day holidays. Extend each December.
 HOLIDAYS = {
@@ -110,9 +112,19 @@ def _stooq(errs: list[str]) -> list[tuple[date, float]]:
     return []
 
 
+def clean(rows: list[tuple[date, float]], closed: date) -> dict[date, float]:
+    """The one filter behind every SPX figure and the history. Left out: dates after `closed`, days without a session,
+    values that are not finite and positive, and days for which the source gives two different closes."""
+    seen: dict[date, dict[float, float]] = {}
+    for d, c in rows:
+        if d <= closed and is_session(d) and math.isfinite(c) and c > 0:
+            seen.setdefault(d, {}).setdefault(round(c, 2), c)
+    return {d: next(iter(v.values())) for d, v in sorted(seen.items()) if len(v) == 1}
+
+
 def good(rows: list[tuple[date, float]], closed: date) -> bool:
-    """At least 21 sessions up to `closed` and the newest one is `closed` itself."""
-    have = {r[0] for r in rows if r[0] <= closed}
+    """At least 21 usable sessions up to `closed` and the newest one is `closed` itself."""
+    have = clean(rows, closed)
     return all(d in have for d in sessions_back(closed, 21))   # the last 21 sessions, each present
 
 
@@ -121,7 +133,7 @@ def pick(sources: list[tuple[str, list[tuple[date, float]]]], closed: date):
     for name, rows in sources:
         if good(rows, closed):
             return rows, name
-    usable = [(max((r[0] for r in rows if r[0] <= closed), default=date.min), name, rows) for name, rows in sources if rows]
+    usable = [(max(px), name, rows) for name, rows in sources if (px := clean(rows, closed))]
     if not usable:
         return [], None
     _, name, rows = max(usable, key=lambda u: u[0])
@@ -141,10 +153,10 @@ def fetch_spx(closed: date) -> tuple[list[tuple[date, float]], str | None, list[
 
 def spx_block(rows: list[tuple[date, float]], closed: date, source: str | None) -> dict:
     """Each figure only when every session it needs is present (calendar from sessions_back); otherwise null."""
-    px = {d: c for d, c in rows if d <= closed}
+    px = clean(rows, closed)
     blank = {"market_date": None, "close": None, "chg_1d_pct": None, "chg_5d_pct": None, "high_20d": None,
              "dd_from_20d_high_pct": None, "source": source, "stale": None}
-    if not px:
+    if not px or max(px) < sessions_back(closed, MAX_AGE)[0]:
         return blank
     md = max(px)
     s = sessions_back(md, 21)            # s[-1] == md
@@ -161,17 +173,11 @@ def spx_block(rows: list[tuple[date, float]], closed: date, source: str | None) 
 
 
 def history_block(rows: list[tuple[date, float]], closed: date, source: str | None) -> dict:
-    """Closes of the last HISTORY sessions up to `closed`. Later dates, non-session days, unusable values and days for
-    which the source gives two different closes are left out; the session then appears in missing."""
-    seen: dict[date, set[float]] = {}
-    for d, c in rows:
-        if math.isfinite(c) and c > 0:
-            seen.setdefault(d, set()).add(round(c, 2))
-    window = sessions_back(closed, HISTORY)
-    closes = {d.isoformat(): next(iter(seen[d])) for d in window if len(seen.get(d, ())) == 1}
+    """Closes of the last HISTORY sessions up to `closed`; a session without a usable close is listed in missing."""
+    px, window = clean(rows, closed), sessions_back(closed, HISTORY)
+    closes = {d.isoformat(): round(px[d], 2) for d in window if d in px}
     return {"source": source, "sessions": HISTORY, "first": window[0].isoformat(), "last": window[-1].isoformat(),
-            "count": len(closes), "missing": [d.isoformat() for d in window if d.isoformat() not in closes],
-            "closes": closes}
+            "count": len(closes), "missing": [d.isoformat() for d in window if d not in px], "closes": closes}
 
 
 def build(now: datetime | None = None, rows=None, source=None, errs=None) -> dict:
