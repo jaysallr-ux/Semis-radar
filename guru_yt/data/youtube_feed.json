@@ -1,16 +1,16 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-31T10:10:41+09:00",
+  "generated_at": "2026-12-31T21:10:39+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-31T09:21:10+09:00",
-    "merged_from_discovery": 2,
+    "last_discovery_at": "2026-12-31T10:10:41+09:00",
+    "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0
     }
   },
@@ -113,7 +113,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-09-04T00:50:44+09:00",
+      "oldest_rss": "2026-09-11T03:22:43+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-30T05:32:26+09:00",
+      "oldest_rss": "2026-12-30T06:21:13+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -196,8 +196,8 @@
     }
   ],
   "quota": {
-    "yta_used_today": 1,
-    "yta_server_remaining": 9,
+    "yta_used_today": 2,
+    "yta_server_remaining": 8,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -206,8 +206,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 3,
-    "gemini_est_video_hours_today": 0.192,
+    "gemini_calls_today": 6,
+    "gemini_est_video_hours_today": 0.844,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -217,7 +217,7 @@
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
-    "expired": 1,
+    "expired": 0,
     "left_pending": 0,
     "waiting_for_gemini": 2
   },
@@ -226,7 +226,7 @@
     "ready": 1,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 2,
+    "errors": 1,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -503,7 +503,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 1,
+      "gemini_error_count": 2,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1091719.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -511,6 +511,180 @@
       "transcript_retained": false,
       "quotes_grade_count": {
         "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "Xou30Q-P02k",
+      "url": "https://www.youtube.com/watch?v=Xou30Q-P02k",
+      "channel": "Kai Media",
+      "channel_id": "UChrx0LQWgRhTuVqUXEbM6Cg",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "x_self_link",
+      "title": "How 2026 Really Traded with Noel Smith and Cem Karsan | U Got Options",
+      "description": "🎬 Presented by Kai Wealth & Top Traders Unplugged\n🎙️ Hosted by Cem Karsan\n\nIn this episode of U Got Options: From the Cboe Floor, Cem Karsan speaks with Noel Smith, his co-CIO, for a look back at the year. Noel started on the Cboe floor in the 1990s, and the two open with stories from the pit before turning to how the year actually traded.\n\nThey walk through the year's range, volatility compression, rotation, and dispersion. Noel explains structural flows and the volatility risk premium, including why S&P calls can be priced differently from puts. The conversation also covers the summer rotation, VIX call spreads, dispersion, market makers, and how refinancing and liquidity shaped the later part of the year.\n\nChapters\n00:00 Intro\n01:02 Cboe floor stories with Noel Smith\n04:49 The year from 30,000 feet\n08:17 Breaking the year into parts\n09:45 The early decline and dealer positioning\n13:42 Structural flows\n15:10 The rally and the skew flip\n18:44 Volatility risk premium\n22:15 The summer rotation\n23:32 VIX call spreads\n27:53 Dispersion and a pinned index\n31:12 GameStop and market makers\n32:49 After the summer\n37:29 Refinancing and liquidity\n43:59 Buybacks and volatility\n46:19 Wrap-up\n\nFollow Cem on X: https://x.com/jam_croissant\nFollow Noel Smith on X: https://x.com/NoelSmith\nNoel Smith on LinkedIn: https://www.linkedin.com/in/noel-smith-chicago\nAudio version: https://www.toptradersunplugged.com/\n\nSubscribe for more conversations with Cem Karsan on macro, options, volatility, mar",
+      "published_at": "2026-12-30T09:00:22+00:00",
+      "first_seen_at": "2026-12-31T21:10:39+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-31T21:10:39+09:00",
+      "transcript_language": null,
+      "transcript_chars": 53548,
+      "transcript_url": null,
+      "name_mentions": 0,
+      "appearance_confirmed": true,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-flash-latest",
+      "gemini_at": "2026-12-31T21:10:39+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Cem Karsan appears on screen as the host wearing a vest with a 'JEM' badge, speaking throughout the video reviewing market dynamics, volatility structure, and macro liquidity.",
+      "stance": {
+        "us_equities": "mixed",
+        "summary": "In the immediate short term into year-end, Cem Karsan does not see a market crash and anticipates volatility compression and a mean-reversion consolidation into year-end, despite potential choppiness around December OPEX. Longer-term, he warns that a massive global debt refinancing wall and liquidity withdrawal necessitate a sizable risk-off decline before government intervention or QE can return.",
+        "timeframe": "Year-end into next year"
+      },
+      "quotes": [
+        {
+          "t": "17:45",
+          "t_sec": 1065,
+          "speaker": "Cem Karsan",
+          "topic": "market_structure",
+          "text": "And so what would cause like left to their own devices markets take the elevator down and the escalator up. Unless there's some other type of intervention, right?",
+          "url": "https://www.youtube.com/watch?v=Xou30Q-P02k&t=1065s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.5,
+          "caption_sec": 1046,
+          "caption_checked": true
+        },
+        {
+          "t": "18:14",
+          "t_sec": 1094,
+          "speaker": "Cem Karsan",
+          "topic": "options",
+          "text": "Calls are way too cheap in the S&P, I think we've talked about that.",
+          "url": "https://www.youtube.com/watch?v=Xou30Q-P02k&t=1094s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 1077,
+          "caption_checked": true
+        },
+        {
+          "t": "37:57",
+          "t_sec": 2277,
+          "speaker": "Cem Karsan",
+          "topic": "rates",
+          "text": "Correct. And that money needs to be refinanced, right? So that is a overwhelming amount of supply.",
+          "url": "https://www.youtube.com/watch?v=Xou30Q-P02k&t=2277s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 92.6,
+          "caption_sec": 2279,
+          "caption_checked": true
+        },
+        {
+          "t": "42:51",
+          "t_sec": 2571,
+          "speaker": "Cem Karsan",
+          "topic": "monetary_policy",
+          "text": "So QE's coming. We're going to get a big reversal. The question is we need a risk-off move before that, and that risk-off move needs to be big enough to politically be palatable.",
+          "url": "https://www.youtube.com/watch?v=Xou30Q-P02k&t=2571s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 98.9,
+          "caption_sec": 2557,
+          "caption_checked": true
+        },
+        {
+          "t": "45:51",
+          "t_sec": 2751,
+          "speaker": "Cem Karsan",
+          "topic": "us_equities",
+          "text": "So I don't see a crash into the end of the year or anything like that, we're talking about a short period of time anyway. But I do think we could get a little bit more here this week, we'll see, and then maybe kind of a mean reversion somewhere around here by the end of the year would not surprise me at all.",
+          "url": "https://www.youtube.com/watch?v=Xou30Q-P02k&t=2751s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 95.1,
+          "caption_sec": 2741,
+          "caption_checked": true
+        },
+        {
+          "t": "46:07",
+          "t_sec": 2767,
+          "speaker": "Cem Karsan",
+          "topic": "us_equities",
+          "text": "But next year, buckle up, right? I think there's a lot of people holding a lot of, you know, long stock because they don't want to for tax consequences, etc.",
+          "url": "https://www.youtube.com/watch?v=Xou30Q-P02k&t=2767s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 96.0,
+          "caption_sec": 2741,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-31T21:10:39+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "17:03",
+          "point": "Massive call-selling and buy-write flows are heavily compressing index volatility, removing the volatility risk premium in S&P upside calls.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "27:14",
+          "point": "Summer and index pin dynamics led to severe volatility compression at the index level while creating massive dispersion and rotation beneath the surface in tech and AI names.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "37:48",
+          "point": "Debt taken out during the 2021 low-rate environment faces a major 5- to 7-year refinancing wall, creating an overwhelming supply of debt that strains liquidity.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "Medium-term"
+        },
+        {
+          "t": "42:51",
+          "point": "A politically significant risk-off selloff is required before the Federal Reserve and government step in with liquidity easing and QE.",
+          "condition": "If market conditions deteriorate enough to make intervention politically palatable",
+          "conviction": "base_case",
+          "horizon": ""
+        },
+        {
+          "t": "45:40",
+          "point": "Into year-end, holiday volatility compression and structural supportive flows should prevent a market crash, likely leading to mean reversion by year-end.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "End of year"
+        },
+        {
+          "t": "46:07",
+          "point": "Investors face heightened market vulnerability heading into the following year once year-end tax incentives and flows expire.",
+          "condition": "",
+          "conviction": "risk_scenario",
+          "horizon": "Next year"
+        }
+      ],
+      "gemini_prompt_tokens": 89229,
+      "quotes_grade_count": {
+        "1차-A": 6,
         "1차-B": 0,
         "excluded_speaker_mismatch": 0
       }
@@ -2344,208 +2518,6 @@
         }
       ],
       "gemini_prompt_tokens": 34522
-    },
-    {
-      "video_id": "uqejAIP-zb8",
-      "url": "https://www.youtube.com/watch?v=uqejAIP-zb8",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "title",
-      "title": "Cem Karsan Says the Buying Stops Two Weeks Into January",
-      "description": "Cem Karsan tells tastylive's Ilya Spivak why mid-January is the market window he keeps circling. He walks through the trillions of dollars that go to work every new year, why that demand disappears two weeks in, and how the same setup played out heading into 2020 when awful macro data met two months of rallying markets. He also explains why he would rather own gamma than Vega, where the edge in short dated volatility comes from, and what a V bottom would need.\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 What is special about mid-January\n00:34 The COVID setup nobody traded\n03:24 Why the January flows dry up\n06:07 Opex marked the COVID turn\n07:16 Why gamma beats Vega now\n10:33 The edge in short dated vol\n13:12 The fight for loanable funds\n15:33 Why bad news rallies first\n18:10 Scalp the vol, own the tail\n\n#tastylive #optionstrading #cemkarsan #volatility #marketoutlook #gamma #macro #optionsflow #stockmarket #trading\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segme",
-      "published_at": "2026-12-24T01:15:33Z",
-      "first_seen_at": "2026-12-24T10:20:39+09:00",
-      "is_short": false,
-      "transcript_status": "ready",
-      "transcript_provider": "youtube-transcript-ai",
-      "transcript_ready_at": "2026-12-24T21:10:37+09:00",
-      "transcript_language": null,
-      "transcript_chars": 16523,
-      "transcript_url": null,
-      "name_mentions": 0,
-      "appearance_confirmed": true,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "ready",
-      "gemini_model": "models/gemini-3.5-flash",
-      "gemini_at": "2026-12-24T21:10:37+09:00",
-      "gemini_mode": "video",
-      "person_speaks": true,
-      "gemini_evidence": "Cem Karsan appears on the right side of the split screen throughout the video clip and actively discusses market dynamics, options flows, volatility, macro economic conditions, and his market outlook.",
-      "stance": {
-        "us_equities": "mixed",
-        "summary": "Expects near-term market strength into early January driven by year-end positive liquidity flows and volatility compression, followed by a steep and disruptive market decline starting around January or February OpEx and bottoming near March OpEx (or by June) in a V-shaped pattern.",
-        "invalidation": "",
-        "targets": [],
-        "timeframe": "Q1 (Jan OpEx to March OpEx / June)"
-      },
-      "quotes": [
-        {
-          "t": "03:32",
-          "t_sec": 212,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "in my book after the new year we really get to a point where a lot of the releveraging effects, a lot of the vol compression effects that we talk so much about really start to come off the table.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=212s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 93.8,
-          "caption_sec": 185,
-          "caption_checked": true
-        },
-        {
-          "t": "05:54",
-          "t_sec": 354,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "So a lot of things, my point is, are much more likely to accelerate from a flows supply and demand basis paired with this political turnover, and I think that makes for a very, very disruptive Q1.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=354s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 96.9,
-          "caption_sec": 338,
-          "caption_checked": true
-        },
-        {
-          "t": "06:05",
-          "t_sec": 365,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "And I think that most likely starts probably around that Jan OpEx.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=365s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 93.8,
-          "caption_sec": 338,
-          "caption_checked": true
-        },
-        {
-          "t": "06:47",
-          "t_sec": 407,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "That's probably the bottom is March OpEx or somewhere around there, although we'd have to start in Jan or maybe Feb and have it be very steep.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=407s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 100.0,
-          "caption_sec": 399,
-          "caption_checked": true
-        },
-        {
-          "t": "09:34",
-          "t_sec": 574,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "And I think that ultimately ends up being a V type bottom, right, that's relatively short-lived, one to two quarters max.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=574s",
-          "speaker_verified": true,
-          "grade": "1차-B",
-          "caption_match": 86.3,
-          "caption_sec": 555,
-          "caption_checked": true
-        },
-        {
-          "t": "12:43",
-          "t_sec": 763,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "Don't go past June of next year, cause I think this will be done by June of next year, and if anything I'm happy to do a March OpEx type trade, set of trades, own that gamma, and allow you to scalp it.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=763s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 93.3,
-          "caption_sec": 741,
-          "caption_checked": true
-        },
-        {
-          "t": "17:15",
-          "t_sec": 1035,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "it's very hard for people to hold in their mind both at the same time like this is structurally really bad news likely means a big decline is coming but that we could very well be meaningfully higher from here a week, two weeks higher, two weeks forward before before it all comes to an end.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=1035s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 94.8,
-          "caption_sec": 1022,
-          "caption_checked": true
-        },
-        {
-          "t": "18:45",
-          "t_sec": 1125,
-          "speaker": "Cem Karsan",
-          "topic": "us_equities",
-          "text": "I do think that's the more optimal trade in the short term, especially given that we have the end of the year positive flows into January, early January positive flows, and in that way when it does turn, you know, you'll be on the right side with the gamma in tow.",
-          "url": "https://www.youtube.com/watch?v=uqejAIP-zb8&t=1125s",
-          "speaker_verified": true,
-          "grade": "1차-A",
-          "caption_match": 92.2,
-          "caption_sec": 1114,
-          "caption_checked": true
-        }
-      ],
-      "gemini_error_count": 0,
-      "gemini_last_error": null,
-      "evidence_ready_at": "2026-12-24T21:10:37+09:00",
-      "evidence_grade": "1차-A",
-      "appearance_source": "gemini",
-      "transcript_retained": false,
-      "key_points": [
-        {
-          "t": "02:31",
-          "point": "Markets do not respond to macroeconomic realities immediately because market movement is driven by supply, demand, and liquidity flows rather than headline news.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": ""
-        },
-        {
-          "t": "03:32",
-          "point": "Year-end positive flows and vol compression driving the Santa Claus and early January rally will fade after the first two weeks of the new year.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "short_term"
-        },
-        {
-          "t": "05:54",
-          "point": "Q1 will likely be very disruptive for markets as favorable supply/demand flows roll off and political/geopolitical events accelerate.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "06:47",
-          "point": "A steep market decline is expected to begin around January or February OpEx and likely bottom around March OpEx.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "09:34",
-          "point": "The upcoming market decline will likely take the shape of a short-lived V-bottom lasting one to two quarters maximum.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "medium_term"
-        },
-        {
-          "t": "10:48",
-          "point": "Traders should prefer owning short-dated options gamma rather than long-dated vega to capture short-term volatility spikes and scalp rallies.",
-          "condition": "",
-          "conviction": "base_case",
-          "horizon": "short_term"
-        }
-      ],
-      "gemini_prompt_tokens": 36808,
-      "quotes_grade_count": {
-        "1차-A": 7,
-        "1차-B": 1,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -2571,8 +2543,8 @@
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 4,
-        "non_noise": 4,
+        "count": 5,
+        "non_noise": 5,
         "items": [
           {
             "at": "2026-12-29T10:10:44+09:00",
@@ -2608,6 +2580,15 @@
             "preview": "Cem Karsan Warns the Fed Is Playing Debt Musical Chairs",
             "grade": "1차-A",
             "published_at": "2026-12-31T00:15:13Z",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-31T21:10:39+09:00",
+            "url": "https://www.youtube.com/watch?v=Xou30Q-P02k",
+            "kind": "video",
+            "preview": "How 2026 Really Traded with Noel Smith and Cem Karsan | U Got Options",
+            "grade": "1차-A",
+            "published_at": "2026-12-30T09:00:22+00:00",
             "noise_hint": false
           }
         ]
