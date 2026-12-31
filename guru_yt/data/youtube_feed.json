@@ -1,16 +1,16 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2026-12-30T21:10:41+09:00",
+  "generated_at": "2026-12-31T10:10:41+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2026-12-30T10:10:39+09:00",
-    "merged_from_discovery": 0,
+    "last_discovery_at": "2026-12-31T09:21:10+09:00",
+    "merged_from_discovery": 2,
     "discovery_errors": {},
     "extra_videos": {
-      "accepted": 1,
+      "accepted": 0,
       "rejected": 0
     }
   },
@@ -36,7 +36,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-03T03:07:46+09:00",
+      "oldest_rss": "2026-11-03T03:07:54+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -47,7 +47,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-10T00:00:28+09:00",
+      "oldest_rss": "2026-11-11T00:00:27+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -91,7 +91,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-24T06:36:32+09:00",
+      "oldest_rss": "2026-12-25T06:30:28+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -102,7 +102,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-11-26T01:00:08+09:00",
+      "oldest_rss": "2026-11-27T01:00:10+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -135,7 +135,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-23T11:30:13+09:00",
+      "oldest_rss": "2026-12-25T01:30:38+09:00",
       "gap_possible": false,
       "matched": 11
     },
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-28T18:12:12+09:00",
+      "oldest_rss": "2026-12-29T02:45:16+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -179,7 +179,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-29T04:23:46+09:00",
+      "oldest_rss": "2026-12-30T05:32:26+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -196,8 +196,8 @@
     }
   ],
   "quota": {
-    "yta_used_today": 4,
-    "yta_server_remaining": 6,
+    "yta_used_today": 1,
+    "yta_server_remaining": 9,
     "yta_daily_cap": 10,
     "yta_reserve_for_manual": 1,
     "supadata_used_total": 9,
@@ -206,8 +206,8 @@
       "youtube-transcript-ai": "ok",
       "supadata": "ok"
     },
-    "gemini_calls_today": 7,
-    "gemini_est_video_hours_today": 0.889,
+    "gemini_calls_today": 3,
+    "gemini_est_video_hours_today": 0.192,
     "gemini_daily_video_hours_cap": 30,
     "gemini": "ok"
   },
@@ -217,16 +217,16 @@
     "unavailable": 0,
     "errors": 0,
     "skipped_short": 0,
-    "expired": 0,
+    "expired": 1,
     "left_pending": 0,
     "waiting_for_gemini": 2
   },
   "gemini_stats": {
-    "attempted": 2,
+    "attempted": 3,
     "ready": 1,
     "not_speaking": 0,
     "busy": 0,
-    "errors": 1,
+    "errors": 2,
     "left_pending": 0,
     "budget_out": 0,
     "chunked": 0,
@@ -234,6 +234,287 @@
     "quota_wait": 0
   },
   "videos": [
+    {
+      "video_id": "boOmRdALvf8",
+      "url": "https://www.youtube.com/watch?v=boOmRdALvf8",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "title",
+      "title": "Cem Karsan Warns the Fed Is Playing Debt Musical Chairs",
+      "description": "Cem Karsan joins Chris Vecchio and Ilya Spivak as stocks close red every day this week and the Fed minutes land like a lead balloon. Cem explains why markets are stuck in debt musical chairs with not enough seats, why January opex could bring the opposite of the flows people expect, why 13 of the last 16 hiking cycles ended in recession, the convexity bets building in rates, and why he likes energy, the most hated trade on the board.\n\n🍒 Open a tastytrade account: https://tinyurl.com/27hmqko7\n📈 Explore futures trading with tastytrade: https://tinyurl.com/23jc3wrr\n📊 tastylive: https://www.tastylive.com/\n📰 Get Tom's pre-market analysis every morning: https://www.tastylive.com/newsletters\n📘 FREE Options Strategy Guide: https://tinyurl.com/bp9ms763\n📱 Follow tastylive on X: https://x.com/tastyliveshow\n\nChapters\n00:00 Limping weakly into the new year\n02:27 Why January opex looks different\n03:25 Stocks red every day this week\n05:29 Debt musical chairs, not enough seats\n08:25 Why hikes usually end in recession\n09:43 The convexity bets building in rates\n11:59 Rotation, tech selling and energy\n\n#tastylive #overtime #cemkarsan #federalreserve #fomc #recession #interestrates #energystocks #optionstrading #stockmarket\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we'll help you",
+      "published_at": "2026-12-31T00:15:13Z",
+      "first_seen_at": "2026-12-31T09:21:10+09:00",
+      "is_short": false,
+      "transcript_status": "ready",
+      "transcript_provider": "youtube-transcript-ai",
+      "transcript_ready_at": "2026-12-31T10:10:41+09:00",
+      "transcript_language": null,
+      "transcript_chars": 13319,
+      "transcript_url": null,
+      "name_mentions": 3,
+      "appearance_confirmed": true,
+      "appearance_excerpt": "cks. It's still Wednesday, December 30th, New Year's Eve Eve. You're watching Overtime. I'm Chris Veio. He's Spivac and Jim Carson, our Wednesday guest host and returning champion here on Overtime. Gentlemen, we have less than 24 hours until cash equity markets close for the year. And I suppose that's where we start. I",
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "ready",
+      "gemini_model": "models/gemini-3.5-flash",
+      "gemini_at": "2026-12-31T10:10:41+09:00",
+      "gemini_mode": "video",
+      "person_speaks": true,
+      "gemini_evidence": "Cem Karsan personally appears in the video as a guest host (@jam_croissant) and actively discusses market technicals, end-of-year positioning, credit liquidity, rate cycle history, SOFR options, and sector rotation.",
+      "stance": {
+        "us_equities": "bearish",
+        "summary": "Cem Karsan expects structural weakness in US equities over the first couple of weeks of the new year, driven by tech profit-taking, index volatility compression, and ongoing credit/liquidity strain from Fed rate hikes. He favours a rotation into energy and convexity bets in short-term interest rate options.",
+        "timeframe": "early new year / first couple of weeks of January"
+      },
+      "quotes": [
+        {
+          "t": "1:46",
+          "t_sec": 106,
+          "speaker": "Cem Karsan",
+          "topic": "market technicals",
+          "text": "This is an incredibly weak technical picture in the context of that.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=106s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 95,
+          "caption_checked": true
+        },
+        {
+          "t": "2:09",
+          "t_sec": 129,
+          "speaker": "Cem Karsan",
+          "topic": "market outlook",
+          "text": "there's a significant risk early next week into the new year. I think there's a lot, run of the mill, I can tell you there are a lot of people waiting for the new year to sell their winners.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=129s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 91.9,
+          "caption_sec": 126,
+          "caption_checked": true
+        },
+        {
+          "t": "2:54",
+          "t_sec": 174,
+          "speaker": "Cem Karsan",
+          "topic": "short-term market weakness",
+          "text": "So I think there's a structural very weak couple weeks coming and I think the weakness here we're seeing going into the end of the year is also a bad harbinger for what's to come.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=174s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 94.4,
+          "caption_sec": 156,
+          "caption_checked": true
+        },
+        {
+          "t": "5:33",
+          "t_sec": 333,
+          "speaker": "Cem Karsan",
+          "topic": "liquidity/bonds",
+          "text": "We are in what I would call a interest rate musical chairs, a debt musical chairs. there just aren't enough seats. There's not enough buyers.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=333s",
+          "speaker_verified": true,
+          "grade": "1차-B",
+          "caption_match": 51.1,
+          "caption_sec": 407,
+          "caption_conflict": true,
+          "caption_checked": true
+        },
+        {
+          "t": "6:24",
+          "t_sec": 384,
+          "speaker": "Cem Karsan",
+          "topic": "credit risk",
+          "text": "the more that happens, the more we eventually see an acceleration in these credit issues.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=384s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 93.1,
+          "caption_sec": 376,
+          "caption_checked": true
+        },
+        {
+          "t": "8:25",
+          "t_sec": 505,
+          "speaker": "Cem Karsan",
+          "topic": "recession risk",
+          "text": "13 of the last 16 rate hiking cycles have ended in recession.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=505s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 100.0,
+          "caption_sec": 498,
+          "caption_checked": true
+        },
+        {
+          "t": "9:43",
+          "t_sec": 583,
+          "speaker": "Cem Karsan",
+          "topic": "SOFR/rates positioning",
+          "text": "they're building call positions in the 1-year and 2-year SOFR curves. There are significant convexity bets that are building that, if we get a rotation there, could pay handsomely.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=583s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 92.6,
+          "caption_sec": 559,
+          "caption_checked": true
+        },
+        {
+          "t": "12:05",
+          "t_sec": 725,
+          "speaker": "Cem Karsan",
+          "topic": "sector rotation",
+          "text": "early this coming year, I think there'll be some profit-taking on a lot of tech names. I think that weakness paired with also vol compression at the index level could start to see a re-rotation back negative for tech, supportive for a few more value kind of other names.",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=725s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 95.5,
+          "caption_sec": 713,
+          "caption_checked": true
+        },
+        {
+          "t": "12:58",
+          "t_sec": 778,
+          "speaker": "Cem Karsan",
+          "topic": "energy sector",
+          "text": "potential beneficiary that I like is energy. I think energy is unloved, it's hated at this point, everybody is negative on it",
+          "url": "https://www.youtube.com/watch?v=boOmRdALvf8&t=778s",
+          "speaker_verified": true,
+          "grade": "1차-A",
+          "caption_match": 97.5,
+          "caption_sec": 773,
+          "caption_checked": true
+        }
+      ],
+      "gemini_error_count": 0,
+      "gemini_last_error": null,
+      "evidence_ready_at": "2026-12-31T10:10:41+09:00",
+      "evidence_grade": "1차-A",
+      "appearance_source": "gemini",
+      "transcript_retained": false,
+      "key_points": [
+        {
+          "t": "1:46",
+          "point": "The broad market technical picture is exceptionally weak despite typical end-of-year releveraging and rebalancing flows.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "near-term"
+        },
+        {
+          "t": "2:09",
+          "point": "Significant market downside risk exists entering the new year as institutional investors and family offices wait to sell winning tech positions.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "early new year"
+        },
+        {
+          "t": "2:54",
+          "point": "The market weakness heading into year-end is a negative structural indicator for equity performance over the next few weeks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "next few weeks"
+        },
+        {
+          "t": "5:33",
+          "point": "Fed liquidity tightening has created a debt market game of musical chairs where there are not enough buyers to absorb sovereign and corporate issuance.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium-term"
+        },
+        {
+          "t": "6:24",
+          "point": "Recent credit strength represents a dead-cat bounce that will eventually give way to accelerating credit distress as liquidity dries up.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium-term"
+        },
+        {
+          "t": "8:25",
+          "point": "A US recession remains the baseline macroeconomic scenario given that 13 of the last 16 Fed rate-hiking cycles ended in recession.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "macro cycle"
+        },
+        {
+          "t": "9:43",
+          "point": "Investors should trade rate-cut rotations using upside convexity options on 1-year and 2-year SOFR futures rather than directional deltas.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "1-2 years"
+        },
+        {
+          "t": "12:05",
+          "point": "Combining tech profit-taking with index-level volatility compression early in the year will spark a rotation away from tech and into value stocks.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "January"
+        },
+        {
+          "t": "12:58",
+          "point": "Energy is an attractive contrarian buy due to negative sentiment, high short interest, and upcoming Strategic Petroleum Reserve repurchases.",
+          "condition": "",
+          "conviction": "base_case",
+          "horizon": "medium-term"
+        }
+      ],
+      "gemini_prompt_tokens": 26310,
+      "quotes_grade_count": {
+        "1차-A": 8,
+        "1차-B": 1,
+        "excluded_speaker_mismatch": 0
+      }
+    },
+    {
+      "video_id": "EJ0UEqlDTdM",
+      "url": "https://www.youtube.com/watch?v=EJ0UEqlDTdM",
+      "channel": "tastylive",
+      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
+      "channel_mode": "filter",
+      "person": "Cem Karsan",
+      "tier": 1,
+      "role": "core",
+      "match": "description",
+      "title": "Google HACKED! Code Stolen From 2 Gemini Models, Cyber Stocks Jump | Wednesday Dec 30 Live Trading",
+      "description": "tastylive — Wednesday, December 30th 2026\nAll times CT\n\n\nMorning Programming\n- 8:00 AM – Morning Movers — Jermal Chandler & Michele Steele\n- 8:18 AM – Morning News — Jermal, Michele & Chris Vecchio\n- 8:28 AM – What to Watch — Chris Vecchio\n- 8:30 AM – Opening Bell — Jermal & Julia Spina\n- 8:45 AM – Live Trading on Tasty — Jermal & Julia\n- 9:00 AM – Tasty Guest — Christopher Brecher with Jermal\n- 9:20 AM – Trading Charts — Tim Knight with Jermal\n- 9:40 AM – Live from Cboe — Errol Coleman with Jermal\nTrades of the Day\n- 10:00 AM – Tom Preston\n- 10:15 AM – Chris Vecchio\n- 10:30 AM – Errol Coleman\n- 10:45 AM – Gad\n- 11:00 AM – Jermal Chandler\n- 11:15 AM – Ilya Spivak\nMidday & Afternoon Programming\n- 11:30 AM – Technical Trading — Danielle Shay\n- 12:00 PM – Risk and Reward — Errol Coleman\n- 12:15 PM – Confirm and Send — Chris Vecchio & Tom Preston\n- 12:45 PM – Market Measures — Gad\n- 1:00 PM – Back to the Futures — Chris Vecchio & Ilya Spivak\n- 1:30 PM – Live Trades with TP — Tom Preston & Klink\n- 2:00 PM – Trading Charts — Tim Knight\n- 2:30 PM – Last Call — Chris Vecchio & Errol Coleman\n- 3:01 PM – Overtime — Chris Vecchio & Ilya Spivak with Cem Karsan\n3:30 PM – End of Livestream\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the nex",
+      "published_at": "2026-12-30T21:49:11Z",
+      "first_seen_at": "2026-12-31T06:50:51+09:00",
+      "is_short": false,
+      "transcript_status": "pending_quota",
+      "transcript_provider": null,
+      "transcript_ready_at": null,
+      "transcript_language": null,
+      "transcript_chars": null,
+      "transcript_url": null,
+      "name_mentions": null,
+      "appearance_confirmed": null,
+      "appearance_excerpt": null,
+      "error_count": 0,
+      "last_error": null,
+      "gemini_status": "error",
+      "gemini_model": null,
+      "gemini_at": null,
+      "gemini_mode": null,
+      "person_speaks": null,
+      "gemini_evidence": null,
+      "stance": null,
+      "quotes": [],
+      "gemini_error_count": 1,
+      "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1091719.",
+      "evidence_ready_at": null,
+      "evidence_grade": "제목·설명만 확인",
+      "appearance_source": null,
+      "transcript_retained": false,
+      "quotes_grade_count": {
+        "1차-A": 0,
+        "1차-B": 0,
+        "excluded_speaker_mismatch": 0
+      }
+    },
     {
       "video_id": "g_GJFF1PtlY",
       "url": "https://www.youtube.com/watch?v=g_GJFF1PtlY",
@@ -260,7 +541,7 @@
       "appearance_excerpt": null,
       "error_count": 0,
       "last_error": null,
-      "gemini_status": "error",
+      "gemini_status": "unavailable",
       "gemini_model": null,
       "gemini_at": null,
       "gemini_mode": null,
@@ -268,7 +549,7 @@
       "gemini_evidence": null,
       "stance": null,
       "quotes": [],
-      "gemini_error_count": 2,
+      "gemini_error_count": 3,
       "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1092766.",
       "evidence_ready_at": null,
       "evidence_grade": "제목·설명만 확인",
@@ -2265,52 +2546,6 @@
         "1차-B": 1,
         "excluded_speaker_mismatch": 0
       }
-    },
-    {
-      "video_id": "2UGJaoNYwDU",
-      "url": "https://www.youtube.com/watch?v=2UGJaoNYwDU",
-      "channel": "tastylive",
-      "channel_id": "UCLJiSMXJ9K-1AOTqIqdXJgQ",
-      "channel_mode": "filter",
-      "person": "Cem Karsan",
-      "tier": 1,
-      "role": "core",
-      "match": "description",
-      "title": "PCE Comes In HOT at 3.8%! Did Inflation Just Kill the Santa Rally? | Wednesday Dec 23 Live Trading",
-      "description": "tastylive — Wednesday, December 23rd, 2026\nAll times CT\n\n\nMorning Programming\n- 8:00 AM – Morning Movers — Jermal Chandler & Michele Steele\n- 8:18 AM – Morning News — Jermal, Michele & Chris Vecchio\n- 8:28 AM – What to Watch — Chris Vecchio\n- 8:30 AM – Opening Bell — Jermal & Julia Spina\n- 8:45 AM – Live Trading on Tasty — Jermal & Julia\n- 9:00 AM – Tasty Guest — Christopher Brecher with Jermal\n- 9:20 AM – Trading Charts — Tim Knight with Jermal\n- 9:40 AM – Live from Cboe — Errol Coleman with Jermal\nTrades of the Day\n- 10:00 AM – Tom Preston\n- 10:15 AM – Chris Vecchio\n- 10:30 AM – Errol Coleman\n- 10:45 AM – Gad\n- 11:00 AM – Jermal Chandler\n- 11:15 AM – Ilya Spivak\nMidday & Afternoon Programming\n- 11:30 AM – Technical Trading — Danielle Shay\n- 12:00 PM – Risk and Reward — Errol Coleman\n- 12:15 PM – Confirm and Send — Chris Vecchio & Tom Preston\n- 12:45 PM – Market Measures — Gad\n- 1:00 PM – Back to the Futures — Chris Vecchio & Ilya Spivak\n- 1:30 PM – Live Trades with TP — Tom Preston & Klink\n- 2:00 PM – Trading Charts — Tim Knight\n- 2:30 PM – Last Call — Chris Vecchio & Errol Coleman\n- 3:01 PM – Overtime — Chris Vecchio & Ilya Spivak with Cem Karsan\n3:30 PM – End of Livestream\n\ntastylive is a real financial network, producing hours of live programming every day. Follow along as our experts navigate the markets, provide actionable trading insights, and teach you how to trade. With over 120 original segments, and over 25 personalities, we’ll help you take your trading to the ne",
-      "published_at": "2026-12-23T21:47:29Z",
-      "first_seen_at": "2026-12-24T06:50:39+09:00",
-      "is_short": false,
-      "transcript_status": "pending_quota",
-      "transcript_provider": null,
-      "transcript_ready_at": null,
-      "transcript_language": null,
-      "transcript_chars": null,
-      "transcript_url": null,
-      "name_mentions": null,
-      "appearance_confirmed": null,
-      "appearance_excerpt": null,
-      "error_count": 0,
-      "last_error": null,
-      "gemini_status": "unavailable",
-      "gemini_model": null,
-      "gemini_at": null,
-      "gemini_mode": null,
-      "person_speaks": null,
-      "gemini_evidence": null,
-      "stance": null,
-      "quotes": [],
-      "gemini_error_count": 3,
-      "gemini_last_error": "error 400 The input token count exceeds the maximum number of tokens allowed (1048576); input token count: 1096402.",
-      "evidence_ready_at": null,
-      "evidence_grade": "제목·설명만 확인",
-      "appearance_source": null,
-      "transcript_retained": false,
-      "quotes_grade_count": {
-        "1차-A": 0,
-        "1차-B": 0,
-        "excluded_speaker_mismatch": 0
-      }
     }
   ],
   "person_index": {
@@ -2336,8 +2571,8 @@
       },
       "Cem Karsan": {
         "role": "core",
-        "count": 3,
-        "non_noise": 3,
+        "count": 4,
+        "non_noise": 4,
         "items": [
           {
             "at": "2026-12-29T10:10:44+09:00",
@@ -2364,6 +2599,15 @@
             "preview": "CEM KARSAN: AMERICA HAS ENTERED THE FOURTH TURNING — 40 YEARS OF ECONOMIC POLICY ARE UNRAVELING",
             "grade": "1차-A",
             "published_at": "2026-12-29T21:44:19+00:00",
+            "noise_hint": false
+          },
+          {
+            "at": "2026-12-31T10:10:41+09:00",
+            "url": "https://www.youtube.com/watch?v=boOmRdALvf8",
+            "kind": "video",
+            "preview": "Cem Karsan Warns the Fed Is Playing Debt Musical Chairs",
+            "grade": "1차-A",
+            "published_at": "2026-12-31T00:15:13Z",
             "noise_hint": false
           }
         ]
