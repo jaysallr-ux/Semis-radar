@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2027-01-01T10:05:33+09:00",
+  "generated_at": "2027-01-01T21:05:24+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -54,8 +54,8 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 0,
-      "scoring_items": 0,
+      "items_in_window": 1,
+      "scoring_items": 1,
       "pending_items": 0
     },
     {
@@ -100,17 +100,17 @@
     }
   ],
   "stats": {
-    "discovered": 23,
-    "new_items": 3,
-    "decoded": 4,
-    "bodies": 2,
+    "discovered": 25,
+    "new_items": 1,
+    "decoded": 3,
+    "bodies": 1,
     "quotes_verified": 1,
     "video_candidates": 0,
     "gemini_calls": 1,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 1,
+    "calls_today": 2,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -120,6 +120,33 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Brent Kochuba",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "SPCX Stock Lock-Up Expiry: SpotGamma Founder Flags This Key Resistance Level",
+      "outlet": "Stocktwits",
+      "published_at": "2027-01-01T01:57:44+00:00",
+      "discovered_at": "2027-01-01T21:05:24+09:00",
+      "article_url": "https://stocktwits.com/news-articles/markets/equity/spcx-stock-lock-up-expiry-spot-gamma-founder-flags-this-key-resistance-level/cZYIsxRRJZ9",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/spcx-stock-lock-up-expiry-spot-gamma-founder-flags-this-key-resistance-level/cZYIsxRRJZ9",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "That’s a key resistance line, because when we see that stock move up that level, option traders have been selling calls at or above that strike, that $150 area. So what we see is a key kind of resistance to our ceiling level at this point",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "Kochuba said"
+        }
+      ],
+      "direction_hint": "neutral",
+      "evidence_grade": "1차-인용",
+      "evidence_ready_at": "2027-01-01T21:05:24+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
     {
       "person": "Jonathan Krinsky",
       "tier": 4,
@@ -376,6 +403,22 @@
             "preview": "Andy Constan: Leveraged ETF rebalance distortions ended this year",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-30T17:39:15+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Brent Kochuba": {
+        "role": "observer",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2027-01-01T21:05:24+09:00",
+            "url": "https://stocktwits.com/news-articles/markets/equity/spcx-stock-lock-up-expiry-spot-gamma-founder-flags-this-key-resistance-level/cZYIsxRRJZ9",
+            "kind": "news_article",
+            "preview": "SPCX Stock Lock-Up Expiry: SpotGamma Founder Flags This Key Resistance Level",
+            "grade": "1차-인용",
+            "published_at": "2027-01-01T01:57:44+00:00",
             "noise_hint": false
           }
         ]
