@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2026-12-31T21:05:47+09:00",
+  "generated_at": "2027-01-01T10:05:33+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -74,8 +74,8 @@
       "role": "observer",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 0,
-      "scoring_items": 0,
+      "items_in_window": 1,
+      "scoring_items": 1,
       "pending_items": 0
     },
     {
@@ -100,17 +100,17 @@
     }
   ],
   "stats": {
-    "discovered": 24,
-    "new_items": 0,
-    "decoded": 0,
-    "bodies": 0,
-    "quotes_verified": 0,
+    "discovered": 23,
+    "new_items": 3,
+    "decoded": 4,
+    "bodies": 2,
+    "quotes_verified": 1,
     "video_candidates": 0,
-    "gemini_calls": 0,
+    "gemini_calls": 1,
     "gemini_skipped_cap": 0
   },
   "gemini": {
-    "calls_today": 0,
+    "calls_today": 1,
     "daily_cap": 60,
     "models": [
       "models/gemini-3.5-flash-lite",
@@ -120,6 +120,52 @@
     "status": "ok"
   },
   "items": [
+    {
+      "person": "Jonathan Krinsky",
+      "tier": 4,
+      "role": "observer",
+      "source_kind": "news_article",
+      "title": "BTIG Strategist Jonathan Krinsky Expects S&P 500 to Decline Towards 6,600 Before Establishing a Market Bottom",
+      "outlet": "Yahoo Finance",
+      "published_at": "2026-12-31T13:26:58+00:00",
+      "discovered_at": "2027-01-01T10:05:33+09:00",
+      "article_url": "https://finance.yahoo.com/markets/stocks/articles/btig-strategist-jonathan-krinsky-expects-132658575.html",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/btig-strategist-jonathan-krinsky-expects-132658575.html",
+      "body_fetch_status": 200,
+      "direct_quotes": [
+        {
+          "text": "First loss is often the best loss",
+          "quote_match": 100.0,
+          "speaker_verified": true,
+          "attribution": "he wrote"
+        }
+      ],
+      "direction_hint": "bearish",
+      "evidence_grade": "1차-인용",
+      "evidence_ready_at": "2027-01-01T10:05:33+09:00",
+      "gemini_status": "ready",
+      "gemini_error_count": 0,
+      "gemini_model": "models/gemini-3.5-flash-lite"
+    },
+    {
+      "person": "Andy Constan",
+      "tier": 1,
+      "role": "core",
+      "source_kind": "news_article",
+      "title": "Andy Constan: Leveraged ETF rebalance distortions ended this year",
+      "outlet": "Traders Union",
+      "published_at": "2026-12-30T17:39:15+00:00",
+      "discovered_at": "2027-01-01T10:05:33+09:00",
+      "article_url": "https://tradersunion.com/news/market-voices/show/4926268-leveraged-etf-era/",
+      "canonical_url": "https://tradersunion.com/news/market-voices/show/4926268-leveraged-etf-era/",
+      "body_fetch_status": 403,
+      "direct_quotes": [],
+      "direction_hint": null,
+      "evidence_grade": "제목·설명만 확인",
+      "evidence_ready_at": null,
+      "gemini_status": "no_body",
+      "gemini_error_count": 0
+    },
     {
       "person": "Andy Constan",
       "tier": 1,
@@ -293,25 +339,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Andy Constan",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "If all U.S. residents spend $200 monthly on AI, revenue could reach roughly $840 billion, Andy Constan estimates",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-24T19:50:26+00:00",
-      "discovered_at": "2026-12-25T10:05:37+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4859815-ai-spending-revenue-estimate/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4859815-ai-spending-revenue-estimate/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -321,8 +348,8 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 2,
-        "non_noise": 2,
+        "count": 3,
+        "non_noise": 3,
         "items": [
           {
             "at": "2026-12-30T10:05:53+09:00",
@@ -341,6 +368,15 @@
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-30T16:11:57+00:00",
             "noise_hint": false
+          },
+          {
+            "at": "2027-01-01T10:05:33+09:00",
+            "url": "https://tradersunion.com/news/market-voices/show/4926268-leveraged-etf-era/",
+            "kind": "news_article",
+            "preview": "Andy Constan: Leveraged ETF rebalance distortions ended this year",
+            "grade": "제목·설명만 확인",
+            "published_at": "2026-12-30T17:39:15+00:00",
+            "noise_hint": false
           }
         ]
       },
@@ -356,6 +392,22 @@
             "preview": "Leuthold Group's Jim Paulsen: Contractionary force takes time to hit the economy",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-29T21:50:43+00:00",
+            "noise_hint": false
+          }
+        ]
+      },
+      "Jonathan Krinsky": {
+        "role": "observer",
+        "count": 1,
+        "non_noise": 1,
+        "items": [
+          {
+            "at": "2027-01-01T10:05:33+09:00",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/btig-strategist-jonathan-krinsky-expects-132658575.html",
+            "kind": "news_article",
+            "preview": "BTIG Strategist Jonathan Krinsky Expects S&P 500 to Decline Towards 6,600 Before Establishing a Mar…",
+            "grade": "1차-인용",
+            "published_at": "2026-12-31T13:26:58+00:00",
             "noise_hint": false
           }
         ]
