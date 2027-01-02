@@ -1,12 +1,12 @@
 {
   "schema": "guru-yt/v1",
-  "generated_at": "2027-01-02T10:10:30+09:00",
+  "generated_at": "2027-01-02T21:10:32+09:00",
   "data_ok": true,
   "source": "Discovery via allowlisted channel RSS. quotes[] are extracted by Gemini from the video itself (gemini_mode video or video_chunks_N) or, if that failed, from our captions (caption_text). Each quote carries its own grade: 1차-A = matched the captions >= quote_verify_threshold and is at least quote_min_chars_for_a long; otherwise 1차-B. Quotes with speaker_verified=false are kept for audit but excluded from grade counts and must not be used as evidence. Captions are never published: they are held privately only until verification is done. key_points[] are Gemini's point-by-point reading of the person's arguments (with condition and conviction); they are NOT verified quotes and are for the reading digest only. stance is Gemini's reading of the person's own words, not a quote.",
   "new_statement_clock": "evidence_ready_at",
   "generated_at_note": "generated_at is the time of the last full run (captions + Gemini). Discovery-only runs never change it; see discovery.last_discovery_at.",
   "discovery": {
-    "last_discovery_at": "2027-01-01T21:10:32+09:00",
+    "last_discovery_at": "2027-01-02T10:10:30+09:00",
     "merged_from_discovery": 0,
     "discovery_errors": {},
     "extra_videos": {
@@ -168,7 +168,7 @@
       "rss_ok": true,
       "rss_count": 50,
       "list_source": "data_api",
-      "oldest_rss": "2026-12-29T08:07:15+09:00",
+      "oldest_rss": "2026-12-30T00:40:30+09:00",
       "gap_possible": false,
       "matched": 0
     },
@@ -2353,18 +2353,9 @@
     "people": {
       "Cem Karsan": {
         "role": "core",
-        "count": 4,
-        "non_noise": 4,
+        "count": 3,
+        "non_noise": 3,
         "items": [
-          {
-            "at": "2026-12-30T10:10:39+09:00",
-            "url": "https://www.youtube.com/watch?v=8bdQxvnKwHc",
-            "kind": "video",
-            "preview": "Cem Karsan Warns This Quiet Market Is Building Pressure",
-            "grade": "1차-A",
-            "published_at": "2026-12-29T15:11:16Z",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-30T21:10:41+09:00",
             "url": "https://www.youtube.com/watch?v=OTOX7EsJCgs",
@@ -2390,38 +2381,6 @@
             "preview": "How 2026 Really Traded with Noel Smith and Cem Karsan | U Got Options",
             "grade": "1차-A",
             "published_at": "2026-12-30T09:00:22+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Darius Dale": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-30T10:10:39+09:00",
-            "url": "https://www.youtube.com/watch?v=vvwMgxhmCcw",
-            "kind": "video",
-            "preview": "The Macro Minute: What Does Taiwan’s Pushback Mean for Markets?",
-            "grade": "1차-A",
-            "published_at": "2026-12-29T21:00:25Z",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Warren Pies": {
-        "role": "core",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-30T10:10:39+09:00",
-            "url": "https://www.youtube.com/watch?v=EA-dmB1vkAY",
-            "kind": "video",
-            "preview": "Warren Pies says the Fed will sacrifice markets to support its credibility in 2027",
-            "grade": "1차-A",
-            "published_at": "2026-12-29T16:30:00+00:00",
             "noise_hint": false
           }
         ]
