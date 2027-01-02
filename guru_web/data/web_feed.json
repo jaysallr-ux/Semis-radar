@@ -1,6 +1,6 @@
 {
   "schema": "guru-web/v1",
-  "generated_at": "2027-01-02T10:05:30+09:00",
+  "generated_at": "2027-01-02T21:05:31+09:00",
   "data_ok": true,
   "errors": {},
   "source": "Google News discovery (publisher URL decoded), Carson Group feed (author Ryan Detrick), Morgan Stanley Thoughts on the Market (Mike Wilson). direct_quotes are proposed by a light Gemini model and kept only if code finds them in the source text (quote_match >= 95) and, for articles, near the person's name. News quotes = 1차-인용, the person's own blog/transcript = 1차. direction_hint is Gemini's reading, not evidence. Article bodies are never stored. Video pages are handed to guru_yt via yt_candidates.json.",
@@ -14,7 +14,7 @@
       "role": "core",
       "discovery_ok": true,
       "error": null,
-      "items_in_window": 6,
+      "items_in_window": 5,
       "scoring_items": 0,
       "pending_items": 0
     },
@@ -101,12 +101,12 @@
   ],
   "stats": {
     "discovered": 24,
-    "new_items": 2,
-    "decoded": 4,
-    "bodies": 1,
-    "quotes_verified": 1,
+    "new_items": 0,
+    "decoded": 2,
+    "bodies": 0,
+    "quotes_verified": 0,
     "video_candidates": 0,
-    "gemini_calls": 1,
+    "gemini_calls": 0,
     "gemini_skipped_cap": 0
   },
   "gemini": {
@@ -393,25 +393,6 @@
       "evidence_ready_at": null,
       "gemini_status": "no_body",
       "gemini_error_count": 0
-    },
-    {
-      "person": "Andy Constan",
-      "tier": 1,
-      "role": "core",
-      "source_kind": "news_article",
-      "title": "Andy Constan: Single-name and sector investors do not understand macroeconomics and do not care",
-      "outlet": "Traders Union",
-      "published_at": "2026-12-26T11:50:57+00:00",
-      "discovered_at": "2026-12-27T10:05:33+09:00",
-      "article_url": "https://tradersunion.com/news/market-voices/show/4869580-simple-math-tweets/",
-      "canonical_url": "https://tradersunion.com/news/market-voices/show/4869580-simple-math-tweets/",
-      "body_fetch_status": 403,
-      "direct_quotes": [],
-      "direction_hint": null,
-      "evidence_grade": "제목·설명만 확인",
-      "evidence_ready_at": null,
-      "gemini_status": "no_body",
-      "gemini_error_count": 0
     }
   ],
   "person_index": {
@@ -421,18 +402,9 @@
     "people": {
       "Andy Constan": {
         "role": "core",
-        "count": 4,
-        "non_noise": 4,
+        "count": 3,
+        "non_noise": 3,
         "items": [
-          {
-            "at": "2026-12-30T10:05:53+09:00",
-            "url": "https://tradersunion.com/news/market-voices/show/4895470-quant-finance-chat-comment/",
-            "kind": "news_article",
-            "preview": "Andy Constan: Gets kicked out of quant finance chats for being annoying",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-29T12:41:27+00:00",
-            "noise_hint": false
-          },
           {
             "at": "2026-12-31T10:05:32+09:00",
             "url": "https://tradersunion.com/news/market-voices/show/4911650-anthropic-revenue-question/",
@@ -478,22 +450,6 @@
           }
         ]
       },
-      "Jim Paulsen": {
-        "role": "observer",
-        "count": 1,
-        "non_noise": 1,
-        "items": [
-          {
-            "at": "2026-12-30T10:05:53+09:00",
-            "url": "https://www.cnbc.com/video/2026/12/29/leuthold-groups-jim-paulsen-contractionary-force-takes-time-to-hit-the-economy.html",
-            "kind": "video_page",
-            "preview": "Leuthold Group's Jim Paulsen: Contractionary force takes time to hit the economy",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-29T21:50:43+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
       "Jonathan Krinsky": {
         "role": "observer",
         "count": 2,
@@ -531,31 +487,6 @@
             "preview": "Joseph Wang: Increasingly asks AI to summarize YouTube videos instead of watching them",
             "grade": "제목·설명만 확인",
             "published_at": "2026-12-30T02:56:41+00:00",
-            "noise_hint": false
-          }
-        ]
-      },
-      "Warren Pies": {
-        "role": "core",
-        "count": 2,
-        "non_noise": 2,
-        "items": [
-          {
-            "at": "2026-12-30T10:05:53+09:00",
-            "url": "https://www.cnbc.com/video/2026/12/29/watch-cnbcs-full-interview-with-3fourteen-research-co-founder-warren-pies.html",
-            "kind": "video_page",
-            "preview": "Watch CNBC's full interview with 3Fourteen Research co-founder Warren Pies",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-29T15:38:09+00:00",
-            "noise_hint": false
-          },
-          {
-            "at": "2026-12-30T10:05:53+09:00",
-            "url": "https://www.cnbc.com/video/2026/12/29/warren-pies-says-the-fed-will-sacrifice-markets-to-support-its-credibility-in-2027.html",
-            "kind": "video_page",
-            "preview": "Warren Pies says the Fed will sacrifice markets to support its credibility in 2027",
-            "grade": "제목·설명만 확인",
-            "published_at": "2026-12-29T15:21:43+00:00",
             "noise_hint": false
           }
         ]
