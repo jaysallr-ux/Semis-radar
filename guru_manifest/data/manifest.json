@@ -1,25 +1,25 @@
 {
   "schema": "guru-manifest/v1",
-  "built_at": "2027-01-01T10:40:31+09:00",
+  "built_at": "2027-01-02T10:40:42+09:00",
   "note": "A repost_bundle record holds one person's quote posts of material published before this window (items: own text, quoted author and quoted_at, the original date); resolve it like a reply_bundle, and date any statement from the quoted material by quoted_at, never by the re-share. A reply_bundle record holds one person's replies to other accounts (items: each reply, its URL and the post it answers); resolve it with one rid and one source entry, and show only the items with substance. late_full_text marks a post an earlier report could read only in part: read the rest of it in full_text, keep its original date, and never count it as a second statement or vote. rid is fixed for this manifest. Every rid in records must be resolved in the report: cited by a source number [n] (several rids may share one [n] when they are the same appearance), or listed as noise by rid. auto_excluded records are games, bare reactions and (Cem Karsan only, see why) posts without any market content or show announcements, removed by code; they have no rid and need no handling. watch_only records (people flagged watch_only, e.g. Ryan Detrick) have no rid either: they are not shown in the reading section and are checked only for their T2 trigger. staged people (collected for a coming rules version) have no rid and are not part of this report; ignore staged_count. expected_records is the count to print; never recount.",
   "window": {
     "x": {
-      "lower_exclusive": "2026-12-31T10:15:54+09:00",
-      "upper": "2027-01-01T10:15:43+09:00",
+      "lower_exclusive": "2027-01-01T10:15:43+09:00",
+      "upper": "2027-01-02T10:15:39+09:00",
       "feed_regenerated_today": true
     },
     "yt": {
-      "lower_exclusive": "2026-12-31T10:10:41+09:00",
-      "upper": "2027-01-01T10:10:41+09:00",
+      "lower_exclusive": "2027-01-01T10:10:41+09:00",
+      "upper": "2027-01-02T10:10:30+09:00",
       "feed_regenerated_today": true
     },
     "web": {
-      "lower_exclusive": "2026-12-31T10:05:32+09:00",
-      "upper": "2027-01-01T10:05:33+09:00",
+      "lower_exclusive": "2027-01-01T10:05:33+09:00",
+      "upper": "2027-01-02T10:05:30+09:00",
       "feed_regenerated_today": true
     }
   },
-  "expected_records": 26,
+  "expected_records": 15,
   "rids": [
     "R001",
     "R002",
@@ -35,18 +35,7 @@
     "R012",
     "R013",
     "R014",
-    "R015",
-    "R016",
-    "R017",
-    "R018",
-    "R019",
-    "R020",
-    "R021",
-    "R022",
-    "R023",
-    "R024",
-    "R025",
-    "R026"
+    "R015"
   ],
   "by_person": {
     "Andy Constan": [
@@ -58,34 +47,21 @@
       "R006",
       "R007",
       "R008",
-      "R009"
+      "R009",
+      "R010"
     ],
     "Cem Karsan": [
-      "R010",
       "R011",
-      "R012",
-      "R013",
-      "R014"
-    ],
-    "Darius Dale": [
-      "R015",
-      "R016"
-    ],
-    "Warren Pies": [
-      "R017",
-      "R018"
+      "R012"
     ],
     "Brent Kochuba": [
-      "R019",
-      "R020",
-      "R021",
-      "R022",
-      "R023",
-      "R024",
-      "R025"
+      "R013"
     ],
     "Jonathan Krinsky": [
-      "R026"
+      "R014"
+    ],
+    "Joseph Wang": [
+      "R015"
     ]
   },
   "records": [
@@ -95,10 +71,12 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-31T20:46:57+09:00",
-      "url": "https://x.com/dampedspring/status/2138602810451386855",
-      "kind": "post",
-      "preview": "Maybe \"the house\" is just a really shitty hedge fund trader pic.twitter.com/BDd7sas5Wx"
+      "at": "2027-01-01T23:27:39+09:00",
+      "url": "https://x.com/dampedspring/status/2139005638592037197",
+      "kind": "quote_post",
+      "preview": "10 year bear market starting in 1971. 22 years before rates returned to the lows.",
+      "quoted_author": "charliebilello",
+      "quoted_at": "2027-01-01"
     },
     {
       "rid": "R002",
@@ -106,13 +84,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-31T20:49:59+09:00",
-      "url": "https://x.com/dampedspring/status/2138603571662975038",
-      "kind": "reply",
-      "preview": "His information was in fact asymmetric",
-      "in_reply_to": [
-        "@dampedspring: Maybe \"the house\" is just a really shitty hedge fund trader pic.twitter.com/BDd7sas5Wx"
-      ]
+      "at": "2027-01-02T00:17:37+09:00",
+      "url": "https://x.com/dampedspring/status/2139018213224554749",
+      "kind": "post",
+      "preview": "High odds of touching both before 3/31 but I have the lower (frankly even lower) by the expiry. Before you tell me these aren't the strikes…"
     },
     {
       "rid": "R003",
@@ -120,12 +95,10 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-31T20:53:31+09:00",
-      "url": "https://x.com/dampedspring/status/2138604459869737315",
-      "kind": "quote_post",
-      "preview": "I was super critical about Yellen manipulating the treasury market (amongst other things) but at least she was good at it.",
-      "quoted_author": "dampedspring",
-      "quoted_at": "2026-12-31"
+      "at": "2027-01-02T02:12:35+09:00",
+      "url": "https://x.com/dampedspring/status/2139047143297974651",
+      "kind": "post",
+      "preview": "Happy New Year. 2026 YTD Performance of DS AlphaBeta (Green line) was solid and beat SPX at 80% of the risk and fairly easily. That perform…"
     },
     {
       "rid": "R004",
@@ -133,26 +106,12 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-31T21:40:57+09:00",
-      "url": "https://x.com/dampedspring/status/2138616396317864438",
-      "kind": "repost_bundle",
-      "preview": "예전 글·영상 재공유 2개 묶음 (원본 2022-05-30~2026-11-20)",
-      "items": [
-        {
-          "at": "2026-12-31T21:13:01+09:00",
-          "url": "https://x.com/dampedspring/status/2138609369990271026",
-          "preview": "While we are focused on gamma profiles here's a story about whale hunting and unusual options activity. Tl;dr unless you have insider infor…",
-          "quoted_author": "dampedspring",
-          "quoted_at": "2022-05-30"
-        },
-        {
-          "at": "2026-12-31T21:40:57+09:00",
-          "url": "https://x.com/dampedspring/status/2138616396317864438",
-          "preview": "I don't make \"2027\" outlooks but this DSR and more importantly the linked DSR frame the year for me. Tactically we were max short when writ…",
-          "quoted_author": "dampedspring",
-          "quoted_at": "2026-11-20"
-        }
-      ]
+      "at": "2027-01-02T02:28:29+09:00",
+      "url": "https://x.com/dampedspring/status/2139051144324280655",
+      "kind": "quote_post",
+      "preview": "Snapshot of DS AlphaBeta Portfolio. Details for membership to our service are pinned. We ended the year owning our benchmark Beta portfolio…",
+      "quoted_author": "dampedspring",
+      "quoted_at": "2027-01-02"
     },
     {
       "rid": "R005",
@@ -160,10 +119,13 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2027-01-01T01:01:50+09:00",
-      "url": "https://x.com/dampedspring/status/2138666950708646098",
-      "kind": "post",
-      "preview": "Can I take a victory lap now. Is that allowed?"
+      "at": "2027-01-02T08:01:29+09:00",
+      "url": "https://x.com/dampedspring/status/2139134946958774516",
+      "kind": "reply",
+      "preview": "HY as expected pic.twitter.com/tjVBegW13V",
+      "in_reply_to": [
+        "@dampedspring: Fwiw of the 5.4Tn non financial non utility IG universe 750BN matures each of the next two years an…"
+      ]
     },
     {
       "rid": "R006",
@@ -171,10 +133,13 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2027-01-01T02:27:11+09:00",
-      "url": "https://x.com/dampedspring/status/2138688431395913837",
-      "kind": "post",
-      "preview": "I remember when leveraged ETF rebalance created distortions on the close. That era died this year with the AUM of triple leveraged tech"
+      "at": "2027-01-02T08:05:54+09:00",
+      "url": "https://x.com/dampedspring/status/2139136058965229725",
+      "kind": "reply",
+      "preview": "Done at the cusip bottom up level pic.twitter.com/sCBlrQcdXn",
+      "in_reply_to": [
+        "@dampedspring: HY as expected pic.twitter.com/tjVBegW13V"
+      ]
     },
     {
       "rid": "R007",
@@ -182,10 +147,13 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2027-01-01T02:31:18+09:00",
-      "url": "https://x.com/dampedspring/status/2138689466332275147",
-      "kind": "post",
-      "preview": "What if 10/6/2026 is analog for 3/23/2000. My most recent DSR was trading and investing on \"the other side\""
+      "at": "2027-01-02T08:09:26+09:00",
+      "url": "https://x.com/dampedspring/status/2139136948493054423",
+      "kind": "reply",
+      "preview": "The \"tightening\" is modest for refi but quite meaningful for marginal new financing",
+      "in_reply_to": [
+        "@dampedspring: Done at the cusip bottom up level pic.twitter.com/sCBlrQcdXn"
+      ]
     },
     {
       "rid": "R008",
@@ -193,126 +161,87 @@
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2027-01-01T06:36:41+09:00",
-      "url": "https://x.com/dampedspring/status/2138751218574864586",
+      "at": "2027-01-02T08:27:32+09:00",
+      "url": "https://x.com/dampedspring/status/2139141503976865967",
+      "kind": "quote_post",
+      "preview": "Not to make light of this but presumably the strikes will end and a deal will be a few weeks away by the time Globex opens on Sunday night …",
+      "quoted_author": "financialjuice",
+      "quoted_at": "2027-01-02"
+    },
+    {
+      "rid": "R009",
+      "feed": "X",
+      "person": "Andy Constan",
+      "role": "core",
+      "tier": 1,
+      "at": "2027-01-02T09:23:20+09:00",
+      "url": "https://x.com/dampedspring/status/2139155547794366532",
       "kind": "reply_bundle",
-      "preview": "다른 계정에 단 답글 11개 묶음",
+      "preview": "다른 계정에 단 답글 6개 묶음",
       "items": [
         {
-          "at": "2026-12-31T18:13:22+09:00",
-          "url": "https://x.com/dampedspring/status/2138564158001922550",
-          "preview": "Buying the SPX 7145/7245/7345 butterfly for 4 and selling it today at 40? Right now. Or the thing I actually did which is similar but for c…",
+          "at": "2027-01-02T08:00:26+09:00",
+          "url": "https://x.com/dampedspring/status/2139134683094909375",
+          "preview": "Fwiw of the 5.4Tn non financial non utility IG universe 750BN matures each of the next two years and carries a 4.25 median yield. Assuming …",
           "in_reply_to": [
-            "@spotgamma: hey andy can you define what your “pin victory lap” is? within 10 handles? 35? 70? there was positi…"
+            "@sidprabhu: Most corp debt is 5-10 years so we are now in the higher rate refinancing window."
           ]
         },
         {
-          "at": "2026-12-31T20:48:27+09:00",
-          "url": "https://x.com/dampedspring/status/2138603184918585750",
-          "preview": "pic.twitter.com/qodz1tN5U3",
+          "at": "2027-01-02T08:10:45+09:00",
+          "url": "https://x.com/dampedspring/status/2139137280828981721",
+          "preview": "Hot take. 😂. Happy New Year Ryan.",
           "in_reply_to": [
-            "@vessody_: ...more like keeping the lid on ? ) pic.twitter.com/fy9uu8VL1R"
+            "@TheFlowHorse: Natural childbirth is an incredible experience because it is the one time a woman gets to feel how …"
           ]
         },
         {
-          "at": "2027-01-01T04:06:25+09:00",
-          "url": "https://x.com/dampedspring/status/2138713403376210413",
-          "preview": "pic.twitter.com/kIN4xRMgdv",
+          "at": "2027-01-02T08:14:27+09:00",
+          "url": "https://x.com/dampedspring/status/2139138211998036225",
+          "preview": "For multiple reasons. 1. The options strikes are on cash 2. The ESH7 is the liquid future but expires two weeks earlier 3. Who's looking at…",
           "in_reply_to": [
-            "@lebas_janney: Merry new year or whatever. Yeesh."
+            "@Alphabravoc2: Am curious Andy why you express it as SPX cash rather than ESH7? Surely it was executed on ESH7 and…"
           ]
         },
         {
-          "at": "2027-01-01T04:57:48+09:00",
-          "url": "https://x.com/dampedspring/status/2138726336113848481",
-          "preview": "I like em here have a medium bet",
+          "at": "2027-01-02T08:20:10+09:00",
+          "url": "https://x.com/dampedspring/status/2139139650585248212",
+          "preview": "It's often called a two touch or double one touch. Yes they can be priced",
           "in_reply_to": [
-            "@yaacov: let them hike and get it over with please"
+            "@VIKINGMASS: Hi Andy, through what instrument could you buy a ‘touch both’? Some equity derivative private thing…"
           ]
         },
         {
-          "at": "2027-01-01T06:31:16+09:00",
-          "url": "https://x.com/dampedspring/status/2138749855900025060",
-          "preview": "Fwiw I think saying it wasn't a pin lacks a modicum of perspective and misunderstands the bigger picture of the roll, the gamma, and most i…",
+          "at": "2027-01-02T08:21:00+09:00",
+          "url": "https://x.com/dampedspring/status/2139139861101609237",
+          "preview": "It could happen without any rate hikes at all or could require at least what's price in or could require a lot more than is priced in.",
           "in_reply_to": [
-            "@Matt_TDI: Coming at it from different angles with different timeframe trades. Andy deserves his flowers for b…"
+            "@BlacklionCTA: How high does the Fed have to raise to make that happen?"
           ]
         },
         {
-          "at": "2027-01-01T06:32:22+09:00",
-          "url": "https://x.com/dampedspring/status/2138750133856539077",
-          "preview": "Ive been out 3 dollar butterflies bought two weeks ago for 22 average on a 50 wide butterfly (leaving 13 on the table). Ive move on . CLose…",
+          "at": "2027-01-02T09:23:20+09:00",
+          "url": "https://x.com/dampedspring/status/2139155547794366532",
+          "preview": "Amen.",
           "in_reply_to": [
-            "@TJSIrish59: Close Andy, good work"
-          ]
-        },
-        {
-          "at": "2027-01-01T06:33:18+09:00",
-          "url": "https://x.com/dampedspring/status/2138750368809210101",
-          "preview": "pic.twitter.com/St7M68jMt9",
-          "in_reply_to": [
-            "@Chartfest1: Happy New Year!"
-          ]
-        },
-        {
-          "at": "2027-01-01T06:34:14+09:00",
-          "url": "https://x.com/dampedspring/status/2138750605028134941",
-          "preview": "hahah",
-          "in_reply_to": [
-            "@TexasOncologist: pic.twitter.com/hvVbVpCKpE"
-          ]
-        },
-        {
-          "at": "2027-01-01T06:34:33+09:00",
-          "url": "https://x.com/dampedspring/status/2138750681620304083",
-          "preview": "Robot pic.twitter.com/CsWKGjvaN2",
-          "in_reply_to": [
-            "@therobotjames: I will never be focused on gamma profiles"
-          ]
-        },
-        {
-          "at": "2027-01-01T06:36:17+09:00",
-          "url": "https://x.com/dampedspring/status/2138751119438622825",
-          "preview": "They are in the midst of being reset. initial trade was 6850 on the long put and 7580 on the short call but will be tweaked higher. Check t…",
-          "in_reply_to": [
-            "@pensivegolem: Which strike for March? The short call or long put?"
-          ]
-        },
-        {
-          "at": "2027-01-01T06:36:41+09:00",
-          "url": "https://x.com/dampedspring/status/2138751218574864586",
-          "preview": "SFRU7 is peak",
-          "in_reply_to": [
-            "@kittiecougar99: june or sep - at this point june is very enticing - it is baking 3 hikes if i am not mistaken"
+            "@aurelius28: Forget the blue check. Give us a *gold check for authentic humans. Real people, posting their own t…"
           ]
         }
       ]
     },
     {
-      "rid": "R009",
+      "rid": "R010",
       "feed": "web",
       "person": "Andy Constan",
       "role": "core",
       "tier": 1,
-      "at": "2027-01-01T10:05:33+09:00",
-      "published_at": "2026-12-30T17:39:15+00:00",
-      "url": "https://tradersunion.com/news/market-voices/show/4926268-leveraged-etf-era/",
+      "at": "2027-01-02T10:05:30+09:00",
+      "published_at": "2027-01-01T23:32:06+00:00",
+      "url": "https://tradersunion.com/news/market-voices/show/4936115-strikes-deal-globex-timing/",
       "kind": "news_article",
       "outlet": "Traders Union",
       "grade": "제목·설명만 확인",
-      "preview": "Andy Constan: Leveraged ETF rebalance distortions ended this year"
-    },
-    {
-      "rid": "R010",
-      "feed": "X",
-      "person": "Cem Karsan",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-31T10:27:00+09:00",
-      "url": "https://x.com/jam_croissant/status/2138446791729090610",
-      "kind": "post",
-      "preview": "July 10, 2026. Implied correlation hit 3. \"It's like saying VIX went to three,\" says @NoelSmith, co-CIO at Kai Asset Management. Stocks wen…",
-      "video": "1차-B · 검증 인용 4개"
+      "preview": "Will strikes end, with deal weeks away at Sunday Globex open, Andy Constan says"
     },
     {
       "rid": "R011",
@@ -320,11 +249,13 @@
       "person": "Cem Karsan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-31T22:18:00+09:00",
-      "url": "https://x.com/jam_croissant/status/2138625720956211318",
-      "kind": "post",
-      "preview": "What are structural flows, and why did they matter so much this year? @NoelSmith of Kai Asset Management explains it like owning a house, a…",
-      "video": "본인 발언 없음 · 검증 인용 0개"
+      "at": "2027-01-01T14:59:02+09:00",
+      "url": "https://x.com/jam_croissant/status/2138877642019410287",
+      "kind": "reply",
+      "preview": "pic.twitter.com/4aPnCmiDdb",
+      "in_reply_to": [
+        "@NoelKapela: 1000% @jam_croissant Next year is going to be fireworks🔥 Thank you Cem and may next year be your be…"
+      ]
     },
     {
       "rid": "R012",
@@ -332,293 +263,84 @@
       "person": "Cem Karsan",
       "role": "core",
       "tier": 1,
-      "at": "2026-12-31T23:21:29+09:00",
-      "url": "https://x.com/jam_croissant/status/2138641697617973618",
-      "kind": "quote_post",
-      "preview": "2027 Is Going To Be The 💣…",
-      "quoted_author": "jam_croissant",
-      "quoted_at": "2026-12-30",
+      "at": "2027-01-02T03:26:00+09:00",
+      "url": "https://x.com/jam_croissant/status/2139065619207065618",
+      "kind": "post",
+      "preview": "Grown adults. A trading floor. An empty Tic Tac bottle. @NoelSmith and I swapped pit stories before getting into 2026. Kai Asset Management…",
       "video": "본인 발언 없음 · 검증 인용 0개"
     },
     {
       "rid": "R013",
-      "feed": "X",
-      "person": "Cem Karsan",
-      "role": "core",
-      "tier": 1,
-      "at": "2027-01-01T08:03:00+09:00",
-      "url": "https://x.com/jam_croissant/status/2138772942108692837",
-      "kind": "post",
-      "preview": "The spring rally was one of the defining moves of 2026. Kai Asset Management co-CIO @NoelSmith walks me through how skew flipped from puts …",
-      "video": "본인 발언 없음 · 검증 인용 0개"
+      "feed": "web",
+      "person": "Brent Kochuba",
+      "role": "observer",
+      "tier": 4,
+      "at": "2027-01-01T21:05:24+09:00",
+      "published_at": "2027-01-01T01:57:44+00:00",
+      "url": "https://stocktwits.com/news-articles/markets/equity/spcx-stock-lock-up-expiry-spot-gamma-founder-flags-this-key-resistance-level/cZYIsxRRJZ9",
+      "kind": "news_article",
+      "outlet": "Stocktwits",
+      "grade": "1차-인용",
+      "preview": "SPCX Stock Lock-Up Expiry: SpotGamma Founder Flags This Key Resistance Level"
     },
     {
       "rid": "R014",
-      "feed": "YouTube",
-      "person": "Cem Karsan",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-31T21:10:39+09:00",
-      "published_at": "2026-12-30T09:00:22+00:00",
-      "url": "https://www.youtube.com/watch?v=Xou30Q-P02k",
-      "kind": "video",
-      "channel": "Kai Media",
-      "grade": "1차-A",
-      "preview": "How 2026 Really Traded with Noel Smith and Cem Karsan | U Got Options"
-    },
-    {
-      "rid": "R015",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2027-01-01T00:14:45+09:00",
-      "url": "https://x.com/DariusDale42/status/2138655103200448941",
-      "kind": "quote_post",
-      "preview": "Been there. This is among the many reasons why we price our services at a fraction of a fraction of what my colleagues across global Wall S…",
-      "quoted_author": "DariusDale42",
-      "quoted_at": "2026-12-31"
-    },
-    {
-      "rid": "R016",
-      "feed": "X",
-      "person": "Darius Dale",
-      "role": "core",
-      "tier": 1,
-      "at": "2027-01-01T00:59:06+09:00",
-      "url": "https://x.com/DariusDale42/status/2138666265212280918",
-      "kind": "reply_bundle",
-      "preview": "다른 계정에 단 답글 9개 묶음",
-      "items": [
-        {
-          "at": "2026-12-31T12:23:30+09:00",
-          "url": "https://x.com/DariusDale42/status/2138476111570882642",
-          "preview": "Thank you for the incredible advice, brother John. Duly noted and will do. 👊🏾 pic.twitter.com/a3biYFawYQ",
-          "in_reply_to": [
-            "@JohnGudritz: I have had some success in my life but when I compare your hardships to mine, I am not worthy. You …"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:20:45+09:00",
-          "url": "https://x.com/DariusDale42/status/2138656611417850051",
-          "preview": "Thanks, Kyle! I appreciate you. Happy New Year!",
-          "in_reply_to": [
-            "@Bitmander: @dadarius04 is the 👑 in parsing out signal amongst the noise"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:21:23+09:00",
-          "url": "https://x.com/DariusDale42/status/2138656773288722477",
-          "preview": "Thanks, Coston! I appreciate you. Happy New Year!",
-          "in_reply_to": [
-            "@CostonFamFarms: Hehe. Love the info man…even if my dumb ass needs a dictionary to help me digest a small part of wh…"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:22:15+09:00",
-          "url": "https://x.com/DariusDale42/status/2138656990763344008",
-          "preview": "Thanks, Reedzuan! I appreciate you, brother. May God bless you and yours as well!",
-          "in_reply_to": [
-            "@ReedzuanH: May peace be upon you and your family, DD. Sending best prayers all the way from Malaysia. Stay saf…"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:23:11+09:00",
-          "url": "https://x.com/DariusDale42/status/2138657226172547346",
-          "preview": "Co-narrating.",
-          "in_reply_to": [
-            "@clinkie44: Definitely getting on my audible. Are you narrating ?"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:23:20+09:00",
-          "url": "https://x.com/DariusDale42/status/2138657263154061393",
-          "preview": "Indeed. Thanks, mate!",
-          "in_reply_to": [
-            "@btull89: I'll definitely get it on Audible if it's available there!"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:23:34+09:00",
-          "url": "https://x.com/DariusDale42/status/2138657321777799568",
-          "preview": "Thanks, Frank! I appreciate you. Happy New Year!",
-          "in_reply_to": [
-            "@Frankc426: Looking forward to it"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:58:55+09:00",
-          "url": "https://x.com/DariusDale42/status/2138666215837196535",
-          "preview": "Thank you, and likewise, Lenny! Blessings to you and your family in the new year.",
-          "in_reply_to": [
-            "@LMangaroo101873: 🙏🏾❤️👊🏽Happy New Year my brother!"
-          ]
-        },
-        {
-          "at": "2027-01-01T00:59:06+09:00",
-          "url": "https://x.com/DariusDale42/status/2138666265212280918",
-          "preview": "Thank you, and likewise, brother! Blessings to you and your family in the new year.",
-          "in_reply_to": [
-            "@xyzerobtc: God bless you, Skipper. Wishing you a nice New Year’s Eve Thank you for @42Macro"
-          ]
-        }
-      ]
-    },
-    {
-      "rid": "R017",
-      "feed": "X",
-      "person": "Warren Pies",
-      "role": "core",
-      "tier": 1,
-      "at": "2026-12-31T23:59:53+09:00",
-      "url": "https://x.com/WarrenPies/status/2138651361533394990",
-      "kind": "post",
-      "preview": "Yield reaction to oil spike reveals how much more hawkish the Fed reaction function has become. At this stage, there will be no more \"looki…"
-    },
-    {
-      "rid": "R018",
-      "feed": "X",
-      "person": "Warren Pies",
-      "role": "core",
-      "tier": 1,
-      "at": "2027-01-01T02:52:38+09:00",
-      "url": "https://x.com/WarrenPies/status/2138694837264359510",
-      "kind": "reply",
-      "preview": "It’s been a good ride…good luck to you and hope to see you back at some point. Peace",
-      "in_reply_to": [
-        "@MrMojoRisinX: "
-      ]
-    },
-    {
-      "rid": "R019",
-      "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-31T15:15:00+09:00",
-      "url": "https://x.com/spotgamma/status/2138519269277085794",
-      "kind": "post",
-      "preview": "hey andy can you define what your “pin victory lap” is? within 10 handles? 35? 70? there was positive gamma >=7400 the last few days and sp…"
-    },
-    {
-      "rid": "R020",
-      "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-31T15:19:54+09:00",
-      "url": "https://x.com/spotgamma/status/2138520503304282342",
-      "kind": "post",
-      "preview": "looks like banks long against short positions near 110 & 100"
-    },
-    {
-      "rid": "R021",
-      "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-31T15:23:41+09:00",
-      "url": "https://x.com/spotgamma/status/2138521455625130400",
-      "kind": "post",
-      "preview": "yes :) he generally uses polymarket"
-    },
-    {
-      "rid": "R022",
-      "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-31T22:27:45+09:00",
-      "url": "https://x.com/spotgamma/status/2138628175496188218",
-      "kind": "post",
-      "preview": "Good morning. A lot of S&P 500 gamma expires today. The two heaviest strikes are 7,300 and 7,250. Nearly 90% of the gamma there comes from …"
-    },
-    {
-      "rid": "R023",
-      "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2026-12-31T22:28:04+09:00",
-      "url": "https://x.com/spotgamma/status/2138628254206402941",
-      "kind": "post",
-      "preview": "Try our Opening Setup free for a week:"
-    },
-    {
-      "rid": "R024",
-      "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2027-01-01T07:13:43+09:00",
-      "url": "https://x.com/spotgamma/status/2138760538444222606",
-      "kind": "post",
-      "preview": "nice trade andy. happy new year"
-    },
-    {
-      "rid": "R025",
-      "feed": "X",
-      "person": "Brent Kochuba",
-      "role": "observer",
-      "tier": 4,
-      "at": "2027-01-01T07:16:26+09:00",
-      "url": "https://x.com/spotgamma/status/2138761224339038401",
-      "kind": "quote_post",
-      "preview": "Happy New Year!",
-      "quoted_author": "spotgamma",
-      "quoted_at": "2026-12-31"
-    },
-    {
-      "rid": "R026",
       "feed": "web",
       "person": "Jonathan Krinsky",
       "role": "observer",
       "tier": 4,
-      "at": "2027-01-01T10:05:33+09:00",
-      "published_at": "2026-12-31T13:26:58+00:00",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/btig-strategist-jonathan-krinsky-expects-132658575.html",
+      "at": "2027-01-02T10:05:30+09:00",
+      "published_at": "2027-01-01T07:36:45+00:00",
+      "url": "https://stocktwits.com/news-articles/markets/equity/tom-lee-expects-stocks-to-rebound-strongly-in-december-while-btig-s-jonathan-krinsky-sees-more-downside-ahead/cN5UtTfRaGl",
       "kind": "news_article",
-      "outlet": "Yahoo Finance",
+      "outlet": "Stocktwits",
       "grade": "1차-인용",
-      "preview": "BTIG Strategist Jonathan Krinsky Expects S&P 500 to Decline Towards 6,600 Before Establishing a Market Bottom"
+      "preview": "Tom Lee Expects Stocks To Rebound Strongly In December, While BTIG's Jonathan Krinsky Sees More Downside Ahead"
+    },
+    {
+      "rid": "R015",
+      "feed": "X",
+      "person": "Joseph Wang",
+      "role": "observer",
+      "tier": 4,
+      "at": "2027-01-02T08:28:52+09:00",
+      "url": "https://x.com/josephwang/status/2139141841140457900",
+      "kind": "post",
+      "preview": "Looks like @ProfessorPape was right on the Iran war not being over."
     }
   ],
   "staged_count": 0,
   "watch_only_count": 0,
   "watch_only": [],
-  "auto_excluded_count": 5,
+  "auto_excluded_count": 3,
   "auto_excluded": [
     {
       "person": "Andy Constan",
-      "at": "2026-12-31T20:48:48+09:00",
-      "url": "https://x.com/dampedspring/status/2138603274596982860",
-      "preview": "😆"
+      "at": "2027-01-01T20:18:49+09:00",
+      "url": "https://x.com/dampedspring/status/2138958115831972248",
+      "preview": "Wordle 2,022 4/6* ⬜⬜⬜🟨⬜ 🟨⬜⬜⬜⬜ ⬜🟨🟨🟨⬜ 🟩🟩🟩🟩🟩"
     },
     {
-      "person": "Andy Constan",
-      "at": "2026-12-31T20:48:35+09:00",
-      "url": "https://x.com/dampedspring/status/2138603220729524552"
+      "person": "Cem Karsan",
+      "at": "2027-01-01T14:58:34+09:00",
+      "url": "https://x.com/jam_croissant/status/2138877521823240595",
+      "preview": "pic.twitter.com/QfIh9gKoV0",
+      "why": "시장 얘기 없음"
     },
     {
-      "person": "Andy Constan",
-      "at": "2026-12-31T19:43:27+09:00",
-      "url": "https://x.com/dampedspring/status/2138586828718624956",
-      "preview": "HNY"
-    },
-    {
-      "person": "Andy Constan",
-      "at": "2026-12-31T19:02:52+09:00",
-      "url": "https://x.com/dampedspring/status/2138576615567405397",
-      "preview": "Wordle 2,021 4/6* ⬜⬜🟩🟨⬜ 🟩⬜🟩⬜⬜ 🟩⬜🟩🟩🟩 🟩🟩🟩🟩🟩"
-    },
-    {
-      "person": "Joseph Wang",
-      "at": "2026-12-31T12:39:55+09:00",
-      "url": "https://x.com/josephwang/status/2138480240846586058",
-      "preview": "Yes"
+      "person": "Cem Karsan",
+      "at": "2027-01-01T00:31:33+09:00",
+      "url": "https://x.com/jam_croissant/status/2138659330601963886",
+      "preview": "pic.twitter.com/tFA2TmK4Gx",
+      "why": "시장 얘기 없음"
     }
   ],
   "base_lowers": [
+    {
+      "x": "2027-01-01T10:15:43+09:00",
+      "yt": "2027-01-01T10:10:41+09:00",
+      "web": "2027-01-01T10:05:33+09:00"
+    },
     {
       "x": "2026-12-31T10:15:54+09:00",
       "yt": "2026-12-31T10:10:41+09:00",
@@ -628,11 +350,6 @@
       "x": "2026-12-30T10:15:58+09:00",
       "yt": "2026-12-30T10:10:39+09:00",
       "web": "2026-12-30T10:05:53+09:00"
-    },
-    {
-      "x": "2026-12-29T10:15:52+09:00",
-      "yt": "2026-12-29T10:10:44+09:00",
-      "web": "2026-12-29T10:05:36+09:00"
     }
   ]
 }
